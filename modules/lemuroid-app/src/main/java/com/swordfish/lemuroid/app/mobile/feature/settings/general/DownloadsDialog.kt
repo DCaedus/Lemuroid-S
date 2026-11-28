@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
+import com.swordfish.lemuroid.lib.library.SystemID
 import kotlinx.coroutines.delay
 import android.content.Context
 import android.text.format.Formatter
@@ -53,7 +54,7 @@ class CoreDownloads(
     private val coreUpdater: CoreUpdater,
 ) {
     /**
-     * A core, labelled "NES (FCEUmm)" after the consoles it runs; [inLibrary] when one of those
+     * A core, labelled "Nintendo" after the consoles it runs; [inLibrary] when one of those
      * consoles has games in the library.
      */
     data class Choice(
@@ -88,10 +89,19 @@ class CoreDownloads(
         val statuses = coreUpdater.coreStatus(appContext, byCore.keys.toList())
         return byCore
             .map { (coreID, coreSystems) ->
-                val names = coreSystems.map { appContext.getString(it.shortTitleResId) }.sorted()
+                // Lemuroid-S: full console names ("Super Nintendo", not "SNES") for casual players; the
+                // core's name only for arcade, where two cores run the same kind of games.
+                val names =
+                    coreSystems.map {
+                        when (it.id) {
+                            SystemID.FBNEO, SystemID.MAME2003PLUS ->
+                                "${appContext.getString(com.swordfish.lemuroid.lib.R.string.game_system_title_arcade)} (${coreID.coreDisplayName})"
+                            else -> appContext.getString(it.titleResId)
+                        }
+                    }.distinct().sorted()
                 Choice(
                     coreID = coreID,
-                    label = "${names.joinToString(", ")} (${coreID.coreDisplayName})",
+                    label = names.joinToString(", "),
                     status = statuses[coreID] ?: CoreUpdater.CoreStatus(false, null),
                     inLibrary = coreSystems.any { it.id.dbname in librarySystems },
                 )
