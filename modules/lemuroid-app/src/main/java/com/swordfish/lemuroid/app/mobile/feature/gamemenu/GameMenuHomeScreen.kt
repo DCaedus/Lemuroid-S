@@ -127,6 +127,8 @@ fun GameMenuHomeScreen(
             LemuroidSettingsList(
                 title = { Text(text = stringResource(id = R.string.game_menu_fast_forward_speed)) },
                 items = stringListResource(R.array.pref_key_fast_forward_speed_display_names),
+                // Lemuroid-S: no value next to the title: rows stay aligned and leave room for it.
+                useSelectedValueAsSubtitle = false,
                 icon = {
                     Icon(
                         painterResource(R.drawable.ic_menu_fast_forward),
@@ -190,6 +192,7 @@ fun GameMenuHomeScreen(
         LemuroidSettingsList(
             title = { Text(text = stringResource(id = R.string.display_filter)) },
             items = stringListResource(R.array.pref_key_shader_filter_display_names),
+            useSelectedValueAsSubtitle = false,
             icon = {
                 Icon(
                     painterResource(R.drawable.ic_menu_image),
