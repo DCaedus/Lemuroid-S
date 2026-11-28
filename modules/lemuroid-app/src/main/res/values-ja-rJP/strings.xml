@@ -360,4 +360,5 @@
     <string name="downloads_section_included">アプリに含まれるもの</string>
     <string name="downloads_section_downloaded">ダウンロード済み</string>
     <string name="downloads_section_available">ダウンロード可能</string>
+    <string name="setup_wallpaper_colors_message">アプリの色を壁紙に合わせます。あとで設定から変更できます。</string>
 </resources>

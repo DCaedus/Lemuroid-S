@@ -353,4 +353,5 @@
     <string name="downloads_section_included">Sisältyy sovellukseen</string>
     <string name="downloads_section_downloaded">Ladattu</string>
     <string name="downloads_section_available">Ladattavissa</string>
+    <string name="setup_wallpaper_colors_message">Sovita sovelluksen värit taustakuvaan. Voit muuttaa tätä myöhemmin asetuksissa.</string>
 </resources>

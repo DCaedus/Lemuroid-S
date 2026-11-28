@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
+import androidx.compose.ui.graphics.lerp
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.compose.material3.ColorScheme
@@ -113,12 +114,40 @@ fun AppTheme(
             darkTheme -> DarkColorScheme
             else -> LightColorScheme
         }
-    val colors = if (pureBlack && darkTheme) baseColors.pureBlack() else baseColors
+    val colors =
+        when {
+            pureBlack && darkTheme -> baseColors.pureBlack()
+            // Lemuroid-S: Material You's dark background is nearly black; tint it with the
+            // wallpaper's colour so it shows through more than on buttons alone.
+            dynamicColor && darkTheme -> baseColors.wallpaperTinted()
+            else -> baseColors
+        }
 
     MaterialTheme(colorScheme = colors) {
         content()
     }
 }
+
+/**
+ * Backgrounds and surfaces blended a little toward the wallpaper's (dark) main colour; brighter
+ * surfaces get slightly more, so cards and bars still stand out from the background.
+ */
+private fun ColorScheme.wallpaperTinted(): ColorScheme {
+    val tint = primaryContainer
+    fun Color.tinted(amount: Float) = lerp(this, tint, amount)
+    return copy(
+        background = background.tinted(WALLPAPER_TINT),
+        surface = surface.tinted(WALLPAPER_TINT),
+        surfaceDim = surfaceDim.tinted(WALLPAPER_TINT),
+        surfaceContainerLowest = surfaceContainerLowest.tinted(WALLPAPER_TINT),
+        surfaceContainerLow = surfaceContainerLow.tinted(WALLPAPER_TINT + 0.02f),
+        surfaceContainer = surfaceContainer.tinted(WALLPAPER_TINT + 0.04f),
+        surfaceContainerHigh = surfaceContainerHigh.tinted(WALLPAPER_TINT + 0.06f),
+        surfaceContainerHighest = surfaceContainerHighest.tinted(WALLPAPER_TINT + 0.08f),
+    )
+}
+
+private const val WALLPAPER_TINT = 0.18f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =

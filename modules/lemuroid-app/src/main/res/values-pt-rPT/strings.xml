@@ -357,4 +357,5 @@
     <string name="downloads_section_included">Incluídos na aplicação</string>
     <string name="downloads_section_downloaded">Transferidos</string>
     <string name="downloads_section_available">Disponíveis para transferir</string>
+    <string name="setup_wallpaper_colors_message">Adapte as cores da aplicação à imagem de fundo. Pode alterar isto mais tarde nas Definições.</string>
 </resources>

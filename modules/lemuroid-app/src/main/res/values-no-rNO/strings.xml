@@ -357,4 +357,5 @@
     <string name="downloads_section_included">Inkludert i appen</string>
     <string name="downloads_section_downloaded">Lastet ned</string>
     <string name="downloads_section_available">Tilgjengelig for nedlasting</string>
+    <string name="setup_wallpaper_colors_message">Tilpass appens farger til bakgrunnsbildet. Du kan endre dette senere i Innstillinger.</string>
 </resources>

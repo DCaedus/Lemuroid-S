@@ -357,4 +357,5 @@
     <string name="downloads_section_included">Inclusi nell\'app</string>
     <string name="downloads_section_downloaded">Scaricati</string>
     <string name="downloads_section_available">Disponibili per il download</string>
+    <string name="setup_wallpaper_colors_message">Adatta i colori dell\'app allo sfondo. Puoi cambiarlo più tardi nelle Impostazioni.</string>
 </resources>

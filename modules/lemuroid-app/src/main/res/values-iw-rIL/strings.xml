@@ -349,4 +349,5 @@
     <string name="downloads_section_included">כלולות באפליקציה</string>
     <string name="downloads_section_downloaded">הורדו</string>
     <string name="downloads_section_available">זמינות להורדה</string>
+    <string name="setup_wallpaper_colors_message">התאמת צבעי האפליקציה לטפט שלך. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
 </resources>

@@ -338,4 +338,5 @@
     <string name="downloads_section_included">Az alkalmazás része</string>
     <string name="downloads_section_downloaded">Letöltve</string>
     <string name="downloads_section_available">Letölthető</string>
+    <string name="setup_wallpaper_colors_message">Az alkalmazás színeinek igazítása a háttérképhez. Később a Beállításokban módosíthatod.</string>
 </resources>

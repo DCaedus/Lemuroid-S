@@ -338,4 +338,5 @@
     <string name="downloads_section_included">Ingesluit by die toep</string>
     <string name="downloads_section_downloaded">Afgelaai</string>
     <string name="downloads_section_available">Beskikbaar om af te laai</string>
+    <string name="setup_wallpaper_colors_message">Pas die toep se kleure by jou muurpapier aan. Jy kan dit later in Instellings verander.</string>
 </resources>

@@ -410,4 +410,5 @@
     <string name="downloads_section_included">Included with the app</string>
     <string name="downloads_section_downloaded">Downloaded</string>
     <string name="downloads_section_available">Available for download</string>
+    <string name="setup_wallpaper_colors_message">Match the app\'s colors to your wallpaper. You can change this later in Settings.</string>
 </resources>

@@ -356,4 +356,5 @@
     <string name="downloads_section_included">Вбудовані в застосунок</string>
     <string name="downloads_section_downloaded">Завантажені</string>
     <string name="downloads_section_available">Доступні для завантаження</string>
+    <string name="setup_wallpaper_colors_message">Підібрати кольори застосунку під шпалери. Це можна змінити пізніше в налаштуваннях.</string>
 </resources>

@@ -354,4 +354,5 @@
     <string name="downloads_section_included">應用程式內建</string>
     <string name="downloads_section_downloaded">已下載</string>
     <string name="downloads_section_available">可下載</string>
+    <string name="setup_wallpaper_colors_message">讓應用程式顏色與桌布相配。你可以稍後在設定中變更。</string>
 </resources>

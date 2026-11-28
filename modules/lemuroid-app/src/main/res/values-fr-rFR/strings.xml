@@ -357,4 +357,5 @@
     <string name="downloads_section_included">Inclus dans l\'application</string>
     <string name="downloads_section_downloaded">Téléchargés</string>
     <string name="downloads_section_available">Disponibles au téléchargement</string>
+    <string name="setup_wallpaper_colors_message">Adapter les couleurs de l\'application à votre fond d\'écran. Vous pourrez le modifier plus tard dans les Paramètres.</string>
 </resources>

@@ -357,4 +357,5 @@
     <string name="downloads_section_included">앱에 포함됨</string>
     <string name="downloads_section_downloaded">다운로드됨</string>
     <string name="downloads_section_available">다운로드 가능</string>
+    <string name="setup_wallpaper_colors_message">앱 색상을 배경화면에 맞춥니다. 나중에 설정에서 바꿀 수 있습니다.</string>
 </resources>

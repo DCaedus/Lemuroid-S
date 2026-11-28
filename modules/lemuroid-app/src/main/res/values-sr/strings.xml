@@ -357,4 +357,5 @@
     <string name="downloads_section_included">Укључено у апликацију</string>
     <string name="downloads_section_downloaded">Преузето</string>
     <string name="downloads_section_available">Доступно за преузимање</string>
+    <string name="setup_wallpaper_colors_message">Усклади боје апликације са позадином. Ово можеш касније да промениш у Подешавањима.</string>
 </resources>
