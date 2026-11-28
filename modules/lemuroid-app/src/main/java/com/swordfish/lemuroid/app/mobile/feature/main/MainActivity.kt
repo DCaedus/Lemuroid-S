@@ -60,6 +60,7 @@ import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsScreen
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsViewModel
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.ThemedSystemBars
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.GameLaunchHost
@@ -143,6 +144,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
             val navController = rememberNavController()
             val coreDownloads = remember { CoreDownloads(applicationContext, retrogradeDb, coreUpdater) }
             AppTheme {
+                ThemedSystemBars()
                 CompositionLocalProvider(LocalCoreDownloads provides coreDownloads) {
                     MainFolderAccessGate {
                         FirstLaunchSetupLayer {

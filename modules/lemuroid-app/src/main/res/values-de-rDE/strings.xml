@@ -324,7 +324,7 @@
     <string name="view_layout_list">Liste</string>
     <string name="settings_category_emulation">Emulation</string>
     <string name="downloads_title">Cores und Cover herunterladen</string>
-    <string name="downloads_description">Jetzt laden, zum Beispiel über WLAN, statt erst wenn sie gebraucht werden</string>
+    <string name="downloads_description">Jetzt alle Emulator-Cores und Cover für deine Spiele herunterladen</string>
     <string name="downloads_message">Lemuroid-S lädt Emulator-Cores und Spielcover herunter, wenn sie gebraucht werden. Du kannst sie jetzt alle herunterladen, über WLAN, damit keine mobilen Daten verbraucht werden.</string>
     <string name="downloads_covers">Cover für alle Spiele</string>
     <string name="downloads_all_cores">Alle Cores</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Heruntergeladen</string>
     <string name="downloads_section_available">Zum Herunterladen verfügbar</string>
     <string name="setup_wallpaper_colors_message">Die Farben der App an dein Hintergrundbild anpassen. Du kannst das später in den Einstellungen ändern.</string>
+    <string name="settings_title_theme">Design</string>
+    <string name="theme_system">Wie System</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="theme_light">Hell</string>
+    <string name="setup_theme_message">Wähle ein dunkles oder helles Design oder folge der Einstellung deines Handys. Du kannst das später in den Einstellungen ändern.</string>
+    <string name="update_mobile_data_message">Mobile Daten werden genutzt und der Datensparmodus ist an. Möchtest du das Update über mobile Daten herunterladen?</string>
+    <string name="update_download_anyway">Herunterladen</string>
 </resources>

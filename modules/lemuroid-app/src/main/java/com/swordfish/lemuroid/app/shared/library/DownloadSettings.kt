@@ -66,6 +66,13 @@ object DownloadSettings {
         SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
             .getBoolean(PREF_WIFI_ONLY, DEFAULT_WIFI_ONLY)
 
+    /** Data saver is on and the phone is on mobile (metered) data. */
+    fun savingMobileData(context: Context): Boolean {
+        if (!wifiOnly(context)) return false
+        val connectivity = context.applicationContext.getSystemService(ConnectivityManager::class.java)
+        return connectivity == null || connectivity.isActiveNetworkMetered
+    }
+
     /** Whether automatic downloads may run now. */
     fun automaticDownloadsAllowed(context: Context): Boolean {
         if (isChoicePending(context)) return false

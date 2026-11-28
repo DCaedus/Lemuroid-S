@@ -29,6 +29,7 @@ import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.settings.OrientationSettings
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSlider
@@ -373,6 +374,16 @@ private fun InterfaceSettings() {
                 ),
             title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
             items = stringListResource(R.array.pref_key_start_screen_display_names),
+        )
+        LemuroidSettingsList(
+            state =
+                indexPreferenceState(
+                    R.string.pref_key_theme,
+                    THEME_SYSTEM,
+                    stringListResource(R.array.pref_key_theme_values),
+                ),
+            title = { Text(text = stringResource(id = R.string.settings_title_theme)) },
+            items = stringListResource(R.array.pref_key_theme_display_names),
         )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             LemuroidSettingsSwitch(

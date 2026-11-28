@@ -324,7 +324,7 @@
     <string name="view_layout_list">Листа</string>
     <string name="settings_category_emulation">Емулација</string>
     <string name="downloads_title">Преузми језгра и омоте</string>
-    <string name="downloads_description">Преузми их сада, на пример преко Wi-Fi мреже, уместо када затребају</string>
+    <string name="downloads_description">Преузми сада сва језгра емулатора и омоте за своје игре</string>
     <string name="downloads_message">Lemuroid-S преузима језгра емулатора и омоте игара када затребају. Можеш их све преузети сада, преко Wi-Fi мреже, да се не би трошили мобилни подаци.</string>
     <string name="downloads_covers">Омоти за све игре</string>
     <string name="downloads_all_cores">Сва језгра</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Преузето</string>
     <string name="downloads_section_available">Доступно за преузимање</string>
     <string name="setup_wallpaper_colors_message">Усклади боје апликације са позадином. Ово можеш касније да промениш у Подешавањима.</string>
+    <string name="settings_title_theme">Тема</string>
+    <string name="theme_system">Као систем</string>
+    <string name="theme_dark">Тамна</string>
+    <string name="theme_light">Светла</string>
+    <string name="setup_theme_message">Изабери тамни или светли изглед или подешавање телефона. Ово можеш касније да промениш у Подешавањима.</string>
+    <string name="update_mobile_data_message">Користе се мобилни подаци и Уштеда података је укључена. Да ли желиш да преузмеш ажурирање преко мобилних података?</string>
+    <string name="update_download_anyway">Преузми</string>
 </resources>

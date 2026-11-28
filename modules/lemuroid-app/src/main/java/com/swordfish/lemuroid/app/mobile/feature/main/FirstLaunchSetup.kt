@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_DARK
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.Button
@@ -106,6 +109,24 @@ object FirstLaunchSetup {
     private fun preferences(context: Context) = SharedPreferencesHelper.getSharedPreferences(context)
 }
 
+/** Lemuroid-S: the setup's Theme card: the same setting as in Settings > Interface. */
+private object ThemeSetup {
+    private const val PREF_CHOSEN = "app_theme_chosen"
+
+    fun isChosen(context: Context) =
+        SharedPreferencesHelper.getSharedPreferences(context).getBoolean(PREF_CHOSEN, false)
+
+    fun choose(
+        context: Context,
+        theme: String,
+    ) {
+        SharedPreferencesHelper.getSharedPreferences(context).edit {
+            putString(context.getString(R.string.pref_key_theme), theme)
+            putBoolean(PREF_CHOSEN, true)
+        }
+    }
+}
+
 /** Lemuroid-S: the setup's Wallpaper colors card: the same setting as in Settings > Interface. */
 private object WallpaperColorsSetup {
     private const val PREF_CHOSEN = "wallpaper_colors_chosen"
@@ -173,6 +194,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
     var importSkipped by remember { mutableStateOf(false) }
     var microphoneSkipped by remember { mutableStateOf(false) }
     var downloadsDone by remember { mutableStateOf(false) }
+    var themeDone by remember { mutableStateOf(ThemeSetup.isChosen(context)) }
     var wallpaperColorsDone by remember {
         mutableStateOf(Build.VERSION.SDK_INT < Build.VERSION_CODES.S || WallpaperColorsSetup.isChosen(context))
     }
@@ -251,6 +273,26 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                 onSecondaryAction = {
                     DownloadSettings.choose(context, wifiOnly = false)
                     refresh()
+                },
+            )
+            SetupCard(
+                titleId = R.string.settings_title_theme,
+                messageId = R.string.setup_theme_message,
+                actionId = R.string.theme_system,
+                done = themeDone,
+                onAction = {
+                    ThemeSetup.choose(context, THEME_SYSTEM)
+                    themeDone = true
+                },
+                secondaryActionId = R.string.theme_dark,
+                onSecondaryAction = {
+                    ThemeSetup.choose(context, THEME_DARK)
+                    themeDone = true
+                },
+                tertiaryActionId = R.string.theme_light,
+                onTertiaryAction = {
+                    ThemeSetup.choose(context, THEME_LIGHT)
+                    themeDone = true
                 },
             )
             // Lemuroid-S: wallpaper colors (Material You) exist from Android 12.
@@ -344,7 +386,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
 
     // Lemuroid-S: on first launch there's no Done button: the setup closes by itself once every card
     // is done or dismissed. Opened again from Settings, everything is done already: Done closes it.
-    val allDone = status.dataSaver && wallpaperColorsDone && status.mainFolder && status.romsFolder && status.notifications &&
+    val allDone = status.dataSaver && themeDone && wallpaperColorsDone && status.mainFolder && status.romsFolder && status.notifications &&
         (status.microphone || microphoneSkipped) && downloadsDone && (importStarted || importSkipped)
     LaunchedEffect(allDone, reviewing) {
         if (allDone && !reviewing) {
@@ -367,13 +409,18 @@ private fun SetupCard(
     onAction: () -> Unit,
     secondaryActionId: Int? = null,
     onSecondaryAction: () -> Unit = { },
+    tertiaryActionId: Int? = null,
+    onTertiaryAction: () -> Unit = { },
 ) {
     // Lemuroid-S: a card goes away once its step is done (but stays, marked done, when the setup is
     // opened again from Settings).
     AnimatedVisibility(visible = !done || LocalShowDoneSetupCards.current, enter = fadeIn() + expandVertically(),
         exit = fadeOut(tween(CARD_FADE_MS)) + shrinkVertically(tween(CARD_FADE_MS)),
     ) {
-        SetupCardContent(titleId, messageId, actionId, done, enabled, onAction, secondaryActionId, onSecondaryAction)
+        SetupCardContent(
+            titleId, messageId, actionId, done, enabled, onAction, secondaryActionId, onSecondaryAction,
+            tertiaryActionId, onTertiaryAction,
+        )
     }
 }
 
@@ -387,6 +434,8 @@ private fun SetupCardContent(
     onAction: () -> Unit,
     secondaryActionId: Int?,
     onSecondaryAction: () -> Unit,
+    tertiaryActionId: Int? = null,
+    onTertiaryAction: () -> Unit = { },
 ) {
     ElevatedCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         Column(
@@ -415,6 +464,11 @@ private fun SetupCardContent(
             }
             Text(text = stringResource(messageId), style = MaterialTheme.typography.bodyMedium)
             Row(modifier = Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (tertiaryActionId != null) {
+                    TextButton(onClick = onTertiaryAction, enabled = enabled) {
+                        Text(stringResource(id = tertiaryActionId))
+                    }
+                }
                 if (secondaryActionId != null) {
                     TextButton(onClick = onSecondaryAction, enabled = enabled) {
                         Text(stringResource(id = secondaryActionId))

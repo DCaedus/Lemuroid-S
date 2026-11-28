@@ -48,7 +48,7 @@ class TVSetupActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val appFolderOnly = intent.getBooleanExtra(EXTRA_APP_FOLDER_INFO, false)
         setContent {
-            AppTheme {
+            AppTheme(darkTheme = true) {
                 if (!appFolderOnly && TVHelper.isSAFSupported(this)) {
                     FirstLaunchSetupScreen(onDone = { done() })
                 } else {

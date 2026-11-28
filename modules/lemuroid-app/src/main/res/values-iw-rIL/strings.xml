@@ -314,7 +314,7 @@
     <string name="view_layout_list">רשימה</string>
     <string name="settings_category_emulation">אמולציה</string>
     <string name="downloads_title">הורדת ליבות ועטיפות</string>
-    <string name="downloads_description">להוריד אותן עכשיו, למשל ב-Wi-Fi, במקום כשהן נחוצות</string>
+    <string name="downloads_description">הורדת כל ליבות האמולטור והעטיפות למשחקים שלך עכשיו</string>
     <string name="downloads_message">Lemuroid-S מוריד ליבות אמולטור ועטיפות משחקים כשהן נחוצות. אפשר להוריד את כולן עכשיו, ב-Wi-Fi כדי לא להשתמש בחבילת הגלישה.</string>
     <string name="downloads_covers">עטיפות לכל המשחקים</string>
     <string name="downloads_all_cores">כל הליבות</string>
@@ -350,4 +350,11 @@
     <string name="downloads_section_downloaded">הורדו</string>
     <string name="downloads_section_available">זמינות להורדה</string>
     <string name="setup_wallpaper_colors_message">התאמת צבעי האפליקציה לטפט שלך. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
+    <string name="settings_title_theme">ערכת נושא</string>
+    <string name="theme_system">לפי המערכת</string>
+    <string name="theme_dark">כהה</string>
+    <string name="theme_light">בהיר</string>
+    <string name="setup_theme_message">בחר מראה כהה או בהיר, או לפי הגדרת הטלפון. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
+    <string name="update_mobile_data_message">נעשה שימוש בחבילת גלישה וחוסך הנתונים פועל. להוריד את העדכון בחבילת הגלישה?</string>
+    <string name="update_download_anyway">הורדה</string>
 </resources>

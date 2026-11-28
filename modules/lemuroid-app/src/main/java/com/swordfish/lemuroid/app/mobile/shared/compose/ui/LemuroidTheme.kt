@@ -1,8 +1,10 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import android.content.SharedPreferences
 import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -99,7 +101,29 @@ private val DarkColorScheme =
  */
 @Composable
 fun AppTheme(
-    darkTheme: Boolean = true,
+    darkTheme: Boolean? = null,
+    content: @Composable () -> Unit,
+) {
+    val context = LocalContext.current
+    val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
+    val systemDark = isSystemInDarkTheme()
+    val dark =
+        darkTheme ?: when (themeChoice) {
+            THEME_DARK -> true
+            THEME_LIGHT -> false
+            else -> systemDark
+        }
+    AppColors(dark, content)
+}
+
+/** Lemuroid-S: values of the Theme setting (Settings > Interface and the first-launch setup). */
+const val THEME_SYSTEM = "system"
+const val THEME_DARK = "dark"
+const val THEME_LIGHT = "light"
+
+@Composable
+private fun AppColors(
+    darkTheme: Boolean,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
@@ -117,9 +141,9 @@ fun AppTheme(
     val colors =
         when {
             pureBlack && darkTheme -> baseColors.pureBlack()
-            // Lemuroid-S: Material You's dark background is nearly black; tint it with the
+            // Lemuroid-S: Material You's backgrounds are nearly neutral; tint them with the
             // wallpaper's colour so it shows through more than on buttons alone.
-            dynamicColor && darkTheme -> baseColors.wallpaperTinted()
+            dynamicColor -> baseColors.wallpaperTinted()
             else -> baseColors
         }
 
@@ -129,7 +153,8 @@ fun AppTheme(
 }
 
 /**
- * Backgrounds and surfaces blended a little toward the wallpaper's (dark) main colour; brighter
+ * Backgrounds and surfaces blended a little toward the wallpaper's main colour (its container shade,
+ * so dark in dark mode and light in light mode); brighter
  * surfaces get slightly more, so cards and bars still stand out from the background.
  */
 private fun ColorScheme.wallpaperTinted(): ColorScheme {
@@ -162,6 +187,26 @@ private fun ColorScheme.pureBlack(): ColorScheme =
         surfaceContainerHighest = Color(0xFF222222),
     )
 
+/** A string preference that recomposes when it changes (e.g. from the Settings screen). */
+@Composable
+fun rememberStringPreference(
+    key: String,
+    default: String,
+): State<String> {
+    val context = LocalContext.current
+    val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context.applicationContext) }
+    val state = remember(key) { mutableStateOf(preferences.getString(key, default) ?: default) }
+    DisposableEffect(key) {
+        val listener =
+            SharedPreferences.OnSharedPreferenceChangeListener { prefs, changedKey ->
+                if (changedKey == key) state.value = prefs.getString(key, default) ?: default
+            }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return state
+}
+
 /** A boolean preference that recomposes when it changes (e.g. from the Settings screen). */
 @Composable
 fun rememberBooleanPreference(
@@ -180,4 +225,19 @@ fun rememberBooleanPreference(
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
     }
     return state
+}
+
+/** Lemuroid-S: dark status and navigation bar icons on the light theme, light ones on the dark theme. */
+@Composable
+fun ThemedSystemBars() {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val light = MaterialTheme.colorScheme.background.luminance() > 0.5f
+    if (view.isInEditMode) return
+    androidx.compose.runtime.SideEffect {
+        val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+        androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = light
+            isAppearanceLightNavigationBars = light
+        }
+    }
 }

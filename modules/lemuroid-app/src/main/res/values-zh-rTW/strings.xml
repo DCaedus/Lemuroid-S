@@ -321,7 +321,7 @@
     <string name="view_layout_list">清單</string>
     <string name="settings_category_emulation">模擬</string>
     <string name="downloads_title">下載核心和封面</string>
-    <string name="downloads_description">現在就取得（例如透過 Wi-Fi），而不是等到需要時</string>
+    <string name="downloads_description">立即下載所有模擬器核心和遊戲封面</string>
     <string name="downloads_message">Lemuroid-S 會在需要時下載模擬器核心和遊戲封面。你可以現在透過 Wi-Fi 全部下載，以免使用行動數據。</string>
     <string name="downloads_covers">所有遊戲的封面</string>
     <string name="downloads_all_cores">所有核心</string>
@@ -355,4 +355,11 @@
     <string name="downloads_section_downloaded">已下載</string>
     <string name="downloads_section_available">可下載</string>
     <string name="setup_wallpaper_colors_message">讓應用程式顏色與桌布相配。你可以稍後在設定中變更。</string>
+    <string name="settings_title_theme">主題</string>
+    <string name="theme_system">跟隨系統</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_light">淺色</string>
+    <string name="setup_theme_message">選擇深色或淺色外觀，或跟隨手機設定。你可以稍後在設定中變更。</string>
+    <string name="update_mobile_data_message">正在使用行動數據，且數據節省模式已開啟。要使用行動數據下載更新嗎？</string>
+    <string name="update_download_anyway">下載</string>
 </resources>

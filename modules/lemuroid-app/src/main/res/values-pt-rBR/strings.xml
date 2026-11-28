@@ -324,7 +324,7 @@
     <string name="view_layout_list">Lista</string>
     <string name="settings_category_emulation">Emulação</string>
     <string name="downloads_title">Baixar núcleos e capas</string>
-    <string name="downloads_description">Baixe agora, por exemplo pelo Wi-Fi, em vez de quando forem necessários</string>
+    <string name="downloads_description">Baixar agora todos os núcleos de emulador e as capas dos seus jogos</string>
     <string name="downloads_message">O Lemuroid-S baixa os núcleos dos emuladores e as capas dos jogos quando são necessários. Você pode baixar tudo agora, pelo Wi-Fi, para não usar dados móveis.</string>
     <string name="downloads_covers">Capas de todos os jogos</string>
     <string name="downloads_all_cores">Todos os núcleos</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Baixados</string>
     <string name="downloads_section_available">Disponíveis para baixar</string>
     <string name="setup_wallpaper_colors_message">Combine as cores do app com o seu plano de fundo. Você pode mudar isso depois nas Configurações.</string>
+    <string name="settings_title_theme">Tema</string>
+    <string name="theme_system">Seguir o sistema</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="setup_theme_message">Escolha uma aparência escura ou clara, ou siga a configuração do celular. Você pode mudar isso depois nas Configurações.</string>
+    <string name="update_mobile_data_message">Os dados móveis estão em uso e a Economia de dados está ativada. Quer baixar a atualização usando dados móveis?</string>
+    <string name="update_download_anyway">Baixar</string>
 </resources>

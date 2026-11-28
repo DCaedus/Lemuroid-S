@@ -303,7 +303,7 @@
     <string name="view_layout_list">Lista</string>
     <string name="settings_category_emulation">Emuláció</string>
     <string name="downloads_title">Magok és borítók letöltése</string>
-    <string name="downloads_description">Töltsd le most, például Wi-Fin, ne csak amikor szükség van rájuk</string>
+    <string name="downloads_description">Az összes emulátormag és a játékaid borítóinak letöltése most</string>
     <string name="downloads_message">A Lemuroid-S akkor tölti le az emulátormagokat és a játékborítókat, amikor szükség van rájuk. Most mindet letöltheted Wi-Fin, hogy ne fogyjon a mobiladat.</string>
     <string name="downloads_covers">Borítók az összes játékhoz</string>
     <string name="downloads_all_cores">Összes mag</string>
@@ -339,4 +339,11 @@
     <string name="downloads_section_downloaded">Letöltve</string>
     <string name="downloads_section_available">Letölthető</string>
     <string name="setup_wallpaper_colors_message">Az alkalmazás színeinek igazítása a háttérképhez. Később a Beállításokban módosíthatod.</string>
+    <string name="settings_title_theme">Téma</string>
+    <string name="theme_system">Rendszer szerint</string>
+    <string name="theme_dark">Sötét</string>
+    <string name="theme_light">Világos</string>
+    <string name="setup_theme_message">Válassz sötét vagy világos megjelenést, vagy kövesd a telefon beállítását. Később a Beállításokban módosíthatod.</string>
+    <string name="update_mobile_data_message">Mobiladatot használsz, és az Adatforgalom-csökkentő be van kapcsolva. Letöltöd a frissítést mobiladaton?</string>
+    <string name="update_download_anyway">Letöltés</string>
 </resources>

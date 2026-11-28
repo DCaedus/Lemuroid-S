@@ -323,7 +323,7 @@
     <string name="view_layout_list">Seznam</string>
     <string name="settings_category_emulation">Emulace</string>
     <string name="downloads_title">Stáhnout jádra a obaly</string>
-    <string name="downloads_description">Získejte je hned, třeba přes Wi-Fi, a ne až budou potřeba</string>
+    <string name="downloads_description">Stáhnout teď všechna jádra emulátorů a obaly vašich her</string>
     <string name="downloads_message">Lemuroid-S stahuje jádra emulátorů a obaly her, až když jsou potřeba. Můžete je stáhnout všechny hned, přes Wi-Fi, aby se nespotřebovala mobilní data.</string>
     <string name="downloads_covers">Obaly všech her</string>
     <string name="downloads_all_cores">Všechna jádra</string>
@@ -357,4 +357,11 @@
     <string name="downloads_section_downloaded">Staženo</string>
     <string name="downloads_section_available">K dispozici ke stažení</string>
     <string name="setup_wallpaper_colors_message">Přizpůsobit barvy aplikace tapetě. Později to můžete změnit v Nastavení.</string>
+    <string name="settings_title_theme">Motiv</string>
+    <string name="theme_system">Podle systému</string>
+    <string name="theme_dark">Tmavý</string>
+    <string name="theme_light">Světlý</string>
+    <string name="setup_theme_message">Vyberte tmavý nebo světlý vzhled, nebo nastavení telefonu. Později to můžete změnit v Nastavení.</string>
+    <string name="update_mobile_data_message">Používáte mobilní data a Spořič dat je zapnutý. Chcete aktualizaci stáhnout přes mobilní data?</string>
+    <string name="update_download_anyway">Stáhnout</string>
 </resources>

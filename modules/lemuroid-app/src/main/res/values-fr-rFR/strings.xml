@@ -324,7 +324,7 @@
     <string name="view_layout_list">Liste</string>
     <string name="settings_category_emulation">Émulation</string>
     <string name="downloads_title">Télécharger les cœurs et les jaquettes</string>
-    <string name="downloads_description">Récupérez-les maintenant, par exemple en Wi-Fi, plutôt qu\'au moment où ils sont nécessaires</string>
+    <string name="downloads_description">Télécharger maintenant tous les cœurs d\'émulateur et les jaquettes de vos jeux</string>
     <string name="downloads_message">Lemuroid-S télécharge les cœurs d\'émulation et les jaquettes des jeux quand ils sont nécessaires. Vous pouvez tout télécharger maintenant, en Wi-Fi pour ne pas utiliser de données mobiles.</string>
     <string name="downloads_covers">Jaquettes de tous les jeux</string>
     <string name="downloads_all_cores">Tous les cœurs</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Téléchargés</string>
     <string name="downloads_section_available">Disponibles au téléchargement</string>
     <string name="setup_wallpaper_colors_message">Adapter les couleurs de l\'application à votre fond d\'écran. Vous pourrez le modifier plus tard dans les Paramètres.</string>
+    <string name="settings_title_theme">Thème</string>
+    <string name="theme_system">Selon le système</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_light">Clair</string>
+    <string name="setup_theme_message">Choisissez un affichage sombre ou clair, ou suivez le réglage du téléphone. Vous pourrez le modifier plus tard dans les Paramètres.</string>
+    <string name="update_mobile_data_message">Les données mobiles sont utilisées et l\'Économiseur de données est activé. Voulez-vous télécharger la mise à jour avec les données mobiles ?</string>
+    <string name="update_download_anyway">Télécharger</string>
 </resources>

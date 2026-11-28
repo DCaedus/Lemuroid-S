@@ -36,6 +36,7 @@
     <string name="pref_key_menus_portrait" translatable="false">menus_portrait</string>
     <string name="pref_key_wallpaper_colors" translatable="false">wallpaper_colors</string>
     <string name="pref_key_pure_black" translatable="false">pure_black</string>
+    <string name="pref_key_theme" translatable="false">app_theme</string>
 
     <string name="pref_key_artwork_type" translatable="false">artwork_type</string>
     <string name="pref_key_retroarch_folder" translatable="false">retroarch_folder</string>
@@ -162,6 +163,16 @@
         <item>@string/update_frequency_daily</item>
         <item>@string/update_frequency_weekly</item>
         <item>@string/update_frequency_monthly</item>
+    </string-array>
+    <string-array translatable="false" name="pref_key_theme_values">
+        <item>system</item>
+        <item>dark</item>
+        <item>light</item>
+    </string-array>
+    <string-array translatable="false" name="pref_key_theme_display_names">
+        <item>@string/theme_system</item>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_light</item>
     </string-array>
     <string-array translatable="false" name="pref_key_start_screen_values">
         <item>home</item>

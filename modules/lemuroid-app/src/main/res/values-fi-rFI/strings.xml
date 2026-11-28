@@ -320,7 +320,7 @@
     <string name="view_layout_list">Luettelo</string>
     <string name="settings_category_emulation">Emulointi</string>
     <string name="downloads_title">Lataa ytimet ja kansikuvat</string>
-    <string name="downloads_description">Hae ne nyt, esimerkiksi Wi-Fin kautta, eikä vasta kun niitä tarvitaan</string>
+    <string name="downloads_description">Lataa nyt kaikki emulaattoriytimet ja pelien kansikuvat</string>
     <string name="downloads_message">Lemuroid-S lataa emulaattorien ytimet ja pelien kansikuvat, kun niitä tarvitaan. Voit ladata ne kaikki nyt Wi-Fin kautta, jotta mobiilidataa ei kulu.</string>
     <string name="downloads_covers">Kaikkien pelien kansikuvat</string>
     <string name="downloads_all_cores">Kaikki ytimet</string>
@@ -354,4 +354,11 @@
     <string name="downloads_section_downloaded">Ladattu</string>
     <string name="downloads_section_available">Ladattavissa</string>
     <string name="setup_wallpaper_colors_message">Sovita sovelluksen värit taustakuvaan. Voit muuttaa tätä myöhemmin asetuksissa.</string>
+    <string name="settings_title_theme">Teema</string>
+    <string name="theme_system">Järjestelmän mukaan</string>
+    <string name="theme_dark">Tumma</string>
+    <string name="theme_light">Vaalea</string>
+    <string name="setup_theme_message">Valitse tumma tai vaalea ulkoasu tai puhelimen asetus. Voit muuttaa tätä myöhemmin asetuksissa.</string>
+    <string name="update_mobile_data_message">Mobiilidata on käytössä ja Datan säästö on päällä. Haluatko ladata päivityksen mobiilidatalla?</string>
+    <string name="update_download_anyway">Lataa</string>
 </resources>

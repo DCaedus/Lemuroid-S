@@ -324,7 +324,7 @@
     <string name="view_layout_list">Λίστα</string>
     <string name="settings_category_emulation">Εξομοίωση</string>
     <string name="downloads_title">Λήψη πυρήνων και εξωφύλλων</string>
-    <string name="downloads_description">Κατεβάστε τα τώρα, π.χ. μέσω Wi-Fi, αντί για όταν χρειαστούν</string>
+    <string name="downloads_description">Λήψη τώρα όλων των πυρήνων εξομοιωτή και των εξωφύλλων για τα παιχνίδια σας</string>
     <string name="downloads_message">Το Lemuroid-S κατεβάζει πυρήνες εξομοιωτών και εξώφυλλα παιχνιδιών όταν χρειάζονται. Μπορείτε να τα κατεβάσετε όλα τώρα, μέσω Wi-Fi ώστε να μη χρησιμοποιούνται δεδομένα κινητής.</string>
     <string name="downloads_covers">Εξώφυλλα για όλα τα παιχνίδια</string>
     <string name="downloads_all_cores">Όλοι οι πυρήνες</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Ελήφθησαν</string>
     <string name="downloads_section_available">Διαθέσιμοι για λήψη</string>
     <string name="setup_wallpaper_colors_message">Προσαρμογή των χρωμάτων της εφαρμογής στην ταπετσαρία σας. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+    <string name="settings_title_theme">Θέμα</string>
+    <string name="theme_system">Όπως το σύστημα</string>
+    <string name="theme_dark">Σκούρο</string>
+    <string name="theme_light">Ανοιχτό</string>
+    <string name="setup_theme_message">Επιλέξτε σκούρα ή ανοιχτή εμφάνιση ή ακολουθήστε τη ρύθμιση του τηλεφώνου. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+    <string name="update_mobile_data_message">Χρησιμοποιούνται δεδομένα κινητής και η Εξοικονόμηση δεδομένων είναι ενεργή. Θέλετε να κατεβάσετε την ενημέρωση με δεδομένα κινητής;</string>
+    <string name="update_download_anyway">Λήψη</string>
 </resources>

@@ -27,6 +27,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
@@ -40,6 +41,9 @@ private sealed interface UpdateState {
     data object Idle : UpdateState
 
     data class Available(val release: AppUpdater.Release) : UpdateState
+
+    /** Lemuroid-S: Data saver is on and the phone is on mobile data: ask before downloading. */
+    data class ConfirmMobileData(val release: AppUpdater.Release) : UpdateState
 
     data class Downloading(val release: AppUpdater.Release, val progress: Float?) : UpdateState
 }
@@ -78,6 +82,24 @@ fun AppUpdateDialogs() {
         }
     }
 
+    fun startDownload(release: AppUpdater.Release) {
+        state = UpdateState.Downloading(release, null)
+        scope.launch {
+            val apk =
+                updater.download(release) { progress ->
+                    state = UpdateState.Downloading(release, progress)
+                }
+            state = UpdateState.Idle
+            val installed =
+                apk != null &&
+                    runCatching { context.startActivity(updater.installIntent(apk)) }.isSuccess
+            if (!installed) {
+                Toast.makeText(context, R.string.update_download_failed, Toast.LENGTH_LONG).show()
+                openReleasePage(context, updater, release)
+            }
+        }
+    }
+
     when (val current = state) {
         is UpdateState.Available ->
             AlertDialog(
@@ -102,20 +124,10 @@ fun AppUpdateDialogs() {
                                 state = UpdateState.Idle
                                 return@TextButton
                             }
-                            state = UpdateState.Downloading(release, null)
-                            scope.launch {
-                                val apk =
-                                    updater.download(release) { progress ->
-                                        state = UpdateState.Downloading(release, progress)
-                                    }
-                                state = UpdateState.Idle
-                                val installed =
-                                    apk != null &&
-                                        runCatching { context.startActivity(updater.installIntent(apk)) }.isSuccess
-                                if (!installed) {
-                                    Toast.makeText(context, R.string.update_download_failed, Toast.LENGTH_LONG).show()
-                                    openReleasePage(context, updater, release)
-                                }
+                            if (DownloadSettings.savingMobileData(context)) {
+                                state = UpdateState.ConfirmMobileData(release)
+                            } else {
+                                startDownload(release)
                             }
                         },
                     ) { Text(stringResource(R.string.update_action)) }
@@ -137,6 +149,19 @@ fun AppUpdateDialogs() {
                     }
                 },
                 confirmButton = {},
+            )
+        is UpdateState.ConfirmMobileData ->
+            AlertDialog(
+                onDismissRequest = { state = UpdateState.Idle },
+                text = { Text(stringResource(R.string.update_mobile_data_message)) },
+                confirmButton = {
+                    TextButton(onClick = { startDownload(current.release) }) {
+                        Text(stringResource(R.string.update_download_anyway))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { state = UpdateState.Idle }) { Text(stringResource(R.string.update_later)) }
+                },
             )
         UpdateState.Idle -> Unit
     }

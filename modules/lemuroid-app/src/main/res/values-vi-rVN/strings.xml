@@ -322,7 +322,7 @@
     <string name="view_layout_list">Danh sách</string>
     <string name="settings_category_emulation">Giả lập</string>
     <string name="downloads_title">Tải lõi và ảnh bìa</string>
-    <string name="downloads_description">Tải ngay bây giờ, ví dụ qua Wi-Fi, thay vì khi cần đến</string>
+    <string name="downloads_description">Tải ngay tất cả lõi giả lập và ảnh bìa cho trò chơi của bạn</string>
     <string name="downloads_message">Lemuroid-S tải lõi giả lập và ảnh bìa trò chơi khi cần đến. Bạn có thể tải tất cả ngay bây giờ qua Wi-Fi để không dùng dữ liệu di động.</string>
     <string name="downloads_covers">Ảnh bìa cho mọi trò chơi</string>
     <string name="downloads_all_cores">Tất cả lõi</string>
@@ -356,4 +356,11 @@
     <string name="downloads_section_downloaded">Đã tải</string>
     <string name="downloads_section_available">Có thể tải xuống</string>
     <string name="setup_wallpaper_colors_message">Đổi màu ứng dụng theo hình nền của bạn. Bạn có thể thay đổi sau trong Cài đặt.</string>
+    <string name="settings_title_theme">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_dark">Tối</string>
+    <string name="theme_light">Sáng</string>
+    <string name="setup_theme_message">Chọn giao diện tối hoặc sáng, hoặc theo cài đặt của điện thoại. Bạn có thể thay đổi sau trong Cài đặt.</string>
+    <string name="update_mobile_data_message">Đang dùng dữ liệu di động và Trình tiết kiệm dữ liệu đang bật. Bạn có muốn tải bản cập nhật bằng dữ liệu di động không?</string>
+    <string name="update_download_anyway">Tải xuống</string>
 </resources>

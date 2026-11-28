@@ -324,7 +324,7 @@
     <string name="view_layout_list">Lijst</string>
     <string name="settings_category_emulation">Emulatie</string>
     <string name="downloads_title">Cores en covers downloaden</string>
-    <string name="downloads_description">Haal ze nu op, bijvoorbeeld via wifi, in plaats van wanneer ze nodig zijn</string>
+    <string name="downloads_description">Download nu alle emulatorcores en covers voor je games</string>
     <string name="downloads_message">Lemuroid-S downloadt emulatorcores en gamecovers wanneer ze nodig zijn. Je kunt ze nu allemaal downloaden, via wifi zodat er geen mobiele data wordt gebruikt.</string>
     <string name="downloads_covers">Covers voor alle games</string>
     <string name="downloads_all_cores">Alle cores</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Gedownload</string>
     <string name="downloads_section_available">Beschikbaar om te downloaden</string>
     <string name="setup_wallpaper_colors_message">De kleuren van de app afstemmen op je achtergrond. Je kunt dit later wijzigen in Instellingen.</string>
+    <string name="settings_title_theme">Thema</string>
+    <string name="theme_system">Systeem volgen</string>
+    <string name="theme_dark">Donker</string>
+    <string name="theme_light">Licht</string>
+    <string name="setup_theme_message">Kies een donker of licht uiterlijk, of volg de instelling van je telefoon. Je kunt dit later wijzigen in Instellingen.</string>
+    <string name="update_mobile_data_message">Mobiele data is in gebruik en Databesparing staat aan. Wil je de update via mobiele data downloaden?</string>
+    <string name="update_download_anyway">Downloaden</string>
 </resources>

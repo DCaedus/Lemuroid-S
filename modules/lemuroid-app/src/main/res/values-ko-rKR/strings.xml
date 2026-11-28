@@ -324,7 +324,7 @@
     <string name="view_layout_list">목록</string>
     <string name="settings_category_emulation">에뮬레이션</string>
     <string name="downloads_title">코어 및 커버 다운로드</string>
-    <string name="downloads_description">필요할 때가 아니라 지금, 예를 들어 Wi-Fi로 받아 둡니다</string>
+    <string name="downloads_description">지금 모든 에뮬레이터 코어와 게임 표지를 다운로드합니다</string>
     <string name="downloads_message">Lemuroid-S는 에뮬레이터 코어와 게임 커버를 필요할 때 다운로드합니다. 모바일 데이터를 쓰지 않도록 지금 Wi-Fi로 모두 다운로드할 수 있습니다.</string>
     <string name="downloads_covers">모든 게임의 커버</string>
     <string name="downloads_all_cores">모든 코어</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">다운로드됨</string>
     <string name="downloads_section_available">다운로드 가능</string>
     <string name="setup_wallpaper_colors_message">앱 색상을 배경화면에 맞춥니다. 나중에 설정에서 바꿀 수 있습니다.</string>
+    <string name="settings_title_theme">테마</string>
+    <string name="theme_system">시스템 설정 따르기</string>
+    <string name="theme_dark">어둡게</string>
+    <string name="theme_light">밝게</string>
+    <string name="setup_theme_message">어두운 화면이나 밝은 화면을 선택하거나 휴대전화 설정을 따릅니다. 나중에 설정에서 바꿀 수 있습니다.</string>
+    <string name="update_mobile_data_message">모바일 데이터를 사용 중이며 데이터 절약 모드가 켜져 있습니다. 모바일 데이터로 업데이트를 다운로드할까요?</string>
+    <string name="update_download_anyway">다운로드</string>
 </resources>

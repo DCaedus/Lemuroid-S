@@ -327,7 +327,7 @@
     <string name="view_layout_list">リスト</string>
     <string name="settings_category_emulation">エミュレーション</string>
     <string name="downloads_title">コアとカバーをダウンロード</string>
-    <string name="downloads_description">必要になったときではなく、今（Wi-Fi などで）取得します</string>
+    <string name="downloads_description">すべてのエミュレーターコアとゲームのカバーを今すぐダウンロード</string>
     <string name="downloads_message">Lemuroid-S はエミュレーターのコアとゲームのカバーを必要になったときにダウンロードします。モバイルデータを使わないよう、Wi-Fi で今すべてダウンロードできます。</string>
     <string name="downloads_covers">すべてのゲームのカバー</string>
     <string name="downloads_all_cores">すべてのコア</string>
@@ -361,4 +361,11 @@
     <string name="downloads_section_downloaded">ダウンロード済み</string>
     <string name="downloads_section_available">ダウンロード可能</string>
     <string name="setup_wallpaper_colors_message">アプリの色を壁紙に合わせます。あとで設定から変更できます。</string>
+    <string name="settings_title_theme">テーマ</string>
+    <string name="theme_system">システムに従う</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_light">ライト</string>
+    <string name="setup_theme_message">ダークかライト、またはスマートフォンの設定に従うかを選びます。あとで設定から変更できます。</string>
+    <string name="update_mobile_data_message">モバイルデータを使用中で、データセーバーがオンです。モバイルデータでアップデートをダウンロードしますか？</string>
+    <string name="update_download_anyway">ダウンロード</string>
 </resources>

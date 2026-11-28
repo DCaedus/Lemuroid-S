@@ -323,7 +323,7 @@
     <string name="view_layout_list">Список</string>
     <string name="settings_category_emulation">Емуляція</string>
     <string name="downloads_title">Завантажити ядра й обкладинки</string>
-    <string name="downloads_description">Завантажити зараз, наприклад через Wi-Fi, а не коли вони знадобляться</string>
+    <string name="downloads_description">Завантажити зараз усі ядра емуляторів і обкладинки для ваших ігор</string>
     <string name="downloads_message">Lemuroid-S завантажує ядра емуляторів і обкладинки ігор, коли вони потрібні. Можна завантажити все зараз, через Wi-Fi, щоб не витрачати мобільний трафік.</string>
     <string name="downloads_covers">Обкладинки всіх ігор</string>
     <string name="downloads_all_cores">Усі ядра</string>
@@ -357,4 +357,11 @@
     <string name="downloads_section_downloaded">Завантажені</string>
     <string name="downloads_section_available">Доступні для завантаження</string>
     <string name="setup_wallpaper_colors_message">Підібрати кольори застосунку під шпалери. Це можна змінити пізніше в налаштуваннях.</string>
+    <string name="settings_title_theme">Тема</string>
+    <string name="theme_system">Як у системі</string>
+    <string name="theme_dark">Темна</string>
+    <string name="theme_light">Світла</string>
+    <string name="setup_theme_message">Виберіть темне чи світле оформлення або налаштування телефона. Це можна змінити пізніше в налаштуваннях.</string>
+    <string name="update_mobile_data_message">Використовується мобільний інтернет, і ввімкнено заощадження трафіку. Завантажити оновлення через мобільний інтернет?</string>
+    <string name="update_download_anyway">Завантажити</string>
 </resources>

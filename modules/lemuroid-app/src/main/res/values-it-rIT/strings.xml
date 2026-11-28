@@ -324,7 +324,7 @@
     <string name="view_layout_list">Elenco</string>
     <string name="settings_category_emulation">Emulazione</string>
     <string name="downloads_title">Scarica core e copertine</string>
-    <string name="downloads_description">Scaricali ora, per esempio in Wi-Fi, invece che quando servono</string>
+    <string name="downloads_description">Scarica ora tutti i core degli emulatori e le copertine dei tuoi giochi</string>
     <string name="downloads_message">Lemuroid-S scarica i core degli emulatori e le copertine dei giochi quando servono. Puoi scaricarli tutti ora, in Wi-Fi per non usare i dati mobili.</string>
     <string name="downloads_covers">Copertine di tutti i giochi</string>
     <string name="downloads_all_cores">Tutti i core</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Scaricati</string>
     <string name="downloads_section_available">Disponibili per il download</string>
     <string name="setup_wallpaper_colors_message">Adatta i colori dell\'app allo sfondo. Puoi cambiarlo più tardi nelle Impostazioni.</string>
+    <string name="settings_title_theme">Tema</string>
+    <string name="theme_system">Come il sistema</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="setup_theme_message">Scegli un aspetto scuro o chiaro, oppure segui l\'impostazione del telefono. Puoi cambiarlo più tardi nelle Impostazioni.</string>
+    <string name="update_mobile_data_message">Stai usando i dati mobili e il Risparmio dati è attivo. Vuoi scaricare l\'aggiornamento con i dati mobili?</string>
+    <string name="update_download_anyway">Scarica</string>
 </resources>

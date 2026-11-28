@@ -303,7 +303,7 @@
     <string name="view_layout_list">Llista</string>
     <string name="settings_category_emulation">Emulació</string>
     <string name="downloads_title">Baixa nuclis i portades</string>
-    <string name="downloads_description">Obtén-los ara, per exemple amb Wi-Fi, en lloc de quan calguin</string>
+    <string name="downloads_description">Baixa ara tots els nuclis d\'emulador i les portades dels teus jocs</string>
     <string name="downloads_message">Lemuroid-S baixa els nuclis dels emuladors i les portades dels jocs quan calen. Pots baixar-los tots ara, amb Wi-Fi perquè no es facin servir dades mòbils.</string>
     <string name="downloads_covers">Portades de tots els jocs</string>
     <string name="downloads_all_cores">Tots els nuclis</string>
@@ -339,4 +339,11 @@
     <string name="downloads_section_downloaded">Baixats</string>
     <string name="downloads_section_available">Disponibles per baixar</string>
     <string name="setup_wallpaper_colors_message">Adapta els colors de l\'aplicació al fons de pantalla. Ho pots canviar més endavant a Configuració.</string>
+    <string name="settings_title_theme">Tema</string>
+    <string name="theme_system">Segons el sistema</string>
+    <string name="theme_dark">Fosc</string>
+    <string name="theme_light">Clar</string>
+    <string name="setup_theme_message">Tria un aspecte fosc o clar, o segueix la configuració del telèfon. Ho pots canviar més endavant a Configuració.</string>
+    <string name="update_mobile_data_message">S\'estan fent servir dades mòbils i l\'estalvi de dades està activat. Vols baixar l\'actualització amb dades mòbils?</string>
+    <string name="update_download_anyway">Baixa</string>
 </resources>

@@ -324,7 +324,7 @@
     <string name="view_layout_list">列表</string>
     <string name="settings_category_emulation">模拟</string>
     <string name="downloads_title">下载核心和封面</string>
-    <string name="downloads_description">现在就获取（例如通过 Wi-Fi），而不是等到需要时</string>
+    <string name="downloads_description">立即下载所有模拟器核心和游戏封面</string>
     <string name="downloads_message">Lemuroid-S 会在需要时下载模拟器核心和游戏封面。你可以现在通过 Wi-Fi 全部下载，以免使用移动数据。</string>
     <string name="downloads_covers">所有游戏的封面</string>
     <string name="downloads_all_cores">所有核心</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">已下载</string>
     <string name="downloads_section_available">可下载</string>
     <string name="setup_wallpaper_colors_message">让应用颜色与壁纸相配。你可以稍后在设置中更改。</string>
+    <string name="settings_title_theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_light">浅色</string>
+    <string name="setup_theme_message">选择深色或浅色外观，或跟随手机设置。你可以稍后在设置中更改。</string>
+    <string name="update_mobile_data_message">正在使用移动数据，且流量节省程序已开启。要使用移动数据下载更新吗？</string>
+    <string name="update_download_anyway">下载</string>
 </resources>

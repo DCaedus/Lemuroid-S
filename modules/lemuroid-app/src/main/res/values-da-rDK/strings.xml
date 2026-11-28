@@ -324,7 +324,7 @@
     <string name="view_layout_list">Liste</string>
     <string name="settings_category_emulation">Emulering</string>
     <string name="downloads_title">Download kerner og covers</string>
-    <string name="downloads_description">Hent dem nu, f.eks. over Wi-Fi, i stedet for når der er brug for dem</string>
+    <string name="downloads_description">Download alle emulatorkerner og covers til dine spil nu</string>
     <string name="downloads_message">Lemuroid-S downloader emulatorkerner og spilcovers, når der er brug for dem. Du kan downloade dem alle nu, over Wi-Fi, så der ikke bruges mobildata.</string>
     <string name="downloads_covers">Covers til alle spil</string>
     <string name="downloads_all_cores">Alle kerner</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Downloadet</string>
     <string name="downloads_section_available">Kan downloades</string>
     <string name="setup_wallpaper_colors_message">Tilpas appens farver til din baggrund. Du kan ændre det senere i Indstillinger.</string>
+    <string name="settings_title_theme">Tema</string>
+    <string name="theme_system">Følg systemet</string>
+    <string name="theme_dark">Mørkt</string>
+    <string name="theme_light">Lyst</string>
+    <string name="setup_theme_message">Vælg et mørkt eller lyst udseende, eller følg telefonens indstilling. Du kan ændre det senere i Indstillinger.</string>
+    <string name="update_mobile_data_message">Mobildata er i brug, og Datasparefunktion er slået til. Vil du downloade opdateringen via mobildata?</string>
+    <string name="update_download_anyway">Download</string>
 </resources>

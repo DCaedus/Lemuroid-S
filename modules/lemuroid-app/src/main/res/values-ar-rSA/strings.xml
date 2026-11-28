@@ -323,7 +323,7 @@
     <string name="view_layout_list">قائمة</string>
     <string name="settings_category_emulation">المحاكاة</string>
     <string name="downloads_title">تنزيل النوى والأغلفة</string>
-    <string name="downloads_description">احصل عليها الآن، مثلًا عبر Wi-Fi، بدلًا من وقت الحاجة إليها</string>
+    <string name="downloads_description">نزّل الآن جميع نوى المحاكي وأغلفة ألعابك</string>
     <string name="downloads_message">يقوم Lemuroid-S بتنزيل نوى المحاكيات وأغلفة الألعاب عند الحاجة إليها. يمكنك تنزيلها كلها الآن عبر Wi-Fi حتى لا تُستخدم بيانات الجوال.</string>
     <string name="downloads_covers">أغلفة جميع الألعاب</string>
     <string name="downloads_all_cores">جميع النوى</string>
@@ -357,4 +357,11 @@
     <string name="downloads_section_downloaded">تم التنزيل</string>
     <string name="downloads_section_available">متاحة للتنزيل</string>
     <string name="setup_wallpaper_colors_message">طابق ألوان التطبيق مع خلفية الشاشة. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
+    <string name="settings_title_theme">المظهر</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="setup_theme_message">اختر مظهرًا داكنًا أو فاتحًا، أو اتبع إعداد هاتفك. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
+    <string name="update_mobile_data_message">بيانات الجوال قيد الاستخدام وموفّر البيانات مفعّل، هل تريد تنزيل التحديث عبر بيانات الجوال؟</string>
+    <string name="update_download_anyway">تنزيل</string>
 </resources>

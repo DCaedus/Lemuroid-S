@@ -14,7 +14,7 @@ object TVUpdateDialogs {
     fun attach(activity: ComponentActivity) {
         val view =
             ComposeView(activity).apply {
-                setContent { AppTheme { AppUpdateDialogs() } }
+                setContent { AppTheme(darkTheme = true) { AppUpdateDialogs() } }
             }
         activity.addContentView(view, ViewGroup.LayoutParams(0, 0))
     }

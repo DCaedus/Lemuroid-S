@@ -324,7 +324,7 @@
     <string name="view_layout_list">Lista</string>
     <string name="settings_category_emulation">Emulacja</string>
     <string name="downloads_title">Pobierz rdzenie i okładki</string>
-    <string name="downloads_description">Pobierz je teraz, np. przez Wi-Fi, zamiast wtedy, gdy będą potrzebne</string>
+    <string name="downloads_description">Pobierz teraz wszystkie rdzenie emulatorów i okładki swoich gier</string>
     <string name="downloads_message">Lemuroid-S pobiera rdzenie emulatorów i okładki gier, gdy są potrzebne. Możesz pobrać je wszystkie teraz, przez Wi-Fi, aby nie zużywać danych komórkowych.</string>
     <string name="downloads_covers">Okładki wszystkich gier</string>
     <string name="downloads_all_cores">Wszystkie rdzenie</string>
@@ -358,4 +358,11 @@
     <string name="downloads_section_downloaded">Pobrane</string>
     <string name="downloads_section_available">Do pobrania</string>
     <string name="setup_wallpaper_colors_message">Dopasuj kolory aplikacji do tapety. Możesz to zmienić później w Ustawieniach.</string>
+    <string name="settings_title_theme">Motyw</string>
+    <string name="theme_system">Jak w systemie</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="theme_light">Jasny</string>
+    <string name="setup_theme_message">Wybierz ciemny lub jasny wygląd albo ustawienie telefonu. Możesz to zmienić później w Ustawieniach.</string>
+    <string name="update_mobile_data_message">Używasz danych komórkowych, a Oszczędzanie danych jest włączone. Pobrać aktualizację przez dane komórkowe?</string>
+    <string name="update_download_anyway">Pobierz</string>
 </resources>
