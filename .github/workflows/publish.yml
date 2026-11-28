@@ -2,8 +2,7 @@
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   RELEASE_KEYSTORE_BASE64   the release keystore file, base64-encoded
 #   RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD
-# The release gets the regular APK and the full APKs (every core inside, one per processor type),
-# with the changelog of that version as its description. The Play bundle (.aab) is kept as a
+# The release gets one APK per processor type, with the changelog of that version as its description. The Play bundle (.aab) is kept as a
 # workflow artifact for uploading to Google Play by hand.
 name: Publish
 
@@ -48,8 +47,6 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleFreeDynamicRelease bundlePlayDynamicRelease
-          # Separate run: the full APKs turn on per-processor splits for the whole build.
-          ./gradlew assembleFreeBundleRelease
 
       - name: Collect files
         id: files
@@ -58,11 +55,9 @@ jobs:
           code=$(grep -oP 'versionCode = \K[0-9]+' modules/lemuroid-app/build.gradle.kts)
           out=modules/lemuroid-app/build/outputs
           mkdir release
-          cp "$out/apk/freeDynamic/release/lemuroid-app-free-dynamic-release.apk" "release/lemuroid-s-$version.apk"
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "$out/apk/freeBundle/release/lemuroid-app-free-bundle-$abi-release.apk" \
-              "release/lemuroid-s-$version-full-$abi.apk"
-          done
+          scripts/split-apk-by-abi.sh "$out/apk/freeDynamic/release/lemuroid-app-free-dynamic-release.apk" \
+            "release/lemuroid-s-$version" "$RUNNER_TEMP/release.jks" \
+            "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" "${{ secrets.RELEASE_KEY_ALIAS }}" "${{ secrets.RELEASE_KEY_PASSWORD }}"
           cp "$out/bundle/playDynamicRelease/lemuroid-app-play-dynamic-release.aab" "lemuroid-s-$version.aab"
           echo "changelog=fastlane/metadata/android/en-US/changelogs/$code.txt" >> "$GITHUB_OUTPUT"
 

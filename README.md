@@ -9,9 +9,9 @@ No ads, no tracking, no "All files access".
 
 **Download:** [GitHub Releases](https://github.com/DCaedus/Lemuroid-S/releases) (from version 1.1) · Google Play (coming soon)
 
-On GitHub, `lemuroid-s-<version>.apk` downloads each emulator core the first time a game needs it. The **full**
-APKs have every core inside and work offline, one per processor type: `-full-arm64-v8a.apk` for most phones and
-TVs, `-full-armeabi-v7a.apk` for older 32-bit devices, `-full-x86_64.apk` for Chromebooks and emulators.
+On GitHub there's one APK per processor type: `-arm64-v8a.apk` for most phones and TVs, `-armeabi-v7a.apk` for
+older 32-bit devices, `-x86_64.apk` / `-x86.apk` for Chromebooks and emulators. Most emulator cores are inside the
+app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first time a game needs them.
 
 ## New in Lemuroid-S
 
@@ -21,7 +21,7 @@ TVs, `-full-armeabi-v7a.apk` for older 32-bit devices, `-full-x86_64.apk` for Ch
 - **Covers like RetroArch:** box art, screenshot or title screen per console, or import RetroArch's
 - **Autosave slot**, filled on exit and every few minutes while playing
 - **Fast-forward** up to 8x, with lower or muted audio
-- **New display filters:** Scale2x, xBR, SABR, MMPX, CRT (zfast)
+- **More video filters:** Scale2x and xBR, chosen per system if you like
 - **Up-to-date cores and 10 new systems**, including Dreamcast, 32X and Neo Geo CD; melonDS DS and Azahar for DS and 3DS
 
 ## From Lemuroid

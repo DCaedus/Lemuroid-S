@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.ext.feature.update
 
+import android.os.Build
 import com.swordfish.lemuroid.lib.core.NativeLibraries
 import android.content.Context
 import android.content.Intent
@@ -117,15 +118,8 @@ class AppUpdater(context: Context) {
             else -> null
         }
 
-    /**
-     * The "full" APKs carry every core among the app's own libraries; the regular one ships many but
-     * never the big ones. All three of these are checked (they're built for every processor type,
-     * unlike Azahar, which has no 32-bit build).
-     */
-    private fun isFullBuild(): Boolean = NativeLibraries.names(appContext).containsAll(FULL_BUILD_MARKERS)
-
-    /** The processor type of the installed full APK, from its libraries (lib/arm64-v8a/...). */
-    private fun installedAbi(): String? = NativeLibraries.abi(appContext)
+    /** The processor type of the installed APK, from its libraries (lib/arm64-v8a/...). */
+    private fun installedAbi(): String = NativeLibraries.abi(appContext) ?: Build.SUPPORTED_ABIS.first()
 
     private fun currentVersion(): String =
         runCatching {
@@ -138,18 +132,11 @@ class AppUpdater(context: Context) {
             (0 until (assets?.length() ?: 0))
                 .map { assets!!.getJSONObject(it) }
                 .filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
-        // The release has a regular APK and "full" ones (all cores inside, one per processor type):
-        // update to the same kind, and for a full APK the same processor type.
-        val full = isFullBuild()
-        val sameKind = apks.filter { it.optString("name").contains("full", ignoreCase = true) == full }
-        val wanted =
-            if (full) {
-                val abi = installedAbi()
-                sameKind.firstOrNull { abi != null && it.optString("name").contains(abi) } ?: sameKind.firstOrNull()
-            } else {
-                sameKind.firstOrNull()
-            }
-        val apkUrl = (wanted ?: apks.firstOrNull())?.optString("browser_download_url")
+        // One APK per processor type ("lemuroid-s-<version>-<abi>.apk"): the one for this device.
+        val abi = installedAbi()
+        val wanted = apks.firstOrNull { it.optString("name").endsWith("-$abi.apk", ignoreCase = true) }
+        // No APK for it: the update dialog opens the release page instead.
+        val apkUrl = wanted?.optString("browser_download_url")
         return Release(
             version = json.optString("tag_name").removePrefix("v").removePrefix("V"),
             notes = json.optString("body").take(MAX_NOTES_LENGTH),
@@ -163,12 +150,6 @@ class AppUpdater(context: Context) {
         const val DEFAULT_FREQUENCY = "weekly"
         private const val PREF_LAST_CHECK = "update_last_check"
         private const val UPDATE_FOLDER = "updates"
-        private val FULL_BUILD_MARKERS =
-            setOf(
-                "libppsspp_libretro_android.so",
-                "libmame2003_plus_libretro_android.so",
-                "libflycast_libretro_android.so",
-            )
         private const val MAX_NOTES_LENGTH = 800
         private const val LATEST_RELEASE_URL = "https://api.github.com/repos/DCaedus/Lemuroid-S/releases/latest"
         private const val RELEASES_PAGE_URL = "https://github.com/DCaedus/Lemuroid-S/releases"

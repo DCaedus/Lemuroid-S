@@ -35,29 +35,15 @@ android {
             dimension = "opensource"
         }
 
-        // Lemuroid-S "full" GitHub APKs: every core inside the app, no downloads. One APK per processor
-        // type (see splits below), since all cores for all of them would make a ~250 MB APK.
-        create("bundle") {
-            dimension = "cores"
-        }
-
-        // Cores ship in the app (5) or download on demand (Google Play modules or the "cores" branch on GitHub).
+        // Lemuroid-S: most cores ship in the app (lemuroid-included-cores); the big ones are downloaded on
+        // demand (Google Play modules, or the "cores" branch on GitHub).
         create("dynamic") {
             dimension = "cores"
         }
     }
 
-    // Lemuroid-S: the full APKs are split by processor type (lemuroid-s-<version>-full-arm64-v8a.apk...).
-    // Splits apply to the whole module, so they're only turned on when building the full APKs; the
-    // regular APK stays a single one for every device.
-    splits {
-        abi {
-            isEnable = gradle.startParameter.taskNames.any { it.contains("FreeBundle") }
-            reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isUniversalApk = false
-        }
-    }
+    // Lemuroid-S: the GitHub APKs are split by processor type after the build, by
+    // scripts/split-apk-by-abi.sh (Gradle's ABI splits don't work with the Play core modules).
 
     packagingOptions {
         jniLibs {
@@ -145,7 +131,6 @@ dependencies {
 
     // Lemuroid-S: the most popular cores ship with the app; the rest download on demand.
     implementation(project(":lemuroid-included-cores"))
-    "bundleImplementation"(project(":bundled-cores"))
 
     "freeImplementation"(project(":lemuroid-app-ext-free"))
     "playImplementation"(project(":lemuroid-app-ext-play"))
