@@ -366,4 +366,5 @@
     <string name="update_mobile_data_message">모바일 데이터를 사용 중이며 데이터 절약 모드가 켜져 있습니다. 모바일 데이터로 업데이트를 다운로드할까요?</string>
     <string name="update_download_anyway">다운로드</string>
     <string name="settings_category_downloads">다운로드</string>
+    <string name="video_filter_only_for_system">%1$s 전용</string>
 </resources>

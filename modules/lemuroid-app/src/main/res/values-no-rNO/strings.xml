@@ -366,4 +366,5 @@
     <string name="update_mobile_data_message">Mobildata er i bruk og Datasparing er på. Vil du laste ned oppdateringen over mobildata?</string>
     <string name="update_download_anyway">Last ned</string>
     <string name="settings_category_downloads">Nedlastinger</string>
+    <string name="video_filter_only_for_system">Bare for %1$s</string>
 </resources>

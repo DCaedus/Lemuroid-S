@@ -363,4 +363,5 @@
     <string name="update_mobile_data_message">正在使用行動數據，且數據節省模式已開啟。要使用行動數據下載更新嗎？</string>
     <string name="update_download_anyway">下載</string>
     <string name="settings_category_downloads">下載</string>
+    <string name="video_filter_only_for_system">僅限 %1$s</string>
 </resources>

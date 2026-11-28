@@ -366,4 +366,5 @@
     <string name="update_mobile_data_message">正在使用移动数据，且流量节省程序已开启。要使用移动数据下载更新吗？</string>
     <string name="update_download_anyway">下载</string>
     <string name="settings_category_downloads">下载</string>
+    <string name="video_filter_only_for_system">仅限 %1$s</string>
 </resources>

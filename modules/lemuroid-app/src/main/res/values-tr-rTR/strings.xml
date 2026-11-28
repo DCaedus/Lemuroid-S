@@ -367,4 +367,5 @@ $SYSTEMS.
     <string name="update_mobile_data_message">Mobil veri kullanılıyor ve Veri tasarrufu açık. Güncelleme mobil veriyle indirilsin mi?</string>
     <string name="update_download_anyway">İndir</string>
     <string name="settings_category_downloads">İndirmeler</string>
+    <string name="video_filter_only_for_system">Yalnızca %1$s için</string>
 </resources>

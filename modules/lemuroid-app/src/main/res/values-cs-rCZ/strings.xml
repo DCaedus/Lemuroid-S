@@ -365,4 +365,5 @@
     <string name="update_mobile_data_message">Používáte mobilní data a Spořič dat je zapnutý. Chcete aktualizaci stáhnout přes mobilní data?</string>
     <string name="update_download_anyway">Stáhnout</string>
     <string name="settings_category_downloads">Stahování</string>
+    <string name="video_filter_only_for_system">Jen pro %1$s</string>
 </resources>

@@ -362,4 +362,5 @@
     <string name="update_mobile_data_message">Mobiilidata on käytössä ja Datan säästö on päällä. Haluatko ladata päivityksen mobiilidatalla?</string>
     <string name="update_download_anyway">Lataa</string>
     <string name="settings_category_downloads">Lataukset</string>
+    <string name="video_filter_only_for_system">Vain: %1$s</string>
 </resources>

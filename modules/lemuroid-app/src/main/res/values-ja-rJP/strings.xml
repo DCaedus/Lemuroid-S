@@ -369,4 +369,5 @@
     <string name="update_mobile_data_message">モバイルデータを使用中で、データセーバーがオンです。モバイルデータでアップデートをダウンロードしますか？</string>
     <string name="update_download_anyway">ダウンロード</string>
     <string name="settings_category_downloads">ダウンロード</string>
+    <string name="video_filter_only_for_system">%1$s のみ</string>
 </resources>

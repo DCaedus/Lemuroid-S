@@ -48,6 +48,13 @@ enum class GameMenuRoute(
         parent = HOME,
     ),
 
+    /** Lemuroid-S: the video filter, for this console or all of them. */
+    VIDEO_FILTER(
+        route = "video_filter",
+        titleId = R.string.display_filter,
+        parent = HOME,
+    ),
+
     /** Lemuroid-S: the choices of a list setting; its title comes from the setting. */
     CHOICE(
         route = "choice",

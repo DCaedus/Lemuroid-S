@@ -109,10 +109,6 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        initialHdQuality =
-            savedInstanceState?.takeIf { it.containsKey(STATE_INITIAL_HD_QUALITY) }
-                ?.getInt(STATE_INITIAL_HD_QUALITY)
-                ?: hdQuality()
 
         enableEdgeToEdge(
             SystemBarStyle.dark(Color.TRANSPARENT),
@@ -156,6 +152,11 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         ?.toList()
                         ?: emptyList(),
             )
+
+        systemId = gameMenuRequest.game.systemId
+        initialVideoFilter =
+            savedInstanceState?.getString(STATE_INITIAL_VIDEO_FILTER)
+                ?: videoFilterSignature(this, gameMenuRequest.game.systemId)
 
         setContent {
             GameMenuScreen(gameMenuRequest)
@@ -231,6 +232,11 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                             SettingsChoicePage(choice, onDone = { navController.popBackStack() })
                         } else {
                             LaunchedEffect(Unit) { navController.popBackStack() }
+                        }
+                    }
+                    composable(GameMenuRoute.VIDEO_FILTER) {
+                        GameMenuVideoFilterScreen(gameMenuRequest.game.systemId) {
+                            onResult { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) }
                         }
                     }
                     composable(GameMenuRoute.HOME) {
@@ -344,7 +350,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     private fun onResult(block: Intent.() -> Unit) {
         val resultIntent = Intent()
         resultIntent.block()
-        if (hdQualityChanged()) resultIntent.putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true)
+        if (videoFilterChanged()) resultIntent.putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true)
         setResult(RESULT_OK, resultIntent)
         resultSet = true
         finish()
@@ -352,22 +358,23 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
     // Lemuroid-S: the HD mode quality slider changes the setting without closing the menu, so the
     // game is told to reload its shader whenever the menu closes with a different quality.
-    private var initialHdQuality: Int? = null
+    // The same goes for the Video filter page's "Only for <console>" switch.
+    private var initialVideoFilter: String? = null
+    private var systemId: String? = null
     private var resultSet = false
 
-    private fun hdQuality() =
-        SharedPreferencesHelper.getSharedPreferences(this)
-            .getInt(getString(R.string.pref_key_hd_mode_quality), SettingsManager.DEFAULT_HD_MODE_QUALITY)
-
-    private fun hdQualityChanged() = initialHdQuality != null && hdQuality() != initialHdQuality
+    private fun videoFilterChanged(): Boolean {
+        val id = systemId ?: return false
+        return initialVideoFilter != null && videoFilterSignature(this, id) != initialVideoFilter
+    }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        initialHdQuality?.let { outState.putInt(STATE_INITIAL_HD_QUALITY, it) }
+        initialVideoFilter?.let { outState.putString(STATE_INITIAL_VIDEO_FILTER, it) }
     }
 
     override fun finish() {
-        if (!resultSet && hdQualityChanged()) {
+        if (!resultSet && videoFilterChanged()) {
             setResult(RESULT_OK, Intent().putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true))
         }
         super.finish()
@@ -379,7 +386,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     abstract class Module
 
     private companion object {
-        const val STATE_INITIAL_HD_QUALITY = "initial_hd_quality"
+        const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
         val MENU_ROW_HEIGHT = 56.dp
     }
 }

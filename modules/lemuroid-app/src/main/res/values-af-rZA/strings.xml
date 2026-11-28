@@ -347,4 +347,5 @@
     <string name="update_mobile_data_message">Mobiele data word gebruik en Datatbespaarder is aan. Wil jy die opdatering oor mobiele data aflaai?</string>
     <string name="update_download_anyway">Laai af</string>
     <string name="settings_category_downloads">Aflaaie</string>
+    <string name="video_filter_only_for_system">Net vir %1$s</string>
 </resources>

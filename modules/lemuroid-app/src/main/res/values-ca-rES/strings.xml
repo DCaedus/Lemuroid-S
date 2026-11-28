@@ -347,4 +347,5 @@
     <string name="update_mobile_data_message">S\'estan fent servir dades mòbils i l\'estalvi de dades està activat. Vols baixar l\'actualització amb dades mòbils?</string>
     <string name="update_download_anyway">Baixa</string>
     <string name="settings_category_downloads">Baixades</string>
+    <string name="video_filter_only_for_system">Només per a %1$s</string>
 </resources>

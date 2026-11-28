@@ -366,4 +366,5 @@
     <string name="update_mobile_data_message">Користе се мобилни подаци и Уштеда података је укључена. Да ли желиш да преузмеш ажурирање преко мобилних података?</string>
     <string name="update_download_anyway">Преузми</string>
     <string name="settings_category_downloads">Преузимања</string>
+    <string name="video_filter_only_for_system">Само за %1$s</string>
 </resources>

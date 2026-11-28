@@ -366,4 +366,5 @@
     <string name="update_mobile_data_message">Les données mobiles sont utilisées et l\'Économiseur de données est activé. Voulez-vous télécharger la mise à jour avec les données mobiles ?</string>
     <string name="update_download_anyway">Télécharger</string>
     <string name="settings_category_downloads">Téléchargements</string>
+    <string name="video_filter_only_for_system">Uniquement pour %1$s</string>
 </resources>

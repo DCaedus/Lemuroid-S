@@ -347,4 +347,5 @@
     <string name="update_mobile_data_message">Mobiladatot használsz, és az Adatforgalom-csökkentő be van kapcsolva. Letöltöd a frissítést mobiladaton?</string>
     <string name="update_download_anyway">Letöltés</string>
     <string name="settings_category_downloads">Letöltések</string>
+    <string name="video_filter_only_for_system">Csak ehhez: %1$s</string>
 </resources>

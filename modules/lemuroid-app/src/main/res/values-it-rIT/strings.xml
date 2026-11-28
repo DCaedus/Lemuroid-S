@@ -366,4 +366,5 @@
     <string name="update_mobile_data_message">Stai usando i dati mobili e il Risparmio dati è attivo. Vuoi scaricare l\'aggiornamento con i dati mobili?</string>
     <string name="update_download_anyway">Scarica</string>
     <string name="settings_category_downloads">Download</string>
+    <string name="video_filter_only_for_system">Solo per %1$s</string>
 </resources>
