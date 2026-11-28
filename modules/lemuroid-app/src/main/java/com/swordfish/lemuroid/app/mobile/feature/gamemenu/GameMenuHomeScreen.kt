@@ -175,23 +175,26 @@ fun GameMenuHomeScreen(
             },
         )
 
-        // Video filter, applied right away: this system's own choice when it has one (Settings >
-        // Video filter per system), otherwise the general setting.
+        // Video filter, applied right away. Lemuroid-S: it's this system's own choice (the same one as
+        // Settings > Video filter per system); "Default" follows the general Video filter setting.
         val filterContext = LocalContext.current
         val systemFilterKey = SettingsManager.screenFilterSystemKey(filterContext, gameMenuRequest.game.systemId)
-        val filterKey =
-            remember(systemFilterKey) {
-                val own =
-                    SharedPreferencesHelper.getSharedPreferences(filterContext)
-                        .getString(systemFilterKey, SettingsManager.SYSTEM_DEFAULT)
-                if (own != SettingsManager.SYSTEM_DEFAULT) systemFilterKey else filterContext.getString(R.string.pref_key_shader_filter)
-            }
         val filterValues = stringListResource(R.array.pref_key_shader_filter_values)
-        val filterState = indexPreferenceState(filterKey, SettingsManager.DEFAULT_SHADER_FILTER, filterValues)
+        val filterNames = stringListResource(R.array.pref_key_shader_filter_display_names)
+        val globalFilterState =
+            indexPreferenceState(R.string.pref_key_shader_filter, SettingsManager.DEFAULT_SHADER_FILTER, filterValues)
+        val globalFilterName = filterNames.getOrElse(globalFilterState.value) { filterNames.first() }
+        val systemValues = listOf(SettingsManager.SYSTEM_DEFAULT) + filterValues
+        val systemNames = listOf(stringResource(R.string.artwork_type_names_default, globalFilterName)) + filterNames
+        val filterState = indexPreferenceState(systemFilterKey, SettingsManager.SYSTEM_DEFAULT, systemValues)
+        val effectiveFilter =
+            systemValues.getOrNull(filterState.value)
+                ?.takeIf { it != SettingsManager.SYSTEM_DEFAULT }
+                ?: filterValues.getOrNull(globalFilterState.value)
         val hdQualityKey = stringResource(id = R.string.pref_key_hd_mode_quality)
         LemuroidSettingsList(
             title = { Text(text = stringResource(id = R.string.display_filter)) },
-            items = stringListResource(R.array.pref_key_shader_filter_display_names),
+            items = systemNames,
             useSelectedValueAsSubtitle = false,
             icon = {
                 Icon(
@@ -203,7 +206,7 @@ fun GameMenuHomeScreen(
             onItemSelected = { index, _ ->
                 // Save right away: the menu closes immediately after this.
                 SharedPreferencesHelper.getSharedPreferences(filterContext).edit()
-                    .putString(filterKey, filterValues[index])
+                    .putString(systemFilterKey, systemValues[index])
                     .apply()
                 onResult { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) }
             },
@@ -212,7 +215,7 @@ fun GameMenuHomeScreen(
         // HD mode quality (same setting as in Settings), usable while HD mode is the filter; its
         // choices open as a page like the other settings.
         LemuroidSettingsList(
-            enabled = filterValues.getOrNull(filterState.value) == SettingsManager.HD_FILTER,
+            enabled = effectiveFilter == SettingsManager.HD_FILTER,
             state = intPreferenceState(hdQualityKey, SettingsManager.DEFAULT_HD_MODE_QUALITY),
             title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
             items =

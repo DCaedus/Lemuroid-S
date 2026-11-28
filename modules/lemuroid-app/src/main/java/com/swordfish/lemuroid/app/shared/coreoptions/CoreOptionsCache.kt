@@ -2,7 +2,10 @@ package com.swordfish.lemuroid.app.shared.coreoptions
 
 import android.content.Context
 import android.util.Base64
+import com.swordfish.lemuroid.lib.core.CoreVariable
 import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.library.GameSystem
+import org.json.JSONObject
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.libretrodroid.Variable
@@ -14,9 +17,12 @@ import java.io.ObjectOutputStream
 /**
  * Lemuroid-S: a core only tells its settings (and their possible values) while it runs. They're kept
  * here when a game starts, so Settings > Core settings can show them without running the core.
+ * Until a core has run, they come from assets/core_options_snapshot.json: the values and defaults
+ * of the settings Lemuroid-S shows, taken from each core's source.
  */
 object CoreOptionsCache {
     private const val KEY_PREFIX = "core_options_cache_"
+    private const val SNAPSHOT_ASSET = "core_options_snapshot.json"
 
     fun save(
         context: Context,
@@ -32,7 +38,7 @@ object CoreOptionsCache {
 
         // Systems sharing a core can expose different settings: keep them all.
         val merged = LinkedHashMap<String, LemuroidCoreOption>()
-        load(context, config.coreID).forEach { merged[it.getKey()] = it }
+        loadCached(context, config.coreID).forEach { merged[it.getKey()] = it }
         options.forEach { merged[it.getKey()] = it }
 
         val bytes = ByteArrayOutputStream().also { ObjectOutputStream(it).use { out -> out.writeObject(ArrayList(merged.values)) } }
@@ -41,8 +47,40 @@ object CoreOptionsCache {
             .apply()
     }
 
-    @Suppress("UNCHECKED_CAST")
+    /** The core's settings as it last told them, or else from the bundled snapshot. */
     fun load(
+        context: Context,
+        coreID: CoreID,
+    ): List<LemuroidCoreOption> = loadCached(context, coreID).ifEmpty { loadSnapshot(context, coreID) }
+
+    private fun loadSnapshot(
+        context: Context,
+        coreID: CoreID,
+    ): List<LemuroidCoreOption> {
+        val options =
+            runCatching {
+                val json = context.assets.open(SNAPSHOT_ASSET).bufferedReader().use { it.readText() }
+                JSONObject(json).optJSONObject(coreID.name)
+            }.getOrNull() ?: return emptyList()
+        val configs =
+            GameSystem.all()
+                .flatMap { it.systemCoreConfigs }
+                .filter { it.coreID == coreID }
+        val overrides = configs.flatMap { it.defaultSettings }.associate { it.key to it.value }
+        return configs
+            .flatMap { it.exposedSettings + it.exposedAdvancedSettings }
+            .distinctBy { it.key }
+            .mapNotNull { setting ->
+                val option = options.optJSONObject(setting.key) ?: return@mapNotNull null
+                val array = option.getJSONArray("values")
+                val values = (0 until array.length()).map { array.getString(it) }
+                val default = overrides[setting.key]?.takeIf { it in values } ?: option.getString("default")
+                LemuroidCoreOption(setting, CoreOption(CoreVariable(setting.key, default), setting.key, values))
+            }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun loadCached(
         context: Context,
         coreID: CoreID,
     ): List<LemuroidCoreOption> {
