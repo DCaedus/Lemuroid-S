@@ -254,8 +254,8 @@
     <string name="settings_title_core_settings">Core-inställningar</string>
     <string name="settings_description_core_settings">Inställningar för varje emulator-core, delade av konsolerna som använder den</string>
     <string name="core_settings_play_first">Spela ett spel med den här core:n en gång för att se dess inställningar här.</string>
-    <string name="settings_title_first_launch_setup">Kör den första konfigurationen igen</string>
-    <string name="settings_description_first_launch_setup">Öppna installationskorten igen: databesparing, Lemuroid-S-mapp, ROM-mapp, aviseringar, mikrofon, nedladdningar och Importera sparningar</string>
+    <string name="settings_title_first_launch_setup">Kör första konfigurationen igen</string>
+    <string name="settings_description_first_launch_setup">Databesparing, mappar, behörigheter och import</string>
     <string name="home_import_saves_title">Importera sparfiler</string>
     <string name="home_import_saves_message">Importera dina sparfiler från andra emulatorer eller mappar.</string>
     <string name="home_import_saves_action">Importera sparfiler</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Det gick inte att ladda ned kärnan. Kontrollera anslutningen och försök igen.</string>
     <string name="shader_filter_names_scale2x">Finare pixlar (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Krävande!)</string>
-    <string name="downloads_section_library">I ditt bibliotek</string>
-    <string name="downloads_section_other">Andra system</string>
     <string name="setup_data_saver_message">Lemuroid-S laddar ned spelomslag och emulatorkärnor när de behövs. Med databesparing på sker det bara via wifi, så att mobildata inte används. Du kan ändra detta senare i Inställningar.</string>
     <string name="data_saver_turn_on">Slå på</string>
     <string name="data_saver_turn_off">Stäng av</string>
+    <string name="settings_title_video_filter_per_system">Videofilter per system</string>
+    <string name="settings_description_video_filter_per_system">Välj ett annat videofilter för vissa system</string>
+    <string name="downloads_section_included">Ingår i appen</string>
+    <string name="downloads_section_downloaded">Nedladdade</string>
+    <string name="downloads_section_available">Tillgängliga för nedladdning</string>
 </resources>

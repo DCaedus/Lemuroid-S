@@ -254,7 +254,7 @@
     <string name="settings_description_core_settings">Подешавања сваког језгра емулатора, заједничка за конзоле које га користе</string>
     <string name="core_settings_play_first">Покрените једном игру са овим језгром да бисте овде видели његова подешавања.</string>
     <string name="settings_title_first_launch_setup">Поново покрени почетно подешавање</string>
-    <string name="settings_description_first_launch_setup">Поново отвори картице подешавања: уштеда података, Lemuroid-S фасцикла, ROM фасцикла, обавештења, микрофон, преузимања и увоз сачуваних позиција</string>
+    <string name="settings_description_first_launch_setup">Уштеда података, фасцикле, дозволе и увоз</string>
     <string name="home_import_saves_title">Увоз сачуваних игара</string>
     <string name="home_import_saves_message">Увезите сачуване игре из других емулатора или фасцикли.</string>
     <string name="home_import_saves_action">Увези сачуване игре</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Језгро није могло да се преузме. Провери везу и покушај поново.</string>
     <string name="shader_filter_names_scale2x">Финији пиксели (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Захтевно!)</string>
-    <string name="downloads_section_library">У твојој библиотеци</string>
-    <string name="downloads_section_other">Остали системи</string>
     <string name="setup_data_saver_message">Lemuroid-S преузима омоте игара и језгра емулатора када затребају. Са укљученом уштедом података преузима их само преко Wi-Fi мреже, да се не би трошили мобилни подаци. Ово можеш касније да промениш у Подешавањима.</string>
     <string name="data_saver_turn_on">Укључи</string>
     <string name="data_saver_turn_off">Искључи</string>
+    <string name="settings_title_video_filter_per_system">Видео филтер по систему</string>
+    <string name="settings_description_video_filter_per_system">Изабери други видео филтер за одређене системе</string>
+    <string name="downloads_section_included">Укључено у апликацију</string>
+    <string name="downloads_section_downloaded">Преузето</string>
+    <string name="downloads_section_available">Доступно за преузимање</string>
 </resources>

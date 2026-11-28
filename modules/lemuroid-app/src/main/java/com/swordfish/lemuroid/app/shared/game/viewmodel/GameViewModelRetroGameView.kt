@@ -92,8 +92,8 @@ class GameViewModelRetroGameView(
         if (currentState != GameState.Uninitialized) return
 
         val autoSaveEnabled = settingsManager.autoSave()
-        val filter = settingsManager.screenFilter()
-        val hdMode = settingsManager.hdMode()
+        val filter = settingsManager.screenFilter(system.id.dbname)
+        val hdMode = settingsManager.hdMode(system.id.dbname)
         val hdModeQuality = settingsManager.hdModeQuality()
         val alignment = settingsManager.viewportAlignment()
         val lowLatencyAudio = settingsManager.lowLatencyAudio()

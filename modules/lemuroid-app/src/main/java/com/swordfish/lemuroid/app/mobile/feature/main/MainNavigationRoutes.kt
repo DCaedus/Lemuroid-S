@@ -93,6 +93,12 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_VIDEO_FILTER(
+        route = "settings/videofilter",
+        titleId = R.string.settings_title_video_filter_per_system,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_BIOS(
         route = "settings/bios",
         titleId = R.string.settings_title_display_bios_info,

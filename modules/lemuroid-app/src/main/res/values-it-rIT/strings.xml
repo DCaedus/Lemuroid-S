@@ -258,8 +258,8 @@
     <string name="settings_title_core_settings">Impostazioni dei core</string>
     <string name="settings_description_core_settings">Impostazioni di ogni core di emulazione, condivise dalle console che lo usano</string>
     <string name="core_settings_play_first">Avvia una volta un gioco con questo core per vederne qui le impostazioni.</string>
-    <string name="settings_title_first_launch_setup">Riavvia la configurazione iniziale</string>
-    <string name="settings_description_first_launch_setup">Riapri le schede di configurazione: risparmio dati, cartella Lemuroid-S, cartella ROM, notifiche, microfono, download e Importa salvataggi</string>
+    <string name="settings_title_first_launch_setup">Ripeti la configurazione iniziale</string>
+    <string name="settings_description_first_launch_setup">Risparmio dati, cartelle, autorizzazioni e importazioni</string>
     <string name="home_import_saves_title">Importa salvataggi</string>
     <string name="home_import_saves_message">Importa i tuoi salvataggi da altri emulatori o cartelle.</string>
     <string name="home_import_saves_action">Importa salvataggi</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Impossibile scaricare il core. Controlla la connessione e riprova.</string>
     <string name="shader_filter_names_scale2x">Pixel più fini (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Impegnativo!)</string>
-    <string name="downloads_section_library">Nella tua libreria</string>
-    <string name="downloads_section_other">Altri sistemi</string>
     <string name="setup_data_saver_message">Lemuroid-S scarica le copertine dei giochi e i core degli emulatori quando servono. Con il risparmio dati attivo li scarica solo in Wi-Fi, così non usa i dati mobili. Puoi cambiarlo più tardi nelle Impostazioni.</string>
     <string name="data_saver_turn_on">Attiva</string>
     <string name="data_saver_turn_off">Disattiva</string>
+    <string name="settings_title_video_filter_per_system">Filtro video per sistema</string>
+    <string name="settings_description_video_filter_per_system">Scegli un filtro video diverso per sistemi specifici</string>
+    <string name="downloads_section_included">Inclusi nell\'app</string>
+    <string name="downloads_section_downloaded">Scaricati</string>
+    <string name="downloads_section_available">Disponibili per il download</string>
 </resources>

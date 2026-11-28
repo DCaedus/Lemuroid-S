@@ -1,0 +1,72 @@
+package com.swordfish.lemuroid.app.mobile.feature.settings.videofilter
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.settings.ResetAllSystemsButton
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.resetPreferencesWithPrefix
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
+import com.swordfish.lemuroid.app.utils.android.stringListResource
+import com.swordfish.lemuroid.lib.library.GameSystem
+
+/**
+ * Lemuroid-S: "Video filter per system": each system uses the general video filter ("Default") or
+ * its own. Games apply it when they start; the in-game menu changes this system's own choice when
+ * it has one.
+ */
+@Composable
+fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val resources = LocalResources.current
+
+    val filterValues = stringListResource(R.array.pref_key_shader_filter_values)
+    val filterNames = stringListResource(R.array.pref_key_shader_filter_display_names)
+    val globalState =
+        indexPreferenceState(R.string.pref_key_shader_filter, SettingsManager.DEFAULT_SHADER_FILTER, filterValues)
+    val globalName = filterNames.getOrElse(globalState.value) { filterNames.first() }
+
+    val systemValues = listOf(SettingsManager.SYSTEM_DEFAULT) + filterValues
+    val systemNames = listOf(stringResource(R.string.artwork_type_names_default, globalName)) + filterNames
+
+    val systems = remember(resources) { GameSystem.all().sortedBy { resources.getString(it.titleResId) } }
+    var resetCount by remember { mutableIntStateOf(0) }
+
+    LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
+        LemuroidCardSettingsGroup(
+            title = { Text(text = stringResource(id = R.string.settings_title_video_filter_per_system)) },
+        ) {
+            ResetAllSystemsButton(onReset = {
+                resetPreferencesWithPrefix(context, context.getString(R.string.pref_key_shader_filter_system_prefix))
+                resetCount++
+            })
+            key(resetCount) {
+                systems.forEach { system ->
+                    LemuroidSettingsList(
+                        state =
+                            indexPreferenceState(
+                                SettingsManager.screenFilterSystemKey(context, system.id.dbname),
+                                SettingsManager.SYSTEM_DEFAULT,
+                                systemValues,
+                            ),
+                        title = { Text(text = stringResource(id = system.titleResId)) },
+                        items = systemNames,
+                    )
+                }
+            }
+        }
+    }
+}

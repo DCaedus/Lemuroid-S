@@ -255,7 +255,7 @@ $SYSTEMS.
     <string name="settings_description_core_settings">Her emülatör çekirdeğinin ayarları; onu kullanan konsollar tarafından paylaşılır</string>
     <string name="core_settings_play_first">Ayarlarını burada görmek için bu çekirdekle bir oyunu bir kez açın.</string>
     <string name="settings_title_first_launch_setup">İlk kurulumu yeniden çalıştır</string>
-    <string name="settings_description_first_launch_setup">Kurulum kartlarını yeniden aç: veri tasarrufu, Lemuroid-S klasörü, ROM klasörü, bildirimler, mikrofon, indirmeler ve Kayıtları içe aktar</string>
+    <string name="settings_description_first_launch_setup">Veri tasarrufu, klasörler, izinler ve içe aktarmalar</string>
     <string name="home_import_saves_title">Kayıtları içe aktar</string>
     <string name="home_import_saves_message">Kayıtlarınızı diğer emülatörlerden veya klasörlerden içe aktarın.</string>
     <string name="home_import_saves_action">Kayıtları içe aktar</string>
@@ -350,9 +350,12 @@ $SYSTEMS.
     <string name="core_download_failed">Çekirdek indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="shader_filter_names_scale2x">Daha ince pikseller (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Zorlayıcı!)</string>
-    <string name="downloads_section_library">Kitaplığınızda</string>
-    <string name="downloads_section_other">Diğer sistemler</string>
     <string name="setup_data_saver_message">Lemuroid-S oyun kapaklarını ve emülatör çekirdeklerini gerektiğinde indirir. Veri tasarrufu açıkken bunları yalnızca Wi-Fi ile indirir, böylece mobil veri kullanılmaz. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="data_saver_turn_on">Aç</string>
     <string name="data_saver_turn_off">Kapat</string>
+    <string name="settings_title_video_filter_per_system">Sisteme göre video filtresi</string>
+    <string name="settings_description_video_filter_per_system">Belirli sistemler için farklı bir video filtresi seçin</string>
+    <string name="downloads_section_included">Uygulamaya dahil</string>
+    <string name="downloads_section_downloaded">İndirildi</string>
+    <string name="downloads_section_available">İndirilebilir</string>
 </resources>

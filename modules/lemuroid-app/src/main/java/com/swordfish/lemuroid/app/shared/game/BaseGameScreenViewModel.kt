@@ -303,9 +303,9 @@ class BaseGameScreenViewModel(
             val shader =
                 ShaderChooser.getShaderForSystem(
                     appContext,
-                    settingsManager.hdMode(),
+                    settingsManager.hdMode(system.id.dbname),
                     settingsManager.hdModeQuality(),
-                    settingsManager.screenFilter(),
+                    settingsManager.screenFilter(system.id.dbname),
                     system,
                 )
             retroGameView.retroGameView?.shader = shader

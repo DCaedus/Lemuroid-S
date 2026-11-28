@@ -40,7 +40,7 @@ class BaselineProfileGenerator {
     fun generate() {
         // This example works only with the variant with application id `com.swordfish.lemuroid`."
         rule.collect(
-            packageName = "com.dcaedus.lemuroids",
+            packageName = "app.dcxzero.lemuroids",
             // See: https://d.android.com/topic/performance/baselineprofiles/dex-layout-optimizations
             includeInStartupProfile = true,
         ) {

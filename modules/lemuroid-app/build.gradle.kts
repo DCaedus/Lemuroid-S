@@ -14,7 +14,7 @@ android {
         // version has its changelog in fastlane/metadata/android/en-US/changelogs/<versionCode>.txt.
         versionCode = 10100
         versionName = "1.1.0"
-        applicationId = "com.dcaedus.lemuroids"
+        applicationId = "app.dcxzero.lemuroids"
     }
     flavorDimensions += listOf("opensource", "cores")
 

@@ -65,8 +65,13 @@ class CoreUpdaterImpl(
         val bundled = NativeLibraries.names(context)
         val installedModules = SplitInstallManagerFactory.create(context).installedModules
         return coreIDs.associateWith {
-            val installed = it.libretroFileName in bundled || computePlayModuleName(it) in installedModules
-            CoreUpdater.CoreStatus(installed, CoresRelease.downloadSize(Build.SUPPORTED_ABIS.first(), it.libretroFileName))
+            val downloaded = computePlayModuleName(it) in installedModules
+            val isBundled = !downloaded && it.libretroFileName in bundled
+            CoreUpdater.CoreStatus(
+                downloaded || isBundled,
+                CoresRelease.downloadSize(Build.SUPPORTED_ABIS.first(), it.libretroFileName),
+                isBundled,
+            )
         }
     }
 

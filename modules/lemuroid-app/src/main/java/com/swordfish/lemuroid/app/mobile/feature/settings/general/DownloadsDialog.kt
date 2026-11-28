@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
+import kotlinx.coroutines.delay
 import android.content.Context
 import android.text.format.Formatter
 import android.widget.Toast
@@ -60,9 +61,27 @@ class CoreDownloads(
         val label: String,
         val status: CoreUpdater.CoreStatus,
         val inLibrary: Boolean,
-    )
+    ) {
+        val section: Section
+            get() =
+                when {
+                    status.bundled -> Section.INCLUDED
+                    status.installed -> Section.DOWNLOADED
+                    else -> Section.AVAILABLE
+                }
+    }
 
-    /** Every core Lemuroid-S can use: those for consoles in the library first, then the others. */
+    /** Lemuroid-S: how the list is grouped, in this order. */
+    enum class Section(val titleId: Int) {
+        AVAILABLE(R.string.downloads_section_available),
+        DOWNLOADED(R.string.downloads_section_downloaded),
+        INCLUDED(R.string.downloads_section_included),
+    }
+
+    /**
+     * Every core Lemuroid-S can use, grouped: available for download (those for consoles in the
+     * library first), downloaded, included with the app.
+     */
     suspend fun choices(): List<Choice> {
         val librarySystems = retrogradeDb.gameDao().selectSystems().toSet()
         val byCore = GameSystem.all().groupBy { it.systemCoreConfigs.first().coreID }
@@ -77,7 +96,7 @@ class CoreDownloads(
                     inLibrary = coreSystems.any { it.id.dbname in librarySystems },
                 )
             }
-            .sortedWith(compareBy<Choice> { !it.inLibrary }.thenBy { it.label.lowercase() })
+            .sortedWith(compareBy<Choice>({ it.section }, { !it.inLibrary }, { it.label.lowercase() }))
     }
 
     fun start(
@@ -109,6 +128,13 @@ fun DownloadsDialog(
         // Cores for the consoles in the library are ticked; the others can be added.
         selectedCores.addAll(loaded.filter { it.inLibrary && !it.status.installed }.map { it.coreID })
         choices = loaded
+        // While open, the list follows downloads finishing in the background.
+        while (true) {
+            delay(REFRESH_MS)
+            val refreshed = runCatching { downloads.choices() }.getOrNull() ?: continue
+            selectedCores.removeAll { id -> refreshed.any { it.coreID == id && it.status.installed } }
+            choices = refreshed
+        }
     }
 
     AlertDialog(
@@ -142,25 +168,27 @@ fun DownloadsDialog(
                             if (all) selectedCores.addAll(available)
                         }
                         loaded.forEachIndexed { index, choice ->
-                            if (index == 0 || loaded[index - 1].inLibrary != choice.inLibrary) {
+                            if (index == 0 || loaded[index - 1].section != choice.section) {
                                 Text(
                                     modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
-                                    text =
-                                        stringResource(
-                                            if (choice.inLibrary) R.string.downloads_section_library else R.string.downloads_section_other,
-                                        ),
+                                    text = stringResource(choice.section.titleId),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                             }
                             val size = choice.status.sizeBytes
                             val detail =
-                                when {
-                                    choice.status.installed -> stringResource(R.string.downloads_core_installed)
-                                    size != null -> Formatter.formatShortFileSize(context, size)
-                                    else -> null
+                                when (choice.section) {
+                                    CoreDownloads.Section.INCLUDED -> null
+                                    CoreDownloads.Section.DOWNLOADED -> stringResource(R.string.downloads_core_installed)
+                                    CoreDownloads.Section.AVAILABLE -> size?.let { Formatter.formatShortFileSize(context, it) }
                                 }
-                            CheckRow(choice.label, detail, choice.coreID in selectedCores, !choice.status.installed) { checked ->
+                            CheckRow(
+                                choice.label,
+                                detail,
+                                choice.coreID in selectedCores || choice.status.installed,
+                                !choice.status.installed,
+                            ) { checked ->
                                 if (checked) selectedCores.add(choice.coreID) else selectedCores.remove(choice.coreID)
                             }
                         }
@@ -187,6 +215,8 @@ fun DownloadsDialog(
     )
 }
 
+private const val REFRESH_MS = 3000L
+
 @Composable
 private fun CheckRow(
     label: String,
@@ -204,7 +234,13 @@ private fun CheckRow(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Checkbox(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
-        Text(modifier = Modifier.weight(1f), text = label, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            modifier = Modifier.weight(1f),
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            // Rows that can't be ticked (cores already on the device) are greyed out.
+            color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+        )
         if (detail != null) {
             Text(text = detail, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

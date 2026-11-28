@@ -15,8 +15,11 @@ interface CoreUpdater {
         coreIDs: List<CoreID>,
     )
 
-    /** Lemuroid-S: whether a core is already on the device, and its download size when known. */
-    data class CoreStatus(val installed: Boolean, val sizeBytes: Long?)
+    /**
+     * Lemuroid-S: whether a core is on the device ([bundled] with the app, or downloaded), and its
+     * download size when known.
+     */
+    data class CoreStatus(val installed: Boolean, val sizeBytes: Long?, val bundled: Boolean = false)
 
     suspend fun coreStatus(
         context: Context,

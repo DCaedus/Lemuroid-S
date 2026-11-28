@@ -254,7 +254,7 @@
     <string name="settings_description_core_settings">Paramètres de chaque cœur d’émulation, partagés par les consoles qui l’utilisent</string>
     <string name="core_settings_play_first">Lancez une fois un jeu avec ce cœur pour afficher ses paramètres ici.</string>
     <string name="settings_title_first_launch_setup">Relancer la configuration initiale</string>
-    <string name="settings_description_first_launch_setup">Rouvrir les cartes de configuration : économiseur de données, dossier Lemuroid-S, dossier des ROMs, notifications, micro, téléchargements et Importer des sauvegardes</string>
+    <string name="settings_description_first_launch_setup">Économiseur de données, dossiers, autorisations et importations</string>
     <string name="home_import_saves_title">Importer des sauvegardes</string>
     <string name="home_import_saves_message">Importez vos sauvegardes depuis d’autres émulateurs ou dossiers.</string>
     <string name="home_import_saves_action">Importer des sauvegardes</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Impossible de télécharger le cœur. Vérifiez votre connexion et réessayez.</string>
     <string name="shader_filter_names_scale2x">Pixels affinés (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Exigeant!)</string>
-    <string name="downloads_section_library">Dans votre bibliothèque</string>
-    <string name="downloads_section_other">Autres systèmes</string>
     <string name="setup_data_saver_message">Lemuroid-S télécharge les jaquettes des jeux et les cœurs d\'émulation quand ils sont nécessaires. Avec l\'économiseur de données, il ne les télécharge qu\'en Wi-Fi, pour ne pas utiliser vos données mobiles. Vous pourrez le modifier plus tard dans les Paramètres.</string>
     <string name="data_saver_turn_on">Activer</string>
     <string name="data_saver_turn_off">Désactiver</string>
+    <string name="settings_title_video_filter_per_system">Filtre vidéo par système</string>
+    <string name="settings_description_video_filter_per_system">Choisir un autre filtre vidéo pour certains systèmes</string>
+    <string name="downloads_section_included">Inclus dans l\'application</string>
+    <string name="downloads_section_downloaded">Téléchargés</string>
+    <string name="downloads_section_available">Disponibles au téléchargement</string>
 </resources>

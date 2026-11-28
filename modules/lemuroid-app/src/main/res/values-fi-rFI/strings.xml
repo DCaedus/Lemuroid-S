@@ -247,8 +247,8 @@
     <string name="settings_title_core_settings">Ytimien asetukset</string>
     <string name="settings_description_core_settings">Kunkin emulaattoriytimen asetukset, yhteiset sitä käyttäville konsoleille</string>
     <string name="core_settings_play_first">Pelaa kerran peliä tällä ytimellä, niin sen asetukset näkyvät tässä.</string>
-    <string name="settings_title_first_launch_setup">Suorita ensimmäinen käyttöönotto uudelleen</string>
-    <string name="settings_description_first_launch_setup">Avaa asetuskortit uudelleen: datansäästö, Lemuroid-S-kansio, ROM-kansio, ilmoitukset, mikrofoni, lataukset ja tallennusten tuonti</string>
+    <string name="settings_title_first_launch_setup">Suorita ensimmäisen käynnistyksen asetus uudelleen</string>
+    <string name="settings_description_first_launch_setup">Datansäästö, kansiot, luvat ja tuonnit</string>
     <string name="home_import_saves_title">Tuo tallennuksia</string>
     <string name="home_import_saves_message">Tuo tallennuksesi muista emulaattoreista tai kansioista.</string>
     <string name="home_import_saves_action">Tuo tallennuksia</string>
@@ -345,9 +345,12 @@
     <string name="core_download_failed">Ydintä ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="shader_filter_names_scale2x">Hienommat pikselit (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Raskas!)</string>
-    <string name="downloads_section_library">Kirjastossasi</string>
-    <string name="downloads_section_other">Muut järjestelmät</string>
     <string name="setup_data_saver_message">Lemuroid-S lataa pelien kansikuvat ja emulaattorien ytimet, kun niitä tarvitaan. Kun datansäästö on päällä, ne ladataan vain Wi-Fin kautta, jotta mobiilidataa ei kulu. Voit muuttaa tätä myöhemmin asetuksissa.</string>
     <string name="data_saver_turn_on">Ota käyttöön</string>
     <string name="data_saver_turn_off">Poista käytöstä</string>
+    <string name="settings_title_video_filter_per_system">Videosuodatin järjestelmittäin</string>
+    <string name="settings_description_video_filter_per_system">Valitse eri videosuodatin tietyille järjestelmille</string>
+    <string name="downloads_section_included">Sisältyy sovellukseen</string>
+    <string name="downloads_section_downloaded">Ladattu</string>
+    <string name="downloads_section_available">Ladattavissa</string>
 </resources>

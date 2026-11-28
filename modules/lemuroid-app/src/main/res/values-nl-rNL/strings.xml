@@ -255,8 +255,8 @@
     <string name="settings_title_core_settings">Core-instellingen</string>
     <string name="settings_description_core_settings">Instellingen van elke emulatorcore, gedeeld door de consoles die hem gebruiken</string>
     <string name="core_settings_play_first">Speel één keer een game met deze core om de instellingen hier te zien.</string>
-    <string name="settings_title_first_launch_setup">Eerste installatie opnieuw uitvoeren</string>
-    <string name="settings_description_first_launch_setup">De installatiekaarten opnieuw openen: databesparing, Lemuroid-S-map, ROM-map, meldingen, microfoon, downloads en Opslagbestanden importeren</string>
+    <string name="settings_title_first_launch_setup">Eerste installatie opnieuw doorlopen</string>
+    <string name="settings_description_first_launch_setup">Databesparing, mappen, rechten en importeren</string>
     <string name="home_import_saves_title">Opslagbestanden importeren</string>
     <string name="home_import_saves_message">Importeer je opslagbestanden uit andere emulators of mappen.</string>
     <string name="home_import_saves_action">Opslagbestanden importeren</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Kan de core niet downloaden. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="shader_filter_names_scale2x">Fijnere pixels (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Zwaar!)</string>
-    <string name="downloads_section_library">In je bibliotheek</string>
-    <string name="downloads_section_other">Andere systemen</string>
     <string name="setup_data_saver_message">Lemuroid-S downloadt gamecovers en emulatorcores wanneer ze nodig zijn. Met databesparing aan gebeurt dat alleen via wifi, zodat je geen mobiele data gebruikt. Je kunt dit later wijzigen in Instellingen.</string>
     <string name="data_saver_turn_on">Aanzetten</string>
     <string name="data_saver_turn_off">Uitzetten</string>
+    <string name="settings_title_video_filter_per_system">Videofilter per systeem</string>
+    <string name="settings_description_video_filter_per_system">Kies een ander videofilter voor bepaalde systemen</string>
+    <string name="downloads_section_included">Inbegrepen in de app</string>
+    <string name="downloads_section_downloaded">Gedownload</string>
+    <string name="downloads_section_available">Beschikbaar om te downloaden</string>
 </resources>

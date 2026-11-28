@@ -31,6 +31,19 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
 
     suspend fun hdMode() = screenFilter() == HD_FILTER
 
+    /** Lemuroid-S: the video filter for [systemDbName]: its own choice, or the general one. */
+    suspend fun screenFilter(systemDbName: String): String {
+        val own =
+            withContext(Dispatchers.IO) {
+                sharedPreferences.getString(screenFilterSystemKey(context, systemDbName), SYSTEM_DEFAULT)
+                    .asFlow()
+                    .first()
+            }
+        return if (own == SYSTEM_DEFAULT) screenFilter() else own
+    }
+
+    suspend fun hdMode(systemDbName: String) = screenFilter(systemDbName) == HD_FILTER
+
     suspend fun viewportAlignment() = stringPreference(R.string.pref_key_viewport_alignment, "center")
 
     suspend fun hdModeQuality() =
@@ -152,6 +165,14 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         const val FAST_FORWARD_BUTTON_DEFAULT = "default"
         const val FAST_FORWARD_BUTTON_SHOW = "show"
         const val FAST_FORWARD_BUTTON_HIDE = "hide"
+
+        /** Stored for a system that follows the general setting (per-system filter...). */
+        const val SYSTEM_DEFAULT = "default"
+
+        fun screenFilterSystemKey(
+            context: Context,
+            systemDbName: String,
+        ) = context.getString(R.string.pref_key_shader_filter_system_prefix) + systemDbName
 
         fun fastForwardButtonSystemKey(
             context: Context,

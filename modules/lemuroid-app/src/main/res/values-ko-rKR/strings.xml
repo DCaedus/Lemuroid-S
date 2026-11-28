@@ -255,8 +255,8 @@
     <string name="settings_title_core_settings">코어 설정</string>
     <string name="settings_description_core_settings">각 에뮬레이터 코어의 설정으로, 해당 코어를 사용하는 콘솔이 함께 사용합니다</string>
     <string name="core_settings_play_first">이 코어로 게임을 한 번 실행하면 여기에 설정이 표시됩니다.</string>
-    <string name="settings_title_first_launch_setup">처음 설정 다시 실행</string>
-    <string name="settings_description_first_launch_setup">설정 카드를 다시 엽니다: 데이터 절약, Lemuroid-S 폴더, ROM 폴더, 알림, 마이크, 다운로드, 세이브 가져오기</string>
+    <string name="settings_title_first_launch_setup">첫 실행 설정 다시 하기</string>
+    <string name="settings_description_first_launch_setup">데이터 절약, 폴더, 권한, 가져오기</string>
     <string name="home_import_saves_title">세이브 가져오기</string>
     <string name="home_import_saves_message">다른 에뮬레이터나 폴더에서 세이브를 가져옵니다.</string>
     <string name="home_import_saves_action">세이브 가져오기</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">코어를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="shader_filter_names_scale2x">더 고운 픽셀 (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (고사양!)</string>
-    <string name="downloads_section_library">라이브러리에 있음</string>
-    <string name="downloads_section_other">기타 시스템</string>
     <string name="setup_data_saver_message">Lemuroid-S는 게임 커버와 에뮬레이터 코어를 필요할 때 다운로드합니다. 데이터 절약을 켜면 Wi-Fi에서만 다운로드하므로 모바일 데이터를 쓰지 않습니다. 나중에 설정에서 바꿀 수 있습니다.</string>
     <string name="data_saver_turn_on">켜기</string>
     <string name="data_saver_turn_off">끄기</string>
+    <string name="settings_title_video_filter_per_system">시스템별 비디오 필터</string>
+    <string name="settings_description_video_filter_per_system">특정 시스템에 다른 비디오 필터를 선택합니다</string>
+    <string name="downloads_section_included">앱에 포함됨</string>
+    <string name="downloads_section_downloaded">다운로드됨</string>
+    <string name="downloads_section_available">다운로드 가능</string>
 </resources>

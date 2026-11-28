@@ -67,8 +67,9 @@ class CoreUpdaterImpl(
             val abi = Build.SUPPORTED_ABIS.first()
             coreIDs.associateWith { coreID ->
                 val fileName = coreID.libretroFileName
-                val installed = fileName in bundled || File(coresDirectory, fileName).exists()
-                CoreUpdater.CoreStatus(installed, CoresRelease.downloadSize(abi, fileName))
+                val isBundled = fileName in bundled
+                val installed = isBundled || File(coresDirectory, fileName).exists()
+                CoreUpdater.CoreStatus(installed, CoresRelease.downloadSize(abi, fileName), isBundled)
             }
         }
 

@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import com.swordfish.lemuroid.app.mobile.feature.settings.videofilter.VideoFilterSettingsScreen
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.LocalCoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
@@ -350,6 +351,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                     }
                     composable(MainRoute.SETTINGS_ARTWORK) {
                         ArtworkSettingsScreen(modifier = Modifier.padding(padding))
+                    }
+                    composable(MainRoute.SETTINGS_VIDEO_FILTER) {
+                        VideoFilterSettingsScreen(modifier = Modifier.padding(padding))
                     }
                     composable(MainRoute.SETTINGS_BIOS) {
                         BiosScreen(

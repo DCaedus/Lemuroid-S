@@ -239,7 +239,7 @@
     <string name="settings_description_core_settings">各個模擬器核心的設定，由使用該核心的主機共用</string>
     <string name="core_settings_play_first">使用此核心執行一次遊戲後，這裡就會顯示它的設定。</string>
     <string name="settings_title_first_launch_setup">重新執行首次設定</string>
-    <string name="settings_description_first_launch_setup">重新開啟設定卡片：數據節省、Lemuroid-S 資料夾、ROM 資料夾、通知、麥克風、下載和匯入存檔</string>
+    <string name="settings_description_first_launch_setup">數據節省、資料夾、權限和匯入</string>
     <string name="home_import_saves_title">匯入存檔</string>
     <string name="home_import_saves_message">從其他模擬器或資料夾匯入你的存檔。</string>
     <string name="home_import_saves_action">匯入存檔</string>
@@ -346,9 +346,12 @@
     <string name="core_download_failed">無法下載核心。請檢查網路連線後再試一次。</string>
     <string name="shader_filter_names_scale2x">更細緻的像素（Scale2x）</string>
     <string name="shader_filter_names_xbr">xBR（高負載！）</string>
-    <string name="downloads_section_library">遊戲庫中的</string>
-    <string name="downloads_section_other">其他系統</string>
     <string name="setup_data_saver_message">Lemuroid-S 會在需要時下載遊戲封面和模擬器核心。開啟數據節省後，僅在 Wi-Fi 下下載，不會使用行動數據。你可以稍後在設定中變更。</string>
     <string name="data_saver_turn_on">開啟</string>
     <string name="data_saver_turn_off">關閉</string>
+    <string name="settings_title_video_filter_per_system">依系統設定視訊濾鏡</string>
+    <string name="settings_description_video_filter_per_system">為特定系統選擇不同的視訊濾鏡</string>
+    <string name="downloads_section_included">應用程式內建</string>
+    <string name="downloads_section_downloaded">已下載</string>
+    <string name="downloads_section_available">可下載</string>
 </resources>

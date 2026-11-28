@@ -201,7 +201,7 @@
     <string name="settings_description_core_settings">ההגדרות של כל ליבת אמולציה, משותפות לקונסולות שמשתמשות בה</string>
     <string name="core_settings_play_first">יש להפעיל פעם אחת משחק עם הליבה הזו כדי לראות כאן את ההגדרות שלה.</string>
     <string name="settings_title_first_launch_setup">הפעלה מחדש של ההגדרה הראשונית</string>
-    <string name="settings_description_first_launch_setup">פתיחה מחדש של כרטיסי ההגדרה: חיסכון בנתונים, תיקיית Lemuroid-S, תיקיית ROMs, התראות, מיקרופון, הורדות וייבוא שמירות</string>
+    <string name="settings_description_first_launch_setup">חיסכון בנתונים, תיקיות, הרשאות וייבוא</string>
     <string name="home_import_saves_title">ייבוא שמירות</string>
     <string name="home_import_saves_message">ייבוא השמירות שלך מאמולטורים או מתיקיות אחרים.</string>
     <string name="home_import_saves_action">ייבוא שמירות</string>
@@ -341,9 +341,12 @@
     <string name="shader_filter_names_xbr">xBR (תובעני!)</string>
     <string name="shader_filter_names_crt">CRT (קווי סריקה)</string>
     <string name="shader_filter_names_lcd">LCD (רשת פיקסלים)</string>
-    <string name="downloads_section_library">בספרייה שלך</string>
-    <string name="downloads_section_other">מערכות אחרות</string>
     <string name="setup_data_saver_message">Lemuroid-S מוריד עטיפות משחקים וליבות אמולטור כשהן נחוצות. כשחיסכון בנתונים מופעל, ההורדה מתבצעת רק ב-Wi-Fi כדי לא להשתמש בחבילת הגלישה. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
     <string name="data_saver_turn_on">הפעלה</string>
     <string name="data_saver_turn_off">כיבוי</string>
+    <string name="settings_title_video_filter_per_system">מסנן וידאו לפי מערכת</string>
+    <string name="settings_description_video_filter_per_system">בחירת מסנן וידאו אחר למערכות מסוימות</string>
+    <string name="downloads_section_included">כלולות באפליקציה</string>
+    <string name="downloads_section_downloaded">הורדו</string>
+    <string name="downloads_section_available">זמינות להורדה</string>
 </resources>

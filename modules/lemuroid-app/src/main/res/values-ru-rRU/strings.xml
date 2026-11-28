@@ -255,8 +255,8 @@
     <string name="settings_title_core_settings">Настройки ядер</string>
     <string name="settings_description_core_settings">Настройки каждого ядра эмуляции, общие для консолей, которые его используют</string>
     <string name="core_settings_play_first">Запустите игру с этим ядром хотя бы раз, чтобы здесь появились его настройки.</string>
-    <string name="settings_title_first_launch_setup">Повторить первоначальную настройку</string>
-    <string name="settings_description_first_launch_setup">Снова открыть карточки настройки: экономия трафика, папка Lemuroid-S, папка ROM, уведомления, микрофон, загрузки и «Импорт сохранений»</string>
+    <string name="settings_title_first_launch_setup">Повторить начальную настройку</string>
+    <string name="settings_description_first_launch_setup">Экономия трафика, папки, разрешения и импорт</string>
     <string name="home_import_saves_title">Импорт сохранений</string>
     <string name="home_import_saves_message">Импортируйте сохранения из других эмуляторов или папок.</string>
     <string name="home_import_saves_action">Импортировать сохранения</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Не удалось загрузить ядро. Проверьте подключение и повторите попытку.</string>
     <string name="shader_filter_names_scale2x">Более тонкие пиксели (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Требовательный!)</string>
-    <string name="downloads_section_library">В вашей библиотеке</string>
-    <string name="downloads_section_other">Другие системы</string>
     <string name="setup_data_saver_message">Lemuroid-S загружает обложки игр и ядра эмуляторов, когда они нужны. При включённой экономии трафика загрузка идёт только по Wi-Fi, чтобы не тратить мобильный трафик. Это можно изменить позже в настройках.</string>
     <string name="data_saver_turn_on">Включить</string>
     <string name="data_saver_turn_off">Выключить</string>
+    <string name="settings_title_video_filter_per_system">Видеофильтр для каждой системы</string>
+    <string name="settings_description_video_filter_per_system">Выбрать другой видеофильтр для отдельных систем</string>
+    <string name="downloads_section_included">Встроены в приложение</string>
+    <string name="downloads_section_downloaded">Загружены</string>
+    <string name="downloads_section_available">Доступны для загрузки</string>
 </resources>

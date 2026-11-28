@@ -253,8 +253,8 @@
     <string name="settings_title_core_settings">Core-Einstellungen</string>
     <string name="settings_description_core_settings">Einstellungen der einzelnen Emulator-Cores, gemeinsam für alle Konsolen, die sie nutzen</string>
     <string name="core_settings_play_first">Spiele einmal ein Spiel mit diesem Core, damit seine Einstellungen hier erscheinen.</string>
-    <string name="settings_title_first_launch_setup">Ersteinrichtung erneut starten</string>
-    <string name="settings_description_first_launch_setup">Einrichtungskarten erneut öffnen: Datensparmodus, Lemuroid-S-Ordner, ROM-Ordner, Benachrichtigungen, Mikrofon, Downloads und Spielstände importieren</string>
+    <string name="settings_title_first_launch_setup">Ersteinrichtung erneut ausführen</string>
+    <string name="settings_description_first_launch_setup">Datensparmodus, Ordner, Berechtigungen und Importe</string>
     <string name="home_import_saves_title">Spielstände importieren</string>
     <string name="home_import_saves_message">Importiere deine Spielstände aus anderen Emulatoren oder Ordnern.</string>
     <string name="home_import_saves_action">Spielstände importieren</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Der Core konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="shader_filter_names_scale2x">Feinere Pixel (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Anspruchsvoll!)</string>
-    <string name="downloads_section_library">In deiner Bibliothek</string>
-    <string name="downloads_section_other">Andere Systeme</string>
     <string name="setup_data_saver_message">Lemuroid-S lädt Spielcover und Emulator-Cores herunter, wenn sie gebraucht werden. Mit dem Datensparmodus geschieht das nur über WLAN, damit keine mobilen Daten verbraucht werden. Du kannst das später in den Einstellungen ändern.</string>
     <string name="data_saver_turn_on">Einschalten</string>
     <string name="data_saver_turn_off">Ausschalten</string>
+    <string name="settings_title_video_filter_per_system">Videofilter pro System</string>
+    <string name="settings_description_video_filter_per_system">Einen anderen Videofilter für bestimmte Systeme wählen</string>
+    <string name="downloads_section_included">In der App enthalten</string>
+    <string name="downloads_section_downloaded">Heruntergeladen</string>
+    <string name="downloads_section_available">Zum Herunterladen verfügbar</string>
 </resources>

@@ -253,7 +253,7 @@
     <string name="settings_description_core_settings">Nastavení každého jádra emulátoru, společná pro konzole, které ho používají</string>
     <string name="core_settings_play_first">Spusťte s tímto jádrem jednou hru, aby se tu zobrazilo jeho nastavení.</string>
     <string name="settings_title_first_launch_setup">Znovu spustit úvodní nastavení</string>
-    <string name="settings_description_first_launch_setup">Znovu otevřít karty nastavení: spořič dat, složka Lemuroid-S, složka ROM, oznámení, mikrofon, stahování a import uložených pozic</string>
+    <string name="settings_description_first_launch_setup">Spořič dat, složky, oprávnění a importy</string>
     <string name="home_import_saves_title">Importovat uložené hry</string>
     <string name="home_import_saves_message">Importujte uložené hry z jiných emulátorů nebo složek.</string>
     <string name="home_import_saves_action">Importovat uložené hry</string>
@@ -348,9 +348,12 @@
     <string name="core_download_failed">Jádro se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="shader_filter_names_scale2x">Jemnější pixely (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Náročný!)</string>
-    <string name="downloads_section_library">Ve vaší knihovně</string>
-    <string name="downloads_section_other">Další systémy</string>
     <string name="setup_data_saver_message">Lemuroid-S stahuje obaly her a jádra emulátorů, když jsou potřeba. Se zapnutým spořičem dat je stahuje jen přes Wi-Fi, aby se nespotřebovala mobilní data. Později to můžete změnit v Nastavení.</string>
     <string name="data_saver_turn_on">Zapnout</string>
     <string name="data_saver_turn_off">Vypnout</string>
+    <string name="settings_title_video_filter_per_system">Filtr videa podle systému</string>
+    <string name="settings_description_video_filter_per_system">Zvolte jiný filtr videa pro vybrané systémy</string>
+    <string name="downloads_section_included">Součástí aplikace</string>
+    <string name="downloads_section_downloaded">Staženo</string>
+    <string name="downloads_section_available">K dispozici ke stažení</string>
 </resources>

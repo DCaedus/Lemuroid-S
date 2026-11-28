@@ -24,7 +24,14 @@ object CoresRelease {
     fun downloadSize(
         abi: String,
         libFileName: String,
-    ): Long? = DOWNLOAD_SIZES["$abi-$libFileName"]
+    ): Long? {
+        val core = DOWNLOAD_SIZES["$abi-$libFileName"] ?: return null
+        // PPSSPP also needs its support files, downloaded along with it.
+        return if (libFileName == PPSSPP_LIBRARY) core + PPSSPP_ASSETS_SIZE else core
+    }
+
+    private const val PPSSPP_LIBRARY = "libppsspp_libretro_android.so"
+    private const val PPSSPP_ASSETS_SIZE = 9_900_397L
 
     private val DOWNLOAD_SIZES =
         mapOf(

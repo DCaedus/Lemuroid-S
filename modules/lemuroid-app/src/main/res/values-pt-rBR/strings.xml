@@ -253,8 +253,8 @@
     <string name="settings_title_core_settings">Configurações dos núcleos</string>
     <string name="settings_description_core_settings">Configurações de cada núcleo de emulação, compartilhadas pelos consoles que o usam</string>
     <string name="core_settings_play_first">Jogue um jogo com este núcleo uma vez para ver as configurações dele aqui.</string>
-    <string name="settings_title_first_launch_setup">Abrir a configuração inicial de novo</string>
-    <string name="settings_description_first_launch_setup">Abrir de novo os cartões de configuração: economia de dados, pasta Lemuroid-S, pasta de ROMs, notificações, microfone, downloads e Importar saves</string>
+    <string name="settings_title_first_launch_setup">Refazer a configuração inicial</string>
+    <string name="settings_description_first_launch_setup">Economia de dados, pastas, permissões e importações</string>
     <string name="home_import_saves_title">Importar saves</string>
     <string name="home_import_saves_message">Importe seus saves de outros emuladores ou pastas.</string>
     <string name="home_import_saves_action">Importar saves</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Não foi possível baixar o núcleo. Verifique sua conexão e tente novamente.</string>
     <string name="shader_filter_names_scale2x">Pixels mais finos (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Exigente!)</string>
-    <string name="downloads_section_library">Na sua biblioteca</string>
-    <string name="downloads_section_other">Outros sistemas</string>
     <string name="setup_data_saver_message">O Lemuroid-S baixa capas dos jogos e núcleos dos emuladores quando são necessários. Com a economia de dados ativada, ele só baixa pelo Wi-Fi, para não usar dados móveis. Você pode mudar isso depois nas Configurações.</string>
     <string name="data_saver_turn_on">Ativar</string>
     <string name="data_saver_turn_off">Desativar</string>
+    <string name="settings_title_video_filter_per_system">Filtro de vídeo por sistema</string>
+    <string name="settings_description_video_filter_per_system">Escolha outro filtro de vídeo para sistemas específicos</string>
+    <string name="downloads_section_included">Incluídos no app</string>
+    <string name="downloads_section_downloaded">Baixados</string>
+    <string name="downloads_section_available">Disponíveis para baixar</string>
 </resources>

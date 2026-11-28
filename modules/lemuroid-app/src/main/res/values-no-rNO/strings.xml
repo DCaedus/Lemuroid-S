@@ -253,8 +253,8 @@
     <string name="settings_title_core_settings">Core-innstillinger</string>
     <string name="settings_description_core_settings">Innstillinger for hver emulator-core, delt av konsollene som bruker den</string>
     <string name="core_settings_play_first">Spill et spill med denne core-en én gang for å se innstillingene her.</string>
-    <string name="settings_title_first_launch_setup">Kjør det første oppsettet på nytt</string>
-    <string name="settings_description_first_launch_setup">Åpne oppsettkortene igjen: datasparing, Lemuroid-S-mappe, ROM-mappe, varsler, mikrofon, nedlastinger og Importer lagringer</string>
+    <string name="settings_title_first_launch_setup">Kjør førstegangsoppsettet på nytt</string>
+    <string name="settings_description_first_launch_setup">Datasparing, mapper, tillatelser og import</string>
     <string name="home_import_saves_title">Importer lagrede spill</string>
     <string name="home_import_saves_message">Importer lagrede spill fra andre emulatorer eller mapper.</string>
     <string name="home_import_saves_action">Importer lagrede spill</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Kunne ikke laste ned kjernen. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="shader_filter_names_scale2x">Finere piksler (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Krevende!)</string>
-    <string name="downloads_section_library">I biblioteket ditt</string>
-    <string name="downloads_section_other">Andre systemer</string>
     <string name="setup_data_saver_message">Lemuroid-S laster ned spillomslag og emulatorkjerner når de trengs. Med datasparing på lastes de bare ned over Wi-Fi, slik at mobildata ikke brukes. Du kan endre dette senere i Innstillinger.</string>
     <string name="data_saver_turn_on">Slå på</string>
     <string name="data_saver_turn_off">Slå av</string>
+    <string name="settings_title_video_filter_per_system">Videofilter per system</string>
+    <string name="settings_description_video_filter_per_system">Velg et annet videofilter for bestemte systemer</string>
+    <string name="downloads_section_included">Inkludert i appen</string>
+    <string name="downloads_section_downloaded">Lastet ned</string>
+    <string name="downloads_section_available">Tilgjengelig for nedlasting</string>
 </resources>

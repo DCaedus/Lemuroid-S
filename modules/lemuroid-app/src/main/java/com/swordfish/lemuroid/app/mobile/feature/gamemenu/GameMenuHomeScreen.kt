@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import androidx.compose.runtime.remember
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -24,7 +25,6 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSlider
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
@@ -173,9 +173,17 @@ fun GameMenuHomeScreen(
             },
         )
 
-        // Display filter: the general setting (same as Settings > Display filter), applied right away.
+        // Video filter, applied right away: this system's own choice when it has one (Settings >
+        // Video filter per system), otherwise the general setting.
         val filterContext = LocalContext.current
-        val filterKey = stringResource(id = R.string.pref_key_shader_filter)
+        val systemFilterKey = SettingsManager.screenFilterSystemKey(filterContext, gameMenuRequest.game.systemId)
+        val filterKey =
+            remember(systemFilterKey) {
+                val own =
+                    SharedPreferencesHelper.getSharedPreferences(filterContext)
+                        .getString(systemFilterKey, SettingsManager.SYSTEM_DEFAULT)
+                if (own != SettingsManager.SYSTEM_DEFAULT) systemFilterKey else filterContext.getString(R.string.pref_key_shader_filter)
+            }
         val filterValues = stringListResource(R.array.pref_key_shader_filter_values)
         val filterState = indexPreferenceState(filterKey, SettingsManager.DEFAULT_SHADER_FILTER, filterValues)
         val hdQualityKey = stringResource(id = R.string.pref_key_hd_mode_quality)
@@ -198,27 +206,26 @@ fun GameMenuHomeScreen(
             },
         )
 
-        // HD mode quality (same setting as in Settings), usable while HD mode is the filter. The
-        // game picks up the change when the menu closes (GameMenuActivity).
-        LemuroidSettingsSlider(
+        // HD mode quality (same setting as in Settings), usable while HD mode is the filter; its
+        // choices open as a page like the other settings.
+        LemuroidSettingsList(
             enabled = filterValues.getOrNull(filterState.value) == SettingsManager.HD_FILTER,
             state = intPreferenceState(hdQualityKey, SettingsManager.DEFAULT_HD_MODE_QUALITY),
-            steps = 1,
-            valueRange = 0f..2f,
-            // Lemuroid-S: short title in the menu ("HD mode quality" in Settings).
-            title = { Text(text = stringResource(R.string.shader_filter_names_hd)) },
+            title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
+            items =
+                listOf(
+                    stringResource(R.string.settings_hd_quality_low),
+                    stringResource(R.string.settings_hd_quality_mid),
+                    stringResource(R.string.settings_hd_quality_high),
+                ),
+            useSelectedValueAsSubtitle = false,
             icon = {
                 Icon(
                     imageVector = Icons.Filled.HighQuality,
                     contentDescription = stringResource(R.string.settings_title_hd_quality),
                 )
             },
-            valueLabels =
-                listOf(
-                    stringResource(R.string.settings_hd_quality_low),
-                    stringResource(R.string.settings_hd_quality_mid),
-                    stringResource(R.string.settings_hd_quality_high),
-                ),
+            onItemSelected = { _, _ -> onResult { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) } },
         )
 
         if (gameMenuRequest.numDisks > 1) {

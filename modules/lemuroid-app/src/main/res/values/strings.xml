@@ -115,8 +115,8 @@
     <string name="settings_title_core_settings">Core settings</string>
     <string name="settings_description_core_settings">Settings of each emulator core, shared by the consoles that use it</string>
     <string name="core_settings_play_first">Play a game with this core once to show its settings here.</string>
-    <string name="settings_title_first_launch_setup">Run first-launch setup again</string>
-    <string name="settings_description_first_launch_setup">Open the setup cards again: data saver, Lemuroid-S folder, ROMs folder, notifications, microphone, downloads and Import Saves</string>
+    <string name="settings_title_first_launch_setup">Rerun first-launch setup</string>
+    <string name="settings_description_first_launch_setup">Data saver, folders, permissions and imports</string>
     <string name="home_import_saves_title">Import Saves</string>
     <string name="home_import_saves_message">Import your saves from other emulators or folders.</string>
     <string name="home_import_saves_action">Import Saves</string>
@@ -402,9 +402,12 @@
     <string name="core_download_message_no_size">%1$s games need the %2$s core. Download it now?</string>
     <string name="core_downloading">Downloading the %1$s core…</string>
     <string name="core_download_failed">Couldn\'t download the core. Check your connection and try again.</string>
-    <string name="downloads_section_library">In your library</string>
-    <string name="downloads_section_other">Other systems</string>
     <string name="setup_data_saver_message">Lemuroid-S downloads game covers and emulator cores when they\'re needed. With data saver on, it only downloads them over Wi-Fi, so your mobile data isn\'t used. You can change this later in Settings.</string>
     <string name="data_saver_turn_on">Turn on</string>
     <string name="data_saver_turn_off">Turn off</string>
+    <string name="settings_title_video_filter_per_system">Video filter per system</string>
+    <string name="settings_description_video_filter_per_system">Choose a different video filter for specific systems</string>
+    <string name="downloads_section_included">Included with the app</string>
+    <string name="downloads_section_downloaded">Downloaded</string>
+    <string name="downloads_section_available">Available for download</string>
 </resources>

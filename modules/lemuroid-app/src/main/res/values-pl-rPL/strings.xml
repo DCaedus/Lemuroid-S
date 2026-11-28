@@ -253,8 +253,8 @@
     <string name="settings_title_core_settings">Ustawienia rdzeni</string>
     <string name="settings_description_core_settings">Ustawienia każdego rdzenia emulatora, wspólne dla konsol, które go używają</string>
     <string name="core_settings_play_first">Uruchom raz grę z tym rdzeniem, aby zobaczyć tu jego ustawienia.</string>
-    <string name="settings_title_first_launch_setup">Uruchom ponownie pierwszą konfigurację</string>
-    <string name="settings_description_first_launch_setup">Otwórz ponownie karty konfiguracji: oszczędzanie danych, folder Lemuroid-S, folder ROM, powiadomienia, mikrofon, pobieranie i Importuj zapisy</string>
+    <string name="settings_title_first_launch_setup">Uruchom ponownie konfigurację początkową</string>
+    <string name="settings_description_first_launch_setup">Oszczędzanie danych, foldery, uprawnienia i importy</string>
     <string name="home_import_saves_title">Importuj zapisy</string>
     <string name="home_import_saves_message">Zaimportuj zapisy z innych emulatorów lub folderów.</string>
     <string name="home_import_saves_action">Importuj zapisy</string>
@@ -349,9 +349,12 @@
     <string name="core_download_failed">Nie udało się pobrać rdzenia. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="shader_filter_names_scale2x">Drobniejsze piksele (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (Wymagający!)</string>
-    <string name="downloads_section_library">W Twojej bibliotece</string>
-    <string name="downloads_section_other">Inne systemy</string>
     <string name="setup_data_saver_message">Lemuroid-S pobiera okładki gier i rdzenie emulatorów, gdy są potrzebne. Przy włączonym oszczędzaniu danych pobiera je tylko przez Wi-Fi, aby nie zużywać danych komórkowych. Możesz to zmienić później w Ustawieniach.</string>
     <string name="data_saver_turn_on">Włącz</string>
     <string name="data_saver_turn_off">Wyłącz</string>
+    <string name="settings_title_video_filter_per_system">Filtr wideo dla systemu</string>
+    <string name="settings_description_video_filter_per_system">Wybierz inny filtr wideo dla wybranych systemów</string>
+    <string name="downloads_section_included">Wbudowane w aplikację</string>
+    <string name="downloads_section_downloaded">Pobrane</string>
+    <string name="downloads_section_available">Do pobrania</string>
 </resources>

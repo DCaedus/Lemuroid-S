@@ -68,7 +68,7 @@ fun SettingsScreen(
             scanInProgress = scanInProgress,
         )
         InterfaceSettings()
-        DisplaySettings()
+        DisplaySettings(navController)
         InputSettings(navController = navController)
         SavesSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
         FastForwardSettings(navController)
@@ -386,6 +386,11 @@ private fun InterfaceSettings() {
             title = { Text(text = stringResource(id = R.string.settings_title_pure_black)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_pure_black)) },
         )
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
+            title = { Text(text = stringResource(id = R.string.settings_title_menus_portrait)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_menus_portrait)) },
+        )
         // Lemuroid-S: Android 13+ lets each app have its own language; this opens that page.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val context = LocalContext.current
@@ -399,17 +404,12 @@ private fun InterfaceSettings() {
                 },
             )
         }
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
-            title = { Text(text = stringResource(id = R.string.settings_title_menus_portrait)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_menus_portrait)) },
-        )
     }
 }
 
 /** How games are shown: display filter (HD mode included), position on screen. */
 @Composable
-private fun DisplaySettings() {
+private fun DisplaySettings(navController: NavController) {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_display)) },
     ) {
@@ -437,6 +437,11 @@ private fun DisplaySettings() {
                     stringResource(R.string.settings_hd_quality_mid),
                     stringResource(R.string.settings_hd_quality_high),
                 ),
+        )
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_video_filter_per_system)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_video_filter_per_system)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_VIDEO_FILTER) },
         )
         LemuroidSettingsList(
             state =

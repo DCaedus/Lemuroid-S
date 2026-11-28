@@ -21,7 +21,8 @@ import timber.log.Timber
 import javax.inject.Inject
 
 /**
- * Lemuroid-S: downloads the artwork of every game in the library that doesn't have it yet (from
+ * Lemuroid-S: downloads the artwork (game cover, screenshot and title screen) of every game in the
+ * library that doesn't have it yet (from
  * "Download cores and covers"), instead of waiting for each game to show up on screen.
  */
 class CoversDownloadWork(context: Context, workerParams: WorkerParameters) :
@@ -47,7 +48,12 @@ class CoversDownloadWork(context: Context, workerParams: WorkerParameters) :
                 if (isStopped) break
                 if (game.customCoverUri != null) continue
                 val target = CoverUrls.target(applicationContext, game) ?: continue
-                if (coverStore.resolve(target, userRequested = true)?.downloaded == true) downloaded++
+                // Every artwork type, so switching between them later needs no download.
+                for (type in ArtworkType.entries) {
+                    if (isStopped) break
+                    val resolved = coverStore.resolve(target.copy(artworkType = type), userRequested = true)
+                    if (resolved?.downloaded == true) downloaded++
+                }
             }
         }.onFailure { Timber.e(it, "Covers download failed") }
 

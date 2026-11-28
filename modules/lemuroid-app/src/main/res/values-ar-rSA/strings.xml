@@ -252,8 +252,8 @@
     <string name="settings_title_core_settings">إعدادات النوى</string>
     <string name="settings_description_core_settings">إعدادات كل نواة محاكاة، مشتركة بين الأجهزة التي تستخدمها</string>
     <string name="core_settings_play_first">شغّل لعبة بهذه النواة مرة واحدة لتظهر إعداداتها هنا.</string>
-    <string name="settings_title_first_launch_setup">إعادة تشغيل الإعداد الأولي</string>
-    <string name="settings_description_first_launch_setup">افتح بطاقات الإعداد مجددًا: توفير البيانات، مجلد Lemuroid-S، مجلد ROMs، الإشعارات، الميكروفون، التنزيلات واستيراد الحفظ</string>
+    <string name="settings_title_first_launch_setup">إعادة تشغيل إعداد التشغيل الأول</string>
+    <string name="settings_description_first_launch_setup">توفير البيانات والمجلدات والأذونات والاستيراد</string>
     <string name="home_import_saves_title">استيراد ملفات الحفظ</string>
     <string name="home_import_saves_message">استورد ملفات الحفظ من محاكيات أو مجلدات أخرى.</string>
     <string name="home_import_saves_action">استيراد ملفات الحفظ</string>
@@ -348,9 +348,12 @@
     <string name="core_download_failed">تعذّر تنزيل النواة. تحقّق من الاتصال وحاول مرة أخرى.</string>
     <string name="shader_filter_names_scale2x">بكسلات أدق (Scale2x)</string>
     <string name="shader_filter_names_xbr">xBR (متطلب!)</string>
-    <string name="downloads_section_library">في مكتبتك</string>
-    <string name="downloads_section_other">أنظمة أخرى</string>
     <string name="setup_data_saver_message">يقوم Lemuroid-S بتنزيل أغلفة الألعاب ونوى المحاكيات عند الحاجة إليها. عند تشغيل توفير البيانات، يتم تنزيلها عبر Wi-Fi فقط حتى لا تُستخدم بيانات الجوال. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
     <string name="data_saver_turn_on">تشغيل</string>
     <string name="data_saver_turn_off">إيقاف</string>
+    <string name="settings_title_video_filter_per_system">فلتر الفيديو لكل نظام</string>
+    <string name="settings_description_video_filter_per_system">اختر فلتر فيديو مختلفًا لأنظمة معينة</string>
+    <string name="downloads_section_included">مضمّنة في التطبيق</string>
+    <string name="downloads_section_downloaded">تم التنزيل</string>
+    <string name="downloads_section_available">متاحة للتنزيل</string>
 </resources>

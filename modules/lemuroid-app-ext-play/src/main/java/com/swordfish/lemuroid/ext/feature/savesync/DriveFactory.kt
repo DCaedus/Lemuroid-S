@@ -43,7 +43,7 @@ class DriveFactory(private val context: Context) {
             }
 
         return Drive.Builder(httpTransport, jsonFactory, authorization)
-            .setApplicationName("com.dcaedus.lemuroids")
+            .setApplicationName("app.dcxzero.lemuroids")
             .build()
     }
 }
