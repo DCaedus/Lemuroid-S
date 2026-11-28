@@ -346,4 +346,5 @@
     <string name="setup_theme_message">Kies \'n donker of ligte voorkoms, of volg jou foon se instelling. Jy kan dit later in Instellings verander.</string>
     <string name="update_mobile_data_message">Mobiele data word gebruik en Datatbespaarder is aan. Wil jy die opdatering oor mobiele data aflaai?</string>
     <string name="update_download_anyway">Laai af</string>
+    <string name="settings_category_downloads">Aflaaie</string>
 </resources>

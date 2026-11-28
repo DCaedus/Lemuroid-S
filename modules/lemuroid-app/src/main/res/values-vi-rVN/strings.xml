@@ -363,4 +363,5 @@
     <string name="setup_theme_message">Chọn giao diện tối hoặc sáng, hoặc theo cài đặt của điện thoại. Bạn có thể thay đổi sau trong Cài đặt.</string>
     <string name="update_mobile_data_message">Đang dùng dữ liệu di động và Trình tiết kiệm dữ liệu đang bật. Bạn có muốn tải bản cập nhật bằng dữ liệu di động không?</string>
     <string name="update_download_anyway">Tải xuống</string>
+    <string name="settings_category_downloads">Tải xuống</string>
 </resources>

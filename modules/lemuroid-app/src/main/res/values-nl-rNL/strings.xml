@@ -365,4 +365,5 @@
     <string name="setup_theme_message">Kies een donker of licht uiterlijk, of volg de instelling van je telefoon. Je kunt dit later wijzigen in Instellingen.</string>
     <string name="update_mobile_data_message">Mobiele data is in gebruik en Databesparing staat aan. Wil je de update via mobiele data downloaden?</string>
     <string name="update_download_anyway">Downloaden</string>
+    <string name="settings_category_downloads">Downloads</string>
 </resources>

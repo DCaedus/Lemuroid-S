@@ -364,4 +364,5 @@
     <string name="setup_theme_message">Vyberte tmavý nebo světlý vzhled, nebo nastavení telefonu. Později to můžete změnit v Nastavení.</string>
     <string name="update_mobile_data_message">Používáte mobilní data a Spořič dat je zapnutý. Chcete aktualizaci stáhnout přes mobilní data?</string>
     <string name="update_download_anyway">Stáhnout</string>
+    <string name="settings_category_downloads">Stahování</string>
 </resources>

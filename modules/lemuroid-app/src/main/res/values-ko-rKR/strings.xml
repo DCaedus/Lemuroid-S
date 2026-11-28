@@ -365,4 +365,5 @@
     <string name="setup_theme_message">어두운 화면이나 밝은 화면을 선택하거나 휴대전화 설정을 따릅니다. 나중에 설정에서 바꿀 수 있습니다.</string>
     <string name="update_mobile_data_message">모바일 데이터를 사용 중이며 데이터 절약 모드가 켜져 있습니다. 모바일 데이터로 업데이트를 다운로드할까요?</string>
     <string name="update_download_anyway">다운로드</string>
+    <string name="settings_category_downloads">다운로드</string>
 </resources>

@@ -364,4 +364,5 @@
     <string name="setup_theme_message">اختر مظهرًا داكنًا أو فاتحًا، أو اتبع إعداد هاتفك. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
     <string name="update_mobile_data_message">بيانات الجوال قيد الاستخدام وموفّر البيانات مفعّل، هل تريد تنزيل التحديث عبر بيانات الجوال؟</string>
     <string name="update_download_anyway">تنزيل</string>
+    <string name="settings_category_downloads">التنزيلات</string>
 </resources>

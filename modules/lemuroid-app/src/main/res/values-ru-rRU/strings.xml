@@ -365,4 +365,5 @@
     <string name="setup_theme_message">Выберите тёмное или светлое оформление либо настройку телефона. Это можно изменить позже в настройках.</string>
     <string name="update_mobile_data_message">Используется мобильный интернет, и включена экономия трафика. Скачать обновление через мобильный интернет?</string>
     <string name="update_download_anyway">Скачать</string>
+    <string name="settings_category_downloads">Загрузки</string>
 </resources>

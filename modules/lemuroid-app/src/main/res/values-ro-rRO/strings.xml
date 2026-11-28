@@ -353,4 +353,5 @@
     <string name="setup_theme_message">Alege un aspect întunecat sau luminos ori urmează setarea telefonului. Poți schimba asta mai târziu din Setări.</string>
     <string name="update_mobile_data_message">Folosești date mobile și Economizorul de date este activat. Vrei să descarci actualizarea prin date mobile?</string>
     <string name="update_download_anyway">Descarcă</string>
+    <string name="settings_category_downloads">Descărcări</string>
 </resources>

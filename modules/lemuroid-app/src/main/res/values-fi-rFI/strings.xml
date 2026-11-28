@@ -361,4 +361,5 @@
     <string name="setup_theme_message">Valitse tumma tai vaalea ulkoasu tai puhelimen asetus. Voit muuttaa tätä myöhemmin asetuksissa.</string>
     <string name="update_mobile_data_message">Mobiilidata on käytössä ja Datan säästö on päällä. Haluatko ladata päivityksen mobiilidatalla?</string>
     <string name="update_download_anyway">Lataa</string>
+    <string name="settings_category_downloads">Lataukset</string>
 </resources>

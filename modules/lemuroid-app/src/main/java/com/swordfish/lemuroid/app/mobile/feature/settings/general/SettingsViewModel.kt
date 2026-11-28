@@ -56,4 +56,9 @@ class SettingsViewModel(
     fun changeLocalStorageFolder() {
         settingsInteractor.changeLocalStorageFolder()
     }
+
+    /** Lemuroid-S: "Reset all settings" (formerly on the Advanced settings page). */
+    fun resetAllSettings() {
+        settingsInteractor.resetAllSettings()
+    }
 }

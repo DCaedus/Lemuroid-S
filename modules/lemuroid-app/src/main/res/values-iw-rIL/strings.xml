@@ -357,4 +357,5 @@
     <string name="setup_theme_message">בחר מראה כהה או בהיר, או לפי הגדרת הטלפון. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
     <string name="update_mobile_data_message">נעשה שימוש בחבילת גלישה וחוסך הנתונים פועל. להוריד את העדכון בחבילת הגלישה?</string>
     <string name="update_download_anyway">הורדה</string>
+    <string name="settings_category_downloads">הורדות</string>
 </resources>

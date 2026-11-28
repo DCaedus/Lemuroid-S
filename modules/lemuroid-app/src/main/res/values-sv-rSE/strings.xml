@@ -365,4 +365,5 @@
     <string name="setup_theme_message">Välj ett mörkt eller ljust utseende, eller följ telefonens inställning. Du kan ändra detta senare i Inställningar.</string>
     <string name="update_mobile_data_message">Mobildata används och Databesparing är på. Vill du ladda ned uppdateringen via mobildata?</string>
     <string name="update_download_anyway">Ladda ned</string>
+    <string name="settings_category_downloads">Nedladdningar</string>
 </resources>

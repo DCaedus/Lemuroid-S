@@ -365,4 +365,5 @@
     <string name="setup_theme_message">Wähle ein dunkles oder helles Design oder folge der Einstellung deines Handys. Du kannst das später in den Einstellungen ändern.</string>
     <string name="update_mobile_data_message">Mobile Daten werden genutzt und der Datensparmodus ist an. Möchtest du das Update über mobile Daten herunterladen?</string>
     <string name="update_download_anyway">Herunterladen</string>
+    <string name="settings_category_downloads">Downloads</string>
 </resources>

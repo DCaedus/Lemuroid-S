@@ -365,4 +365,5 @@
     <string name="setup_theme_message">Escolha um aspeto escuro ou claro, ou siga a definição do telemóvel. Pode alterar isto mais tarde nas Definições.</string>
     <string name="update_mobile_data_message">Os dados móveis estão em uso e a Poupança de dados está ativada. Quer transferir a atualização com dados móveis?</string>
     <string name="update_download_anyway">Transferir</string>
+    <string name="settings_category_downloads">Transferências</string>
 </resources>

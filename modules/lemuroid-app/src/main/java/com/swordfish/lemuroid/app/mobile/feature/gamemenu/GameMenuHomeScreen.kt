@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.remember
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
@@ -40,6 +43,8 @@ fun GameMenuHomeScreen(
     onResult: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), play (sound, speed), the
+        // picture, controls, then the core's own settings.
         if (gameMenuRequest.coreConfig.statesSupported) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_save)) },
@@ -64,18 +69,23 @@ fun GameMenuHomeScreen(
             )
         }
 
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.game_menu_quit)) },
-            icon = {
-                Icon(
-                    painterResource(R.drawable.ic_menu_quit),
-                    contentDescription = stringResource(id = R.string.game_menu_quit),
-                )
-            },
-            onClick = {
-                onResult { putExtra(GameMenuContract.RESULT_QUIT, true) }
-            },
-        )
+        if (gameMenuRequest.numDisks > 1) {
+            LemuroidSettingsList(
+                title = { Text(text = stringResource(id = R.string.game_menu_change_disk_button)) },
+                items = (1..gameMenuRequest.numDisks).map { stringResource(R.string.game_menu_change_disk_disk, it) },
+                useSelectedValueAsSubtitle = false,
+                icon = {
+                    Icon(
+                        painterResource(R.drawable.ic_menu_disk),
+                        contentDescription = stringResource(id = R.string.game_menu_change_disk_button),
+                    )
+                },
+                state = rememberMemoryIntSettingState(gameMenuRequest.currentDisk),
+                onItemSelected = { index, _ ->
+                    onResult { putExtra(GameMenuContract.RESULT_CHANGE_DISK, index) }
+                },
+            )
+        }
 
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.game_menu_restart)) },
@@ -89,6 +99,21 @@ fun GameMenuHomeScreen(
                 onResult { putExtra(GameMenuContract.RESULT_RESET, true) }
             },
         )
+
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.game_menu_quit)) },
+            icon = {
+                Icon(
+                    painterResource(R.drawable.ic_menu_quit),
+                    contentDescription = stringResource(id = R.string.game_menu_quit),
+                )
+            },
+            onClick = {
+                onResult { putExtra(GameMenuContract.RESULT_QUIT, true) }
+            },
+        )
+
+        MenuGroupDivider()
 
         LemuroidSettingsSwitch(
             title = { Text(text = stringResource(id = R.string.game_menu_mute_audio)) },
@@ -151,29 +176,7 @@ fun GameMenuHomeScreen(
             )
         }
 
-        // Screen orientation for all games; portrait/landscape work even with auto-rotate locked.
-        val orientationContext = LocalContext.current
-        val orientationKey = stringResource(id = R.string.pref_key_game_orientation)
-        val orientationValues = stringListResource(R.array.pref_key_game_orientation_values)
-        LemuroidSettingsList(
-            title = { Text(text = stringResource(id = R.string.game_menu_orientation)) },
-            items = stringListResource(R.array.pref_key_game_orientation_display_names),
-            // Lemuroid-S: no value under/next to the title, which doesn't fit the one-line menu row.
-            useSelectedValueAsSubtitle = false,
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.ScreenRotation,
-                    contentDescription = stringResource(id = R.string.game_menu_orientation),
-                )
-            },
-            state = indexPreferenceState(orientationKey, orientationValues.first(), orientationValues),
-            onItemSelected = { index, _ ->
-                SharedPreferencesHelper.getSharedPreferences(orientationContext).edit()
-                    .putString(orientationKey, orientationValues[index])
-                    .apply()
-                onResult { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
-            },
-        )
+        MenuGroupDivider()
 
         // Video filter, applied right away. Lemuroid-S: it's this system's own choice (the same one as
         // Settings > Video filter per system); "Default" follows the general Video filter setting.
@@ -234,23 +237,31 @@ fun GameMenuHomeScreen(
             onItemSelected = { _, _ -> onResult { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) } },
         )
 
-        if (gameMenuRequest.numDisks > 1) {
-            LemuroidSettingsList(
-                title = { Text(text = stringResource(id = R.string.game_menu_change_disk_button)) },
-                items = (1..gameMenuRequest.numDisks).map { stringResource(R.string.game_menu_change_disk_disk, it) },
-                useSelectedValueAsSubtitle = false,
-                icon = {
-                    Icon(
-                        painterResource(R.drawable.ic_menu_disk),
-                        contentDescription = stringResource(id = R.string.game_menu_change_disk_button),
-                    )
-                },
-                state = rememberMemoryIntSettingState(gameMenuRequest.currentDisk),
-                onItemSelected = { index, _ ->
-                    onResult { putExtra(GameMenuContract.RESULT_CHANGE_DISK, index) }
-                },
-            )
-        }
+        // Screen orientation for all games; portrait/landscape work even with auto-rotate locked.
+        val orientationContext = LocalContext.current
+        val orientationKey = stringResource(id = R.string.pref_key_game_orientation)
+        val orientationValues = stringListResource(R.array.pref_key_game_orientation_values)
+        LemuroidSettingsList(
+            title = { Text(text = stringResource(id = R.string.game_menu_orientation)) },
+            items = stringListResource(R.array.pref_key_game_orientation_display_names),
+            // Lemuroid-S: no value under/next to the title, which doesn't fit the one-line menu row.
+            useSelectedValueAsSubtitle = false,
+            icon = {
+                Icon(
+                    imageVector = Icons.Filled.ScreenRotation,
+                    contentDescription = stringResource(id = R.string.game_menu_orientation),
+                )
+            },
+            state = indexPreferenceState(orientationKey, orientationValues.first(), orientationValues),
+            onItemSelected = { index, _ ->
+                SharedPreferencesHelper.getSharedPreferences(orientationContext).edit()
+                    .putString(orientationKey, orientationValues[index])
+                    .apply()
+                onResult { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
+            },
+        )
+
+        MenuGroupDivider()
 
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.game_menu_edit_touch_controls)) },
@@ -264,19 +275,6 @@ fun GameMenuHomeScreen(
                 onResult { putExtra(GameMenuContract.RESULT_EDIT_TOUCH_CONTROLS, true) }
             },
         )
-
-        if (gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()) {
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(id = R.string.game_menu_settings)) },
-                icon = {
-                    Icon(
-                        painterResource(R.drawable.ic_menu_settings),
-                        contentDescription = stringResource(id = R.string.game_menu_settings),
-                    )
-                },
-                onClick = { navController.navigateToRoute(GameMenuRoute.OPTIONS) },
-            )
-        }
 
         if (gameMenuRequest.allTiltConfigurations.isNotEmpty()) {
             val tiltConfigurationEntries =
@@ -308,5 +306,25 @@ fun GameMenuHomeScreen(
                 },
             )
         }
+
+        if (gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()) {
+            MenuGroupDivider()
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.settings_title_core_settings)) },
+                icon = {
+                    Icon(
+                        painterResource(R.drawable.ic_menu_settings),
+                        contentDescription = stringResource(id = R.string.settings_title_core_settings),
+                    )
+                },
+                onClick = { navController.navigateToRoute(GameMenuRoute.OPTIONS) },
+            )
+        }
     }
+}
+
+/** Lemuroid-S: a thin line between the menu's groups. */
+@Composable
+private fun MenuGroupDivider() {
+    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 }

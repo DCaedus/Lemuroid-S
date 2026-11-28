@@ -365,4 +365,5 @@
     <string name="setup_theme_message">Choisissez un affichage sombre ou clair, ou suivez le réglage du téléphone. Vous pourrez le modifier plus tard dans les Paramètres.</string>
     <string name="update_mobile_data_message">Les données mobiles sont utilisées et l\'Économiseur de données est activé. Voulez-vous télécharger la mise à jour avec les données mobiles ?</string>
     <string name="update_download_anyway">Télécharger</string>
+    <string name="settings_category_downloads">Téléchargements</string>
 </resources>

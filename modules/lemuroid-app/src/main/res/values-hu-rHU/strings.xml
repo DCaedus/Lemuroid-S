@@ -346,4 +346,5 @@
     <string name="setup_theme_message">Válassz sötét vagy világos megjelenést, vagy kövesd a telefon beállítását. Később a Beállításokban módosíthatod.</string>
     <string name="update_mobile_data_message">Mobiladatot használsz, és az Adatforgalom-csökkentő be van kapcsolva. Letöltöd a frissítést mobiladaton?</string>
     <string name="update_download_anyway">Letöltés</string>
+    <string name="settings_category_downloads">Letöltések</string>
 </resources>

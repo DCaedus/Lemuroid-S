@@ -346,4 +346,5 @@
     <string name="setup_theme_message">Tria un aspecte fosc o clar, o segueix la configuració del telèfon. Ho pots canviar més endavant a Configuració.</string>
     <string name="update_mobile_data_message">S\'estan fent servir dades mòbils i l\'estalvi de dades està activat. Vols baixar l\'actualització amb dades mòbils?</string>
     <string name="update_download_anyway">Baixa</string>
+    <string name="settings_category_downloads">Baixades</string>
 </resources>

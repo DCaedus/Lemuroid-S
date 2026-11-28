@@ -365,4 +365,5 @@
     <string name="setup_theme_message">选择深色或浅色外观，或跟随手机设置。你可以稍后在设置中更改。</string>
     <string name="update_mobile_data_message">正在使用移动数据，且流量节省程序已开启。要使用移动数据下载更新吗？</string>
     <string name="update_download_anyway">下载</string>
+    <string name="settings_category_downloads">下载</string>
 </resources>

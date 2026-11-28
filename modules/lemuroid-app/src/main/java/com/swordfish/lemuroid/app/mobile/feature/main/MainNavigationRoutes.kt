@@ -69,12 +69,6 @@ enum class MainRoute(
         titleId = R.string.title_settings,
         showBottomNavigation = false,
     ),
-    SETTINGS_ADVANCED(
-        route = "settings/advanced",
-        titleId = R.string.settings_title_advanced_settings,
-        parent = SETTINGS,
-        showBottomNavigation = false,
-    ),
     SETTINGS_CORES(
         route = "settings/cores",
         titleId = R.string.settings_title_core_settings,

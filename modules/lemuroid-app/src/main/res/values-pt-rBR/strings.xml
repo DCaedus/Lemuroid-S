@@ -365,4 +365,5 @@
     <string name="setup_theme_message">Escolha uma aparência escura ou clara, ou siga a configuração do celular. Você pode mudar isso depois nas Configurações.</string>
     <string name="update_mobile_data_message">Os dados móveis estão em uso e a Economia de dados está ativada. Quer baixar a atualização usando dados móveis?</string>
     <string name="update_download_anyway">Baixar</string>
+    <string name="settings_category_downloads">Downloads</string>
 </resources>

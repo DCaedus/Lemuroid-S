@@ -366,4 +366,5 @@ $SYSTEMS.
     <string name="setup_theme_message">Koyu veya açık görünümü seçin ya da telefonun ayarını takip edin. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="update_mobile_data_message">Mobil veri kullanılıyor ve Veri tasarrufu açık. Güncelleme mobil veriyle indirilsin mi?</string>
     <string name="update_download_anyway">İndir</string>
+    <string name="settings_category_downloads">İndirmeler</string>
 </resources>
