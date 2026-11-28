@@ -367,4 +367,8 @@
     <string name="update_download_anyway">Scarica</string>
     <string name="settings_category_downloads">Download</string>
     <string name="video_filter_only_for_system">Solo per %1$s</string>
+    <string name="settings_category_sound">Audio</string>
+    <string name="settings_title_volume">Volume</string>
+    <string name="settings_title_turbo_button_per_system">Pulsante turbo per sistema</string>
+    <string name="settings_description_turbo_button_per_system">Mostra o nascondi il pulsante turbo per sistemi specifici</string>
 </resources>

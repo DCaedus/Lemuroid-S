@@ -367,4 +367,8 @@
     <string name="update_download_anyway">Ladda ned</string>
     <string name="settings_category_downloads">Nedladdningar</string>
     <string name="video_filter_only_for_system">Endast för %1$s</string>
+    <string name="settings_category_sound">Ljud</string>
+    <string name="settings_title_volume">Volym</string>
+    <string name="settings_title_turbo_button_per_system">Turboknapp per system</string>
+    <string name="settings_description_turbo_button_per_system">Visa eller dölj turboknappen för vissa system</string>
 </resources>

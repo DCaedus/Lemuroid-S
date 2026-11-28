@@ -367,4 +367,8 @@
     <string name="update_download_anyway">Download</string>
     <string name="settings_category_downloads">Downloads</string>
     <string name="video_filter_only_for_system">Kun til %1$s</string>
+    <string name="settings_category_sound">Lyd</string>
+    <string name="settings_title_volume">Lydstyrke</string>
+    <string name="settings_title_turbo_button_per_system">Turboknap pr. system</string>
+    <string name="settings_description_turbo_button_per_system">Vis eller skjul turboknappen for bestemte systemer</string>
 </resources>

@@ -348,4 +348,8 @@
     <string name="update_download_anyway">Letöltés</string>
     <string name="settings_category_downloads">Letöltések</string>
     <string name="video_filter_only_for_system">Csak ehhez: %1$s</string>
+    <string name="settings_category_sound">Hang</string>
+    <string name="settings_title_volume">Hangerő</string>
+    <string name="settings_title_turbo_button_per_system">Turbó gomb rendszerenként</string>
+    <string name="settings_description_turbo_button_per_system">A turbó gomb megjelenítése vagy elrejtése adott rendszereknél</string>
 </resources>

@@ -355,4 +355,8 @@
     <string name="update_download_anyway">Descarcă</string>
     <string name="settings_category_downloads">Descărcări</string>
     <string name="video_filter_only_for_system">Doar pentru %1$s</string>
+    <string name="settings_category_sound">Sunet</string>
+    <string name="settings_title_volume">Volum</string>
+    <string name="settings_title_turbo_button_per_system">Buton turbo pe sistem</string>
+    <string name="settings_description_turbo_button_per_system">Afișează sau ascunde butonul turbo pentru anumite sisteme</string>
 </resources>

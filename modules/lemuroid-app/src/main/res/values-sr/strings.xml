@@ -367,4 +367,8 @@
     <string name="update_download_anyway">Преузми</string>
     <string name="settings_category_downloads">Преузимања</string>
     <string name="video_filter_only_for_system">Само за %1$s</string>
+    <string name="settings_category_sound">Звук</string>
+    <string name="settings_title_volume">Јачина звука</string>
+    <string name="settings_title_turbo_button_per_system">Турбо дугме по систему</string>
+    <string name="settings_description_turbo_button_per_system">Прикажи или сакриј турбо дугме за одређене системе</string>
 </resources>

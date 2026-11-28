@@ -1,5 +1,20 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import kotlin.math.roundToInt
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.AlertDialog
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
@@ -9,6 +24,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Sensors
@@ -115,19 +131,25 @@ fun GameMenuHomeScreen(
 
         MenuGroupDivider()
 
-        LemuroidSettingsSwitch(
-            title = { Text(text = stringResource(id = R.string.game_menu_mute_audio)) },
+        // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
+        var showVolumeDialog by remember { mutableStateOf(false) }
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
             icon = {
                 Icon(
                     painterResource(R.drawable.ic_menu_mute),
-                    contentDescription = stringResource(id = R.string.game_menu_mute_audio),
+                    contentDescription = stringResource(id = R.string.settings_title_volume),
                 )
             },
-            state = rememberMemoryBooleanSettingState(!gameMenuRequest.audioEnabled),
-            onCheckedChange = {
-                onResult { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !it) }
-            },
+            onClick = { showVolumeDialog = true },
         )
+        if (showVolumeDialog) {
+            VolumeDialog(
+                muted = !gameMenuRequest.audioEnabled,
+                onDismiss = { showVolumeDialog = false },
+                onDone = { muted -> onResult { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) } },
+            )
+        }
 
         if (gameMenuRequest.fastForwardSupported) {
             LemuroidSettingsSwitch(
@@ -269,6 +291,31 @@ fun GameMenuHomeScreen(
             },
         )
 
+        // Lemuroid-S: the on-screen turbo button for this console (Settings > Turbo button per system).
+        val turboContext = LocalContext.current
+        LemuroidSettingsSwitch(
+            title = { Text(text = stringResource(id = R.string.settings_title_turbo_button)) },
+            icon = {
+                Icon(
+                    imageVector = Icons.Filled.Bolt,
+                    contentDescription = stringResource(id = R.string.settings_title_turbo_button),
+                )
+            },
+            state =
+                rememberMemoryBooleanSettingState(
+                    remember { SettingsManager.turboButtonShown(turboContext, gameMenuRequest.game.systemId) },
+                ),
+            onCheckedChange = { shown ->
+                SharedPreferencesHelper.getSharedPreferences(turboContext).edit()
+                    .putString(
+                        SettingsManager.turboButtonSystemKey(turboContext, gameMenuRequest.game.systemId),
+                        if (shown) SettingsManager.FAST_FORWARD_BUTTON_SHOW else SettingsManager.FAST_FORWARD_BUTTON_HIDE,
+                    )
+                    .apply()
+                onResult { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
+            },
+        )
+
         if (gameMenuRequest.allTiltConfigurations.isNotEmpty()) {
             val tiltConfigurationEntries =
                 gameMenuRequest.allTiltConfigurations
@@ -320,4 +367,62 @@ fun GameMenuHomeScreen(
 @Composable
 private fun MenuGroupDivider() {
     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+}
+
+/** Lemuroid-S: the in-game Volume dialog: a volume slider and Mute. */
+@Composable
+private fun VolumeDialog(
+    muted: Boolean,
+    onDismiss: () -> Unit,
+    onDone: (Boolean) -> Unit,
+) {
+    val context = LocalContext.current
+    val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context) }
+    val key = stringResource(R.string.pref_key_game_volume)
+    var volume by remember { mutableFloatStateOf(preferences.getInt(key, SettingsManager.DEFAULT_GAME_VOLUME_STEPS).toFloat()) }
+    var mute by remember { mutableStateOf(muted) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.settings_title_volume)) },
+        text = {
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Slider(
+                        modifier = Modifier.weight(1f),
+                        enabled = !mute,
+                        value = volume,
+                        onValueChange = { volume = it },
+                        valueRange = 0f..10f,
+                        steps = 9,
+                    )
+                    Text(
+                        modifier = Modifier.width(56.dp).padding(start = 8.dp),
+                        text = stringResource(R.string.settings_description_fast_forward_volume, volume.roundToInt() * 10),
+                    )
+                }
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .toggleable(value = mute, role = Role.Checkbox) { mute = it },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = mute, onCheckedChange = null)
+                    Text(modifier = Modifier.padding(start = 8.dp), text = stringResource(R.string.game_menu_mute_audio))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    preferences.edit().putInt(key, volume.roundToInt()).apply()
+                    onDismiss()
+                    onDone(mute)
+                },
+            ) { Text(text = stringResource(R.string.ok)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+        },
+    )
 }

@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings
 
+import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import android.content.Context
 import android.content.SharedPreferences
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
@@ -74,6 +75,9 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
     suspend fun fastForwardVolume() =
         floatPreference(R.string.pref_key_fast_forward_volume, 10, DEFAULT_FAST_FORWARD_VOLUME_STEPS)
 
+    /** Lemuroid-S: game volume, from 0.0 to 1.0 (stored in steps of 10%). */
+    suspend fun gameVolume() = floatPreference(R.string.pref_key_game_volume, 10, DEFAULT_GAME_VOLUME_STEPS)
+
     suspend fun showFastForwardButton() = booleanPreference(R.string.pref_key_fast_forward_button, true)
 
     suspend fun showTurboButton() = booleanPreference(R.string.pref_key_turbo_button, true)
@@ -95,6 +99,10 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
             else -> showFastForwardButton()
         }
     }
+
+    /** Lemuroid-S: the turbo button setting for [systemDbName]: its own choice, or the global setting. */
+    suspend fun showTurboButton(systemDbName: String): Boolean =
+        withContext(Dispatchers.IO) { turboButtonShown(context, systemDbName) }
 
     /** Minutes between timed auto-saves while playing. 0 means off. */
     suspend fun periodicAutoSaveMinutes(): Int =
@@ -162,6 +170,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         const val DEFAULT_SHADER_FILTER = HD_FILTER
         const val DEFAULT_HD_MODE_QUALITY = 0
 
+        const val DEFAULT_GAME_VOLUME_STEPS = 10
+
         const val FAST_FORWARD_BUTTON_DEFAULT = "default"
         const val FAST_FORWARD_BUTTON_SHOW = "show"
         const val FAST_FORWARD_BUTTON_HIDE = "hide"
@@ -178,6 +188,24 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
             context: Context,
             systemDbName: String,
         ) = context.getString(R.string.pref_key_fast_forward_button_system_prefix) + systemDbName
+
+        fun turboButtonSystemKey(
+            context: Context,
+            systemDbName: String,
+        ) = context.getString(R.string.pref_key_turbo_button_system_prefix) + systemDbName
+
+        /** Whether the turbo button shows for [systemDbName] (its own choice, or the global one). */
+        fun turboButtonShown(
+            context: Context,
+            systemDbName: String,
+        ): Boolean {
+            val preferences = SharedPreferencesHelper.getSharedPreferences(context)
+            return when (preferences.getString(turboButtonSystemKey(context, systemDbName), FAST_FORWARD_BUTTON_DEFAULT)) {
+                FAST_FORWARD_BUTTON_SHOW -> true
+                FAST_FORWARD_BUTTON_HIDE -> false
+                else -> preferences.getBoolean(context.getString(R.string.pref_key_turbo_button), true)
+            }
+        }
 
         const val FAST_FORWARD_AUDIO_NORMAL = "normal"
         const val FAST_FORWARD_AUDIO_MUTE = "mute"

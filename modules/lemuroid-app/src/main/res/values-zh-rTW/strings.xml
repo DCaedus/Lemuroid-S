@@ -364,4 +364,8 @@
     <string name="update_download_anyway">下載</string>
     <string name="settings_category_downloads">下載</string>
     <string name="video_filter_only_for_system">僅限 %1$s</string>
+    <string name="settings_category_sound">聲音</string>
+    <string name="settings_title_volume">音量</string>
+    <string name="settings_title_turbo_button_per_system">依系統設定連發按鈕</string>
+    <string name="settings_description_turbo_button_per_system">為特定系統顯示或隱藏連發按鈕</string>
 </resources>

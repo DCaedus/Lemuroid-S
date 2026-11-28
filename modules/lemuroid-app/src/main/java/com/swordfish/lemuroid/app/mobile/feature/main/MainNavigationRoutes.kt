@@ -69,6 +69,12 @@ enum class MainRoute(
         titleId = R.string.title_settings,
         showBottomNavigation = false,
     ),
+    SETTINGS_ADVANCED(
+        route = "settings/advanced",
+        titleId = R.string.settings_title_advanced_settings,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_CORES(
         route = "settings/cores",
         titleId = R.string.settings_title_core_settings,
@@ -78,6 +84,12 @@ enum class MainRoute(
     SETTINGS_FAST_FORWARD_BUTTON(
         route = "settings/fastforwardbutton",
         titleId = R.string.settings_title_fast_forward_button_per_system,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_TURBO_BUTTON(
+        route = "settings/turbobutton",
+        titleId = R.string.settings_title_turbo_button_per_system,
         parent = SETTINGS,
         showBottomNavigation = false,
     ),

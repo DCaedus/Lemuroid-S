@@ -366,4 +366,8 @@
     <string name="update_download_anyway">Stáhnout</string>
     <string name="settings_category_downloads">Stahování</string>
     <string name="video_filter_only_for_system">Jen pro %1$s</string>
+    <string name="settings_category_sound">Zvuk</string>
+    <string name="settings_title_volume">Hlasitost</string>
+    <string name="settings_title_turbo_button_per_system">Tlačítko turbo pro každý systém</string>
+    <string name="settings_description_turbo_button_per_system">Zobrazit nebo skrýt tlačítko turbo pro konkrétní systémy</string>
 </resources>

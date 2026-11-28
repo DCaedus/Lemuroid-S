@@ -363,4 +363,8 @@
     <string name="update_download_anyway">Lataa</string>
     <string name="settings_category_downloads">Lataukset</string>
     <string name="video_filter_only_for_system">Vain: %1$s</string>
+    <string name="settings_category_sound">Ääni</string>
+    <string name="settings_title_volume">Äänenvoimakkuus</string>
+    <string name="settings_title_turbo_button_per_system">Turbopainike järjestelmittäin</string>
+    <string name="settings_description_turbo_button_per_system">Näytä tai piilota turbopainike tietyissä järjestelmissä</string>
 </resources>

@@ -368,4 +368,8 @@ $SYSTEMS.
     <string name="update_download_anyway">İndir</string>
     <string name="settings_category_downloads">İndirmeler</string>
     <string name="video_filter_only_for_system">Yalnızca %1$s için</string>
+    <string name="settings_category_sound">Ses</string>
+    <string name="settings_title_volume">Ses düzeyi</string>
+    <string name="settings_title_turbo_button_per_system">Sisteme göre turbo düğmesi</string>
+    <string name="settings_description_turbo_button_per_system">Belirli sistemlerde turbo düğmesini göster veya gizle</string>
 </resources>

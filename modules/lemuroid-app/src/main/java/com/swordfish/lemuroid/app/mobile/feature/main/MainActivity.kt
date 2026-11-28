@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.videofilter.VideoFilterSettingsScreen
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.LocalCoreDownloads
@@ -329,11 +331,30 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                             navController = navController,
                         )
                     }
+                    composable(MainRoute.SETTINGS_ADVANCED) {
+                        AdvancedSettingsScreen(
+                            modifier = Modifier.padding(padding),
+                            viewModel =
+                                viewModel(
+                                    factory =
+                                        AdvancedSettingsViewModel.Factory(
+                                            applicationContext,
+                                            settingsInteractor,
+                                        ),
+                                ),
+                            navController = navController,
+                        )
+                    }
                     composable(MainRoute.SETTINGS_CORES) {
                         CoreSettingsScreen(modifier = Modifier.padding(padding))
                     }
                     composable(MainRoute.SETTINGS_FAST_FORWARD_BUTTON) {
                         FastForwardButtonSettingsScreen(modifier = Modifier.padding(padding))
+                    }
+                    composable(MainRoute.SETTINGS_TURBO_BUTTON) {
+                        com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.TurboButtonSettingsScreen(
+                            modifier = Modifier.padding(padding),
+                        )
                     }
                     composable(MainRoute.SETTINGS_ARTWORK) {
                         ArtworkSettingsScreen(modifier = Modifier.padding(padding))

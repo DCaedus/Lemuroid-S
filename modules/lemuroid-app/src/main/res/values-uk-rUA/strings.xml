@@ -366,4 +366,8 @@
     <string name="update_download_anyway">Завантажити</string>
     <string name="settings_category_downloads">Завантаження</string>
     <string name="video_filter_only_for_system">Лише для %1$s</string>
+    <string name="settings_category_sound">Звук</string>
+    <string name="settings_title_volume">Гучність</string>
+    <string name="settings_title_turbo_button_per_system">Кнопка турбо для систем</string>
+    <string name="settings_description_turbo_button_per_system">Показати або приховати кнопку турбо для окремих систем</string>
 </resources>

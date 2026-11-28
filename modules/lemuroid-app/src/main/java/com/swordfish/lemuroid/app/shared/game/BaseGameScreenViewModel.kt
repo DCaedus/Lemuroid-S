@@ -282,7 +282,17 @@ class BaseGameScreenViewModel(
             emit(system.fastForwardSupport && settingsManager.showFastForwardButton(system.id.dbname))
         }
 
-    fun isTurboButtonVisible(): Flow<Boolean> = flow { emit(settingsManager.showTurboButton()) }
+    // Lemuroid-S: per system, and refreshed when it's switched in the in-game menu.
+    private val turboButtonVisibleState = MutableStateFlow(false)
+
+    fun isTurboButtonVisible(): StateFlow<Boolean> {
+        refreshTurboButton()
+        return turboButtonVisibleState
+    }
+
+    fun refreshTurboButton() {
+        viewModelScope.launch { turboButtonVisibleState.value = settingsManager.showTurboButton(system.id.dbname) }
+    }
 
     /** The first player's buttons with turbo on, for the halo on the touch controls. */
     val turboKeys: Flow<Set<Int>> = turbo.firstPlayerTurboKeys
@@ -327,14 +337,16 @@ class BaseGameScreenViewModel(
     fun setFastForward(enabled: Boolean) {
         viewModelScope.launch {
             val speed = if (enabled) settingsManager.fastForwardSpeed() else 1
+            // Lemuroid-S: the Volume setting, lowered further while fast-forwarding if chosen.
+            val gameVolume = settingsManager.gameVolume()
             val volume =
                 when {
-                    !enabled -> 1.0f
+                    !enabled -> gameVolume
                     else ->
                         when (settingsManager.fastForwardAudioMode()) {
                             SettingsManager.FAST_FORWARD_AUDIO_MUTE -> 0.0f
-                            SettingsManager.FAST_FORWARD_AUDIO_LOWER -> settingsManager.fastForwardVolume()
-                            else -> 1.0f
+                            SettingsManager.FAST_FORWARD_AUDIO_LOWER -> settingsManager.fastForwardVolume() * gameVolume
+                            else -> gameVolume
                         }
                 }
             Timber.d("Setting fast-forward: enabled=$enabled speed=$speed volume=$volume")
@@ -448,6 +460,12 @@ class BaseGameScreenViewModel(
         owner.lifecycle.addObserver(inputs)
         owner.lifecycle.addObserver(retroGameView)
         owner.lifecycle.addObserver(touchControls)
+
+        // Lemuroid-S: the core's audio starts at full volume; apply the Volume setting once it runs.
+        viewModelScope.launch {
+            retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
+            setFastForward(isFastForwardEnabled())
+        }
     }
 
     fun sendKeyEvent(

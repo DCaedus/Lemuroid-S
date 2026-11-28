@@ -366,4 +366,8 @@
     <string name="update_download_anyway">تنزيل</string>
     <string name="settings_category_downloads">التنزيلات</string>
     <string name="video_filter_only_for_system">لـ %1$s فقط</string>
+    <string name="settings_category_sound">الصوت</string>
+    <string name="settings_title_volume">مستوى الصوت</string>
+    <string name="settings_title_turbo_button_per_system">زر التيربو لكل نظام</string>
+    <string name="settings_description_turbo_button_per_system">إظهار زر التيربو أو إخفاؤه لأنظمة معيّنة</string>
 </resources>

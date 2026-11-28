@@ -395,6 +395,9 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             if (data?.getBooleanExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, false) == true) {
                 applyOrientationSetting()
             }
+            if (data?.getBooleanExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, false) == true) {
+                baseGameScreenViewModel.refreshTurboButton()
+            }
             if (data?.getBooleanExtra(GameMenuContract.RESULT_SHADER_CHANGED, false) == true) {
                 baseGameScreenViewModel.refreshShader()
             }

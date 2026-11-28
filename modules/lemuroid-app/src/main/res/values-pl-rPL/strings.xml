@@ -367,4 +367,8 @@
     <string name="update_download_anyway">Pobierz</string>
     <string name="settings_category_downloads">Pobieranie</string>
     <string name="video_filter_only_for_system">Tylko dla: %1$s</string>
+    <string name="settings_category_sound">Dźwięk</string>
+    <string name="settings_title_volume">Głośność</string>
+    <string name="settings_title_turbo_button_per_system">Przycisk turbo dla systemu</string>
+    <string name="settings_description_turbo_button_per_system">Pokaż lub ukryj przycisk turbo dla wybranych systemów</string>
 </resources>

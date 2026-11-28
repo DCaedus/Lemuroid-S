@@ -49,6 +49,7 @@ fun GameMenuVideoFilterScreen(
     val context = LocalContext.current
     val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context) }
     val systemKey = remember(systemId) { SettingsManager.screenFilterSystemKey(context, systemId) }
+    val lastKey = systemKey + LAST_SUFFIX
     val globalKey = stringResource(R.string.pref_key_shader_filter)
     val values = stringListResource(R.array.pref_key_shader_filter_values)
     val names = stringListResource(R.array.pref_key_shader_filter_display_names)
@@ -76,8 +77,17 @@ fun GameMenuVideoFilterScreen(
                     .fillMaxWidth()
                     .height(56.dp)
                     .toggleable(value = perSystem, role = Role.Switch) { on ->
-                        // On: this console keeps the filter it has now. Off: it follows the general one.
-                        preferences.edit { putString(systemKey, if (on) global() else SettingsManager.SYSTEM_DEFAULT) }
+                        // On: this console's own filter comes back (the one it had before the switch
+                        // was turned off), or else it starts from the general one. Off: it follows the
+                        // general filter, and its own is kept for when the switch is turned on again.
+                        preferences.edit {
+                            if (on) {
+                                putString(systemKey, preferences.getString(lastKey, null) ?: global())
+                            } else {
+                                putString(lastKey, own())
+                                putString(systemKey, SettingsManager.SYSTEM_DEFAULT)
+                            }
+                        }
                         perSystem = on
                     }
                     .padding(horizontal = 16.dp),
@@ -125,6 +135,8 @@ fun GameMenuVideoFilterScreen(
         }
     }
 }
+
+private const val LAST_SUFFIX = "_last"
 
 /** Lemuroid-S: the filter the game shows for [systemId] (its own, or the general one) and HD quality. */
 fun videoFilterSignature(

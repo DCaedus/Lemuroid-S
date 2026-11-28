@@ -367,4 +367,8 @@
     <string name="update_download_anyway">다운로드</string>
     <string name="settings_category_downloads">다운로드</string>
     <string name="video_filter_only_for_system">%1$s 전용</string>
+    <string name="settings_category_sound">사운드</string>
+    <string name="settings_title_volume">볼륨</string>
+    <string name="settings_title_turbo_button_per_system">시스템별 터보 버튼</string>
+    <string name="settings_description_turbo_button_per_system">특정 시스템에서 터보 버튼을 표시하거나 숨깁니다</string>
 </resources>

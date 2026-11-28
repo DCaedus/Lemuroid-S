@@ -348,4 +348,8 @@
     <string name="update_download_anyway">Baixa</string>
     <string name="settings_category_downloads">Baixades</string>
     <string name="video_filter_only_for_system">Només per a %1$s</string>
+    <string name="settings_category_sound">So</string>
+    <string name="settings_title_volume">Volum</string>
+    <string name="settings_title_turbo_button_per_system">Botó turbo per sistema</string>
+    <string name="settings_description_turbo_button_per_system">Mostra o amaga el botó turbo per a sistemes concrets</string>
 </resources>

@@ -367,4 +367,8 @@
     <string name="update_download_anyway">Herunterladen</string>
     <string name="settings_category_downloads">Downloads</string>
     <string name="video_filter_only_for_system">Nur für %1$s</string>
+    <string name="settings_category_sound">Ton</string>
+    <string name="settings_title_volume">Lautstärke</string>
+    <string name="settings_title_turbo_button_per_system">Turbo-Taste pro System</string>
+    <string name="settings_description_turbo_button_per_system">Turbo-Taste für bestimmte Systeme ein- oder ausblenden</string>
 </resources>

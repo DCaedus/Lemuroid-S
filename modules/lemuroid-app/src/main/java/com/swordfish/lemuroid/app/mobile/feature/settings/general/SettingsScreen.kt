@@ -69,9 +69,10 @@ fun SettingsScreen(
             indexingInProgress = indexingInProgress,
             scanInProgress = scanInProgress,
         )
-        ArtworkSettings(navController = navController)
         InterfaceSettings()
+        ArtworkSettings(navController = navController)
         DisplaySettings(navController)
+        SoundSettings()
         InputSettings(navController = navController)
         FastForwardSettings(navController)
         SavesSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
@@ -80,11 +81,11 @@ fun SettingsScreen(
             navController = navController,
         )
         DownloadsSettings()
-        MiscSettings(viewModel = viewModel)
+        MiscSettings(navController = navController)
     }
 }
 
-/** Lemuroid-S: the emulator cores: their settings and BIOS files, and audio latency. */
+/** Lemuroid-S: the emulator cores: their settings and BIOS files. */
 @Composable
 private fun EmulationSettings(
     indexingInProgress: Boolean,
@@ -106,15 +107,10 @@ private fun EmulationSettings(
             enabled = !indexingInProgress,
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_BIOS) },
         )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_low_latency_audio, false),
-            title = { Text(text = stringResource(id = R.string.settings_title_low_latency_audio)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_low_latency_audio)) },
-        )
     }
 }
 
-/** Lemuroid-S: downloading cores and covers, and Data saver. */
+/** Lemuroid-S: downloading cores and covers, Data saver and app updates. */
 @Composable
 private fun DownloadsSettings() {
     LemuroidCardSettingsGroup(
@@ -132,16 +128,6 @@ private fun DownloadsSettings() {
                 LibraryIndexScheduler.scheduleCoreUpdate(context.applicationContext)
             },
         )
-    }
-}
-
-@Composable
-private fun MiscSettings(viewModel: SettingsViewModel) {
-    val context = LocalContext.current
-    val factoryResetDialogState = remember { mutableStateOf(false) }
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_misc)) },
-    ) {
         // Lemuroid-S: GitHub version only (Google Play updates the app itself).
         val updater = remember { AppUpdater(context.applicationContext) }
         if (updater.isSupported) {
@@ -161,35 +147,20 @@ private fun MiscSettings(viewModel: SettingsViewModel) {
                 items = stringListResource(R.array.pref_key_update_frequency_display_names),
             )
         }
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_first_launch_setup)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_first_launch_setup)) },
-            onClick = { FirstLaunchSetup.show() },
-        )
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_reset_settings)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_reset_settings)) },
-            onClick = { factoryResetDialogState.value = true },
-        )
     }
+}
 
-    if (factoryResetDialogState.value) {
-        val onDismiss = { factoryResetDialogState.value = false }
-        AlertDialog(
-            title = { Text(stringResource(id = R.string.reset_settings_warning_message_title)) },
-            text = { Text(stringResource(id = R.string.reset_settings_warning_message_description)) },
-            onDismissRequest = onDismiss,
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.resetAllSettings()
-                        onDismiss()
-                    },
-                ) { Text(text = stringResource(id = R.string.ok)) }
+@Composable
+private fun MiscSettings(navController: NavController) {
+    LemuroidCardSettingsGroup(
+        title = { Text(text = stringResource(id = R.string.settings_category_misc)) },
+    ) {
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_advanced_settings)) },
+            subtitle = {
+                Text(text = stringResource(id = R.string.settings_description_advanced_settings))
             },
-            dismissButton = {
-                TextButton(onClick = onDismiss) { Text(text = stringResource(id = R.string.cancel)) }
-            },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
         )
     }
 }
@@ -390,6 +361,35 @@ private fun InputSettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_turbo_button)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_turbo_button)) },
         )
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_turbo_button_per_system)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_turbo_button_per_system)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TURBO_BUTTON) },
+        )
+    }
+}
+
+/** Lemuroid-S: the games' volume (the in-game menu's Volume changes the same setting). */
+@Composable
+private fun SoundSettings() {
+    LemuroidCardSettingsGroup(
+        title = { Text(text = stringResource(id = R.string.settings_category_sound)) },
+    ) {
+        val volume =
+            intPreferenceState(
+                key = stringResource(id = R.string.pref_key_game_volume),
+                default = SettingsManager.DEFAULT_GAME_VOLUME_STEPS,
+            )
+        LemuroidSettingsSlider(
+            enabled = true,
+            state = volume,
+            steps = 9,
+            valueRange = 0f..10f,
+            title = { Text(text = stringResource(R.string.settings_title_volume)) },
+            subtitle = {
+                Text(text = stringResource(R.string.settings_description_fast_forward_volume, volume.value * 10))
+            },
+        )
     }
 }
 
@@ -537,7 +537,6 @@ private fun RomsSettings(
         }
 
     LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.settings_category_library)) }) {
-        MainFolderSetting()
         RomsFolderSettings(enabled = !indexingInProgress, currentCustomFolderName = currentDirectoryName)
         if (scanInProgress) {
             LemuroidSettingsMenuLink(

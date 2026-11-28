@@ -365,4 +365,8 @@
     <string name="update_download_anyway">Tải xuống</string>
     <string name="settings_category_downloads">Tải xuống</string>
     <string name="video_filter_only_for_system">Chỉ cho %1$s</string>
+    <string name="settings_category_sound">Âm thanh</string>
+    <string name="settings_title_volume">Âm lượng</string>
+    <string name="settings_title_turbo_button_per_system">Nút turbo theo hệ máy</string>
+    <string name="settings_description_turbo_button_per_system">Hiện hoặc ẩn nút turbo cho từng hệ máy</string>
 </resources>
