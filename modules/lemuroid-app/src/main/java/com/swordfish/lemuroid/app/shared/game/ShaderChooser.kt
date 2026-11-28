@@ -35,6 +35,7 @@ object ShaderChooser {
                     "sharp" -> ShaderConfig.Sharp
                     "scale2x" -> ShaderConfig.Scale2x
                     "xbr" -> ShaderConfig.XBR
+                    "xbrz" -> ShaderConfig.XBRZ
                     else -> getDefaultShaderForSystem(system)
                 }
         }

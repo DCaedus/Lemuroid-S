@@ -427,6 +427,7 @@ class GLRetroView(
             is ShaderConfig.Sharp -> GLRetroShader(LibretroDroid.SHADER_SHARP)
             is ShaderConfig.Scale2x -> GLRetroShader(LibretroDroid.SHADER_SCALE2X)
             is ShaderConfig.XBR -> GLRetroShader(LibretroDroid.SHADER_XBR)
+            is ShaderConfig.XBRZ -> GLRetroShader(LibretroDroid.SHADER_XBRZ)
             is ShaderConfig.CUT -> GLRetroShader(
                 LibretroDroid.SHADER_UPSCALE_CUT,
                 buildParams(
