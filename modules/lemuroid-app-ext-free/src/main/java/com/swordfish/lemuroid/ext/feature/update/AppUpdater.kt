@@ -119,9 +119,10 @@ class AppUpdater(context: Context) {
 
     /**
      * The "full" APKs carry every core among the app's own libraries; the regular one ships many but
-     * never the big ones, such as PPSSPP.
+     * never the big ones. All three of these are checked (they're built for every processor type,
+     * unlike Azahar, which has no 32-bit build).
      */
-    private fun isFullBuild(): Boolean = FULL_BUILD_MARKER in NativeLibraries.names(appContext)
+    private fun isFullBuild(): Boolean = NativeLibraries.names(appContext).containsAll(FULL_BUILD_MARKERS)
 
     /** The processor type of the installed full APK, from its libraries (lib/arm64-v8a/...). */
     private fun installedAbi(): String? = NativeLibraries.abi(appContext)
@@ -162,7 +163,12 @@ class AppUpdater(context: Context) {
         const val DEFAULT_FREQUENCY = "weekly"
         private const val PREF_LAST_CHECK = "update_last_check"
         private const val UPDATE_FOLDER = "updates"
-        private const val FULL_BUILD_MARKER = "libppsspp_libretro_android.so"
+        private val FULL_BUILD_MARKERS =
+            setOf(
+                "libppsspp_libretro_android.so",
+                "libmame2003_plus_libretro_android.so",
+                "libflycast_libretro_android.so",
+            )
         private const val MAX_NOTES_LENGTH = 800
         private const val LATEST_RELEASE_URL = "https://api.github.com/repos/DCaedus/Lemuroid-S/releases/latest"
         private const val RELEASES_PAGE_URL = "https://github.com/DCaedus/Lemuroid-S/releases"
