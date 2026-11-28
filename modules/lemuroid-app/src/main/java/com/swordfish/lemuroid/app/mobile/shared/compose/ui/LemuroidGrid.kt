@@ -19,7 +19,7 @@ object LemuroidGrid {
     private val LANDSCAPE_MIN_TILE = 144.dp
     private val LANDSCAPE_MIN_SMALL_TILE = 112.dp
     private val SPACING = 6.dp
-    private val SMALL_SPACING = 3.dp
+    private val SMALL_SPACING = 4.dp
 
     @Composable
     fun columns(small: Boolean = false): GridCells {
