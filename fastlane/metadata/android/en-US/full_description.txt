@@ -3,15 +3,17 @@ Lemuroid-S is a free, open-source retro game emulator built on Lemuroid and libr
 Features:
 - One Lemuroid-S folder for ROMs (optional), BIOS files, saves, save states and covers, sorted by system. Your saves stay in your storage, survive reinstalls and are easy to back up
 - Games load straight from your folders, zipped or not, without copying them first
-- RetroArch-compatible saves and states, and Import Saves from RetroArch, other emulators or a ZIP file
-- Covers like RetroArch: box art, screenshot or title screen per console, downloaded or imported from RetroArch
+- RetroArch-compatible saves and states, and Import Saves from RetroArch, other emulators, a folder or a ZIP file
 - Autosave on exit and while playing, with an Autosave slot next to 4 save slots
-- Fast-forward up to 8x with lower or muted audio, a turbo button, and a volume control
+- Fast-forward up to 8x with lower or muted audio, a turbo button, a volume control and tilt input
 - Video filters: HD mode, xBR, Scale2x, CRT, LCD, sharp or smooth pixels, with Auto picking the best one for each console, or your own choice per console
-- One up-to-date core per system: the most popular are built in, the others download when first needed
+- Redesigned in-game menu, and a 6-button layout for Genesis and arcade games
+- Covers like RetroArch: box art, screenshot or title screen per console, downloaded or imported from RetroArch
+- Up-to-date cores and game databases, with proper names for arcade games. The most popular cores are built in, the others download when first needed
+- Settings for every core, with the fastest CPU mode and the console's own resolution already set
 - Data saver: covers and cores download over Wi-Fi only if you like
 - Light and dark themes, Material You wallpaper colors, pure black for OLED screens, tiles or list views
-- Gamepad support, local multiplayer, customizable touch controls, tilt input, quick save/load and Google Drive save sync
+- Gamepad support, local multiplayer, customizable touch controls, quick save/load and Google Drive save sync
 - Android TV support and 30 languages
 
 Supported systems:

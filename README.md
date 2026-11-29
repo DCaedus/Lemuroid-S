@@ -15,14 +15,52 @@ app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first
 
 ## New in Lemuroid-S
 
-- **One Lemuroid-S folder** for ROMs, BIOS, saves, states and covers, sorted by system (ES-DE folder names)
+**Systems and cores**
+- **10 new systems:** SG-1000, 32X, Atari 5200, Dreamcast, Neo Geo CD, Virtual Boy, Pokémon Mini, Vectrex,
+  ColecoVision and Intellivision
+- **Up-to-date cores**, including melonDS DS for DS and Azahar for 3DS (with save states)
+- **Arcade:** FinalBurn Neo first, MAME 2003-Plus for games FBNeo can't run, with proper game titles
+- **Updated game databases** for every system (No-Intro, Redump and the current FBNeo and MAME 2003-Plus lists)
+- **Core settings for every core**, even before its first game. CPU and resolution are always set to the fastest
+  mode and the console's own resolution, so there's nothing to tune
+- **Smaller install:** the most popular cores are built in, the big ones download the first time a game needs them
+
+**Saves and storage**
+- **One Lemuroid-S folder** for ROMs, BIOS, saves, states and covers, sorted by system. It survives reinstalls and
+  is easy to back up
 - **Games load straight from your folders**, zipped or not, without copying them first
-- **RetroArch-compatible saves** and **Import Saves** from RetroArch, other emulators or a ZIP file
+- **RetroArch-compatible saves and save states**
+- **Import Saves** from RetroArch, other emulators, a folder or a ZIP file; replaced saves are kept as backups
+- **Autosave slot**, filled on exit and every 5–30 minutes while playing
+
+**Playing**
+- **Fast-forward** up to 8x, with normal, lower or muted audio and an on-screen button
+- **Turbo button**, shown or hidden per console
+- **Volume** slider and Mute in the game menu
+- **Tilt input** in every game
+- **Redesigned in-game menu:** a side panel with grouped options, video filters and quick switches
+- **Touch controls:** a 6-button layout for Genesis and arcade, and better placement in landscape
+
+**Video**
+- **Video filters:** HD mode (Low, Mid, High), Sharp, Smooth, CRT, LCD, Scale2x and xBR, plus Auto, which picks
+  the best one for each console
+- **A filter per console**, also from the in-game menu
+- **Screen orientation:** system, portrait or landscape
+
+**Look and feel**
+- **Light, dark or system theme**, Material You wallpaper colors, and pure black for OLED screens
+- **Large tiles, small tiles or list** for every screen
+- **Frequently played** row on Home
+- **New icon**
+
+**Setup and downloads**
+- **First-launch setup** for Data saver, theme, folders, permissions, downloads and importing saves
+- **Data saver:** downloads over Wi-Fi only
+- **Download all cores and covers** at once
 - **Covers like RetroArch:** box art, screenshot or title screen per console, or import RetroArch's
-- **Autosave slot**, filled on exit and every few minutes while playing
-- **Fast-forward** up to 8x, with lower or muted audio
-- **More video filters:** Scale2x and xBR, chosen per system if you like
-- **Up-to-date cores and 10 new systems**, including Dreamcast, 32X and Neo Geo CD; melonDS DS and Azahar for DS and 3DS
+- **30 languages**, with a per-app language on Android 13+
+- **Update checker** (GitHub version): daily, weekly or monthly, and asks first on mobile data
+- **About page** with credits and the license of each core
 
 ## From Lemuroid
 
