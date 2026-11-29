@@ -12,6 +12,8 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -146,15 +148,28 @@ private fun AppColors(
             else -> baseColors
         }
 
+    // Lemuroid-S: settings cards are tinted less than game tiles and bars with wallpaper colors.
+    val settingsCardColor =
+        if (dynamicColor && !(pureBlack && darkTheme)) {
+            lerp(baseColors.surfaceContainerLow, baseColors.primaryContainer, SETTINGS_CARD_TINT)
+        } else {
+            colors.surfaceContainerLow
+        }
     MaterialTheme(colorScheme = colors) {
-        content()
+        CompositionLocalProvider(LocalSettingsCardColor provides settingsCardColor) {
+            content()
+        }
     }
 }
+
+/** Lemuroid-S: the background of the cards grouping settings. */
+val LocalSettingsCardColor = staticCompositionLocalOf<Color?> { null }
 
 /**
  * Backgrounds and surfaces blended toward the wallpaper's main colour (its container shade, so dark
  * in dark mode and light in light mode): a little for the page itself, more for everything raised
- * on it (cards, tiles, bars, dialogs), so they stand out and the screen has some depth.
+ * on it (game tiles and bars most, dialogs and the search bar, settings cards least), so they
+ * stand out and the screen has some depth.
  */
 private fun ColorScheme.wallpaperTinted(): ColorScheme {
     val tint = primaryContainer
@@ -164,8 +179,8 @@ private fun ColorScheme.wallpaperTinted(): ColorScheme {
         surface = surface.tinted(PAGE_TINT),
         surfaceDim = surfaceDim.tinted(PAGE_TINT),
         surfaceContainerLowest = surfaceContainerLowest.tinted(PAGE_TINT),
-        surfaceContainerLow = surfaceContainerLow.tinted(RAISED_TINT),
-        surfaceContainer = surfaceContainer.tinted(RAISED_TINT),
+        surfaceContainerLow = surfaceContainerLow.tinted(TILES_BARS_TINT),
+        surfaceContainer = surfaceContainer.tinted(TILES_BARS_TINT),
         surfaceContainerHigh = surfaceContainerHigh.tinted(RAISED_TINT),
         surfaceContainerHighest = surfaceContainerHighest.tinted(RAISED_TINT),
     )
@@ -173,6 +188,10 @@ private fun ColorScheme.wallpaperTinted(): ColorScheme {
 
 private const val PAGE_TINT = 0.04f
 private const val RAISED_TINT = 0.30f
+
+/** Game tiles and the top and bottom bars. */
+private const val TILES_BARS_TINT = 0.38f
+private const val SETTINGS_CARD_TINT = 0.20f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
