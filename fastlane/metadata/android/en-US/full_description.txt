@@ -3,13 +3,16 @@ Lemuroid-S is a free, open-source retro game emulator built on Lemuroid and libr
 Features:
 - One Lemuroid-S folder for ROMs (optional), BIOS files, saves, save states and covers, sorted by system. Your saves stay in your storage, survive reinstalls and are easy to back up
 - Games load straight from your folders, zipped or not, without copying them first
-- RetroArch-compatible saves, and Import Saves from RetroArch, other emulators or a ZIP file
+- RetroArch-compatible saves and states, and Import Saves from RetroArch, other emulators or a ZIP file
 - Covers like RetroArch: box art, screenshot or title screen per console, downloaded or imported from RetroArch
 - Autosave on exit and while playing, with an Autosave slot next to 4 save slots
-- Fast-forward up to 8x, with lower or muted audio and an on-screen button per console
-- Display filters: CRT, LCD, Scale2x, xBR, SABR, MMPX, CRT (zfast) and HD mode
+- Fast-forward up to 8x with lower or muted audio, a turbo button, and a volume control
+- Video filters: HD mode, xBR, Scale2x, CRT, LCD, sharp or smooth pixels, with Auto picking the best one for each console, or your own choice per console
 - One up-to-date core per system: the most popular are built in, the others download when first needed
+- Data saver: covers and cores download over Wi-Fi only if you like
+- Light and dark themes, Material You wallpaper colors, pure black for OLED screens, tiles or list views
 - Gamepad support, local multiplayer, customizable touch controls, tilt input, quick save/load and Google Drive save sync
+- Android TV support and 30 languages
 
 Supported systems:
 - Nintendo: NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Nintendo 3DS (64-bit ARM devices), Virtual Boy, Pokémon Mini
@@ -23,5 +26,7 @@ Supported systems:
 Not every device can run every system: Nintendo DS, 3DS, PSP and Dreamcast need a fast phone.
 
 Lemuroid-S is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. All credit for Lemuroid goes to its author and contributors. Licensed under GPL-3.0. Source code: https://github.com/DCaedus/Lemuroid-S
+
+Lemuroid-S is not affiliated with or endorsed by Nintendo, Sega, Sony, SNK, Atari or any other console maker. System names are used only to describe compatibility.
 
 This app does not include any games. Use your own legally obtained game files.
