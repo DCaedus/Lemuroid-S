@@ -85,7 +85,14 @@ class CoreDownloads(
      */
     suspend fun choices(): List<Choice> {
         val librarySystems = retrogradeDb.gameDao().selectSystems().toSet()
-        val byCore = GameSystem.all().groupBy { it.systemCoreConfigs.first().coreID }
+        // Lemuroid-S: cores this phone can't run (e.g. 3DS on 32-bit phones) aren't offered.
+        val byCore =
+            GameSystem.all()
+                .filter { system ->
+                    val only = system.systemCoreConfigs.first().supportedOnlyArchitectures
+                    only == null || android.os.Build.SUPPORTED_ABIS.any { it in only }
+                }
+                .groupBy { it.systemCoreConfigs.first().coreID }
         val statuses = coreUpdater.coreStatus(appContext, byCore.keys.toList())
         return byCore
             .map { (coreID, coreSystems) ->

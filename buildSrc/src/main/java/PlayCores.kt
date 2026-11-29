@@ -103,7 +103,18 @@ object PlayCores {
             val output = outputDir.get().asFile
             output.deleteRecursively()
             output.mkdirs()
-            val data = URI("$REPOSITORY_URL${version.get()}/${file.get()}").toURL().openStream().use { it.readBytes() }
+            // Lemuroid-S: retried, and checked against the release's SHA256SUMS like the cores.
+            val baseUrl = "$REPOSITORY_URL${version.get()}/"
+            val expectedHash =
+                downloadWithRetry(baseUrl + "SHA256SUMS").toString(Charsets.UTF_8).lines()
+                    .mapNotNull { line -> line.trim().split(Regex("\\s+")).takeIf { it.size == 2 } }
+                    .firstOrNull { (_, name) -> name.removePrefix("*") == file.get() }
+                    ?.get(0)
+            val data = downloadWithRetry(baseUrl + file.get())
+            if (expectedHash != null) {
+                val hash = MessageDigest.getInstance("SHA-256").digest(data).joinToString("") { "%02x".format(it) }
+                check(hash == expectedHash) { "Checksum mismatch for ${file.get()}" }
+            }
             File(output, file.get()).writeBytes(data)
         }
     }
@@ -155,18 +166,7 @@ object PlayCores {
             }
         }
 
-        private fun download(url: String): ByteArray {
-            var lastError: Exception? = null
-            repeat(4) { attempt ->
-                try {
-                    return URI(url).toURL().openStream().use { it.readBytes() }
-                } catch (e: Exception) {
-                    lastError = e
-                    Thread.sleep(2000L * (attempt + 1))
-                }
-            }
-            throw IllegalStateException("Could not download $url", lastError)
-        }
+        private fun download(url: String): ByteArray = downloadWithRetry(url)
 
         private fun unzip(
             data: ByteArray,
@@ -184,5 +184,18 @@ object PlayCores {
                     }
             }
         }
+    }
+
+    private fun downloadWithRetry(url: String): ByteArray {
+        var lastError: Exception? = null
+        repeat(4) { attempt ->
+            try {
+                return URI(url).toURL().openStream().use { it.readBytes() }
+            } catch (e: Exception) {
+                lastError = e
+                Thread.sleep(2000L * (attempt + 1))
+            }
+        }
+        throw IllegalStateException("Could not download $url", lastError)
     }
 }

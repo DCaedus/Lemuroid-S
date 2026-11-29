@@ -57,6 +57,9 @@ class CoversDownloadWork(context: Context, workerParams: WorkerParameters) :
             }
         }.onFailure { Timber.e(it, "Covers download failed") }
 
+        // Stopped (e.g. Wi-Fi lost with Data saver on): carry on later, without a result yet.
+        if (isStopped) return Result.retry()
+
         // Shown game artwork looks again, now that it's on the device.
         coverStore.forgetMainFolderListings()
         notifications.showResult(
