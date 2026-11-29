@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">Колоризација</string>
     <string name="setting_gambatte_gb_internal_palette">Унутрашња палета</string>
     <string name="setting_gambatte_mix_frames">LCD духови</string>
-    <string name="setting_gambatte_dark_filter_level">Мрачни екран</string>
+    <string name="setting_gambatte_dark_filter_level">Затамни екран (%)</string>
     <string name="setting_gambatte_gbc_color_correction">Корекција боје</string>
     <string name="setting_mgba_solar_sensor_level">Ниво соларног сензора</string>
     <string name="setting_mgba_interframe_blending">LCD духови</string>
     <string name="setting_mgba_color_correction">Корекција боје</string>
     <string name="setting_mupen64plus_43screensize">Величина екрана 4:3</string>
     <string name="setting_mupen64plus_cpucore">Динамични рекомпајлер</string>
-    <string name="setting_mupen64plus_BilinearMode">Билинеарни режим</string>
+    <string name="setting_mupen64plus_BilinearMode">Филтрирање текстура</string>
     <string name="setting_mupen64plus_pak1">Плејер 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Плејер 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Динамични рекомпајлер</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">Чист интерпретер</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Кеширани интерпретер</string>
     <string name="value_mupen64plus_bilinearmode_standard">Стандардно</string>
-    <string name="value_mupen64plus_bilinearmode_3point">3-Point</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3 тачке (као N64)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Меморија</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Тутњава</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">Ништа</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">Интерпретер</string>
     <string name="value_wswan_rotate_display_landscape">Пејзаж</string>
     <string name="value_wswan_rotate_display_portrait">Портрет</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">Искључено</string>
+    <string name="value_handy_rot_90">Супротно од казаљке</string>
+    <string name="value_handy_rot_270">У смеру казаљке</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Палета боја</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">Опсеци десну ивицу (пиксели)</string>
     <string name="setting_fceumm_crop_top">Опсеци горњу ивицу (пиксели)</string>
     <string name="setting_fceumm_crop_bottom">Опсеци доњу ивицу (пиксели)</string>
+    <string name="value_handy_rot_auto">Аутоматски</string>
+    <string name="value_gambatte_colorization_disabled">Искључено</string>
+    <string name="value_gambatte_colorization_auto">Аутоматски</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Уграђена палета</string>
 </resources>

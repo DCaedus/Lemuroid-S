@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">Väritys</string>
     <string name="setting_gambatte_gb_internal_palette">Sisäinen paletti</string>
     <string name="setting_gambatte_mix_frames">LCD-aaveet</string>
-    <string name="setting_gambatte_dark_filter_level">Tummennettu näyttö</string>
+    <string name="setting_gambatte_dark_filter_level">Tummenna näyttöä (%)</string>
     <string name="setting_gambatte_gbc_color_correction">Värin korjaus</string>
     <string name="setting_mgba_solar_sensor_level">Aurinkoanturin taso</string>
     <string name="setting_mgba_interframe_blending">LCD-aaveet</string>
     <string name="setting_mgba_color_correction">Värin korjaus</string>
     <string name="setting_mupen64plus_43screensize">Näytön koko 4:3</string>
     <string name="setting_mupen64plus_cpucore">Dynaaminen kääntäjä</string>
-    <string name="setting_mupen64plus_BilinearMode">Bilineaarinen tila</string>
+    <string name="setting_mupen64plus_BilinearMode">Tekstuurien suodatus</string>
     <string name="setting_mupen64plus_pak1">Pelaaja 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Pelaaja 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Dynaaminen kääntäjä</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">Pelkkä tulkki</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Välimuistissa oleva tulkki</string>
     <string name="value_mupen64plus_bilinearmode_standard">Normaali</string>
-    <string name="value_mupen64plus_bilinearmode_3point">3-Piste</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3-pisteinen (kuten N64)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Muisti</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Kelaa</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">Ei Mitään</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">Tulkki</string>
     <string name="value_wswan_rotate_display_landscape">Vaaka</string>
     <string name="value_wswan_rotate_display_portrait">Pysty</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">Pois</string>
+    <string name="value_handy_rot_90">Vastapäivään</string>
+    <string name="value_handy_rot_270">Myötäpäivään</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Väripaletti</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">Rajaa oikea reuna (pikseleinä)</string>
     <string name="setting_fceumm_crop_top">Rajaa yläreuna (pikseleinä)</string>
     <string name="setting_fceumm_crop_bottom">Rajaa alareuna (pikseleinä)</string>
+    <string name="value_handy_rot_auto">Automaattinen</string>
+    <string name="value_gambatte_colorization_disabled">Pois</string>
+    <string name="value_gambatte_colorization_auto">Automaattinen</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Sisäänrakennettu paletti</string>
 </resources>

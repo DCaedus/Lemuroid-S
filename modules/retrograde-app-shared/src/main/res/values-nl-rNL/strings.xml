@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">Kleur</string>
     <string name="setting_gambatte_gb_internal_palette">Interne palet</string>
     <string name="setting_gambatte_mix_frames">LCD ghosting</string>
-    <string name="setting_gambatte_dark_filter_level">Scherm donker maken</string>
+    <string name="setting_gambatte_dark_filter_level">Scherm donkerder maken (%)</string>
     <string name="setting_gambatte_gbc_color_correction">Kleurcorrectie</string>
     <string name="setting_mgba_solar_sensor_level">Sensorniveau zon</string>
     <string name="setting_mgba_interframe_blending">LCD ghosting</string>
     <string name="setting_mgba_color_correction">Kleurcorrectie</string>
     <string name="setting_mupen64plus_43screensize">Schermgrootte 4:3</string>
     <string name="setting_mupen64plus_cpucore">Dynamische recompiler</string>
-    <string name="setting_mupen64plus_BilinearMode">Bilinear modus</string>
+    <string name="setting_mupen64plus_BilinearMode">Textuurfiltering</string>
     <string name="setting_mupen64plus_pak1">Speler 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Speler 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Dynamische recompiler</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">Pure interpretatie</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Gecachete interpretatie</string>
     <string name="value_mupen64plus_bilinearmode_standard">Standaard</string>
-    <string name="value_mupen64plus_bilinearmode_3point">3-Punt</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3-punts (zoals de N64)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Geheugen</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Rumble</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">Geen</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">Interpretatie</string>
     <string name="value_wswan_rotate_display_landscape">Landschap</string>
     <string name="value_wswan_rotate_display_portrait">Portret</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">Uit</string>
+    <string name="value_handy_rot_90">Linksom</string>
+    <string name="value_handy_rot_270">Rechtsom</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Kleurenpalet</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">Rechterrand bijsnijden (pixels)</string>
     <string name="setting_fceumm_crop_top">Bovenrand bijsnijden (pixels)</string>
     <string name="setting_fceumm_crop_bottom">Onderrand bijsnijden (pixels)</string>
+    <string name="value_handy_rot_auto">Automatisch</string>
+    <string name="value_gambatte_colorization_disabled">Uit</string>
+    <string name="value_gambatte_colorization_auto">Automatisch</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Ingebouwd palet</string>
 </resources>

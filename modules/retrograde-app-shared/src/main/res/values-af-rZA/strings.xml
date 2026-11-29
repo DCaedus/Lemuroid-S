@@ -24,4 +24,16 @@
     <string name="setting_fceumm_crop_right">Sny regterkant af (pixels)</string>
     <string name="setting_fceumm_crop_top">Sny bokant af (pixels)</string>
     <string name="setting_fceumm_crop_bottom">Sny onderkant af (pixels)</string>
+    <string name="setting_mupen64plus_BilinearMode">Tekstuurfiltrering</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3-punt (soos die N64)</string>
+    <string name="setting_gambatte_dark_filter_level">Maak skerm donkerder (%)</string>
+    <string name="value_handy_rot_auto">Outomaties</string>
+    <string name="value_handy_rot_none">Af</string>
+    <string name="value_handy_rot_90">Antikloksgewys</string>
+    <string name="value_handy_rot_270">Kloksgewys</string>
+    <string name="value_gambatte_colorization_disabled">Af</string>
+    <string name="value_gambatte_colorization_auto">Outomaties</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Ingeboude palet</string>
 </resources>

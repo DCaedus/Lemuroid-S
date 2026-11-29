@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">Koloryzacja</string>
     <string name="setting_gambatte_gb_internal_palette">Wewnętrzna paleta</string>
     <string name="setting_gambatte_mix_frames">Smużenie ekranu</string>
-    <string name="setting_gambatte_dark_filter_level">Przyciemnij ekran</string>
+    <string name="setting_gambatte_dark_filter_level">Przyciemnij ekran (%)</string>
     <string name="setting_gambatte_gbc_color_correction">Korekcja kolorów</string>
     <string name="setting_mgba_solar_sensor_level">Poziom czujnika słonecznego</string>
     <string name="setting_mgba_interframe_blending">Smużenie ekranu</string>
     <string name="setting_mgba_color_correction">Korekcja kolorów</string>
     <string name="setting_mupen64plus_43screensize">Rozmiar ekranu 4:3</string>
     <string name="setting_mupen64plus_cpucore">Dynamiczny rekompilator</string>
-    <string name="setting_mupen64plus_BilinearMode">Tryb filtrowania dwuliniowego</string>
+    <string name="setting_mupen64plus_BilinearMode">Filtrowanie tekstur</string>
     <string name="setting_mupen64plus_pak1">Pak gracza 1</string>
     <string name="setting_mupen64plus_pak2">Pak gracza 2</string>
     <string name="setting_ppsspp_cpu_core">Dynamiczny rekompilator</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">Czysty interpreter</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Buforowany interpreter</string>
     <string name="value_mupen64plus_bilinearmode_standard">Standardowy</string>
-    <string name="value_mupen64plus_bilinearmode_3point">Trzypunktowy</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3-punktowe (jak w N64)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Pamięć</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Wibracje</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">Brak</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">Interpreter</string>
     <string name="value_wswan_rotate_display_landscape">Poziomo</string>
     <string name="value_wswan_rotate_display_portrait">Pionowo</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">Wył.</string>
+    <string name="value_handy_rot_90">Przeciwnie do ruchu wskazówek</string>
+    <string name="value_handy_rot_270">Zgodnie z ruchem wskazówek</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Paleta kolorów</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">Przytnij prawą krawędź (piksele)</string>
     <string name="setting_fceumm_crop_top">Przytnij górną krawędź (piksele)</string>
     <string name="setting_fceumm_crop_bottom">Przytnij dolną krawędź (piksele)</string>
+    <string name="value_handy_rot_auto">Automatycznie</string>
+    <string name="value_gambatte_colorization_disabled">Wył.</string>
+    <string name="value_gambatte_colorization_auto">Automatycznie</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Wbudowana paleta</string>
 </resources>

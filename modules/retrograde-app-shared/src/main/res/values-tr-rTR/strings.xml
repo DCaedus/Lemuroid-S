@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">Renklendirme</string>
     <string name="setting_gambatte_gb_internal_palette">Dahili palet</string>
     <string name="setting_gambatte_mix_frames">LCD gölgeleme</string>
-    <string name="setting_gambatte_dark_filter_level">Ekranı karart</string>
+    <string name="setting_gambatte_dark_filter_level">Ekranı karart (%)</string>
     <string name="setting_gambatte_gbc_color_correction">Renk düzeltme</string>
     <string name="setting_mgba_solar_sensor_level">Işık sensörü seviyesi</string>
     <string name="setting_mgba_interframe_blending">LCD gölgeleme</string>
     <string name="setting_mgba_color_correction">Renk düzeltme</string>
     <string name="setting_mupen64plus_43screensize">Ekran boyutu 4:3</string>
     <string name="setting_mupen64plus_cpucore">Dinamik yeniden derleyici</string>
-    <string name="setting_mupen64plus_BilinearMode">Çift doğrusal modu</string>
+    <string name="setting_mupen64plus_BilinearMode">Doku filtreleme</string>
     <string name="setting_mupen64plus_pak1">Pak Oyuncu 1</string>
     <string name="setting_mupen64plus_pak2">Pak Oyuncu 2</string>
     <string name="setting_ppsspp_cpu_core">Dinamik yeniden derleyici</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">Saf tercüman</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Önbellek yorumlayıcı</string>
     <string name="value_mupen64plus_bilinearmode_standard">Standart</string>
-    <string name="value_mupen64plus_bilinearmode_3point">3-Nokta</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3 noktalı (N64 gibi)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Bellek</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Titreşim</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">Yok</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">Çevirmen</string>
     <string name="value_wswan_rotate_display_landscape">Yatay</string>
     <string name="value_wswan_rotate_display_portrait">Dikey</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">Kapalı</string>
+    <string name="value_handy_rot_90">Saat yönünün tersine</string>
+    <string name="value_handy_rot_270">Saat yönünde</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Renk paleti</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">Sağ kenarı kırp (piksel)</string>
     <string name="setting_fceumm_crop_top">Üst kenarı kırp (piksel)</string>
     <string name="setting_fceumm_crop_bottom">Alt kenarı kırp (piksel)</string>
+    <string name="value_handy_rot_auto">Otomatik</string>
+    <string name="value_gambatte_colorization_disabled">Kapalı</string>
+    <string name="value_gambatte_colorization_auto">Otomatik</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Yerleşik palet</string>
 </resources>

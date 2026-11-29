@@ -44,4 +44,16 @@
     <string name="setting_fceumm_crop_right">Retalla la vora dreta (píxels)</string>
     <string name="setting_fceumm_crop_top">Retalla la vora superior (píxels)</string>
     <string name="setting_fceumm_crop_bottom">Retalla la vora inferior (píxels)</string>
+    <string name="setting_mupen64plus_BilinearMode">Filtratge de textures</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3 punts (com la N64)</string>
+    <string name="setting_gambatte_dark_filter_level">Enfosqueix la pantalla (%)</string>
+    <string name="value_handy_rot_auto">Automàtic</string>
+    <string name="value_handy_rot_none">Desactivat</string>
+    <string name="value_handy_rot_90">Sentit antihorari</string>
+    <string name="value_handy_rot_270">Sentit horari</string>
+    <string name="value_gambatte_colorization_disabled">Desactivat</string>
+    <string name="value_gambatte_colorization_auto">Automàtic</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Paleta integrada</string>
 </resources>

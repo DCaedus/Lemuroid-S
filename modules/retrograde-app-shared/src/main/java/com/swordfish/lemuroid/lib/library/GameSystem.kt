@@ -154,6 +154,21 @@ data class GameSystem(
                     listOf(
                         SystemCoreConfig(
                             CoreID.SNES9X,
+                            // Lemuroid-S: the same TV effect setting as Genesis.
+                            exposedSettings =
+                                listOf(
+                                    ExposedSetting(
+                                        "snes9x_blargg",
+                                        R.string.setting_genesis_plus_gx_blargg_ntsc_filter,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_genesis_plus_gx_blargg_ntsc_filter_disabled),
+                                            ExposedSetting.Value("monochrome", R.string.value_genesis_plus_gx_blargg_ntsc_filter_monochrome),
+                                            ExposedSetting.Value("composite", R.string.value_genesis_plus_gx_blargg_ntsc_filter_composite),
+                                            ExposedSetting.Value("s-video", R.string.value_genesis_plus_gx_blargg_ntsc_filter_svideo),
+                                            ExposedSetting.Value("rgb", R.string.value_genesis_plus_gx_blargg_ntsc_filter_rgb),
+                                        ),
+                                    ),
+                                ),
                             defaultSettings =
                                 listOf(
                                     CoreVariable("snes9x_reduce_sprite_flicker", "enabled"),
@@ -486,6 +501,13 @@ data class GameSystem(
                                     ExposedSetting(
                                         "gambatte_gb_colorization",
                                         R.string.setting_gambatte_gb_colorization,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_gambatte_colorization_disabled),
+                                            ExposedSetting.Value("auto", R.string.value_gambatte_colorization_auto),
+                                            ExposedSetting.Value("GBC", R.string.value_gambatte_colorization_gbc),
+                                            ExposedSetting.Value("SGB", R.string.value_gambatte_colorization_sgb),
+                                            ExposedSetting.Value("internal", R.string.value_gambatte_colorization_internal),
+                                        ),
                                     ),
                                     ExposedSetting(
                                         "gambatte_gb_internal_palette",
@@ -1026,6 +1048,7 @@ data class GameSystem(
                                         "handy_rot",
                                         R.string.setting_handy_rot,
                                         arrayListOf(
+                                            ExposedSetting.Value("Auto", R.string.value_handy_rot_auto),
                                             ExposedSetting.Value(
                                                 "None",
                                                 R.string.value_handy_rot_none,
@@ -1058,6 +1081,10 @@ data class GameSystem(
                     listOf(
                         SystemCoreConfig(
                             CoreID.MEDNAFEN_PCE_FAST,
+                            exposedAdvancedSettings =
+                                listOf(
+                                    ExposedSetting("pce_fast_nospritelimit", R.string.setting_fceumm_nospritelimit),
+                                ),
                             controllerConfigs =
                                 hashMapOf(
                                     0 to arrayListOf(ControllerConfigs.PCE),

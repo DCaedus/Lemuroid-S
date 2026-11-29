@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">Колоризация</string>
     <string name="setting_gambatte_gb_internal_palette">Внутренняя палитра</string>
     <string name="setting_gambatte_mix_frames">ЖК-двоение</string>
-    <string name="setting_gambatte_dark_filter_level">Затемнить экран</string>
+    <string name="setting_gambatte_dark_filter_level">Затемнить экран (%)</string>
     <string name="setting_gambatte_gbc_color_correction">Цветокоррекция</string>
     <string name="setting_mgba_solar_sensor_level">Уровень датчика освещения</string>
     <string name="setting_mgba_interframe_blending">ЖК-двоение</string>
     <string name="setting_mgba_color_correction">Цветокоррекция</string>
     <string name="setting_mupen64plus_43screensize">Размер экрана 4:3</string>
     <string name="setting_mupen64plus_cpucore">Динамический рекомпилятор</string>
-    <string name="setting_mupen64plus_BilinearMode">Билинейный режим</string>
+    <string name="setting_mupen64plus_BilinearMode">Фильтрация текстур</string>
     <string name="setting_mupen64plus_pak1">Расширение Игрока 1</string>
     <string name="setting_mupen64plus_pak2">Расширение Игрока 2</string>
     <string name="setting_ppsspp_cpu_core">Динамический рекомпилятор</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">Чистый интерпретатор</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Кэшированный интерпретатор</string>
     <string name="value_mupen64plus_bilinearmode_standard">Стандартный</string>
-    <string name="value_mupen64plus_bilinearmode_3point">По 3 точкам</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3-точечная (как на N64)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Память</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Вибрация</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">Нет</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">Интерпретатор</string>
     <string name="value_wswan_rotate_display_landscape">Альбомная</string>
     <string name="value_wswan_rotate_display_portrait">Портретная</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">Выкл.</string>
+    <string name="value_handy_rot_90">Против часовой стрелки</string>
+    <string name="value_handy_rot_270">По часовой стрелке</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Цветовая палитра</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">Обрезать правый край (пиксели)</string>
     <string name="setting_fceumm_crop_top">Обрезать верхний край (пиксели)</string>
     <string name="setting_fceumm_crop_bottom">Обрезать нижний край (пиксели)</string>
+    <string name="value_handy_rot_auto">Авто</string>
+    <string name="value_gambatte_colorization_disabled">Выкл.</string>
+    <string name="value_gambatte_colorization_auto">Авто</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Встроенная палитра</string>
 </resources>

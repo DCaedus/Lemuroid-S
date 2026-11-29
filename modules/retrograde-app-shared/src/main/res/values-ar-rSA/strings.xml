@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">تلوين</string>
     <string name="setting_gambatte_gb_internal_palette">اللوحة الداخلية</string>
     <string name="setting_gambatte_mix_frames">شبح LCD</string>
-    <string name="setting_gambatte_dark_filter_level">شاشة مظلمة</string>
+    <string name="setting_gambatte_dark_filter_level">تعتيم الشاشة (%)</string>
     <string name="setting_gambatte_gbc_color_correction">تصحيح الألوان</string>
     <string name="setting_mgba_solar_sensor_level">مستوى الاستشعار الشمسي</string>
     <string name="setting_mgba_interframe_blending">شبح LCD</string>
     <string name="setting_mgba_color_correction">تصحيح الألوان</string>
     <string name="setting_mupen64plus_43screensize">حجم الشاشة 4:3</string>
     <string name="setting_mupen64plus_cpucore">إعادة تجميع ديناميكية</string>
-    <string name="setting_mupen64plus_BilinearMode">الوضع الثنائي الخطي</string>
+    <string name="setting_mupen64plus_BilinearMode">تصفية النسيج</string>
     <string name="setting_mupen64plus_pak1">حزمة اللاعب 1</string>
     <string name="setting_mupen64plus_pak2">حزمة اللاعب 2</string>
     <string name="setting_ppsspp_cpu_core">إعادة تجميع ديناميكية</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">مترجم بسيط</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">مترجم مؤقت</string>
     <string name="value_mupen64plus_bilinearmode_standard">قياسي</string>
-    <string name="value_mupen64plus_bilinearmode_3point">3-نقاط</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3 نقاط (مثل N64)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">الذاكرة</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">الاهتزاز</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">لا شيء</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">المترجم</string>
     <string name="value_wswan_rotate_display_landscape">أفقي</string>
     <string name="value_wswan_rotate_display_portrait">عمودي</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">إيقاف</string>
+    <string name="value_handy_rot_90">عكس اتجاه عقارب الساعة</string>
+    <string name="value_handy_rot_270">باتجاه عقارب الساعة</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">لوحة الألوان</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">قص الحافة اليمنى (بكسل)</string>
     <string name="setting_fceumm_crop_top">قص الحافة العلوية (بكسل)</string>
     <string name="setting_fceumm_crop_bottom">قص الحافة السفلية (بكسل)</string>
+    <string name="value_handy_rot_auto">تلقائي</string>
+    <string name="value_gambatte_colorization_disabled">إيقاف</string>
+    <string name="value_gambatte_colorization_auto">تلقائي</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">لوحة ألوان مدمجة</string>
 </resources>

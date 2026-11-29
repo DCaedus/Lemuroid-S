@@ -24,4 +24,16 @@
     <string name="setting_fceumm_crop_right">Jobb szél levágása (képpont)</string>
     <string name="setting_fceumm_crop_top">Felső szél levágása (képpont)</string>
     <string name="setting_fceumm_crop_bottom">Alsó szél levágása (képpont)</string>
+    <string name="setting_mupen64plus_BilinearMode">Textúraszűrés</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3 pontos (mint az N64)</string>
+    <string name="setting_gambatte_dark_filter_level">Képernyő sötétítése (%)</string>
+    <string name="value_handy_rot_auto">Automatikus</string>
+    <string name="value_handy_rot_none">Ki</string>
+    <string name="value_handy_rot_90">Óramutatóval ellentétesen</string>
+    <string name="value_handy_rot_270">Óramutató szerint</string>
+    <string name="value_gambatte_colorization_disabled">Ki</string>
+    <string name="value_gambatte_colorization_auto">Automatikus</string>
+    <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
+    <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
+    <string name="value_gambatte_colorization_internal">Beépített paletta</string>
 </resources>

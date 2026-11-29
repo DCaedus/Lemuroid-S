@@ -22,14 +22,14 @@
     <string name="setting_gambatte_gb_colorization">색 입히기</string>
     <string name="setting_gambatte_gb_internal_palette">내장 팔레트</string>
     <string name="setting_gambatte_mix_frames">LCD 고스팅</string>
-    <string name="setting_gambatte_dark_filter_level">화면 어둡게 하기</string>
+    <string name="setting_gambatte_dark_filter_level">화면 어둡게(%)</string>
     <string name="setting_gambatte_gbc_color_correction">색 보정</string>
     <string name="setting_mgba_solar_sensor_level">태양광 센서 수준</string>
     <string name="setting_mgba_interframe_blending">LCD 고스팅</string>
     <string name="setting_mgba_color_correction">색 보정</string>
     <string name="setting_mupen64plus_43screensize">4:3 화면 크기</string>
     <string name="setting_mupen64plus_cpucore">다이내믹 리컴파일러</string>
-    <string name="setting_mupen64plus_BilinearMode">이중선형 모드</string>
+    <string name="setting_mupen64plus_BilinearMode">텍스처 필터링</string>
     <string name="setting_mupen64plus_pak1">플레이어 1 팩</string>
     <string name="setting_mupen64plus_pak2">플레이어 2 팩</string>
     <string name="setting_ppsspp_cpu_core">다이내믹 리컴파일러</string>
@@ -77,7 +77,7 @@
     <string name="value_mupen64plus_cpucore_pureinterpreter">순수 인터프리터</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">캐싱 인터프리터</string>
     <string name="value_mupen64plus_bilinearmode_standard">일반</string>
-    <string name="value_mupen64plus_bilinearmode_3point">3포인트</string>
+    <string name="value_mupen64plus_bilinearmode_3point">3포인트(N64 방식)</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">메모리</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">진동</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">없음</string>
@@ -94,9 +94,9 @@
     <string name="value_ppsspp_cpu_core_interpreter">인터프리터</string>
     <string name="value_wswan_rotate_display_landscape">가로</string>
     <string name="value_wswan_rotate_display_portrait">세로</string>
-    <string name="value_handy_rot_none">0</string>
-    <string name="value_handy_rot_90">90</string>
-    <string name="value_handy_rot_270">270</string>
+    <string name="value_handy_rot_none">끔</string>
+    <string name="value_handy_rot_90">시계 반대 방향</string>
+    <string name="value_handy_rot_270">시계 방향</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">색상 팔레트</string>
@@ -119,4 +119,10 @@
     <string name="setting_fceumm_crop_right">오른쪽 가장자리 자르기(픽셀)</string>
     <string name="setting_fceumm_crop_top">위쪽 가장자리 자르기(픽셀)</string>
     <string name="setting_fceumm_crop_bottom">아래쪽 가장자리 자르기(픽셀)</string>
+    <string name="value_handy_rot_auto">자동</string>
+    <string name="value_gambatte_colorization_disabled">끔</string>
+    <string name="value_gambatte_colorization_auto">자동</string>
+    <string name="value_gambatte_colorization_gbc">게임보이 컬러</string>
+    <string name="value_gambatte_colorization_sgb">슈퍼 게임보이</string>
+    <string name="value_gambatte_colorization_internal">내장 팔레트</string>
 </resources>
