@@ -35,6 +35,19 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      # Without the secrets the build would be signed with the debug key, and phones that installed
+      # it could never update to a properly signed version: stop instead.
+      - name: Check the signing secrets
+        env:
+          KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Missing release signing secret ($name)"; exit 1; fi
+          done
+
       - name: Restore the release keystore
         run: echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
 
@@ -46,7 +59,8 @@ jobs:
           LEMUROIDS_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleFreeDynamicRelease bundlePlayDynamicRelease
+          # Code shrinking of the whole app needs more memory than gradle.properties gives.
+          ./gradlew -Dorg.gradle.jvmargs="-Xmx6g -Dfile.encoding=UTF-8" assembleFreeDynamicRelease bundlePlayDynamicRelease
 
       - name: Collect files
         id: files
