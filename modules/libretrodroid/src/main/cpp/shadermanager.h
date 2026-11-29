@@ -53,7 +53,6 @@ public:
         SHADER_UPSCALE_CUT3 = 6,
         SHADER_SCALE2X = 7,
         SHADER_XBR = 8,
-        SHADER_XBRZ = 9,
     };
 
     struct Config {
@@ -74,8 +73,6 @@ private:
     static const std::string lcdShaderFragment;
     static const std::string scale2xFragment;
     static const std::string xbrFragment;
-    static const std::string xbrzFragment;
-    static const std::string xbrzStretchFragment;
 
     static const std::unordered_map<std::string, std::string> cutUpscaleParams;
     static const std::string cutUpscaleVertex;

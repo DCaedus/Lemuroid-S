@@ -28,8 +28,6 @@ sealed interface ShaderConfig {
     object Scale2x : ShaderConfig
     object XBR : ShaderConfig
 
-    object XBRZ : ShaderConfig
-
     data class CUT(
         val useDynamicBlend: Boolean = true,
         val blendMinContrastEdge: Float = 0.0f,
