@@ -104,7 +104,6 @@ fun AppTheme(
     darkTheme: Boolean? = null,
     content: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
     val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
     val systemDark = isSystemInDarkTheme()
     val dark =

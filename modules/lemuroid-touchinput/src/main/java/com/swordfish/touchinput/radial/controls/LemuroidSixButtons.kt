@@ -46,7 +46,7 @@ fun LemuroidSixButtons(
     val anchors =
         remember(buttons, geometry) {
             buttons.mapIndexed { index, button ->
-                Anchor(geometry.anchorPositions[index], persistentSetOf(Id.Key(button.keyCode)), SixButtonsGeometry.BUTTON_SIZE)
+                Anchor(geometry.anchorPositions[index], persistentSetOf(Id.Key(button.keyCode)), geometry.buttonSize)
             }.toPersistentList()
         }
     val foregrounds =
@@ -65,14 +65,27 @@ fun LemuroidSixButtons(
 }
 
 internal class SixButtonsGeometry(rotationInDegrees: Float) {
-    /** Button centers (top row, then bottom row), as fractions of the control from its center. */
-    val rotatedCenters: List<Offset> =
+    private val rawCenters: List<Offset> =
         (listOf(-1, 0, 1).map { Offset(it * SPACING, -ROW_OFFSET - it * RISE) } +
             listOf(-1, 0, 1).map { Offset(it * SPACING, ROW_OFFSET - it * RISE) })
             .map { it.rotate(rotationInDegrees) }
 
+    /**
+     * Rotated (Edit controls), the grid's corners reach further out: then the whole grid, buttons
+     * included, is scaled down so it still fits inside the control.
+     */
+    private val fit: Float =
+        rawCenters.maxOf { maxOf(kotlin.math.abs(it.x), kotlin.math.abs(it.y)) + BUTTON_SIZE / 2f }
+            .let { extent -> if (extent > 0.5f) 0.5f / extent else 1f }
+
+    /** Diameter of each button, as a fraction of the control. */
+    val buttonSize: Float = BUTTON_SIZE * fit
+
+    /** Button centers (top row, then bottom row), as fractions of the control from its center. */
+    val rotatedCenters: List<Offset> = rawCenters.map { it * fit }
+
     /** padkit's anchor positions: the center offset divided by the distance it can move. */
-    val anchorPositions: List<Offset> = rotatedCenters.map { it / ((1f - BUTTON_SIZE) / 2f) }
+    val anchorPositions: List<Offset> = rotatedCenters.map { it / ((1f - buttonSize) / 2f) }
 
     private fun Offset.rotate(degrees: Float): Offset {
         val radians = degrees * PI.toFloat() / 180f
@@ -80,7 +93,7 @@ internal class SixButtonsGeometry(rotationInDegrees: Float) {
     }
 
     companion object {
-        const val BUTTON_SIZE = 0.32f
+        private const val BUTTON_SIZE = 0.32f
         private const val SPACING = 0.335f
         private const val ROW_OFFSET = 0.185f
         private const val RISE = 0.05f
@@ -116,7 +129,7 @@ private fun SixButtonsShape(
         val side = size.minDimension
         val center = Offset(size.width / 2f, size.height / 2f)
         val points = geometry.rotatedCenters.map { center + it * side }
-        val width = SixButtonsGeometry.BUTTON_SIZE * side + extra.toPx() * 2f
+        val width = geometry.buttonSize * side + extra.toPx() * 2f
         drawLine(opaque, points[0], points[2], strokeWidth = width, cap = StrokeCap.Round)
         drawLine(opaque, points[3], points[5], strokeWidth = width, cap = StrokeCap.Round)
     }

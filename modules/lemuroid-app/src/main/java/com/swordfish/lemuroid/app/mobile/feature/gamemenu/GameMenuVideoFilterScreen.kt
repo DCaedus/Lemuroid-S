@@ -58,9 +58,14 @@ fun GameMenuVideoFilterScreen(
             runCatching { context.getString(GameSystem.findById(systemId).titleResId) }.getOrDefault(systemId)
         }
 
-    fun global() = preferences.getString(globalKey, SettingsManager.DEFAULT_SHADER_FILTER) ?: SettingsManager.DEFAULT_SHADER_FILTER
+    fun global() =
+        preferences.getString(globalKey, SettingsManager.DEFAULT_SHADER_FILTER)?.takeIf { it in values }
+            ?: SettingsManager.DEFAULT_SHADER_FILTER
 
-    fun own() = preferences.getString(systemKey, SettingsManager.SYSTEM_DEFAULT) ?: SettingsManager.SYSTEM_DEFAULT
+    // A filter that no longer exists (e.g. one removed in an update) counts as not set.
+    fun own() =
+        preferences.getString(systemKey, SettingsManager.SYSTEM_DEFAULT)?.takeIf { it in values }
+            ?: SettingsManager.SYSTEM_DEFAULT
 
     var perSystem by remember { mutableStateOf(own() != SettingsManager.SYSTEM_DEFAULT) }
     val current = if (perSystem) own() else global()
@@ -82,7 +87,7 @@ fun GameMenuVideoFilterScreen(
                         // general filter, and its own is kept for when the switch is turned on again.
                         preferences.edit {
                             if (on) {
-                                putString(systemKey, preferences.getString(lastKey, null) ?: global())
+                                putString(systemKey, preferences.getString(lastKey, null)?.takeIf { it in values } ?: global())
                             } else {
                                 putString(lastKey, own())
                                 putString(systemKey, SettingsManager.SYSTEM_DEFAULT)

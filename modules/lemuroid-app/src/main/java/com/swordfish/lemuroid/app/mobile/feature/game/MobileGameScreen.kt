@@ -220,14 +220,15 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                             )
                         }
 
-                        // Lemuroid-S: in landscape the controls go over the game, so each side is kept
-                        // to the room beside a 4:3 picture (most home consoles) plus about a third of
-                        // a button; wider layouts (PlayStation, N64...) get slightly smaller instead.
+                        // Lemuroid-S: in landscape the controls go over the game. On wide (phone) screens
+                        // each side is kept to the room beside a 4:3 picture (most home consoles) plus
+                        // about a third of a button, so wide layouts (PlayStation, N64...) get slightly
+                        // smaller instead of covering it. Squarish screens (tablets) have no such room:
+                        // there the controls keep their normal size.
+                        val sideRoom = (maxWidth - maxHeight * 4f / 3f) / 2f
                         val padWidthLimit =
-                            if (isLandscape && currentControllerConfig.allowTouchOverlay) {
-                                Modifier.widthIn(
-                                    max = ((maxWidth - maxHeight * 4f / 3f) / 2f + LANDSCAPE_PAD_OVERLAP).coerceAtLeast(MIN_LANDSCAPE_PAD_WIDTH),
-                                )
+                            if (isLandscape && currentControllerConfig.allowTouchOverlay && sideRoom >= MIN_LANDSCAPE_SIDE_ROOM) {
+                                Modifier.widthIn(max = sideRoom + LANDSCAPE_PAD_OVERLAP)
                             } else {
                                 Modifier
                             }
@@ -461,5 +462,5 @@ private fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
 /** Lemuroid-S: how far landscape controls may reach over a 4:3 game picture (about 1/3 of a button). */
 private val LANDSCAPE_PAD_OVERLAP = 16.dp
 
-/** Lemuroid-S: landscape controls never get narrower than this, even on squarish screens. */
-private val MIN_LANDSCAPE_PAD_WIDTH = 140.dp
+/** Lemuroid-S: the room beside a 4:3 picture from which landscape controls are limited to it. */
+private val MIN_LANDSCAPE_SIDE_ROOM = 120.dp
