@@ -30,7 +30,8 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
             setOf(
                 "atarisy1", "bubsys", "cchip", "decocass", "isgsm", "midssio", "namcoc69", "namcoc70",
                 "namcoc75", "neocdz", "neogeo", "nmk004", "pgm", "skns", "ym2608", "cvs", "playch10",
-                "stvbios", "konamigx", "cpzn1", "cpzn2", "tps", "taitofx1", "taitogn", "qsound",
+                "stvbios", "konamigx", "cpzn1", "cpzn2", "tps", "taitofx1", "taitogn", "qsound", "nss",
+                "megatech", "megaplay", "acpsx",
             )
 
         private val ARCADE_FOLDERS = setOf("arcade", "fbneo", "mame", "mame2003plus", "mame2003-plus", "fba")
