@@ -153,27 +153,26 @@ private fun AppColors(
 
 /**
  * Backgrounds and surfaces blended toward the wallpaper's main colour (its container shade, so dark
- * in dark mode and light in light mode). Layered: the page itself gets a little, and each raised
- * layer (cards and tiles, then the top and bottom bars, then dialogs and the search bar) clearly
- * more, so they stand out from the page and the screen has some depth.
+ * in dark mode and light in light mode): a little for the page itself, more for everything raised
+ * on it (cards, tiles, bars, dialogs), so they stand out and the screen has some depth.
  */
 private fun ColorScheme.wallpaperTinted(): ColorScheme {
     val tint = primaryContainer
     fun Color.tinted(amount: Float) = lerp(this, tint, amount)
-    val page = WALLPAPER_TINT - 0.03f
     return copy(
-        background = background.tinted(page),
-        surface = surface.tinted(page),
-        surfaceDim = surfaceDim.tinted(page),
-        surfaceContainerLowest = surfaceContainerLowest.tinted(page),
-        surfaceContainerLow = surfaceContainerLow.tinted(WALLPAPER_TINT + 0.12f),
-        surfaceContainer = surfaceContainer.tinted(WALLPAPER_TINT + 0.18f),
-        surfaceContainerHigh = surfaceContainerHigh.tinted(WALLPAPER_TINT + 0.24f),
-        surfaceContainerHighest = surfaceContainerHighest.tinted(WALLPAPER_TINT + 0.28f),
+        background = background.tinted(PAGE_TINT),
+        surface = surface.tinted(PAGE_TINT),
+        surfaceDim = surfaceDim.tinted(PAGE_TINT),
+        surfaceContainerLowest = surfaceContainerLowest.tinted(PAGE_TINT),
+        surfaceContainerLow = surfaceContainerLow.tinted(RAISED_TINT),
+        surfaceContainer = surfaceContainer.tinted(RAISED_TINT),
+        surfaceContainerHigh = surfaceContainerHigh.tinted(RAISED_TINT),
+        surfaceContainerHighest = surfaceContainerHighest.tinted(RAISED_TINT),
     )
 }
 
-private const val WALLPAPER_TINT = 0.06f
+private const val PAGE_TINT = 0.05f
+private const val RAISED_TINT = 0.20f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
