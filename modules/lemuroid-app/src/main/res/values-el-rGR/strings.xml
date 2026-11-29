@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Σύνθετες ρυθμίσεις</string>
     <string name="settings_description_advanced_settings">Εμφάνιση σύνθετων ρυθμίσεων</string>
     <string name="settings_title_low_latency_audio">Προτιμήστε low-latency ήχο</string>
-    <string name="settings_description_low_latency_audio">Μείωση καθυστέρησης ήχου σε υποστηριζόμενες συσκευές. Μπορεί να αυξήσει τα glitches στον ήχο.</string>
+    <string name="settings_description_low_latency_audio">Μείωση καθυστέρησης ήχου σε υποστηριζόμενες συσκευές; μπορεί να αυξήσει τα glitches στον ήχο</string>
     <string name="settings_title_enable_rumble">Δόνηση</string>
     <string name="settings_description_enable_rumble">Ενεργοποίηση δόνησης σε υποστηριζόμενα παιχνίδια και χειριστήρια</string>
     <string name="settings_title_enable_device_rumble">Δόνηση συσκευής</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Αποθηκευμένα στο Cloud</string>
     <string name="settings_description_save_sync">Δημιουργία αντίγραφου ασφαλείας και συγχρονισμός των saves στο cloud</string>
     <string name="settings_save_sync_refresh">Χειροκίνητος συγχρονισμός</string>
-    <string name="settings_save_sync_refresh_description">Εκτέλεση χειροκίνητου συγχρονισμού τώρα.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Εκτέλεση χειροκίνητου συγχρονισμού τώρα\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Αυτόματος Συγχρονισμός</string>
     <string name="settings_save_sync_enable_auto_description">Αυτόματη εκτέλεση συγχρονισμού πριν και μετά από μια συνεδρία κατά τη σύνδεση με το Wifi</string>
     <string name="settings_save_sync_configure">Διαμόρφωση %1$s</string>
     <string name="settings_save_sync_include_saves">Συγχρονισμός των saves εντός του παιχνιδιού</string>
     <string name="settings_save_sync_include_saves_description">%1$s στη συσκευή</string>
     <string name="settings_save_sync_include_states">Συγχρονισμός καταστάσεων</string>
-    <string name="settings_save_sync_include_states_description">Πιο βολικό, αλλά βαρύτερο και λιγότερο αξιόπιστο. Επιλέξτε ποιό πυρήνα/συστήματα θέλετε να συγχρονίσετε</string>
+    <string name="settings_save_sync_include_states_description">Πιο βολικό, αλλά βαρύτερο και λιγότερο αξιόπιστο; επιλέξτε ποιό πυρήνα/συστήματα θέλετε να συγχρονίσετε</string>
     <string name="game_context_menu_add_to_favorites">Προσθήκη στα αγαπημένα</string>
     <string name="game_context_menu_remove_from_favorites">Αφαίρεση από τα αγαπημένα</string>
     <string name="game_context_menu_resume">Συνέχεια</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">Διεπαφή</string>
     <string name="settings_category_display">Εικόνα</string>
     <string name="settings_category_saves">Αποθηκεύσεις</string>
-    <string name="main_folder_not_set">Δεν έχει οριστεί. Επιλέξτε πού θα είναι ο φάκελος Lemuroid-S</string>
+    <string name="main_folder_not_set">Δεν έχει οριστεί: επιλέξτε πού θα είναι ο φάκελος Lemuroid-S</string>
     <string name="main_folder_setting_title">Φάκελος Lemuroid-S</string>
     <string name="main_folder_card_title">Δημιουργία φακέλου Lemuroid-S</string>
     <string name="main_folder_card_message">Ο κύριος φάκελος Lemuroid-S περιέχει τα ROM σας (προαιρετικά), τις αποθηκεύσεις και τα εξώφυλλα.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Κάτω</string>
     <string name="game_busy">Περιμένετε…</string>
     <string name="game_saving_previous">Αποθήκευση του τελευταίου παιχνιδιού…</string>
-    <string name="setup_microphone_message">Για το Nintendo DS και όποιο παιχνίδι το χρησιμοποιεί</string>
+    <string name="setup_microphone_message">Για το Nintendo DS και όποιο παιχνίδι το χρησιμοποιεί.</string>
     <string name="autosave_import_warning">Τα παιχνίδια θα συνεχίζουν από την τελευταία αυτόματη αποθήκευση, η οποία περιέχει και την αποθήκευση μέσα στο παιχνίδι. Αν αντιγράφετε μόνοι σας αποθηκεύσεις από άλλους εξομοιωτές στο Lemuroid-S, ίσως χρειαστεί να το απενεργοποιήσετε ώστε τα παιχνίδια να τις χρησιμοποιούν. Η Εισαγωγή αποθηκεύσεων το φροντίζει μόνη της.</string>
     <string name="view_layout_large_tiles">Μεγάλα πλακίδια</string>
     <string name="view_layout_small_tiles">Μικρά πλακίδια</string>

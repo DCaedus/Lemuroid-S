@@ -38,7 +38,7 @@
     <string name="settings_title_advanced_settings">הגדרות מתקדמות</string>
     <string name="settings_description_advanced_settings">הצג הגדרות מתקדמות</string>
     <string name="settings_title_low_latency_audio">תעדף שמע מופחת השהייה (Low-latency)</string>
-    <string name="settings_description_low_latency_audio">הפחת השהיית שמע במכשירים נתמכים. עשוי להגביר את השיבושים בשמע.</string>
+    <string name="settings_description_low_latency_audio">הפחת השהיית שמע במכשירים נתמכים; עשוי להגביר את השיבושים בשמע</string>
     <string name="settings_title_enable_rumble">רטט</string>
     <string name="settings_description_enable_rumble">הפעל רטט במשחקים ובקרים המאפשרים זאת</string>
     <string name="settings_title_enable_device_rumble">רטט מכשיר</string>
@@ -48,14 +48,14 @@
     <string name="settings_title_save_sync">שמירות בענן</string>
     <string name="settings_description_save_sync">גבה וסנכרן את השמירות שלך אל הענן</string>
     <string name="settings_save_sync_refresh">סנכרון ידני</string>
-    <string name="settings_save_sync_refresh_description">בצע סנכרון ידני כעת.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">בצע סנכרון ידני כעת\n%1$s</string>
     <string name="settings_save_sync_enable_auto">סינכרון אוטומטי</string>
     <string name="settings_save_sync_enable_auto_description">בצע סנכרון באופן אוטומטי לפני ואחרי משחק כאשר יש חיבור ל-Wifi</string>
     <string name="settings_save_sync_configure">הגדר את %1$s</string>
     <string name="settings_save_sync_include_saves">סנכרון שמירות</string>
     <string name="settings_save_sync_include_saves_description">%1$s במכשיר</string>
     <string name="settings_save_sync_include_states">סנכרן מצבי משחק</string>
-    <string name="settings_save_sync_include_states_description">נח יותר, אך כבד יותר ופחות אמין. בחר אילו ליבות/קונסולות תרצה לסנכרן</string>
+    <string name="settings_save_sync_include_states_description">נח יותר, אך כבד יותר ופחות אמין; בחר אילו ליבות/קונסולות תרצה לסנכרן</string>
     <string name="game_context_menu_add_to_favorites">הוסף למועדפים</string>
     <string name="game_context_menu_remove_from_favorites">הסר מהמועדפים</string>
     <string name="game_context_menu_resume">המשך</string>
@@ -155,7 +155,7 @@
     <string name="settings_category_interface">ממשק</string>
     <string name="settings_category_display">תצוגה</string>
     <string name="settings_category_saves">שמירות</string>
-    <string name="main_folder_not_set">לא הוגדרה. יש לבחור היכן תהיה תיקיית Lemuroid-S</string>
+    <string name="main_folder_not_set">לא הוגדרה: יש לבחור היכן תהיה תיקיית Lemuroid-S</string>
     <string name="main_folder_setting_title">תיקיית Lemuroid-S</string>
     <string name="main_folder_card_title">יצירת תיקיית Lemuroid-S</string>
     <string name="main_folder_card_message">תיקיית Lemuroid-S הראשית שומרת את קובצי ה-ROM שלך (אופציונלי), את השמירות ואת העטיפות.</string>
@@ -307,7 +307,7 @@
     <string name="tilt_configuration_analog_right">סטיק ימני</string>
     <string name="game_busy">רק רגע…</string>
     <string name="game_saving_previous">המשחק האחרון נשמר…</string>
-    <string name="setup_microphone_message">עבור Nintendo DS וכל משחק שמשתמש בו</string>
+    <string name="setup_microphone_message">עבור Nintendo DS וכל משחק שמשתמש בו.</string>
     <string name="autosave_import_warning">המשחקים ימשיכו מהשמירה האוטומטית האחרונה, שכוללת גם את השמירה שבתוך המשחק. אם אתם מעתיקים בעצמכם שמירות מאמולטורים אחרים אל Lemuroid-S, ייתכן שתצטרכו לכבות את זה כדי שהמשחקים ישתמשו בהן. ייבוא שמירות מטפל בזה בעצמו.</string>
     <string name="view_layout_large_tiles">אריחים גדולים</string>
     <string name="view_layout_small_tiles">אריחים קטנים</string>

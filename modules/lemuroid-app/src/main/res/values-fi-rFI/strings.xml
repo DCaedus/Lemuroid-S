@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Edistyneet asetukset</string>
     <string name="settings_description_advanced_settings">Näytä lisäasetukset</string>
     <string name="settings_title_low_latency_audio">Suosi alhaisen latenssin ääntä</string>
-    <string name="settings_description_low_latency_audio">Vähentää äänilatenssia tuetuissa laitteissa. Voi lisätä ääniglitches.</string>
+    <string name="settings_description_low_latency_audio">Vähentää äänilatenssia tuetuissa laitteissa; voi lisätä ääniglitches</string>
     <string name="settings_title_enable_rumble">Kelaa</string>
     <string name="settings_description_enable_rumble">Ota rumble käyttöön tuetuissa peleissä ja ohjaimissa</string>
     <string name="settings_title_enable_device_rumble">Laitteen rumble</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Pilvi tallentaa</string>
     <string name="settings_description_save_sync">Varmuuskopioi ja synkronoi tallenteet pilvessä</string>
     <string name="settings_save_sync_refresh">Manuaalinen Synkronointi</string>
-    <string name="settings_save_sync_refresh_description">Suorita manuaalinen synkronointi nyt.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Suorita manuaalinen synkronointi nyt\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Automaattinen Synkronointi</string>
     <string name="settings_save_sync_enable_auto_description">Suorita synkronointi automaattisesti ennen ja jälkeen pelin istuntoa Wifiin yhdistettynä</string>
     <string name="settings_save_sync_configure">Määritä %1$s</string>
     <string name="settings_save_sync_include_saves">Synkronoi pelin sisäiset tallennukset</string>
     <string name="settings_save_sync_include_saves_description">%1$s laitteella</string>
     <string name="settings_save_sync_include_states">Synkronoi tilat</string>
-    <string name="settings_save_sync_include_states_description">Helppokäyttöisempi, mutta raskaampi ja vähemmän luotettava. Valitse mitkä ytimet / järjestelmät haluat synkronoida</string>
+    <string name="settings_save_sync_include_states_description">Helppokäyttöisempi, mutta raskaampi ja vähemmän luotettava; valitse mitkä ytimet / järjestelmät haluat synkronoida</string>
     <string name="game_context_menu_add_to_favorites">Lisää suosikkeihin</string>
     <string name="game_context_menu_remove_from_favorites">Poista suosikeista</string>
     <string name="game_context_menu_resume">Jatka</string>
@@ -202,7 +202,7 @@
     <string name="settings_category_interface">Käyttöliittymä</string>
     <string name="settings_category_display">Näyttö</string>
     <string name="settings_category_saves">Tallennukset</string>
-    <string name="main_folder_not_set">Ei asetettu. Valitse Lemuroid-S-kansion sijainti</string>
+    <string name="main_folder_not_set">Ei asetettu: valitse Lemuroid-S-kansion sijainti</string>
     <string name="main_folder_setting_title">Lemuroid-S-kansio</string>
     <string name="main_folder_card_title">Luo Lemuroid-S-kansio</string>
     <string name="main_folder_card_message">Lemuroid-S-pääkansiossa säilytetään ROM-tiedostosi (valinnainen), tallennukset ja kansikuvat.</string>
@@ -313,7 +313,7 @@
     <string name="game_loading_preparing_game">Peliä valmistellaan…</string>
     <string name="game_busy">Odota…</string>
     <string name="game_saving_previous">Viimeisintä peliä tallennetaan…</string>
-    <string name="setup_microphone_message">Nintendo DS:lle ja kaikille peleille, jotka käyttävät sitä</string>
+    <string name="setup_microphone_message">Nintendo DS:lle ja kaikille peleille, jotka käyttävät sitä.</string>
     <string name="autosave_import_warning">Pelit jatkuvat viimeisimmästä automaattitallennuksesta, joka sisältää myös pelin oman tallennuksen. Jos kopioit itse tallennuksia muista emulaattoreista Lemuroid-S:ään, tämä voi olla tarpeen kytkeä pois, jotta pelit käyttävät niitä. Tallennusten tuonti hoitaa tämän itse.</string>
     <string name="view_layout_large_tiles">Suuret ruudut</string>
     <string name="view_layout_small_tiles">Pienet ruudut</string>

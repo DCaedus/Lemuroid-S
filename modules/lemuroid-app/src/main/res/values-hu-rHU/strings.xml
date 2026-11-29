@@ -77,7 +77,7 @@
     <string name="settings_category_interface">Felület</string>
     <string name="settings_category_display">Megjelenítés</string>
     <string name="settings_category_saves">Mentések</string>
-    <string name="main_folder_not_set">Nincs beállítva. Válaszd ki, hol legyen a Lemuroid-S mappa</string>
+    <string name="main_folder_not_set">Nincs beállítva: válaszd ki, hol legyen a Lemuroid-S mappa</string>
     <string name="main_folder_setting_title">Lemuroid-S mappa</string>
     <string name="main_folder_card_title">Lemuroid-S mappa létrehozása</string>
     <string name="main_folder_card_message">A fő Lemuroid-S mappa tárolja a ROM-jaidat (nem kötelező), a mentéseket és a borítókat.</string>
@@ -201,7 +201,7 @@
     <string name="settings_title_advanced_settings">Speciális beállítások</string>
     <string name="settings_description_advanced_settings">Speciális beállítások megjelenítése</string>
     <string name="settings_title_low_latency_audio">Alacsony késleltetésű hang előnyben</string>
-    <string name="settings_description_low_latency_audio">Csökkenti a hang késleltetését a támogatott eszközökön. Több hanghibát okozhat.</string>
+    <string name="settings_description_low_latency_audio">Csökkenti a hang késleltetését a támogatott eszközökön; több hanghibát okozhat</string>
     <string name="settings_title_enable_rumble">Rezgés</string>
     <string name="settings_description_enable_rumble">Rezgés bekapcsolása a támogatott játékokban és kontrollereken</string>
     <string name="settings_title_enable_device_rumble">Eszköz rezgése</string>
@@ -211,14 +211,14 @@
     <string name="settings_title_save_sync">Felhőmentések</string>
     <string name="settings_description_save_sync">Mentéseid biztonsági mentése és szinkronizálása a felhőben</string>
     <string name="settings_save_sync_refresh">Kézi szinkronizálás</string>
-    <string name="settings_save_sync_refresh_description">Szinkronizálás most.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Szinkronizálás most\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Automatikus szinkronizálás</string>
     <string name="settings_save_sync_enable_auto_description">Automatikus szinkronizálás játék előtt és után, ha Wi-Fi-hez csatlakozol</string>
     <string name="settings_save_sync_configure">%1$s beállítása</string>
     <string name="settings_save_sync_include_saves">Játékon belüli mentések szinkronizálása</string>
     <string name="settings_save_sync_include_saves_description">%1$s az eszközön</string>
     <string name="settings_save_sync_include_states">Állapotok szinkronizálása</string>
-    <string name="settings_save_sync_include_states_description">Kényelmesebb, de nagyobb és kevésbé megbízható. Válaszd ki, mely magokat/rendszereket szeretnéd szinkronizálni</string>
+    <string name="settings_save_sync_include_states_description">Kényelmesebb, de nagyobb és kevésbé megbízható; válaszd ki, mely magokat/rendszereket szeretnéd szinkronizálni</string>
     <string name="game_context_menu_add_to_favorites">Hozzáadás a kedvencekhez</string>
     <string name="game_context_menu_remove_from_favorites">Eltávolítás a kedvencek közül</string>
     <string name="game_context_menu_resume">Folytatás</string>
@@ -296,7 +296,7 @@
     <string name="tilt_configuration_analog_right">Jobb analóg kar</string>
     <string name="game_busy">Kérlek, várj…</string>
     <string name="game_saving_previous">Az utolsó játék mentése…</string>
-    <string name="setup_microphone_message">Nintendo DS-hez és minden játékhoz, amely használja</string>
+    <string name="setup_microphone_message">Nintendo DS-hez és minden játékhoz, amely használja.</string>
     <string name="autosave_import_warning">A játékok az utolsó automatikus mentéstől folytatódnak, amely a játékon belüli mentést is tartalmazza. Ha más emulátorok mentéseit saját kezűleg másolod a Lemuroid-S-be, lehet, hogy ki kell kapcsolnod ezt, hogy a játékok azokat használják. A Mentések importálása ezt magától elintézi.</string>
     <string name="view_layout_large_tiles">Nagy csempék</string>
     <string name="view_layout_small_tiles">Kis csempék</string>

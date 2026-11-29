@@ -46,9 +46,9 @@
     <string name="settings_title_advanced_settings">高级设置</string>
     <string name="settings_description_advanced_settings">显示高级设置</string>
     <string name="settings_title_low_latency_audio">偏好低延迟音频</string>
-    <string name="settings_description_low_latency_audio">在支持的设备上减少音频延迟。可能会增加音频闪烁。</string>
+    <string name="settings_description_low_latency_audio">在支持的设备上减少音频延迟，可能会增加音频闪烁</string>
     <string name="settings_title_enable_rumble">振动</string>
-    <string name="settings_description_enable_rumble">在支持的游戏和控制器中启用振动。</string>
+    <string name="settings_description_enable_rumble">在支持的游戏和控制器中启用振动</string>
     <string name="settings_title_enable_device_rumble">设备振动</string>
     <string name="settings_description_enable_device_rumble">当没有控制器连接时启用设备振动</string>
     <string name="reset_settings_warning_message_title">您确定吗？</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">云端保存</string>
     <string name="settings_description_save_sync">备份并同步您在云端上的存档</string>
     <string name="settings_save_sync_refresh">手动同步</string>
-    <string name="settings_save_sync_refresh_description">现在执行手动同步。\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">现在执行手动同步\n%1$s</string>
     <string name="settings_save_sync_enable_auto">自动同步</string>
     <string name="settings_save_sync_enable_auto_description">当连接到 Wifi 时，在游戏会话前后自动执行同步</string>
     <string name="settings_save_sync_configure">配置 %1$s</string>
     <string name="settings_save_sync_include_saves">同步游戏内存档</string>
     <string name="settings_save_sync_include_saves_description">在设备上有 %1$s</string>
     <string name="settings_save_sync_include_states">同步状态</string>
-    <string name="settings_save_sync_include_states_description">更加方便，但同时也更重和更不可靠。选择您想要同步的核心/系统</string>
+    <string name="settings_save_sync_include_states_description">更加方便，但同时也更重和更不可靠，选择您想要同步的核心/系统</string>
     <string name="game_context_menu_add_to_favorites">添加到收藏</string>
     <string name="game_context_menu_remove_from_favorites">从收藏中移除</string>
     <string name="game_context_menu_resume">继续</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">界面</string>
     <string name="settings_category_display">显示</string>
     <string name="settings_category_saves">存档</string>
-    <string name="main_folder_not_set">未设置。请选择 Lemuroid-S 文件夹的位置</string>
+    <string name="main_folder_not_set">未设置：请选择 Lemuroid-S 文件夹的位置</string>
     <string name="main_folder_setting_title">Lemuroid-S 文件夹</string>
     <string name="main_folder_card_title">创建 Lemuroid-S 文件夹</string>
     <string name="main_folder_card_message">Lemuroid-S 主文件夹用于存放你的 ROM（可选）、存档和封面。</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">底部</string>
     <string name="game_busy">请稍候…</string>
     <string name="game_saving_previous">正在保存你上一个游戏…</string>
-    <string name="setup_microphone_message">适用于 Nintendo DS 及任何使用麦克风的游戏</string>
+    <string name="setup_microphone_message">适用于 Nintendo DS 及任何使用麦克风的游戏。</string>
     <string name="autosave_import_warning">游戏将从上次自动存档继续，自动存档也包含游戏内存档。如果你自己把其他模拟器的存档复制到 Lemuroid-S，可能需要关闭此选项，让游戏使用那些存档。“导入存档”会自动处理这一点。</string>
     <string name="view_layout_large_tiles">大图块</string>
     <string name="view_layout_small_tiles">小图块</string>

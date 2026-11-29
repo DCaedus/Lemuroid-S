@@ -44,7 +44,7 @@
     <string name="settings_title_advanced_settings">Cài đặt nâng cao</string>
     <string name="settings_description_advanced_settings">Hiển thị cài đặt nâng cao</string>
     <string name="settings_title_low_latency_audio">Ưu tiên âm thanh độ trễ thấp</string>
-    <string name="settings_description_low_latency_audio">Giảm độ trễ âm thanh ở các thiết bị được hỗ trợ. Có thể làm tăng lỗi âm thanh.</string>
+    <string name="settings_description_low_latency_audio">Giảm độ trễ âm thanh ở các thiết bị được hỗ trợ; có thể làm tăng lỗi âm thanh</string>
     <string name="settings_title_enable_rumble">Rumble</string>
     <string name="settings_description_enable_rumble">Bật rumble ở các trò chơi và tay cầm điều khiển được hỗ trợ</string>
     <string name="settings_title_enable_device_rumble">Rumble thiết bị</string>
@@ -54,14 +54,14 @@
     <string name="settings_title_save_sync">Bản lưu trên đám mây</string>
     <string name="settings_description_save_sync">Sao lưu và Đồng bộ các bản lưu của bạn trên đám mây</string>
     <string name="settings_save_sync_refresh">Đồng bộ thủ công</string>
-    <string name="settings_save_sync_refresh_description">Thực hiện đồng bộ thủ công ngay.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Thực hiện đồng bộ thủ công ngay\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Tự động đồng bộ</string>
     <string name="settings_save_sync_enable_auto_description">Tự động thực hiện đồng bộ trước và sau một phiên chơi game khi có kết nối Wifi</string>
     <string name="settings_save_sync_configure">Thiết lập %1$s</string>
     <string name="settings_save_sync_include_saves">Đồng bộ các bản lưu trong trò chơi</string>
     <string name="settings_save_sync_include_saves_description">%1$s trên thiết bị</string>
     <string name="settings_save_sync_include_states">Đồng bộ các trạng thái</string>
-    <string name="settings_save_sync_include_states_description">Thuận tiện hơn, nhưng nặng hơn và ít đáng tin cậy hơn. Hãy chọn những lõi/hệ thống mà bạn muốn đồng bộ</string>
+    <string name="settings_save_sync_include_states_description">Thuận tiện hơn, nhưng nặng hơn và ít đáng tin cậy hơn; hãy chọn những lõi/hệ thống mà bạn muốn đồng bộ</string>
     <string name="game_context_menu_add_to_favorites">Thêm vào mục yêu thích</string>
     <string name="game_context_menu_remove_from_favorites">Xóa khỏi mục yêu thích</string>
     <string name="game_context_menu_resume">Tiếp tục</string>
@@ -192,7 +192,7 @@
     <string name="settings_category_interface">Giao diện</string>
     <string name="settings_category_display">Hiển thị</string>
     <string name="settings_category_saves">Dữ liệu lưu</string>
-    <string name="main_folder_not_set">Chưa đặt. Hãy chọn nơi đặt thư mục Lemuroid-S</string>
+    <string name="main_folder_not_set">Chưa đặt: hãy chọn nơi đặt thư mục Lemuroid-S</string>
     <string name="main_folder_setting_title">Thư mục Lemuroid-S</string>
     <string name="main_folder_card_title">Tạo thư mục Lemuroid-S</string>
     <string name="main_folder_card_message">Thư mục Lemuroid-S chính chứa ROM (không bắt buộc), dữ liệu lưu và ảnh bìa của bạn.</string>
@@ -315,7 +315,7 @@
     <string name="tilt_configuration_analog_right">Cần analog phải</string>
     <string name="game_busy">Vui lòng đợi…</string>
     <string name="game_saving_previous">Đang lưu trò chơi gần nhất…</string>
-    <string name="setup_microphone_message">Cho Nintendo DS và mọi trò chơi dùng micrô</string>
+    <string name="setup_microphone_message">Cho Nintendo DS và mọi trò chơi dùng micrô.</string>
     <string name="autosave_import_warning">Trò chơi sẽ tiếp tục từ lần tự động lưu gần nhất, vốn cũng chứa bản lưu trong trò chơi. Nếu bạn tự sao chép bản lưu từ trình giả lập khác vào Lemuroid-S, có thể bạn cần tắt tùy chọn này để trò chơi dùng các bản lưu đó. Nhập bản lưu sẽ tự xử lý việc này.</string>
     <string name="view_layout_large_tiles">Ô lớn</string>
     <string name="view_layout_small_tiles">Ô nhỏ</string>

@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Configurações avançadas</string>
     <string name="settings_description_advanced_settings">Exibir configurações avançadas</string>
     <string name="settings_title_low_latency_audio">Preferir áudio de baixa latência</string>
-    <string name="settings_description_low_latency_audio">Reduzir a latência de áudio nos dispositivos suportados. Pode aumentar as falhas de áudio.</string>
+    <string name="settings_description_low_latency_audio">Reduzir a latência de áudio nos dispositivos suportados; pode aumentar as falhas de áudio</string>
     <string name="settings_title_enable_rumble">Vibração</string>
     <string name="settings_description_enable_rumble">Habilitar vibração em jogos e comandos suportados</string>
     <string name="settings_title_enable_device_rumble">Vibração do dispositivo</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Gravações da cloud</string>
     <string name="settings_description_save_sync">Fazer backup e sincronizar as gravações na nuvem</string>
     <string name="settings_save_sync_refresh">Sincronização Manual</string>
-    <string name="settings_save_sync_refresh_description">Executar uma sincronização manual agora.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Executar uma sincronização manual agora\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-Sincronização</string>
     <string name="settings_save_sync_enable_auto_description">Executar uma sincronização automaticamente antes e depois uma sessão de jogo quando conectado a WiFi</string>
     <string name="settings_save_sync_configure">Configurar %1$s</string>
     <string name="settings_save_sync_include_saves">Sincronizar gravações dos jogos</string>
     <string name="settings_save_sync_include_saves_description">%1$s no dispositivo</string>
     <string name="settings_save_sync_include_states">Sincronizar estados</string>
-    <string name="settings_save_sync_include_states_description">Mais conveniente, mas mais pesado e menos confiável. Escolha quais os núcleos/sistemas que você deseja sincronizar</string>
+    <string name="settings_save_sync_include_states_description">Mais conveniente, mas mais pesado e menos confiável; escolha quais os núcleos/sistemas que você deseja sincronizar</string>
     <string name="game_context_menu_add_to_favorites">Adicionar aos Favoritos</string>
     <string name="game_context_menu_remove_from_favorites">Remover dos favoritos</string>
     <string name="game_context_menu_resume">Retomar</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">Interface</string>
     <string name="settings_category_display">Ecrã</string>
     <string name="settings_category_saves">Jogos guardados</string>
-    <string name="main_folder_not_set">Não definida. Escolha onde fica a pasta Lemuroid-S</string>
+    <string name="main_folder_not_set">Não definida: escolha onde fica a pasta Lemuroid-S</string>
     <string name="main_folder_setting_title">Pasta Lemuroid-S</string>
     <string name="main_folder_card_title">Criar a pasta Lemuroid-S</string>
     <string name="main_folder_card_message">A pasta principal Lemuroid-S guarda as suas ROMs (opcional), jogos guardados e capas.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Base</string>
     <string name="game_busy">Aguarde…</string>
     <string name="game_saving_previous">A guardar o seu último jogo…</string>
-    <string name="setup_microphone_message">Para a Nintendo DS e qualquer jogo que o use</string>
+    <string name="setup_microphone_message">Para a Nintendo DS e qualquer jogo que o use.</string>
     <string name="autosave_import_warning">Os jogos continuarão a partir da última gravação automática, que também contém o progresso guardado no jogo. Se copiar gravações de outros emuladores para o Lemuroid-S por si mesmo, poderá ter de desativar isto para que os jogos as usem. Importar jogos guardados trata disto sozinho.</string>
     <string name="view_layout_large_tiles">Mosaico grande</string>
     <string name="view_layout_small_tiles">Mosaico pequeno</string>

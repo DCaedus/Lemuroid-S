@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Напредна подешавања</string>
     <string name="settings_description_advanced_settings">Прикажи напредна подешавања</string>
     <string name="settings_title_low_latency_audio">Преферирај звук ниске латенције</string>
-    <string name="settings_description_low_latency_audio">Смањи звучну латенцију на подржаним уређајима. Може повећати звучне кварове.</string>
+    <string name="settings_description_low_latency_audio">Смањи звучну латенцију на подржаним уређајима; може повећати звучне кварове</string>
     <string name="settings_title_enable_rumble">Тутњава</string>
     <string name="settings_description_enable_rumble">Омогући тутњаву на подржаним играма и контролерима</string>
     <string name="settings_title_enable_device_rumble">Тутњава уређаја</string>
@@ -56,7 +56,7 @@
     <string name="settings_title_save_sync">Чувања на облаку</string>
     <string name="settings_description_save_sync">Прави и синхронизуј резервне копије чувања на облаку</string>
     <string name="settings_save_sync_refresh">Ручна синхронизација</string>
-    <string name="settings_save_sync_refresh_description">Уради ручну синхронизацију сада.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Уради ручну синхронизацију сада\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Аутоматска синхронизација</string>
     <string name="settings_save_sync_enable_auto_description">Аутоматски уради синхронизацију пре и после играчке сесије када си повезан на Wi-Fi</string>
     <string name="settings_save_sync_configure">Подесите %1$s</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">Интерфејс</string>
     <string name="settings_category_display">Приказ</string>
     <string name="settings_category_saves">Сачуване игре</string>
-    <string name="main_folder_not_set">Није подешено. Изаберите где ће бити фасцикла Lemuroid-S</string>
+    <string name="main_folder_not_set">Није подешено: изаберите где ће бити фасцикла Lemuroid-S</string>
     <string name="main_folder_setting_title">Фасцикла Lemuroid-S</string>
     <string name="main_folder_card_title">Направи фасциклу Lemuroid-S</string>
     <string name="main_folder_card_message">Главна фасцикла Lemuroid-S чува ваше ROM-ове (опционо), сачуване игре и омоте.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Доле</string>
     <string name="game_busy">Сачекајте…</string>
     <string name="game_saving_previous">Чување последње игре…</string>
-    <string name="setup_microphone_message">За Nintendo DS и све игре које га користе</string>
+    <string name="setup_microphone_message">За Nintendo DS и све игре које га користе.</string>
     <string name="autosave_import_warning">Игре ће се наставити од последњег аутоматског чувања, које садржи и чување из игре. Ако сами копирате сачуване позиције из других емулатора у Lemuroid-S, можда ћете морати ово да искључите да би игре користиле те позиције. Увоз сачуваних позиција то решава сам.</string>
     <string name="view_layout_large_tiles">Велике плочице</string>
     <string name="view_layout_small_tiles">Мале плочице</string>

@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Paramètres avancés</string>
     <string name="settings_description_advanced_settings">Afficher les paramètres avancés</string>
     <string name="settings_title_low_latency_audio">Préférer l\'audio à faible latence</string>
-    <string name="settings_description_low_latency_audio">Réduire la latence audio sur les périphériques supportés. Cela peut augmenter les bugs audio.</string>
+    <string name="settings_description_low_latency_audio">Réduire la latence audio sur les périphériques supportés; cela peut augmenter les bugs audio</string>
     <string name="settings_title_enable_rumble">Vibrations</string>
     <string name="settings_description_enable_rumble">Activer les vibrations dans les jeux et les contrôleurs pris en charge</string>
     <string name="settings_title_enable_device_rumble">Vibrations de l\'appareil</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Sauvegarde dans le Nuage</string>
     <string name="settings_description_save_sync">Sauvegardez et synchronisez vos sauvegardes dans le nuage</string>
     <string name="settings_save_sync_refresh">Synchronisation manuelle</string>
-    <string name="settings_save_sync_refresh_description">Effectuer une synchronisation manuelle maintenant.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Effectuer une synchronisation manuelle maintenant\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Synchronisation automatique</string>
     <string name="settings_save_sync_enable_auto_description">Effectuer automatiquement une synchronisation avant et après une session de jeu lorsque vous êtes connecté au Wifi</string>
     <string name="settings_save_sync_configure">Configurer %1$s</string>
     <string name="settings_save_sync_include_saves">Synchroniser les sauvegardes du jeu</string>
     <string name="settings_save_sync_include_saves_description">%1$s sur l\'appareil</string>
     <string name="settings_save_sync_include_states">Synchroniser les sauvegardes automatique</string>
-    <string name="settings_save_sync_include_states_description">Plus pratique, mais plus lourd et moins fiable. Choisissez-les cœurs/systèmes que vous souhaitez synchroniser</string>
+    <string name="settings_save_sync_include_states_description">Plus pratique, mais plus lourd et moins fiable; choisissez-les cœurs/systèmes que vous souhaitez synchroniser</string>
     <string name="game_context_menu_add_to_favorites">Ajouter aux favoris</string>
     <string name="game_context_menu_remove_from_favorites">Supprimer des favoris</string>
     <string name="game_context_menu_resume">Reprendre</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">Interface</string>
     <string name="settings_category_display">Affichage</string>
     <string name="settings_category_saves">Sauvegardes</string>
-    <string name="main_folder_not_set">Non défini. Choisissez l’emplacement du dossier Lemuroid-S</string>
+    <string name="main_folder_not_set">Non défini: choisissez l’emplacement du dossier Lemuroid-S</string>
     <string name="main_folder_setting_title">Dossier Lemuroid-S</string>
     <string name="main_folder_card_title">Créer le dossier Lemuroid-S</string>
     <string name="main_folder_card_message">Le dossier principal Lemuroid-S contient vos ROMs (facultatif), sauvegardes et jaquettes.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Bas</string>
     <string name="game_busy">Veuillez patienter…</string>
     <string name="game_saving_previous">Sauvegarde de votre dernière partie…</string>
-    <string name="setup_microphone_message">Pour la Nintendo DS et tous les jeux qui l\'utilisent</string>
+    <string name="setup_microphone_message">Pour la Nintendo DS et tous les jeux qui l\'utilisent.</string>
     <string name="autosave_import_warning">Les jeux reprendront depuis leur dernière sauvegarde automatique, qui contient aussi la sauvegarde du jeu. Si vous copiez vous-même des sauvegardes d\'autres émulateurs dans Lemuroid-S, vous devrez peut-être désactiver cette option pour que les jeux les utilisent. Importer des sauvegardes s\'en occupe tout seul.</string>
     <string name="view_layout_large_tiles">Grandes vignettes</string>
     <string name="view_layout_small_tiles">Petites vignettes</string>

@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Pokročilé nastavení</string>
     <string name="settings_description_advanced_settings">Zobrazit pokročilé nastavení</string>
     <string name="settings_title_low_latency_audio">Preferovat zvuk s nízkou latencí</string>
-    <string name="settings_description_low_latency_audio">Snížit latenci zvuku na podporovaných zařízeních. Může způsobit nepříjemné zvuky.</string>
+    <string name="settings_description_low_latency_audio">Snížit latenci zvuku na podporovaných zařízeních; může způsobit nepříjemné zvuky</string>
     <string name="settings_title_enable_rumble">Vibrace</string>
     <string name="settings_description_enable_rumble">Povolit vybrace v podporovaných hrách a ovladačích</string>
     <string name="settings_title_enable_device_rumble">Vybrace zařízení</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Ukládání do cloudu</string>
     <string name="settings_description_save_sync">Zálohovat a synchronizovat vaše uložené pozice na cloudu</string>
     <string name="settings_save_sync_refresh">Manuální synchronizace</string>
-    <string name="settings_save_sync_refresh_description">Provést manuální syncrhonizaci.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Provést manuální syncrhonizaci\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Automatická synchronizace</string>
     <string name="settings_save_sync_enable_auto_description">Automaticky provést synchronizaci před a poo ukončení hry pokud jste připojení k WiFi</string>
     <string name="settings_save_sync_configure">Konfigurovat %1$s</string>
     <string name="settings_save_sync_include_saves">Synchronizace stavů ve hře</string>
     <string name="settings_save_sync_include_saves_description">%1$s na zařízení</string>
     <string name="settings_save_sync_include_states">Synchronizace stavů</string>
-    <string name="settings_save_sync_include_states_description">Více pohodlné, ale těžší a méně spolehlivé. Vyberte si jádro/systémy, které chcete synchronizovat</string>
+    <string name="settings_save_sync_include_states_description">Více pohodlné, ale těžší a méně spolehlivé; vyberte si jádro/systémy, které chcete synchronizovat</string>
     <string name="game_context_menu_add_to_favorites">Přidat do oblíbených</string>
     <string name="game_context_menu_remove_from_favorites">Odebrat z oblíbených</string>
     <string name="game_context_menu_resume">Pokračovat</string>
@@ -207,7 +207,7 @@
     <string name="settings_category_interface">Rozhraní</string>
     <string name="settings_category_display">Zobrazení</string>
     <string name="settings_category_saves">Uložené hry</string>
-    <string name="main_folder_not_set">Nenastaveno. Zvolte, kde bude složka Lemuroid-S</string>
+    <string name="main_folder_not_set">Nenastaveno: zvolte, kde bude složka Lemuroid-S</string>
     <string name="main_folder_setting_title">Složka Lemuroid-S</string>
     <string name="main_folder_card_title">Vytvořit složku Lemuroid-S</string>
     <string name="main_folder_card_message">Hlavní složka Lemuroid-S obsahuje vaše ROMy (volitelně), uložené hry a obaly.</string>
@@ -316,7 +316,7 @@
     <string name="viewport_alignment_names_bottom">Dole</string>
     <string name="game_busy">Čekejte prosím…</string>
     <string name="game_saving_previous">Ukládání poslední hry…</string>
-    <string name="setup_microphone_message">Pro Nintendo DS a všechny hry, které ho používají</string>
+    <string name="setup_microphone_message">Pro Nintendo DS a všechny hry, které ho používají.</string>
     <string name="autosave_import_warning">Hry budou pokračovat od posledního automatického uložení, které obsahuje i uložení ze hry. Pokud do Lemuroid-S sami kopírujete uložené pozice z jiných emulátorů, možná to budete muset vypnout, aby hry použily tyto pozice. Import uložených pozic to vyřeší sám.</string>
     <string name="view_layout_large_tiles">Velké dlaždice</string>
     <string name="view_layout_small_tiles">Malé dlaždice</string>

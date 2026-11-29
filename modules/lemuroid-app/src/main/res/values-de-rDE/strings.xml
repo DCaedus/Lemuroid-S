@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Erweiterte Einstellungen</string>
     <string name="settings_description_advanced_settings">Erweiterte Einstellungen anzeigen</string>
     <string name="settings_title_low_latency_audio">Bevorzuge latenzarmen Ton</string>
-    <string name="settings_description_low_latency_audio">Reduziert die Audio-Latenz auf unterstützten Geräten. Erhöht möglicherweise Audiofehler.</string>
+    <string name="settings_description_low_latency_audio">Reduziert die Audio-Latenz auf unterstützten Geräten; erhöht möglicherweise Audiofehler</string>
     <string name="settings_title_enable_rumble">Rumble</string>
     <string name="settings_description_enable_rumble">Rumble in unterstützten Spielen und Controllern aktivieren</string>
     <string name="settings_title_enable_device_rumble">Gerät-Rumble</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Cloud Speicherung</string>
     <string name="settings_description_save_sync">Sichern und synchronisieren Sie Ihre Speicherstände in der Cloud</string>
     <string name="settings_save_sync_refresh">Manuelle Synchronisation</string>
-    <string name="settings_save_sync_refresh_description">Führe jetzt eine manuelle Synchronisierung durch.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Führe jetzt eine manuelle Synchronisierung durch\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Automatisch synchronisieren</string>
     <string name="settings_save_sync_enable_auto_description">Automatisch synchronisieren vor und nach einer Spielsitzung bei Verbindung mit Wi-Fi</string>
     <string name="settings_save_sync_configure">Einstellung %1$s</string>
     <string name="settings_save_sync_include_saves">In-Game Speicherstände synchronisieren</string>
     <string name="settings_save_sync_include_saves_description">%1$s auf Gerät</string>
     <string name="settings_save_sync_include_states">Synchronisiere Zustände</string>
-    <string name="settings_save_sync_include_states_description">Einfacher, aber schwerer und weniger zuverlässig. Wählen Sie aus, welche Kerne/Systeme synchronisiert werden sollen</string>
+    <string name="settings_save_sync_include_states_description">Einfacher, aber schwerer und weniger zuverlässig; wählen Sie aus, welche Kerne/Systeme synchronisiert werden sollen</string>
     <string name="game_context_menu_add_to_favorites">Zu Favoriten hinzufügen</string>
     <string name="game_context_menu_remove_from_favorites">Aus Favoriten entfernen</string>
     <string name="game_context_menu_resume">Fortsetzen</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">Oberfläche</string>
     <string name="settings_category_display">Anzeige</string>
     <string name="settings_category_saves">Spielstände</string>
-    <string name="main_folder_not_set">Nicht festgelegt. Wähle, wo der Lemuroid-S-Ordner liegen soll</string>
+    <string name="main_folder_not_set">Nicht festgelegt: wähle, wo der Lemuroid-S-Ordner liegen soll</string>
     <string name="main_folder_setting_title">Lemuroid-S-Ordner</string>
     <string name="main_folder_card_title">Lemuroid-S-Ordner erstellen</string>
     <string name="main_folder_card_message">Im Lemuroid-S-Hauptordner liegen deine ROMs (optional), Spielstände und Cover.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Unten</string>
     <string name="game_busy">Bitte warten…</string>
     <string name="game_saving_previous">Dein letztes Spiel wird gespeichert…</string>
-    <string name="setup_microphone_message">Für Nintendo DS und alle Spiele, die es nutzen</string>
+    <string name="setup_microphone_message">Für Nintendo DS und alle Spiele, die es nutzen.</string>
     <string name="autosave_import_warning">Spiele werden ab ihrem letzten automatischen Speicherstand fortgesetzt, der auch den Spielstand im Spiel enthält. Wenn du Spielstände anderer Emulatoren selbst in Lemuroid-S kopierst, musst du dies eventuell ausschalten, damit die Spiele diese verwenden. Spielstände importieren kümmert sich selbst darum.</string>
     <string name="view_layout_large_tiles">Große Kacheln</string>
     <string name="view_layout_small_tiles">Kleine Kacheln</string>

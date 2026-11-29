@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Gelişmiş Ayarlar</string>
     <string name="settings_description_advanced_settings">Gelişmiş ayarları göster</string>
     <string name="settings_title_low_latency_audio">Düşük gecikmeli sesi tercih et</string>
-    <string name="settings_description_low_latency_audio">Desteklenen cihazlarda ses gecikmesini azaltır ancak ses sorunları artabilir.</string>
+    <string name="settings_description_low_latency_audio">Desteklenen cihazlarda ses gecikmesini azaltır ancak ses sorunları artabilir</string>
     <string name="settings_title_enable_rumble">Titreşim</string>
     <string name="settings_description_enable_rumble">Destekleyen oyunlar ve kontrolcülerde titreşimi aç</string>
     <string name="settings_title_enable_device_rumble">Cihaz titreşimi</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Bulut Depolama</string>
     <string name="settings_description_save_sync">Kayıtlarınızı, buluta yedekleyin ve eşitleyin</string>
     <string name="settings_save_sync_refresh">Manuel Eşitleme</string>
-    <string name="settings_save_sync_refresh_description">Manuel eşitlemeyi şimdi yapın.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Manuel eşitlemeyi şimdi yapın\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Otomatik eşitleme</string>
     <string name="settings_save_sync_enable_auto_description">Wi-Fi ağına bağlandığında oyun oturumundan önce ve sonra eşitlemeyi otomatik yapar</string>
     <string name="settings_save_sync_configure">%1$s Yapılandır</string>
     <string name="settings_save_sync_include_saves">Oyun içi kayıtları eşitle</string>
     <string name="settings_save_sync_include_saves_description">Cihazda %1$s</string>
     <string name="settings_save_sync_include_states">Eşitleme durumu</string>
-    <string name="settings_save_sync_include_states_description">Daha uygun, ama ağır ve daha az güvenilir. Hangi çekirdekleri/sistemleri eşitlemek istediğinizi seçin</string>
+    <string name="settings_save_sync_include_states_description">Daha uygun, ama ağır ve daha az güvenilir; hangi çekirdekleri/sistemleri eşitlemek istediğinizi seçin</string>
     <string name="game_context_menu_add_to_favorites">Favorilere Ekle</string>
     <string name="game_context_menu_remove_from_favorites">Favorilerden Kaldır</string>
     <string name="game_context_menu_resume">Devam Et</string>
@@ -209,7 +209,7 @@ $SYSTEMS.
     <string name="settings_category_interface">Arayüz</string>
     <string name="settings_category_display">Görüntü</string>
     <string name="settings_category_saves">Kayıtlar</string>
-    <string name="main_folder_not_set">Ayarlanmadı. Lemuroid-S klasörünün yerini seçin</string>
+    <string name="main_folder_not_set">Ayarlanmadı: lemuroid-S klasörünün yerini seçin</string>
     <string name="main_folder_setting_title">Lemuroid-S klasörü</string>
     <string name="main_folder_card_title">Lemuroid-S klasörü oluştur</string>
     <string name="main_folder_card_message">Ana Lemuroid-S klasörü ROM\'larınızı (isteğe bağlı), kayıtlarınızı ve kapak görsellerini saklar.</string>
@@ -318,7 +318,7 @@ $SYSTEMS.
     <string name="viewport_alignment_names_bottom">Alt</string>
     <string name="game_busy">Lütfen bekleyin…</string>
     <string name="game_saving_previous">Son oyununuz kaydediliyor…</string>
-    <string name="setup_microphone_message">Nintendo DS ve onu kullanan tüm oyunlar için</string>
+    <string name="setup_microphone_message">Nintendo DS ve onu kullanan tüm oyunlar için.</string>
     <string name="autosave_import_warning">Oyunlar, oyun içi kaydı da içeren son otomatik kayıttan devam eder. Diğer emülatörlerin kayıtlarını Lemuroid-S\'e kendiniz kopyalarsanız, oyunların bu kayıtları kullanması için bunu kapatmanız gerekebilir. Kayıtları içe aktar bunu kendisi halleder.</string>
     <string name="view_layout_large_tiles">Büyük kutucuklar</string>
     <string name="view_layout_small_tiles">Küçük kutucuklar</string>

@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Ustawienia zaawansowane</string>
     <string name="settings_description_advanced_settings">Wyświetl ustawienia zaawansowane</string>
     <string name="settings_title_low_latency_audio">Preferuj dźwięk o niskim opóźnieniu</string>
-    <string name="settings_description_low_latency_audio">Zmniejsza opóźnienie dźwięku na obsługiwanych urządzeniach. Może zwiększyć występowanie błędów dźwięku.</string>
+    <string name="settings_description_low_latency_audio">Zmniejsza opóźnienie dźwięku na obsługiwanych urządzeniach; może zwiększyć występowanie błędów dźwięku</string>
     <string name="settings_title_enable_rumble">Wibracje</string>
     <string name="settings_description_enable_rumble">Włącz wibracje w obsługiwanych grach i kontrolerach</string>
     <string name="settings_title_enable_device_rumble">Wibracje urządzenia</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Zapisy w chmurze</string>
     <string name="settings_description_save_sync">Utwórz kopię zapasową i zsynchronizuj swoje zapisy w chmurze</string>
     <string name="settings_save_sync_refresh">Ręczna synchronizacja</string>
-    <string name="settings_save_sync_refresh_description">Wykonaj ręczną synchronizację teraz.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Wykonaj ręczną synchronizację teraz\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-synchronizacja</string>
     <string name="settings_save_sync_enable_auto_description">Automatycznie wykonaj synchronizację przed i po sesji gry po połączeniu z siecią Wi-Fi</string>
     <string name="settings_save_sync_configure">Konfiguracja %1$s</string>
     <string name="settings_save_sync_include_saves">Synchronizuj zapisy w grze</string>
     <string name="settings_save_sync_include_saves_description">%1$s na urządzeniu</string>
     <string name="settings_save_sync_include_states">Synchronizuj stany</string>
-    <string name="settings_save_sync_include_states_description">Wygodniejsze, ale cięższe i bardziej podatne na błędy. Wybierz rdzenie/systemy, które chcesz zsynchronizować</string>
+    <string name="settings_save_sync_include_states_description">Wygodniejsze, ale cięższe i bardziej podatne na błędy; wybierz rdzenie/systemy, które chcesz zsynchronizować</string>
     <string name="game_context_menu_add_to_favorites">Dodaj do ulubionych</string>
     <string name="game_context_menu_remove_from_favorites">Usuń z ulubionych</string>
     <string name="game_context_menu_resume">Wznów</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">Interfejs</string>
     <string name="settings_category_display">Obraz</string>
     <string name="settings_category_saves">Zapisy</string>
-    <string name="main_folder_not_set">Nie ustawiono. Wybierz, gdzie ma być folder Lemuroid-S</string>
+    <string name="main_folder_not_set">Nie ustawiono: wybierz, gdzie ma być folder Lemuroid-S</string>
     <string name="main_folder_setting_title">Folder Lemuroid-S</string>
     <string name="main_folder_card_title">Utwórz folder Lemuroid-S</string>
     <string name="main_folder_card_message">Główny folder Lemuroid-S przechowuje twoje ROM-y (opcjonalnie), zapisy i okładki.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Dół</string>
     <string name="game_busy">Proszę czekać…</string>
     <string name="game_saving_previous">Zapisywanie ostatniej gry…</string>
-    <string name="setup_microphone_message">Dla Nintendo DS i wszystkich gier, które go używają</string>
+    <string name="setup_microphone_message">Dla Nintendo DS i wszystkich gier, które go używają.</string>
     <string name="autosave_import_warning">Gry będą kontynuowane od ostatniego autozapisu, który zawiera też zapis z gry. Jeśli samodzielnie kopiujesz zapisy z innych emulatorów do Lemuroid-S, może być konieczne wyłączenie tej opcji, aby gry używały tych zapisów. Importuj zapisy załatwia to samo.</string>
     <string name="view_layout_large_tiles">Duże kafelki</string>
     <string name="view_layout_small_tiles">Małe kafelki</string>

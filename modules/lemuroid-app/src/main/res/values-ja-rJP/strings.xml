@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">詳細設定</string>
     <string name="settings_description_advanced_settings">詳細設定を表示します</string>
     <string name="settings_title_low_latency_audio">低遅延音声を優先</string>
-    <string name="settings_description_low_latency_audio">対応デバイスで音声の遅延を軽減します。音声の乱れが発生する場合があります。</string>
+    <string name="settings_description_low_latency_audio">対応デバイスで音声の遅延を軽減します。音声の乱れが発生する場合があります</string>
     <string name="settings_title_enable_rumble">振動</string>
     <string name="settings_description_enable_rumble">対応しているゲームおよびコントローラーで振動機能を有効にする</string>
     <string name="settings_title_enable_device_rumble">デバイスの振動</string>
@@ -56,7 +56,7 @@
     <string name="settings_title_save_sync">クラウドセーブ</string>
     <string name="settings_description_save_sync">セーブデータをクラウドにバックアップして同期する</string>
     <string name="settings_save_sync_refresh">手動同期</string>
-    <string name="settings_save_sync_refresh_description">手動同期を実行します。\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">手動同期を実行します\n%1$s</string>
     <string name="settings_save_sync_enable_auto">自動同期</string>
     <string name="settings_save_sync_enable_auto_description">Wi-Fi接続時に、ゲームプレイの前後に自動的に同期を実行します</string>
     <string name="settings_save_sync_configure">%1$s を設定</string>
@@ -209,7 +209,7 @@
     <string name="settings_category_interface">インターフェース</string>
     <string name="settings_category_display">表示</string>
     <string name="settings_category_saves">セーブデータ</string>
-    <string name="main_folder_not_set">未設定です。Lemuroid-S フォルダの場所を選んでください</string>
+    <string name="main_folder_not_set">未設定です：Lemuroid-S フォルダの場所を選んでください</string>
     <string name="main_folder_setting_title">Lemuroid-S フォルダ</string>
     <string name="main_folder_card_title">Lemuroid-S フォルダを作成</string>
     <string name="main_folder_card_message">メインの Lemuroid-S フォルダには ROM (任意)、セーブデータ、カバー画像が保存されます。</string>
@@ -320,7 +320,7 @@
     <string name="game_loading_preparing_game">ゲームを準備しています…</string>
     <string name="game_busy">お待ちください…</string>
     <string name="game_saving_previous">前回のゲームを保存しています…</string>
-    <string name="setup_microphone_message">ニンテンドーDSや、マイクを使うすべてのゲームに</string>
+    <string name="setup_microphone_message">ニンテンドーDSや、マイクを使うすべてのゲームに。</string>
     <string name="autosave_import_warning">ゲームは最後の自動保存から再開されます。自動保存にはゲーム内のセーブも含まれます。他のエミュレーターのセーブを自分で Lemuroid-S にコピーする場合は、ゲームがそのセーブを使うようにこれをオフにする必要があるかもしれません。「セーブデータのインポート」ではこれが自動で処理されます。</string>
     <string name="view_layout_large_tiles">大きいタイル</string>
     <string name="view_layout_small_tiles">小さいタイル</string>

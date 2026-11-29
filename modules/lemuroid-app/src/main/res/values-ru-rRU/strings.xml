@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Дополнительные настройки</string>
     <string name="settings_description_advanced_settings">Показать дополнительные параметры</string>
     <string name="settings_title_low_latency_audio">Звук с низкой задержкой</string>
-    <string name="settings_description_low_latency_audio">Снижает задержку звука на поддерживаемых устройствах. Может увеличить искажения звука.</string>
+    <string name="settings_description_low_latency_audio">Снижает задержку звука на поддерживаемых устройствах; может увеличить искажения звука</string>
     <string name="settings_title_enable_rumble">Вибрация</string>
     <string name="settings_description_enable_rumble">Включить отдачу для поддерживаемых игр и контроллеров</string>
     <string name="settings_title_enable_device_rumble">Вибрация устройства</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Облачные сохранения</string>
     <string name="settings_description_save_sync">Резервирование и синхронизация ваших сохранений в облаке</string>
     <string name="settings_save_sync_refresh">Ручная синхронизация</string>
-    <string name="settings_save_sync_refresh_description">Выполнить ручную синхронизацию.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Выполнить ручную синхронизацию\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Автосинхронизация</string>
     <string name="settings_save_sync_enable_auto_description">Автоматически выполнять синхронизацию до и после сеанса игры при подключении к Wi-Fi</string>
     <string name="settings_save_sync_configure">Настройка %1$s</string>
     <string name="settings_save_sync_include_saves">Синхронизировать внутриигровые сохранения</string>
     <string name="settings_save_sync_include_saves_description">%1$s на устройстве</string>
     <string name="settings_save_sync_include_states">Синхронизировать состояния</string>
-    <string name="settings_save_sync_include_states_description">Удобнее, но тяжелее и менее надежно.  Выберите, какие ядра / системы вы хотите синхронизировать</string>
+    <string name="settings_save_sync_include_states_description">Удобнее, но тяжелее и менее надежно; выберите, какие ядра / системы вы хотите синхронизировать</string>
     <string name="game_context_menu_add_to_favorites">Добавить в избранное</string>
     <string name="game_context_menu_remove_from_favorites">Удалить из избранного</string>
     <string name="game_context_menu_resume">Продолжить</string>
@@ -210,7 +210,7 @@
     <string name="settings_category_interface">Интерфейс</string>
     <string name="settings_category_display">Изображение</string>
     <string name="settings_category_saves">Сохранения</string>
-    <string name="main_folder_not_set">Не задана. Выберите, где будет папка Lemuroid-S</string>
+    <string name="main_folder_not_set">Не задана: выберите, где будет папка Lemuroid-S</string>
     <string name="main_folder_setting_title">Папка Lemuroid-S</string>
     <string name="main_folder_card_title">Создать папку Lemuroid-S</string>
     <string name="main_folder_card_message">В основной папке Lemuroid-S хранятся ваши ROM (необязательно), сохранения и обложки.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Снизу</string>
     <string name="game_busy">Подождите…</string>
     <string name="game_saving_previous">Сохранение последней игры…</string>
-    <string name="setup_microphone_message">Для Nintendo DS и любых игр, которые его используют</string>
+    <string name="setup_microphone_message">Для Nintendo DS и любых игр, которые его используют.</string>
     <string name="autosave_import_warning">Игры будут продолжаться с последнего автосохранения, которое содержит и внутриигровое сохранение. Если вы сами копируете сохранения из других эмуляторов в Lemuroid-S, возможно, это нужно выключить, чтобы игры использовали эти сохранения. «Импорт сохранений» делает это сам.</string>
     <string name="view_layout_large_tiles">Крупные плитки</string>
     <string name="view_layout_small_tiles">Мелкие плитки</string>

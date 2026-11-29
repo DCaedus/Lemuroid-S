@@ -47,7 +47,7 @@
     <string name="settings_title_advanced_settings">Impostazioni avanzate</string>
     <string name="settings_description_advanced_settings">Mostra impostazioni avanzate</string>
     <string name="settings_title_low_latency_audio">Preferisci audio a bassa latenza</string>
-    <string name="settings_description_low_latency_audio">Riduce la latenza audio sui dispositivi supportati. Potrebbe causare piccoli glitch sonori.</string>
+    <string name="settings_description_low_latency_audio">Riduce la latenza audio sui dispositivi supportati; potrebbe causare piccoli glitch sonori</string>
     <string name="settings_title_enable_rumble">Vibrazione</string>
     <string name="settings_description_enable_rumble">Abilita vibrazione per giochi e controller supportati</string>
     <string name="settings_title_enable_device_rumble">Vibrazione dispositivo</string>
@@ -57,14 +57,14 @@
     <string name="settings_title_save_sync">Salvataggi Cloud</string>
     <string name="settings_description_save_sync">Backup e sincronizzazione dei tuoi salvataggi sul Cloud</string>
     <string name="settings_save_sync_refresh">Sincronizzazione Manuale</string>
-    <string name="settings_save_sync_refresh_description">Esegui ora una sincronizzazione manuale.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Esegui ora una sincronizzazione manuale\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Sincronizzazione Automatica</string>
     <string name="settings_save_sync_enable_auto_description">Effettuare automaticamente una sincronizzazione prima e dopo una sessione di gioco quando collegato al Wi-Fi</string>
     <string name="settings_save_sync_configure">Configura %1$s</string>
     <string name="settings_save_sync_include_saves">Sincronizza i salvataggi in-game</string>
     <string name="settings_save_sync_include_saves_description">%1$s sul dispositivo</string>
     <string name="settings_save_sync_include_states">Sincronizza stati</string>
-    <string name="settings_save_sync_include_states_description">Più comodi, ma più pesanti e meno affidabili. Scegli quali core/sistemi vuoi sincronizzare</string>
+    <string name="settings_save_sync_include_states_description">Più comodi, ma più pesanti e meno affidabili; scegli quali core/sistemi vuoi sincronizzare</string>
     <string name="game_context_menu_add_to_favorites">Aggiungi ai preferiti</string>
     <string name="game_context_menu_remove_from_favorites">Rimuovi dai preferiti</string>
     <string name="game_context_menu_resume">Riprendi</string>
@@ -213,7 +213,7 @@
     <string name="settings_category_interface">Interfaccia</string>
     <string name="settings_category_display">Schermo</string>
     <string name="settings_category_saves">Salvataggi</string>
-    <string name="main_folder_not_set">Non impostata. Scegli dove mettere la cartella Lemuroid-S</string>
+    <string name="main_folder_not_set">Non impostata: scegli dove mettere la cartella Lemuroid-S</string>
     <string name="main_folder_setting_title">Cartella Lemuroid-S</string>
     <string name="main_folder_card_title">Crea la cartella Lemuroid-S</string>
     <string name="main_folder_card_message">La cartella principale Lemuroid-S contiene le tue ROM (facoltativo), i salvataggi e le copertine.</string>
@@ -317,7 +317,7 @@
     <string name="game_process_another_game_running">Chiudi il gioco in corso prima di avviarne un altro</string>
     <string name="game_busy">Attendi…</string>
     <string name="game_saving_previous">Salvataggio dell\'ultima partita…</string>
-    <string name="setup_microphone_message">Per Nintendo DS e qualsiasi gioco che lo usi</string>
+    <string name="setup_microphone_message">Per Nintendo DS e qualsiasi gioco che lo usi.</string>
     <string name="autosave_import_warning">I giochi riprenderanno dall\'ultimo salvataggio automatico, che contiene anche il salvataggio di gioco. Se copi tu stesso i salvataggi di altri emulatori in Lemuroid-S, potrebbe essere necessario disattivarlo perché i giochi usino quei salvataggi. Importa salvataggi se ne occupa da solo.</string>
     <string name="view_layout_large_tiles">Riquadri grandi</string>
     <string name="view_layout_small_tiles">Riquadri piccoli</string>

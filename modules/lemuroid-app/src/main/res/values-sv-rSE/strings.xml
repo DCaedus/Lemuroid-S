@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Avancerade inställningar</string>
     <string name="settings_description_advanced_settings">Visa avancerade inställningar</string>
     <string name="settings_title_low_latency_audio">Föredra ljud med låg fördröjning</string>
-    <string name="settings_description_low_latency_audio">Minska ljudets fördröjning på enheter som stödjer detta. Kan öka ljudbuggar.</string>
+    <string name="settings_description_low_latency_audio">Minska ljudets fördröjning på enheter som stödjer detta; kan öka ljudbuggar</string>
     <string name="settings_title_enable_rumble">Vibration</string>
     <string name="settings_description_enable_rumble">Aktivera vibration i spel och styrenheter som stöds</string>
     <string name="settings_title_enable_device_rumble">Enhetsvibration</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Spara till molnet</string>
     <string name="settings_description_save_sync">Säkerhetskopiera och synkronisera dina sparningar i molnet</string>
     <string name="settings_save_sync_refresh">Manuell synkronisering</string>
-    <string name="settings_save_sync_refresh_description">Utför en manuell synkronisering nu.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Utför en manuell synkronisering nu\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Automatisk synkronisering</string>
     <string name="settings_save_sync_enable_auto_description">Utför automatiskt en synkronisering före och efter en spelsession när anslutning till Wi-Fi finns</string>
     <string name="settings_save_sync_configure">Konfigurera %1$s</string>
     <string name="settings_save_sync_include_saves">Synkronisera sparningar i spelet</string>
     <string name="settings_save_sync_include_saves_description">%1$s på enheten</string>
     <string name="settings_save_sync_include_states">Synkronisera lägen</string>
-    <string name="settings_save_sync_include_states_description">Bekvämare, men tyngre och mindre tillförlitligt. Välj vilka kärnor/system som du vill synkronisera</string>
+    <string name="settings_save_sync_include_states_description">Bekvämare, men tyngre och mindre tillförlitligt; välj vilka kärnor/system som du vill synkronisera</string>
     <string name="game_context_menu_add_to_favorites">Lägg till i Favoriter</string>
     <string name="game_context_menu_remove_from_favorites">Ta bort från Favoriter</string>
     <string name="game_context_menu_resume">Återuppta</string>
@@ -209,7 +209,7 @@
     <string name="settings_category_interface">Gränssnitt</string>
     <string name="settings_category_display">Bild</string>
     <string name="settings_category_saves">Sparfiler</string>
-    <string name="main_folder_not_set">Inte vald. Välj var Lemuroid-S-mappen ska ligga</string>
+    <string name="main_folder_not_set">Inte vald: välj var Lemuroid-S-mappen ska ligga</string>
     <string name="main_folder_setting_title">Lemuroid-S-mappen</string>
     <string name="main_folder_card_title">Skapa Lemuroid-S-mappen</string>
     <string name="main_folder_card_message">Huvudmappen Lemuroid-S innehåller dina ROM-filer (valfritt), sparfiler och omslag.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Nederst</string>
     <string name="game_busy">Vänta…</string>
     <string name="game_saving_previous">Sparar ditt senaste spel…</string>
-    <string name="setup_microphone_message">För Nintendo DS och alla spel som använder den</string>
+    <string name="setup_microphone_message">För Nintendo DS och alla spel som använder den.</string>
     <string name="autosave_import_warning">Spel fortsätter från sin senaste autosparning, som även innehåller spelets egen sparning. Om du själv kopierar sparningar från andra emulatorer till Lemuroid-S kan du behöva stänga av detta så att spelen använder dem. Importera sparningar sköter detta själv.</string>
     <string name="view_layout_large_tiles">Stora rutor</string>
     <string name="view_layout_small_tiles">Små rutor</string>

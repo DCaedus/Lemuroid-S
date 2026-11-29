@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">Avancerede Indstillinger</string>
     <string name="settings_description_advanced_settings">Vis avancerede indstillinger</string>
     <string name="settings_title_low_latency_audio">Foretræk low-latency lyd</string>
-    <string name="settings_description_low_latency_audio">Reducer latency på understøttede enheder. Kan øge antallet af lydfejl.</string>
+    <string name="settings_description_low_latency_audio">Reducer latency på understøttede enheder; kan øge antallet af lydfejl</string>
     <string name="settings_title_enable_rumble">Rumble</string>
     <string name="settings_description_enable_rumble">Aktiver rumble i understøttede spil og controllere</string>
     <string name="settings_title_enable_device_rumble">Enhedens rumble</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">Cloud-lagring</string>
     <string name="settings_description_save_sync">Sikkerhedskopier og synkroniserer dine gemte spil i Cloud</string>
     <string name="settings_save_sync_refresh">Manuel synkronisering</string>
-    <string name="settings_save_sync_refresh_description">Udfør en manuel synkronisering nu.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Udfør en manuel synkronisering nu\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-Synkronisering</string>
     <string name="settings_save_sync_enable_auto_description">Udfør automatisk en synkronisering før og efter en spilsession, når den er tilsluttet Wifi</string>
     <string name="settings_save_sync_configure">Konfigurer %1$s</string>
     <string name="settings_save_sync_include_saves">Synkronisering når der gemmes i spil</string>
     <string name="settings_save_sync_include_saves_description">%1$s på enhed</string>
     <string name="settings_save_sync_include_states">Synkroniserings tilstande</string>
-    <string name="settings_save_sync_include_states_description">Mere bekvemt, men tungere og mindre pålidelige. Vælg hvilke kerner/systemer, du vil synkronisere</string>
+    <string name="settings_save_sync_include_states_description">Mere bekvemt, men tungere og mindre pålidelige; vælg hvilke kerner/systemer, du vil synkronisere</string>
     <string name="game_context_menu_add_to_favorites">Tilføj til favoritter</string>
     <string name="game_context_menu_remove_from_favorites">Fjern fra Favoritter</string>
     <string name="game_context_menu_resume">Fortsæt</string>
@@ -208,7 +208,7 @@
     <string name="settings_category_interface">Brugerflade</string>
     <string name="settings_category_display">Billede</string>
     <string name="settings_category_saves">Gemte spil</string>
-    <string name="main_folder_not_set">Ikke valgt. Vælg, hvor Lemuroid-S-mappen skal ligge</string>
+    <string name="main_folder_not_set">Ikke valgt: vælg, hvor Lemuroid-S-mappen skal ligge</string>
     <string name="main_folder_setting_title">Lemuroid-S-mappen</string>
     <string name="main_folder_card_title">Opret Lemuroid-S-mappen</string>
     <string name="main_folder_card_message">Hovedmappen Lemuroid-S gemmer dine ROM-filer (valgfrit), gemte spil og covers.</string>
@@ -317,7 +317,7 @@
     <string name="viewport_alignment_names_bottom">Nederst</string>
     <string name="game_busy">Vent venligst…</string>
     <string name="game_saving_previous">Gemmer dit seneste spil…</string>
-    <string name="setup_microphone_message">Til Nintendo DS og alle spil, der bruger den</string>
+    <string name="setup_microphone_message">Til Nintendo DS og alle spil, der bruger den.</string>
     <string name="autosave_import_warning">Spil fortsætter fra deres seneste autogem, som også indeholder spillets eget gem. Hvis du selv kopierer gem fra andre emulatorer til Lemuroid-S, skal du måske slå dette fra, så spillene bruger de gem i stedet. Importér gem klarer dette af sig selv.</string>
     <string name="view_layout_large_tiles">Store felter</string>
     <string name="view_layout_small_tiles">Små felter</string>

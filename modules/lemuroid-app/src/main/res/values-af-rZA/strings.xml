@@ -45,7 +45,7 @@
     <string name="settings_category_interface">Koppelvlak</string>
     <string name="settings_category_display">Skerm</string>
     <string name="settings_category_saves">Gestoorde speletjies</string>
-    <string name="main_folder_not_set">Nie gestel nie. Kies waar die Lemuroid-S-vouer moet wees</string>
+    <string name="main_folder_not_set">Nie gestel nie: kies waar die Lemuroid-S-vouer moet wees</string>
     <string name="main_folder_setting_title">Lemuroid-S-vouer</string>
     <string name="main_folder_card_title">Skep die Lemuroid-S-vouer</string>
     <string name="main_folder_card_message">Die hoof-Lemuroid-S-vouer bevat jou ROM\'s (opsioneel), gestoorde speletjies en omslae.</string>
@@ -199,7 +199,7 @@
     <string name="settings_title_advanced_settings">Gevorderde instellings</string>
     <string name="settings_description_advanced_settings">Wys gevorderde instellings</string>
     <string name="settings_title_low_latency_audio">Verkies lae-latensie-klank</string>
-    <string name="settings_description_low_latency_audio">Verminder klankvertraging op ondersteunde toestelle. Kan meer klankfoute veroorsaak.</string>
+    <string name="settings_description_low_latency_audio">Verminder klankvertraging op ondersteunde toestelle; kan meer klankfoute veroorsaak</string>
     <string name="settings_title_enable_rumble">Vibrasie</string>
     <string name="settings_description_enable_rumble">Aktiveer vibrasie in ondersteunde speletjies en beheerders</string>
     <string name="settings_title_enable_device_rumble">Toestelvibrasie</string>
@@ -209,14 +209,14 @@
     <string name="settings_title_save_sync">Wolkstoor</string>
     <string name="settings_description_save_sync">Rugsteun en sinkroniseer jou gestoorde speletjies in die wolk</string>
     <string name="settings_save_sync_refresh">Sinkroniseer nou</string>
-    <string name="settings_save_sync_refresh_description">Sinkroniseer nou met die hand.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">Sinkroniseer nou met die hand\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Outo-sinkronisering</string>
     <string name="settings_save_sync_enable_auto_description">Sinkroniseer outomaties voor en na \'n speelsessie wanneer jy aan Wi-Fi gekoppel is</string>
     <string name="settings_save_sync_configure">Stel %1$s op</string>
     <string name="settings_save_sync_include_saves">Sinkroniseer gestoorde speletjies</string>
     <string name="settings_save_sync_include_saves_description">%1$s op toestel</string>
     <string name="settings_save_sync_include_states">Sinkroniseer toestande</string>
-    <string name="settings_save_sync_include_states_description">Geriefliker, maar swaarder en minder betroubaar. Kies watter kerne/stelsels gesinkroniseer moet word</string>
+    <string name="settings_save_sync_include_states_description">Geriefliker, maar swaarder en minder betroubaar; kies watter kerne/stelsels gesinkroniseer moet word</string>
     <string name="game_context_menu_add_to_favorites">Voeg by gunstelinge</string>
     <string name="game_context_menu_remove_from_favorites">Verwyder uit gunstelinge</string>
     <string name="game_context_menu_resume">Hervat</string>
@@ -296,7 +296,7 @@
     <string name="tilt_configuration_analog_right">Regterstok</string>
     <string name="game_busy">Wag asseblief…</string>
     <string name="game_saving_previous">Stoor jou laaste speletjie…</string>
-    <string name="setup_microphone_message">Vir Nintendo DS en enige speletjies wat dit gebruik</string>
+    <string name="setup_microphone_message">Vir Nintendo DS en enige speletjies wat dit gebruik.</string>
     <string name="autosave_import_warning">Speletjies gaan voort vanaf hul laaste outostoor, wat ook hul stoor in die speletjie bevat. As jy self stoorlêers van ander emulators na Lemuroid-S kopieer, moet jy dit dalk afskakel sodat speletjies daardie stoorlêers gebruik. Voer stoorlêers in hanteer dit self.</string>
     <string name="view_layout_large_tiles">Groot teëls</string>
     <string name="view_layout_small_tiles">Klein teëls</string>

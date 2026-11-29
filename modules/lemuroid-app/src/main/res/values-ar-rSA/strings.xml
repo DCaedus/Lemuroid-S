@@ -46,7 +46,7 @@
     <string name="settings_title_advanced_settings">إعدادات متقدمة</string>
     <string name="settings_description_advanced_settings">عرض الإعدادات المتقدمة</string>
     <string name="settings_title_low_latency_audio">تفضيل صوت مباشر</string>
-    <string name="settings_description_low_latency_audio">تقليل تأخير الصوت على الأجهزة المدعومة. قد يؤدي ذلك إلى زيادة اخطاء في الصوت.</string>
+    <string name="settings_description_low_latency_audio">تقليل تأخير الصوت على الأجهزة المدعومة، قد يؤدي ذلك إلى زيادة اخطاء في الصوت</string>
     <string name="settings_title_enable_rumble">الاهتزاز</string>
     <string name="settings_description_enable_rumble">تمكين الاهتزاز في الألعاب المدعومة والتحكم</string>
     <string name="settings_title_enable_device_rumble">اهتزاز الجهاز</string>
@@ -56,14 +56,14 @@
     <string name="settings_title_save_sync">الحفظ السحابي</string>
     <string name="settings_description_save_sync">النسخ الاحتياطي ومزامنة عمليات الحفظ على السحابة</string>
     <string name="settings_save_sync_refresh">مزامنة يدويّة</string>
-    <string name="settings_save_sync_refresh_description">إجراء مزامنة يدوية الآن.\n%1$s</string>
+    <string name="settings_save_sync_refresh_description">إجراء مزامنة يدوية الآن\n%1$s</string>
     <string name="settings_save_sync_enable_auto">المزامنة التلقائية</string>
     <string name="settings_save_sync_enable_auto_description">إجراء المزامنة تلقائياً قبل جلسة اللعب وبعدها عند الاتصال بشبكة Wifi</string>
     <string name="settings_save_sync_configure">تكوين %1$s</string>
     <string name="settings_save_sync_include_saves">مزامنة عمليات الحفظ داخل اللعبة</string>
     <string name="settings_save_sync_include_saves_description">%1$s على الجهاز</string>
     <string name="settings_save_sync_include_states">مزامنة الحالات</string>
-    <string name="settings_save_sync_include_states_description">أكثر ملاءمة، ولكن أثقل وأقل موثوقية. اختر النماذج/الأنظمة التي تريد مزامنتها</string>
+    <string name="settings_save_sync_include_states_description">أكثر ملاءمة، ولكن أثقل وأقل موثوقية، اختر النماذج/الأنظمة التي تريد مزامنتها</string>
     <string name="game_context_menu_add_to_favorites">إضافة إلى المفضلة</string>
     <string name="game_context_menu_remove_from_favorites">إزالة من المفضلة</string>
     <string name="game_context_menu_resume">استئناف</string>
@@ -207,7 +207,7 @@
     <string name="settings_category_interface">الواجهة</string>
     <string name="settings_category_display">العرض</string>
     <string name="settings_category_saves">الحفظ</string>
-    <string name="main_folder_not_set">غير محدد. اختر مكان مجلد Lemuroid-S</string>
+    <string name="main_folder_not_set">غير محدد: اختر مكان مجلد Lemuroid-S</string>
     <string name="main_folder_setting_title">مجلد Lemuroid-S</string>
     <string name="main_folder_card_title">إنشاء مجلد Lemuroid-S</string>
     <string name="main_folder_card_message">يحفظ مجلد Lemuroid-S الرئيسي ملفات ROM (اختياري) وملفات الحفظ والأغلفة.</string>
@@ -316,7 +316,7 @@
     <string name="viewport_alignment_names_bottom">أسفل</string>
     <string name="game_busy">يُرجى الانتظار…</string>
     <string name="game_saving_previous">جارٍ حفظ آخر لعبة…</string>
-    <string name="setup_microphone_message">لأجهزة Nintendo DS وأي ألعاب تستخدمه</string>
+    <string name="setup_microphone_message">لأجهزة Nintendo DS وأي ألعاب تستخدمه.</string>
     <string name="autosave_import_warning">ستستأنف الألعاب من آخر حفظ تلقائي، والذي يتضمن أيضًا الحفظ داخل اللعبة. إذا نسخت ملفات الحفظ من محاكيات أخرى إلى Lemuroid-S بنفسك، فقد تحتاج إلى إيقاف هذا الخيار لكي تستخدم الألعاب تلك الملفات. ميزة استيراد الحفظ تتولى ذلك تلقائيًا.</string>
     <string name="view_layout_large_tiles">مربعات كبيرة</string>
     <string name="view_layout_small_tiles">مربعات صغيرة</string>
