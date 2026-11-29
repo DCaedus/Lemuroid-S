@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Slider
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
@@ -200,14 +201,17 @@ fun LemuroidCardSettingsGroup(
     title: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface {
+    Surface(color = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface) {
         Column(
             modifier =
                 modifier
                     .fillMaxWidth()
                     .padding(start = 16.dp, end = 16.dp),
         ) {
-            OutlinedCard {
+            // Lemuroid-S: a raised card colour (not the page's), so settings groups stand out.
+            OutlinedCard(
+                colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+            ) {
                 if (title != null) {
                     SettingsGroupTitleSmall(title)
                 }

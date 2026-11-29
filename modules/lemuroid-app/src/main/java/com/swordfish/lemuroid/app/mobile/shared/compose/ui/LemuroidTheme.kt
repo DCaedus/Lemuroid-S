@@ -152,26 +152,28 @@ private fun AppColors(
 }
 
 /**
- * Backgrounds and surfaces blended a little toward the wallpaper's main colour (its container shade,
- * so dark in dark mode and light in light mode); brighter
- * surfaces get slightly more, so cards and bars still stand out from the background.
+ * Backgrounds and surfaces blended toward the wallpaper's main colour (its container shade, so dark
+ * in dark mode and light in light mode). Layered: the page itself gets a little, and each raised
+ * layer (cards and tiles, then the top and bottom bars, then dialogs and the search bar) clearly
+ * more, so they stand out from the page and the screen has some depth.
  */
 private fun ColorScheme.wallpaperTinted(): ColorScheme {
     val tint = primaryContainer
     fun Color.tinted(amount: Float) = lerp(this, tint, amount)
+    val page = WALLPAPER_TINT - 0.03f
     return copy(
-        background = background.tinted(WALLPAPER_TINT),
-        surface = surface.tinted(WALLPAPER_TINT),
-        surfaceDim = surfaceDim.tinted(WALLPAPER_TINT),
-        surfaceContainerLowest = surfaceContainerLowest.tinted(WALLPAPER_TINT),
-        surfaceContainerLow = surfaceContainerLow.tinted(WALLPAPER_TINT + 0.02f),
-        surfaceContainer = surfaceContainer.tinted(WALLPAPER_TINT + 0.04f),
-        surfaceContainerHigh = surfaceContainerHigh.tinted(WALLPAPER_TINT + 0.06f),
-        surfaceContainerHighest = surfaceContainerHighest.tinted(WALLPAPER_TINT + 0.08f),
+        background = background.tinted(page),
+        surface = surface.tinted(page),
+        surfaceDim = surfaceDim.tinted(page),
+        surfaceContainerLowest = surfaceContainerLowest.tinted(page),
+        surfaceContainerLow = surfaceContainerLow.tinted(WALLPAPER_TINT + 0.12f),
+        surfaceContainer = surfaceContainer.tinted(WALLPAPER_TINT + 0.18f),
+        surfaceContainerHigh = surfaceContainerHigh.tinted(WALLPAPER_TINT + 0.24f),
+        surfaceContainerHighest = surfaceContainerHighest.tinted(WALLPAPER_TINT + 0.28f),
     )
 }
 
-private const val WALLPAPER_TINT = 0.05f
+private const val WALLPAPER_TINT = 0.06f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
