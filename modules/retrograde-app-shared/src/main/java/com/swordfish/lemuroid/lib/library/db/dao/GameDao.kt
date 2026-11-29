@@ -28,6 +28,9 @@ import androidx.room.Update
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.flow.Flow
 
+/** Lemuroid-S: a game's id and score. */
+data class GameIdScore(val id: Int, val score: Int?)
+
 @Dao
 interface GameDao {
     @Query("SELECT * FROM games WHERE id = :id")
@@ -104,9 +107,15 @@ interface GameDao {
         durationMillis: Long,
     )
 
-    /** Lemuroid-S: the ids of the games never played, for Home's Discover row (shuffled daily). */
-    @Query("SELECT id FROM games WHERE lastPlayedAt IS NULL ORDER BY id")
-    fun selectNotPlayedIds(): Flow<List<Int>>
+    /** Lemuroid-S: the games never played (id and score), for Home's Discover row. */
+    @Query("SELECT id, score FROM games WHERE lastPlayedAt IS NULL")
+    fun selectNotPlayedScores(): Flow<List<GameIdScore>>
+
+    @Query("UPDATE games SET score = :score WHERE id = :id")
+    fun updateScore(
+        id: Int,
+        score: Int?,
+    )
 
     @Query("SELECT * FROM games WHERE id IN (:ids)")
     suspend fun selectByIds(ids: List<Int>): List<Game>

@@ -32,4 +32,7 @@ data class LibretroRom(
     /** Lemuroid-S: the name to show when it differs from [name], which also names the covers. */
     @ColumnInfo(name = "title")
     val title: String?,
+    /** Lemuroid-S: how acclaimed the game is, 0-100, from Wikidata (null: unknown). */
+    @ColumnInfo(name = "score")
+    val score: Int?,
 )

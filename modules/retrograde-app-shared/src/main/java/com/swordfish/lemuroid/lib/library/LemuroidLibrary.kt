@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.flatMapConcat
 import kotlinx.coroutines.flow.flatMapMerge
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapNotNull
+import java.util.Locale
 import timber.log.Timber
 
 class LemuroidLibrary(
@@ -71,9 +72,39 @@ class LemuroidLibrary(
             throw e
         }
         cleanUp(startedAtMs)
+        runCatching { fillInScores() }.onFailure { Timber.w(it, "Could not fill in game scores") }
 
         val executionTime = System.currentTimeMillis() - startedAtMs
         Timber.i("Library indexing completed in: $executionTime ms")
+    }
+
+    /**
+     * Lemuroid-S: games already in the library get their score from the bundled database once per
+     * database version (new games get it while scanning). Matched by file name, then by name, so
+     * no file is read.
+     */
+    private suspend fun fillInScores() {
+        val prefs = appContext.getSharedPreferences(SCORES_PREFS, Context.MODE_PRIVATE)
+        if (prefs.getInt(SCORES_VERSION_KEY, 0) >= SCORES_VERSION) return
+        val scores = gameMetadataProvider.get().gameScores()
+        if (scores.isNotEmpty()) {
+            val byRomName = HashMap<Pair<String, String>, Int>()
+            val byName = HashMap<Pair<String, String>, Int>()
+            scores.forEach { entry ->
+                entry.romName?.let { byRomName[entry.system to it.lowercase(Locale.US)] = entry.score }
+                entry.name?.let { byName[entry.system to it.lowercase(Locale.US)] = entry.score }
+            }
+            val games = retrogradedb.gameDao().selectAll()
+            retrogradedb.runInTransaction {
+                games.forEach { game ->
+                    val score =
+                        byRomName[game.systemId to game.fileName.lowercase(Locale.US)]
+                            ?: byName[game.systemId to game.title.lowercase(Locale.US)]
+                    if (score != game.score) retrogradedb.gameDao().updateScore(game.id, score)
+                }
+            }
+        }
+        prefs.edit().putInt(SCORES_VERSION_KEY, SCORES_VERSION).apply()
     }
 
     /**
@@ -174,6 +205,7 @@ class LemuroidLibrary(
                 title = metadata.name ?: game.title,
                 developer = metadata.developer ?: game.developer,
                 coverFrontUrl = metadata.thumbnail,
+                score = metadata.score,
             )
         return entry.copy(game = updatedGame)
     }
@@ -377,6 +409,7 @@ class LemuroidLibrary(
             developer = gameMetadata.developer,
             coverFrontUrl = gameMetadata.thumbnail,
             lastIndexedAt = lastIndexedAt,
+            score = gameMetadata.score,
         )
     }
 
@@ -411,6 +444,11 @@ class LemuroidLibrary(
     }
 
     companion object {
+        private const val SCORES_PREFS = "lemuroid_s_library"
+        private const val SCORES_VERSION_KEY = "scores_version"
+
+        /** Bump when the bundled database gets new scores, so existing libraries are updated. */
+        private const val SCORES_VERSION = 1
         // We batch database updates to avoid unnecessary UI updates.
         const val MAX_BUFFER_SIZE = 200
         const val MAX_TIME = 5000

@@ -122,7 +122,8 @@ Lemuroid-S doesn't include any games: use your own legally obtained game files.
 
 [Lemuroid](https://github.com/Swordfish90/Lemuroid) and [LibretroDroid](https://github.com/Swordfish90/LibretroDroid) by
 Swordfish90, [RetroArch](https://github.com/libretro/RetroArch) and the [libretro](https://www.libretro.com/) project, and the
-authors of every emulator core and video filter. Each core keeps its own license.
+authors of every emulator core and video filter. Each core keeps its own license. Game scores for Home's Discover row
+come from [Wikidata](https://www.wikidata.org/) (CC0).
 
 ## License
 
