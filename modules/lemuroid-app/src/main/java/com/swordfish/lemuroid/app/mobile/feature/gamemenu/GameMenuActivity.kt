@@ -2,6 +2,7 @@
 
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import androidx.compose.material3.TopAppBarDefaults
 import com.swordfish.lemuroid.app.utils.android.settings.SettingsChoicePage
 import com.swordfish.lemuroid.app.utils.android.settings.SettingsChoice
 import com.swordfish.lemuroid.app.utils.android.settings.LocalSettingsChoicePage
@@ -181,6 +182,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
             SideMenu {
                 TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
                     title = {
                         val choice = pendingChoice.value
                         if (currentRoute == GameMenuRoute.CHOICE && choice != null) {
@@ -315,11 +317,13 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
             // Lemuroid-S: a plain side bar from the top to the bottom of the screen; its content
             // stays clear of the status bar, navigation bar and display cutout.
+            // Lemuroid-S: 10% see-through, so the game shows faintly behind the menu.
             Surface(
                 modifier =
                     Modifier
                         .fillMaxHeight()
                         .width(panelWidth),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = MENU_ALPHA),
             ) {
                 Column(
                     modifier =
@@ -386,6 +390,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     abstract class Module
 
     private companion object {
+        const val MENU_ALPHA = 0.9f
         const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
         val MENU_ROW_HEIGHT = 56.dp
     }
