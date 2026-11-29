@@ -172,7 +172,7 @@ private fun ColorScheme.wallpaperTinted(): ColorScheme {
     )
 }
 
-private const val WALLPAPER_TINT = 0.18f
+private const val WALLPAPER_TINT = 0.14f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
