@@ -384,4 +384,5 @@
     <string name="about_credits_libretro">Emulatorkerner, spildatabaser og covers fra libretro og deres forfattere</string>
     <string name="about_cores">Emulatorkerner</string>
     <string name="about_license_noncommercial">Gratis til ikke-kommerciel brug</string>
+    <string name="about_credits_description">Lemuroid, libretro og emulatorkernerne</string>
 </resources>

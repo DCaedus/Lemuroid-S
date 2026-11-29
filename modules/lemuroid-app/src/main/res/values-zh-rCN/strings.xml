@@ -384,4 +384,5 @@
     <string name="about_credits_libretro">模拟器核心、游戏数据库和封面来自 libretro 及其作者</string>
     <string name="about_cores">模拟器核心</string>
     <string name="about_license_noncommercial">非商业用途免费</string>
+    <string name="about_credits_description">Lemuroid、libretro 和模拟器核心</string>
 </resources>

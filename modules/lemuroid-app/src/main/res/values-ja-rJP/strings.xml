@@ -387,4 +387,5 @@
     <string name="about_credits_libretro">エミュレーターコア、ゲームデータベース、カバー画像は libretro と各作者によるものです</string>
     <string name="about_cores">エミュレーターコア</string>
     <string name="about_license_noncommercial">非商用利用は無料</string>
+    <string name="about_credits_description">Lemuroid、libretro、エミュレーターコア</string>
 </resources>

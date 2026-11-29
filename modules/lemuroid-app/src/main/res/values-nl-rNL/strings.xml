@@ -384,4 +384,5 @@
     <string name="about_credits_libretro">Emulatorcores, gamedatabases en covers van libretro en hun makers</string>
     <string name="about_cores">Emulatorcores</string>
     <string name="about_license_noncommercial">Gratis voor niet-commercieel gebruik</string>
+    <string name="about_credits_description">Lemuroid, libretro en de emulatorcores</string>
 </resources>

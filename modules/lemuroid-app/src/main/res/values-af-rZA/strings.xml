@@ -365,4 +365,5 @@
     <string name="about_credits_libretro">Emulator-kerne, speletjiedatabasisse en omslae deur libretro en hul outeurs</string>
     <string name="about_cores">Emulator-kerne</string>
     <string name="about_license_noncommercial">Gratis vir nie-kommersiële gebruik</string>
+    <string name="about_credits_description">Lemuroid, libretro en die emulator-kerne</string>
 </resources>

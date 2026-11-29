@@ -365,4 +365,5 @@
     <string name="about_credits_libretro">Emulátormagok, játékadatbázisok és borítók: a libretro és szerzőik</string>
     <string name="about_cores">Emulátormagok</string>
     <string name="about_license_noncommercial">Nem kereskedelmi célra ingyenes</string>
+    <string name="about_credits_description">Lemuroid, libretro és az emulátormagok</string>
 </resources>

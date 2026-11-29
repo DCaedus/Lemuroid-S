@@ -384,4 +384,5 @@
     <string name="about_credits_libretro">Језгра емулатора, базе података игара и омоти од libretro-а и њихових аутора</string>
     <string name="about_cores">Језгра емулатора</string>
     <string name="about_license_noncommercial">Бесплатно за некомерцијалну употребу</string>
+    <string name="about_credits_description">Lemuroid, libretro и језгра емулатора</string>
 </resources>

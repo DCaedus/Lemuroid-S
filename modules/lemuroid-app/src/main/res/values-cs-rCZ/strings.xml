@@ -383,4 +383,5 @@
     <string name="about_credits_libretro">Jádra emulátorů, databáze her a obaly od libretro a jejich autorů</string>
     <string name="about_cores">Jádra emulátorů</string>
     <string name="about_license_noncommercial">Zdarma pro nekomerční použití</string>
+    <string name="about_credits_description">Lemuroid, libretro a jádra emulátorů</string>
 </resources>

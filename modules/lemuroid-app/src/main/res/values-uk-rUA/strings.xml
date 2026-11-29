@@ -383,4 +383,5 @@
     <string name="about_credits_libretro">Ядра емуляторів, бази даних ігор і обкладинки — від libretro та їхніх авторів</string>
     <string name="about_cores">Ядра емуляторів</string>
     <string name="about_license_noncommercial">Безкоштовно для некомерційного використання</string>
+    <string name="about_credits_description">Lemuroid, libretro та ядра емуляторів</string>
 </resources>

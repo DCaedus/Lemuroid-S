@@ -381,4 +381,5 @@
     <string name="about_credits_libretro">模擬器核心、遊戲資料庫與封面來自 libretro 及其作者</string>
     <string name="about_cores">模擬器核心</string>
     <string name="about_license_noncommercial">非商業用途免費</string>
+    <string name="about_credits_description">Lemuroid、libretro 與模擬器核心</string>
 </resources>

@@ -383,4 +383,5 @@
     <string name="about_credits_libretro">نوى المحاكيات وقواعد بيانات الألعاب والأغلفة من libretro ومؤلفيها</string>
     <string name="about_cores">نوى المحاكيات</string>
     <string name="about_license_noncommercial">مجاني للاستخدام غير التجاري</string>
+    <string name="about_credits_description">Lemuroid وlibretro ونوى المحاكيات</string>
 </resources>

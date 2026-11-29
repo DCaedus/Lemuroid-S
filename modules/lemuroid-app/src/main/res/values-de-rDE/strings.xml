@@ -384,4 +384,5 @@
     <string name="about_credits_libretro">Emulator-Cores, Spieldatenbanken und Cover von libretro und ihren Autoren</string>
     <string name="about_cores">Emulator-Cores</string>
     <string name="about_license_noncommercial">Kostenlos für nicht-kommerzielle Nutzung</string>
+    <string name="about_credits_description">Lemuroid, libretro und die Emulator-Cores</string>
 </resources>

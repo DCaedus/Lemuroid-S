@@ -384,4 +384,5 @@
     <string name="about_credits_libretro">Core di emulazione, database dei giochi e copertine di libretro e dei loro autori</string>
     <string name="about_cores">Core di emulazione</string>
     <string name="about_license_noncommercial">Gratuito per uso non commerciale</string>
+    <string name="about_credits_description">Lemuroid, libretro e i core di emulazione</string>
 </resources>

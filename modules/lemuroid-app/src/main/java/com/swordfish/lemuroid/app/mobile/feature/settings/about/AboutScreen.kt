@@ -4,7 +4,32 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,17 +41,14 @@ import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGro
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 
-/** Lemuroid-S: version, links, credits and the license of each emulator core. */
+/** Lemuroid-S: app icon, name, version and developer, links, and credits (in a dialog). */
 @Composable
 fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    var showCredits by remember { mutableStateOf(false) }
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
-        LemuroidCardSettingsGroup(title = { Text(text = APP_NAME) }) {
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME)) },
-                subtitle = { Text(text = stringResource(R.string.about_developer, DEVELOPER)) },
-                onClick = { context.openUrl("$REPO_URL/releases") },
-            )
+        AboutHeader()
+        LemuroidCardSettingsGroup {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(R.string.about_source_code)) },
                 subtitle = { Text(text = stringResource(R.string.about_source_code_description)) },
@@ -37,31 +59,91 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 subtitle = { Text(text = stringResource(R.string.about_report_problem_description)) },
                 onClick = { context.openUrl("$REPO_URL/issues") },
             )
-        }
-        LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.about_credits)) }) {
             LemuroidSettingsMenuLink(
-                title = { Text(text = "Lemuroid") },
-                subtitle = { Text(text = stringResource(R.string.about_credits_lemuroid)) },
-                onClick = { context.openUrl("https://github.com/Swordfish90/Lemuroid") },
+                title = { Text(text = stringResource(R.string.about_credits)) },
+                subtitle = { Text(text = stringResource(R.string.about_credits_description)) },
+                onClick = { showCredits = true },
             )
-            LemuroidSettingsMenuLink(
-                title = { Text(text = "libretro") },
-                subtitle = { Text(text = stringResource(R.string.about_credits_libretro)) },
-                onClick = { context.openUrl("https://github.com/libretro") },
-            )
-        }
-        LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.about_cores)) }) {
-            CORES.forEach { (name, license, repo) ->
-                LemuroidSettingsMenuLink(
-                    title = { Text(text = name) },
-                    subtitle = {
-                        Text(text = license ?: stringResource(R.string.about_license_noncommercial))
-                    },
-                    onClick = { context.openUrl("https://github.com/$repo") },
-                )
-            }
         }
     }
+    if (showCredits) CreditsDialog(onDismiss = { showCredits = false })
+}
+
+@Composable
+private fun AboutHeader() {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // The adaptive launcher icon's layers: only the middle two thirds of each layer show.
+        Box(
+            modifier = Modifier.size(ICON_SIZE).clip(RoundedCornerShape(ICON_SIZE * 0.28f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(R.mipmap.lemuroid_launcher_background),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
+            )
+            Image(
+                painter = painterResource(R.drawable.lemuroid_launcher_foreground),
+                contentDescription = null,
+                modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(text = APP_NAME, style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.about_developer, DEVELOPER),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun CreditsDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.about_credits)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                CreditsParagraph(stringResource(R.string.about_credits_lemuroid))
+                CreditsParagraph(stringResource(R.string.about_credits_libretro))
+                Text(
+                    text = stringResource(R.string.about_cores),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                )
+                val nonCommercial = stringResource(R.string.about_license_noncommercial)
+                CORES.forEach { (name, license) ->
+                    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+                        Text(text = name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                        Text(
+                            text = license ?: nonCommercial,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.ok)) }
+        },
+    )
+}
+
+@Composable
+private fun CreditsParagraph(text: String) {
+    Text(text = text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp))
 }
 
 private fun Context.openUrl(url: String) {
@@ -76,36 +158,37 @@ private fun Context.openUrl(url: String) {
 private const val APP_NAME = "Lemuroid-S"
 private const val DEVELOPER = "DCXZero"
 private const val REPO_URL = "https://github.com/DCaedus/Lemuroid-S"
+private val ICON_SIZE = 88.dp
 
-/** Name, license (null: free for non-commercial use only) and GitHub repository of each core. */
+/** Name and license (null: free for non-commercial use only) of each core. */
 private val CORES =
     listOf(
-        Triple("a5200", "GPL-2.0", "libretro/a5200"),
-        Triple("Azahar", "GPL-2.0", "azahar-emu/azahar"),
-        Triple("Beetle Cygne", "GPL-2.0", "libretro/beetle-wswan-libretro"),
-        Triple("Beetle NeoPop", "GPL-2.0", "libretro/beetle-ngp-libretro"),
-        Triple("Beetle PCE Fast", "GPL-2.0", "libretro/beetle-pce-fast-libretro"),
-        Triple("Beetle VB", "GPL-2.0", "libretro/beetle-vb-libretro"),
-        Triple("DOSBox Pure", "GPL-2.0", "schellingb/dosbox-pure"),
-        Triple("FBNeo", null, "libretro/FBNeo"),
-        Triple("FCEUmm", "GPL-2.0", "libretro/libretro-fceumm"),
-        Triple("Flycast", "GPL-2.0", "flyinghead/flycast"),
-        Triple("FreeIntv", "GPL-3.0", "libretro/FreeIntv"),
-        Triple("Gambatte", "GPL-2.0", "libretro/gambatte-libretro"),
-        Triple("Gearcoleco", "GPL-3.0", "drhelius/Gearcoleco"),
-        Triple("Genesis Plus GX", null, "libretro/Genesis-Plus-GX"),
-        Triple("Handy", "Zlib", "libretro/libretro-handy"),
-        Triple("MAME 2003-Plus", null, "libretro/mame2003-plus-libretro"),
-        Triple("melonDS DS", "GPL-3.0", "JesseTG/melonds-ds"),
-        Triple("mGBA", "MPL-2.0", "libretro/mgba"),
-        Triple("Mupen64Plus-Next", "GPL-2.0", "libretro/mupen64plus-libretro-nx"),
-        Triple("NeoCD", "LGPL-3.0", "libretro/neocd_libretro"),
-        Triple("PCSX ReARMed", "GPL-2.0", "libretro/pcsx_rearmed"),
-        Triple("PicoDrive", null, "libretro/picodrive"),
-        Triple("PokeMini", "GPL-3.0", "libretro/PokeMini"),
-        Triple("PPSSPP", "GPL-2.0", "hrydgard/ppsspp"),
-        Triple("ProSystem", "GPL-2.0", "libretro/prosystem-libretro"),
-        Triple("Snes9x", null, "libretro/snes9x"),
-        Triple("Stella", "GPL-2.0", "stella-emu/stella"),
-        Triple("vecx", "GPL-3.0", "libretro/libretro-vecx"),
+        "a5200" to "GPL-2.0",
+        "Azahar" to "GPL-2.0",
+        "Beetle Cygne" to "GPL-2.0",
+        "Beetle NeoPop" to "GPL-2.0",
+        "Beetle PCE Fast" to "GPL-2.0",
+        "Beetle VB" to "GPL-2.0",
+        "DOSBox Pure" to "GPL-2.0",
+        "FBNeo" to null,
+        "FCEUmm" to "GPL-2.0",
+        "Flycast" to "GPL-2.0",
+        "FreeIntv" to "GPL-3.0",
+        "Gambatte" to "GPL-2.0",
+        "Gearcoleco" to "GPL-3.0",
+        "Genesis Plus GX" to null,
+        "Handy" to "Zlib",
+        "MAME 2003-Plus" to null,
+        "melonDS DS" to "GPL-3.0",
+        "mGBA" to "MPL-2.0",
+        "Mupen64Plus-Next" to "GPL-2.0",
+        "NeoCD" to "LGPL-3.0",
+        "PCSX ReARMed" to "GPL-2.0",
+        "PicoDrive" to null,
+        "PokeMini" to "GPL-3.0",
+        "PPSSPP" to "GPL-2.0",
+        "ProSystem" to "GPL-2.0",
+        "Snes9x" to null,
+        "Stella" to "GPL-2.0",
+        "vecx" to "GPL-3.0",
     )

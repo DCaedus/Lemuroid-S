@@ -372,4 +372,5 @@
     <string name="about_credits_libretro">Nuclee de emulator, baze de date de jocuri și coperți de la libretro și autorii lor</string>
     <string name="about_cores">Nuclee de emulator</string>
     <string name="about_license_noncommercial">Gratuit pentru uz necomercial</string>
+    <string name="about_credits_description">Lemuroid, libretro și nucleele de emulator</string>
 </resources>
