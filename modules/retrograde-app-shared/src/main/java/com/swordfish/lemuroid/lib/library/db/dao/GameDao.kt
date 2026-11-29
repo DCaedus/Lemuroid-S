@@ -104,8 +104,12 @@ interface GameDao {
         durationMillis: Long,
     )
 
-    @Query("SELECT * FROM games WHERE lastPlayedAt IS NULL LIMIT :limit")
-    fun selectFirstNotPlayed(limit: Int): Flow<List<Game>>
+    /** Lemuroid-S: the ids of the games never played, for Home's Discover row (shuffled daily). */
+    @Query("SELECT id FROM games WHERE lastPlayedAt IS NULL ORDER BY id")
+    fun selectNotPlayedIds(): Flow<List<Int>>
+
+    @Query("SELECT * FROM games WHERE id IN (:ids)")
+    suspend fun selectByIds(ids: List<Int>): List<Game>
 
     @Query("SELECT * FROM games WHERE systemId = :systemId ORDER BY COALESCE(customName, title) ASC, id DESC")
     fun selectBySystem(systemId: String): PagingSource<Int, Game>
