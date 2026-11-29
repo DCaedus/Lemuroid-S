@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">Horizontale overscan bijsnijden</string>
     <string name="setting_fceumm_nospritelimit">Geen sprite-limiet</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">TV effect</string>
-    <string name="setting_genesis_plus_gx_overscan">Randen</string>
     <string name="setting_genesis_plus_gx_lcd_filter">LCD ghosting</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Geen sprite-limiet</string>
     <string name="setting_gambatte_gb_colorization">Kleur</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">Microfoon modus</string>
     <string name="setting_wswan_rotate_display">Oriëntatie</string>
     <string name="setting_wswan_mono_palette">Kleur</string>
-    <string name="setting_handy_rot">Schermrotatie</string>
     <string name="setting_citra_layout_option">Scherm lay-out</string>
     <string name="setting_citra_resolution_factor">Schaal van resolutie</string>
     <string name="setting_citra_use_acc_mul">Nauwkeurige shaders vermenigvuldiging</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Composiet</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Uitgeschakeld</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Boven/Onder</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Links/Rechts</string>
-    <string name="value_genesis_plus_gx_overscan_full">Volledig</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Dynamische recompiler</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">Pure interpretatie</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Gecachete interpretatie</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">Interpretatie</string>
     <string name="value_wswan_rotate_display_landscape">Landschap</string>
     <string name="value_wswan_rotate_display_portrait">Portret</string>
-    <string name="value_handy_rot_none">Uit</string>
-    <string name="value_handy_rot_90">Linksom</string>
-    <string name="value_handy_rot_270">Rechtsom</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Kleurenpalet</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">Aan</string>
     <string name="value_disabled">Uit</string>
     <string name="value_fceumm_palette_default">Standaard</string>
-    <string name="setting_fceumm_crop_left">Linkerrand bijsnijden (pixels)</string>
-    <string name="setting_fceumm_crop_right">Rechterrand bijsnijden (pixels)</string>
-    <string name="setting_fceumm_crop_top">Bovenrand bijsnijden (pixels)</string>
-    <string name="setting_fceumm_crop_bottom">Onderrand bijsnijden (pixels)</string>
-    <string name="value_handy_rot_auto">Automatisch</string>
     <string name="value_gambatte_colorization_disabled">Uit</string>
     <string name="value_gambatte_colorization_auto">Automatisch</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>

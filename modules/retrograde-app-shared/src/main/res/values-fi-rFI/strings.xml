@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">Rajaa vaakasuuntainen yliviivaus</string>
     <string name="setting_fceumm_nospritelimit">Ei sprite-rajaa</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">TV efekti</string>
-    <string name="setting_genesis_plus_gx_overscan">Reunat</string>
     <string name="setting_genesis_plus_gx_lcd_filter">LCD-aaveet</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Ei sprite-rajaa</string>
     <string name="setting_gambatte_gb_colorization">Väritys</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">Mikrofonin tila</string>
     <string name="setting_wswan_rotate_display">Suunta</string>
     <string name="setting_wswan_mono_palette">Väritys</string>
-    <string name="setting_handy_rot">Näytön kierto</string>
     <string name="setting_citra_layout_option">Näytön asettelu</string>
     <string name="setting_citra_resolution_factor">Resoluution skaalaus</string>
     <string name="setting_citra_use_acc_mul">Tarkat varjostimet moninkertaistuminen</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Yhdistetty</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Pois Käytöstä</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Ylä/Alaosa</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Vasen/Oikea</string>
-    <string name="value_genesis_plus_gx_overscan_full">Täysi</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Dynaaminen kääntäjä</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">Pelkkä tulkki</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Välimuistissa oleva tulkki</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">Tulkki</string>
     <string name="value_wswan_rotate_display_landscape">Vaaka</string>
     <string name="value_wswan_rotate_display_portrait">Pysty</string>
-    <string name="value_handy_rot_none">Pois</string>
-    <string name="value_handy_rot_90">Vastapäivään</string>
-    <string name="value_handy_rot_270">Myötäpäivään</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Väripaletti</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">Päällä</string>
     <string name="value_disabled">Pois</string>
     <string name="value_fceumm_palette_default">Oletus</string>
-    <string name="setting_fceumm_crop_left">Rajaa vasen reuna (pikseleinä)</string>
-    <string name="setting_fceumm_crop_right">Rajaa oikea reuna (pikseleinä)</string>
-    <string name="setting_fceumm_crop_top">Rajaa yläreuna (pikseleinä)</string>
-    <string name="setting_fceumm_crop_bottom">Rajaa alareuna (pikseleinä)</string>
-    <string name="value_handy_rot_auto">Automaattinen</string>
     <string name="value_gambatte_colorization_disabled">Pois</string>
     <string name="value_gambatte_colorization_auto">Automaattinen</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>

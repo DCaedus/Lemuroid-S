@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">水平方向のオーバースキャンをトリミングする</string>
     <string name="setting_fceumm_nospritelimit">スプライト制限なし</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">テレビ効果</string>
-    <string name="setting_genesis_plus_gx_overscan">外枠</string>
     <string name="setting_genesis_plus_gx_lcd_filter">LCD ゴースト</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">スプライト制限なし</string>
     <string name="setting_gambatte_gb_colorization">色付け</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">マイクモード</string>
     <string name="setting_wswan_rotate_display">方向</string>
     <string name="setting_wswan_mono_palette">色付け</string>
-    <string name="setting_handy_rot">ディスプレイの回転</string>
     <string name="setting_citra_layout_option">画面のレイアウト</string>
     <string name="setting_citra_resolution_factor">解像度の拡大縮小</string>
     <string name="setting_citra_use_acc_mul">正確なシェーダーのかけ算</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Composite</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">無効</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">上/下</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">左/右</string>
-    <string name="value_genesis_plus_gx_overscan_full">フル</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Dynamic recompiler</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">純粋な通訳者</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">キャッシュされたインタプリター</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">インタープリター</string>
     <string name="value_wswan_rotate_display_landscape">ランドスケープ</string>
     <string name="value_wswan_rotate_display_portrait">縦向き</string>
-    <string name="value_handy_rot_none">オフ</string>
-    <string name="value_handy_rot_90">反時計回り</string>
-    <string name="value_handy_rot_270">時計回り</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">カラーパレット</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">オン</string>
     <string name="value_disabled">オフ</string>
     <string name="value_fceumm_palette_default">デフォルト</string>
-    <string name="setting_fceumm_crop_left">左端をトリミング（ピクセル）</string>
-    <string name="setting_fceumm_crop_right">右端をトリミング（ピクセル）</string>
-    <string name="setting_fceumm_crop_top">上端をトリミング（ピクセル）</string>
-    <string name="setting_fceumm_crop_bottom">下端をトリミング（ピクセル）</string>
-    <string name="value_handy_rot_auto">自動</string>
     <string name="value_gambatte_colorization_disabled">オフ</string>
     <string name="value_gambatte_colorization_auto">自動</string>
     <string name="value_gambatte_colorization_gbc">ゲームボーイカラー</string>

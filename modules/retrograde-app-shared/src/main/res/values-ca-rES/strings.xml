@@ -6,7 +6,6 @@
     <string name="controller_standard">Estàndard</string>
     <string name="controller_dos_auto">Automàtic</string>
     <!-- Core settings titles -->
-    <string name="setting_genesis_plus_gx_overscan">Vores</string>
     <string name="setting_mgba_color_correction">Correcció de color</string>
     <string name="setting_ppsspp_internal_resolution">Resolució</string>
     <string name="setting_melonds_screen_layout">Disposició de pantalla</string>
@@ -17,8 +16,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_disabled">Deshabilitat</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Composició</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Deshabilitat</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Esquerra / dreta</string>
     <string name="value_mupen64plus_bilinearmode_standard">Estàndard</string>
     <string name="value_melonds_screen_layout_leftright">Esquerra-dreta</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>
@@ -40,17 +37,9 @@
     <string name="value_enabled">Activat</string>
     <string name="value_disabled">Desactivat</string>
     <string name="value_fceumm_palette_default">Per defecte</string>
-    <string name="setting_fceumm_crop_left">Retalla la vora esquerra (píxels)</string>
-    <string name="setting_fceumm_crop_right">Retalla la vora dreta (píxels)</string>
-    <string name="setting_fceumm_crop_top">Retalla la vora superior (píxels)</string>
-    <string name="setting_fceumm_crop_bottom">Retalla la vora inferior (píxels)</string>
     <string name="setting_mupen64plus_BilinearMode">Filtratge de textures</string>
     <string name="value_mupen64plus_bilinearmode_3point">3 punts (com la N64)</string>
     <string name="setting_gambatte_dark_filter_level">Enfosqueix la pantalla (%)</string>
-    <string name="value_handy_rot_auto">Automàtic</string>
-    <string name="value_handy_rot_none">Desactivat</string>
-    <string name="value_handy_rot_90">Sentit antihorari</string>
-    <string name="value_handy_rot_270">Sentit horari</string>
     <string name="value_gambatte_colorization_disabled">Desactivat</string>
     <string name="value_gambatte_colorization_auto">Automàtic</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
@@ -82,7 +71,6 @@
     <string name="setting_melonds_mic_input">Mode del micròfon</string>
     <string name="setting_wswan_rotate_display">Orientació</string>
     <string name="setting_wswan_mono_palette">Coloració</string>
-    <string name="setting_handy_rot">Rotació de la pantalla</string>
     <string name="setting_citra_layout_option">Disposició de les pantalles</string>
     <string name="setting_citra_use_acc_mul">Multiplicació precisa als shaders</string>
     <string name="value_gambatte_mix_frames_lcd_ghosting">Efecte fantasma LCD (precís)</string>
@@ -99,8 +87,6 @@
     <string name="value_stella_filter_composite">Compost</string>
     <string name="value_stella_filter_badlyadjusted">Mal ajustat</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_monochrome">Monocrom</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Dalt/Baix</string>
-    <string name="value_genesis_plus_gx_overscan_full">Complet</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Memòria</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Vibració</string>
     <string name="value_mupen64plus_mupen64plus_pak1_none">Cap</string>

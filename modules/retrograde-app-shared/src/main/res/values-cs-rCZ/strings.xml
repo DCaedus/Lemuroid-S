@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">Oříznout horizontální přeskenování</string>
     <string name="setting_fceumm_nospritelimit">Žádný limit spritů</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Televizní efekt</string>
-    <string name="setting_genesis_plus_gx_overscan">Okraje</string>
     <string name="setting_genesis_plus_gx_lcd_filter">LCD ghosting</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Žádný limit spritů</string>
     <string name="setting_gambatte_gb_colorization">Kolorizace</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">Režim mikrofonu</string>
     <string name="setting_wswan_rotate_display">Orientace</string>
     <string name="setting_wswan_mono_palette">Kolorizace</string>
-    <string name="setting_handy_rot">Otočení displeje</string>
     <string name="setting_citra_layout_option">Rozložení obrazovky</string>
     <string name="setting_citra_resolution_factor">Škálování rozlišení</string>
     <string name="setting_citra_use_acc_mul">Přesné násobení shaderů</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Skládaný</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Vypnuto</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Vrch/Spodek</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Levá/Pravá</string>
-    <string name="value_genesis_plus_gx_overscan_full">Úplný</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Dynamický rekompilátor</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">Čistý interpreter</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Interpreter s cache</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">Interpret</string>
     <string name="value_wswan_rotate_display_landscape">Na šířku</string>
     <string name="value_wswan_rotate_display_portrait">Na výšku</string>
-    <string name="value_handy_rot_none">Vypnuto</string>
-    <string name="value_handy_rot_90">Proti směru hodin</string>
-    <string name="value_handy_rot_270">Po směru hodin</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Barevná paleta</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">Zapnuto</string>
     <string name="value_disabled">Vypnuto</string>
     <string name="value_fceumm_palette_default">Výchozí</string>
-    <string name="setting_fceumm_crop_left">Oříznout levý okraj (pixely)</string>
-    <string name="setting_fceumm_crop_right">Oříznout pravý okraj (pixely)</string>
-    <string name="setting_fceumm_crop_top">Oříznout horní okraj (pixely)</string>
-    <string name="setting_fceumm_crop_bottom">Oříznout dolní okraj (pixely)</string>
-    <string name="value_handy_rot_auto">Automaticky</string>
     <string name="value_gambatte_colorization_disabled">Vypnuto</string>
     <string name="value_gambatte_colorization_auto">Automaticky</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>

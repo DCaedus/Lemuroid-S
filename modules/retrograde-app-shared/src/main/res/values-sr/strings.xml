@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">Одсеци хоризонтални превелики скен</string>
     <string name="setting_fceumm_nospritelimit">Без ограничења на спрајтове</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Телевизијски ефекат</string>
-    <string name="setting_genesis_plus_gx_overscan">Ивице</string>
     <string name="setting_genesis_plus_gx_lcd_filter">LCD духови</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Без ограничења на спрајтове</string>
     <string name="setting_gambatte_gb_colorization">Колоризација</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">Режим микрофона</string>
     <string name="setting_wswan_rotate_display">Оријентација</string>
     <string name="setting_wswan_mono_palette">Колоризација</string>
-    <string name="setting_handy_rot">Ротација дисплеја</string>
     <string name="setting_citra_layout_option">Распоред екрана</string>
     <string name="setting_citra_resolution_factor">Скалирање резолуције</string>
     <string name="setting_citra_use_acc_mul">Прецизно умножавање шејдера</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Композитно</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Онемогућено</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Горе/доле</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Лево/десно</string>
-    <string name="value_genesis_plus_gx_overscan_full">Пуно</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Динамични рекомпајлер</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">Чист интерпретер</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Кеширани интерпретер</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">Интерпретер</string>
     <string name="value_wswan_rotate_display_landscape">Пејзаж</string>
     <string name="value_wswan_rotate_display_portrait">Портрет</string>
-    <string name="value_handy_rot_none">Искључено</string>
-    <string name="value_handy_rot_90">Супротно од казаљке</string>
-    <string name="value_handy_rot_270">У смеру казаљке</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Палета боја</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">Укључено</string>
     <string name="value_disabled">Искључено</string>
     <string name="value_fceumm_palette_default">Подразумевано</string>
-    <string name="setting_fceumm_crop_left">Опсеци леву ивицу (пиксели)</string>
-    <string name="setting_fceumm_crop_right">Опсеци десну ивицу (пиксели)</string>
-    <string name="setting_fceumm_crop_top">Опсеци горњу ивицу (пиксели)</string>
-    <string name="setting_fceumm_crop_bottom">Опсеци доњу ивицу (пиксели)</string>
-    <string name="value_handy_rot_auto">Аутоматски</string>
     <string name="value_gambatte_colorization_disabled">Искључено</string>
     <string name="value_gambatte_colorization_auto">Аутоматски</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>

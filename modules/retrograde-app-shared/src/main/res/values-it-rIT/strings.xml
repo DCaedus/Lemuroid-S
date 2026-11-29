@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">Ritaglia sovrascrittura orizzontale</string>
     <string name="setting_fceumm_nospritelimit">Nessun limite di sprite</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Effetto TV</string>
-    <string name="setting_genesis_plus_gx_overscan">Bordi</string>
     <string name="setting_genesis_plus_gx_lcd_filter">Ghosting LCD</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Nessun limite di sprite</string>
     <string name="setting_gambatte_gb_colorization">Colorazione</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">Modalità microfono</string>
     <string name="setting_wswan_rotate_display">Orientamento</string>
     <string name="setting_wswan_mono_palette">Colorazione</string>
-    <string name="setting_handy_rot">Rotazione del display</string>
     <string name="setting_citra_layout_option">Formato degli schermi</string>
     <string name="setting_citra_resolution_factor">Scaling della risoluzione</string>
     <string name="setting_citra_use_acc_mul">Moltiplicazione accurata degli shaders</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Composito</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Disabilitato</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Superiore - Inferiore</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Sinistra - Destra</string>
-    <string name="value_genesis_plus_gx_overscan_full">Completo</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Ricompilatore dinamico</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">Interprete puro</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Interprete in cache</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">Interprete</string>
     <string name="value_wswan_rotate_display_landscape">Orizzontale</string>
     <string name="value_wswan_rotate_display_portrait">Verticale</string>
-    <string name="value_handy_rot_none">Disattivato</string>
-    <string name="value_handy_rot_90">Senso antiorario</string>
-    <string name="value_handy_rot_270">Senso orario</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Tavolozza dei colori</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">Attivo</string>
     <string name="value_disabled">Disattivo</string>
     <string name="value_fceumm_palette_default">Predefinita</string>
-    <string name="setting_fceumm_crop_left">Ritaglia bordo sinistro (pixel)</string>
-    <string name="setting_fceumm_crop_right">Ritaglia bordo destro (pixel)</string>
-    <string name="setting_fceumm_crop_top">Ritaglia bordo superiore (pixel)</string>
-    <string name="setting_fceumm_crop_bottom">Ritaglia bordo inferiore (pixel)</string>
-    <string name="value_handy_rot_auto">Automatico</string>
     <string name="value_gambatte_colorization_disabled">Disattivato</string>
     <string name="value_gambatte_colorization_auto">Automatico</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>

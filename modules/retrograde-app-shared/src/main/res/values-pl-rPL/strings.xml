@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">Przytnij poziomy overscan</string>
     <string name="setting_fceumm_nospritelimit">Brak limitu sprite\'ów</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Efekt TV</string>
-    <string name="setting_genesis_plus_gx_overscan">Granice</string>
     <string name="setting_genesis_plus_gx_lcd_filter">Smużenie ekranu</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Brak limitu sprite\'ów</string>
     <string name="setting_gambatte_gb_colorization">Koloryzacja</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">Tryb mikrofonu</string>
     <string name="setting_wswan_rotate_display">Orientacja</string>
     <string name="setting_wswan_mono_palette">Koloryzacja</string>
-    <string name="setting_handy_rot">Obrót ekranu</string>
     <string name="setting_citra_layout_option">Układ ekranu</string>
     <string name="setting_citra_resolution_factor">Skalowanie rozdzielczości</string>
     <string name="setting_citra_use_acc_mul">Dokładne mnożenie shaderów</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Kompozytowy</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Wyłączony</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Góra/Dół</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Lewo/Prawo</string>
-    <string name="value_genesis_plus_gx_overscan_full">Pełny</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Dynamiczny rekompilator</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">Czysty interpreter</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Buforowany interpreter</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">Interpreter</string>
     <string name="value_wswan_rotate_display_landscape">Poziomo</string>
     <string name="value_wswan_rotate_display_portrait">Pionowo</string>
-    <string name="value_handy_rot_none">Wył.</string>
-    <string name="value_handy_rot_90">Przeciwnie do ruchu wskazówek</string>
-    <string name="value_handy_rot_270">Zgodnie z ruchem wskazówek</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Paleta kolorów</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">Wł.</string>
     <string name="value_disabled">Wył.</string>
     <string name="value_fceumm_palette_default">Domyślna</string>
-    <string name="setting_fceumm_crop_left">Przytnij lewą krawędź (piksele)</string>
-    <string name="setting_fceumm_crop_right">Przytnij prawą krawędź (piksele)</string>
-    <string name="setting_fceumm_crop_top">Przytnij górną krawędź (piksele)</string>
-    <string name="setting_fceumm_crop_bottom">Przytnij dolną krawędź (piksele)</string>
-    <string name="value_handy_rot_auto">Automatycznie</string>
     <string name="value_gambatte_colorization_disabled">Wył.</string>
     <string name="value_gambatte_colorization_auto">Automatycznie</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>

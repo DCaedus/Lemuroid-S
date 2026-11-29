@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">Beskær horisontal overscanning</string>
     <string name="setting_fceumm_nospritelimit">Ingen sprite-grænse</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Tv effekt</string>
-    <string name="setting_genesis_plus_gx_overscan">Kanter</string>
     <string name="setting_genesis_plus_gx_lcd_filter">LCD spøgelse</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Ingen sprite-grænse</string>
     <string name="setting_gambatte_gb_colorization">Farvelægning</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">Mikrofon tilstand</string>
     <string name="setting_wswan_rotate_display">Retning</string>
     <string name="setting_wswan_mono_palette">Farvelægning</string>
-    <string name="setting_handy_rot">Vis rotation</string>
     <string name="setting_citra_layout_option">Skærme layout</string>
     <string name="setting_citra_resolution_factor">Skalering af opløsning</string>
     <string name="setting_citra_use_acc_mul">Præcis shaders multiplikation</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Sammensat</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Deaktiveret</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Top/Nederst</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Venstre/Højre</string>
-    <string name="value_genesis_plus_gx_overscan_full">Fuld</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">Dynamisk recompiler</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">Ren tolk</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">Cachelagret tolk</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">Fortolker</string>
     <string name="value_wswan_rotate_display_landscape">Liggende</string>
     <string name="value_wswan_rotate_display_portrait">Portræt</string>
-    <string name="value_handy_rot_none">Fra</string>
-    <string name="value_handy_rot_90">Mod uret</string>
-    <string name="value_handy_rot_270">Med uret</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">Farvepalet</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">Til</string>
     <string name="value_disabled">Fra</string>
     <string name="value_fceumm_palette_default">Standard</string>
-    <string name="setting_fceumm_crop_left">Beskær venstre kant (pixels)</string>
-    <string name="setting_fceumm_crop_right">Beskær højre kant (pixels)</string>
-    <string name="setting_fceumm_crop_top">Beskær øverste kant (pixels)</string>
-    <string name="setting_fceumm_crop_bottom">Beskær nederste kant (pixels)</string>
-    <string name="value_handy_rot_auto">Automatisk</string>
     <string name="value_gambatte_colorization_disabled">Fra</string>
     <string name="value_gambatte_colorization_auto">Automatisk</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>

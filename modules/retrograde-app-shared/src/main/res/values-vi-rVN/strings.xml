@@ -27,17 +27,9 @@
     <string name="value_enabled">Bật</string>
     <string name="value_disabled">Tắt</string>
     <string name="value_fceumm_palette_default">Mặc định</string>
-    <string name="setting_fceumm_crop_left">Cắt mép trái (pixel)</string>
-    <string name="setting_fceumm_crop_right">Cắt mép phải (pixel)</string>
-    <string name="setting_fceumm_crop_top">Cắt mép trên (pixel)</string>
-    <string name="setting_fceumm_crop_bottom">Cắt mép dưới (pixel)</string>
     <string name="setting_mupen64plus_BilinearMode">Lọc kết cấu</string>
     <string name="value_mupen64plus_bilinearmode_3point">3 điểm (như N64)</string>
     <string name="setting_gambatte_dark_filter_level">Làm tối màn hình (%)</string>
-    <string name="value_handy_rot_auto">Tự động</string>
-    <string name="value_handy_rot_none">Tắt</string>
-    <string name="value_handy_rot_90">Ngược chiều kim đồng hồ</string>
-    <string name="value_handy_rot_270">Theo chiều kim đồng hồ</string>
     <string name="value_gambatte_colorization_disabled">Tắt</string>
     <string name="value_gambatte_colorization_auto">Tự động</string>
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
@@ -50,7 +42,6 @@
     <string name="setting_stella_crop_hoverscan">Cắt viền quét ngang</string>
     <string name="setting_fceumm_nospritelimit">Không giới hạn sprite</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Hiệu ứng TV</string>
-    <string name="setting_genesis_plus_gx_overscan">Viền</string>
     <string name="setting_genesis_plus_gx_lcd_filter">Bóng mờ LCD</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">Không giới hạn sprite</string>
     <string name="setting_gambatte_gb_colorization">Tô màu</string>
@@ -69,7 +60,6 @@
     <string name="setting_melonds_mic_input">Chế độ micrô</string>
     <string name="setting_wswan_rotate_display">Hướng</string>
     <string name="setting_wswan_mono_palette">Tô màu</string>
-    <string name="setting_handy_rot">Xoay màn hình</string>
     <string name="setting_citra_layout_option">Bố cục màn hình</string>
     <string name="setting_citra_use_acc_mul">Phép nhân shader chính xác</string>
     <string name="value_gambatte_mix_frames_disabled">Tắt</string>
@@ -90,10 +80,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_disabled">Tắt</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_monochrome">Đơn sắc</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">Composite</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">Tắt</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">Trên/Dưới</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">Trái/Phải</string>
-    <string name="value_genesis_plus_gx_overscan_full">Toàn bộ</string>
     <string name="value_mupen64plus_bilinearmode_standard">Tiêu chuẩn</string>
     <string name="value_mupen64plus_mupen64plus_pak1_memory">Bộ nhớ</string>
     <string name="value_mupen64plus_mupen64plus_pak1_rumble">Rung</string>

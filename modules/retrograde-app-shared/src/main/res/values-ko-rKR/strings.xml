@@ -16,7 +16,6 @@
     <string name="setting_stella_crop_hoverscan">가로 오버스캔 잘라내기</string>
     <string name="setting_fceumm_nospritelimit">스프라이트 제한 없애기</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">TV 효과</string>
-    <string name="setting_genesis_plus_gx_overscan">테두리</string>
     <string name="setting_genesis_plus_gx_lcd_filter">LCD 고스팅</string>
     <string name="setting_genesis_plus_gx_no_sprite_limit">스프라이트 제한 없애기</string>
     <string name="setting_gambatte_gb_colorization">색 입히기</string>
@@ -42,7 +41,6 @@
     <string name="setting_melonds_mic_input">마이크 모드</string>
     <string name="setting_wswan_rotate_display">방향</string>
     <string name="setting_wswan_mono_palette">색 입히기</string>
-    <string name="setting_handy_rot">디스플레이 회전</string>
     <string name="setting_citra_layout_option">화면 구성</string>
     <string name="setting_citra_resolution_factor">해상도 배율</string>
     <string name="setting_citra_use_acc_mul">정확한 셰이더 곱연산</string>
@@ -69,10 +67,6 @@
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_composite">컴포지트</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-비디오</string>
     <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
-    <string name="value_genesis_plus_gx_overscan_disabled">사용 안 함</string>
-    <string name="value_genesis_plus_gx_overscan_topbottom">위/아래</string>
-    <string name="value_genesis_plus_gx_overscan_leftright">좌/우</string>
-    <string name="value_genesis_plus_gx_overscan_full">전체</string>
     <string name="value_mupen64plus_cpucore_dynamicrecompiler">다이내믹 리컴파일러</string>
     <string name="value_mupen64plus_cpucore_pureinterpreter">순수 인터프리터</string>
     <string name="value_mupen64plus_cpucore_cachedinterpreter">캐싱 인터프리터</string>
@@ -94,9 +88,6 @@
     <string name="value_ppsspp_cpu_core_interpreter">인터프리터</string>
     <string name="value_wswan_rotate_display_landscape">가로</string>
     <string name="value_wswan_rotate_display_portrait">세로</string>
-    <string name="value_handy_rot_none">끔</string>
-    <string name="value_handy_rot_90">시계 반대 방향</string>
-    <string name="value_handy_rot_270">시계 방향</string>
 
     <!-- Lemuroid-S core settings -->
     <string name="setting_fceumm_palette">색상 팔레트</string>
@@ -115,11 +106,6 @@
     <string name="value_enabled">켜기</string>
     <string name="value_disabled">끄기</string>
     <string name="value_fceumm_palette_default">기본값</string>
-    <string name="setting_fceumm_crop_left">왼쪽 가장자리 자르기(픽셀)</string>
-    <string name="setting_fceumm_crop_right">오른쪽 가장자리 자르기(픽셀)</string>
-    <string name="setting_fceumm_crop_top">위쪽 가장자리 자르기(픽셀)</string>
-    <string name="setting_fceumm_crop_bottom">아래쪽 가장자리 자르기(픽셀)</string>
-    <string name="value_handy_rot_auto">자동</string>
     <string name="value_gambatte_colorization_disabled">끔</string>
     <string name="value_gambatte_colorization_auto">자동</string>
     <string name="value_gambatte_colorization_gbc">게임보이 컬러</string>

@@ -109,23 +109,6 @@ data class GameSystem(
                                             ExposedSetting.Value("wii-vc", R.string.value_fceumm_palette_wii_vc),
                                         ),
                                     ),
-                                    // Lemuroid-S: FCEUmm now crops each edge separately, in pixels.
-                                    ExposedSetting(
-                                        "fceumm_overscan_h_left",
-                                        R.string.setting_fceumm_crop_left,
-                                    ),
-                                    ExposedSetting(
-                                        "fceumm_overscan_h_right",
-                                        R.string.setting_fceumm_crop_right,
-                                    ),
-                                    ExposedSetting(
-                                        "fceumm_overscan_v_top",
-                                        R.string.setting_fceumm_crop_top,
-                                    ),
-                                    ExposedSetting(
-                                        "fceumm_overscan_v_bottom",
-                                        R.string.setting_fceumm_crop_bottom,
-                                    ),
                                 ),
                             exposedAdvancedSettings =
                                 listOf(
@@ -227,28 +210,6 @@ data class GameSystem(
                                         "genesis_plus_gx_no_sprite_limit",
                                         R.string.setting_genesis_plus_gx_no_sprite_limit,
                                     ),
-                                    ExposedSetting(
-                                        "genesis_plus_gx_overscan",
-                                        R.string.setting_genesis_plus_gx_overscan,
-                                        arrayListOf(
-                                            ExposedSetting.Value(
-                                                "disabled",
-                                                R.string.value_genesis_plus_gx_overscan_disabled,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "top/bottom",
-                                                R.string.value_genesis_plus_gx_overscan_topbottom,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "left/right",
-                                                R.string.value_genesis_plus_gx_overscan_leftright,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "full",
-                                                R.string.value_genesis_plus_gx_overscan_full,
-                                            ),
-                                        ),
-                                    ),
                                 ),
                             controllerConfigs =
                                 hashMapOf(
@@ -300,28 +261,6 @@ data class GameSystem(
                                     ExposedSetting(
                                         "genesis_plus_gx_no_sprite_limit",
                                         R.string.setting_genesis_plus_gx_no_sprite_limit,
-                                    ),
-                                    ExposedSetting(
-                                        "genesis_plus_gx_overscan",
-                                        R.string.setting_genesis_plus_gx_overscan,
-                                        arrayListOf(
-                                            ExposedSetting.Value(
-                                                "disabled",
-                                                R.string.value_genesis_plus_gx_overscan_disabled,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "top/bottom",
-                                                R.string.value_genesis_plus_gx_overscan_topbottom,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "left/right",
-                                                R.string.value_genesis_plus_gx_overscan_leftright,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "full",
-                                                R.string.value_genesis_plus_gx_overscan_full,
-                                            ),
-                                        ),
                                     ),
                                 ),
                             controllerConfigs =
@@ -393,28 +332,6 @@ data class GameSystem(
                                     ExposedSetting(
                                         "genesis_plus_gx_no_sprite_limit",
                                         R.string.setting_genesis_plus_gx_no_sprite_limit,
-                                    ),
-                                    ExposedSetting(
-                                        "genesis_plus_gx_overscan",
-                                        R.string.setting_genesis_plus_gx_overscan,
-                                        arrayListOf(
-                                            ExposedSetting.Value(
-                                                "disabled",
-                                                R.string.value_genesis_plus_gx_overscan_disabled,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "top/bottom",
-                                                R.string.value_genesis_plus_gx_overscan_topbottom,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "left/right",
-                                                R.string.value_genesis_plus_gx_overscan_leftright,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "full",
-                                                R.string.value_genesis_plus_gx_overscan_full,
-                                            ),
-                                        ),
                                     ),
                                 ),
                             controllerConfigs =
@@ -845,9 +762,6 @@ data class GameSystem(
                                     CoreVariable("ppsspp_cpu_core", "JIT"),
                                     CoreVariable("ppsspp_internal_resolution", "480x272"),
                                 ),
-                            exposedSettings =
-                                listOf(
-                                ),
                             exposedAdvancedSettings =
                                 listOf(
                                     ExposedSetting(
@@ -1042,31 +956,9 @@ data class GameSystem(
                                 hashMapOf(
                                     0 to arrayListOf(ControllerConfigs.LYNX),
                                 ),
-                            exposedSettings =
-                                listOf(
-                                    ExposedSetting(
-                                        "handy_rot",
-                                        R.string.setting_handy_rot,
-                                        arrayListOf(
-                                            ExposedSetting.Value("Auto", R.string.value_handy_rot_auto),
-                                            ExposedSetting.Value(
-                                                "None",
-                                                R.string.value_handy_rot_none,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "90",
-                                                R.string.value_handy_rot_90,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "270",
-                                                R.string.value_handy_rot_270,
-                                            ),
-                                        ),
-                                    ),
-                                ),
                             defaultSettings =
                                 listOf(
-                                    CoreVariable("handy_rot", "None"),
+                                    CoreVariable("handy_rot", "Auto"),
                                     CoreVariable("handy_refresh_rate", "60"),
                                 ),
                         ),
