@@ -44,7 +44,7 @@ enum class LemuroidViewMode(
     HOME("view_layout_home", LemuroidLayout.TILES_SMALL, listOf(LemuroidLayout.TILES_LARGE, LemuroidLayout.TILES_SMALL)),
     FAVORITES("view_layout_favorites", LemuroidLayout.TILES_LARGE),
     SEARCH("view_layout_search", LemuroidLayout.LIST),
-    SYSTEMS("view_layout_systems", LemuroidLayout.LIST),
+    SYSTEMS("view_layout_systems", LemuroidLayout.TILES_LARGE),
     SYSTEM_GAMES("view_layout_system_games", LemuroidLayout.TILES_SMALL),
     ;
 

@@ -25,6 +25,14 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
          * Folder names that mark arcade ROMs (ES-DE names plus Lemuroid's). Arcade ROMs are short
          * names like "sf2.zip", so they're only matched inside one of these folders.
          */
+        /** BIOS and support ROM sets (FBNeo's dat and MAME 2003-Plus), never listed as games. */
+        private val ARCADE_BIOS =
+            setOf(
+                "atarisy1", "bubsys", "cchip", "decocass", "isgsm", "midssio", "namcoc69", "namcoc70",
+                "namcoc75", "neocdz", "neogeo", "nmk004", "pgm", "skns", "ym2608", "cvs", "playch10",
+                "stvbios", "konamigx", "cpzn1", "cpzn2", "tps", "taitofx1", "taitogn", "qsound",
+            )
+
         private val ARCADE_FOLDERS = setOf("arcade", "fbneo", "mame", "mame2003plus", "mame2003-plus", "fba")
     }
 
@@ -38,6 +46,9 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
         val db = ovgdbManager.dbInstance
 
         Timber.d("Looking metadata for file: $storageFile")
+
+        // Lemuroid-S: BIOS and support files next to arcade games aren't games.
+        if (isArcadeBios(storageFile)) return null
 
         val metadata =
             runCatching {
@@ -62,7 +73,8 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
     private fun convertToGameMetadata(rom: LibretroRom): GameMetadata {
         val system = GameSystem.findById(rom.system!!)
         return GameMetadata(
-            name = rom.name,
+            // Lemuroid-S: arcade games show FBNeo's own titles; covers still use libretro's names.
+            name = rom.title ?: rom.name,
             romName = rom.romName,
             thumbnail = computeCoverUrl(system, rom.name),
             system = rom.system,
@@ -83,6 +95,11 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
         val preferred = ARCADE_SYSTEMS.firstNotNullOfOrNull { system -> matches.firstOrNull { it.system == system } }
         return preferred?.let { convertToGameMetadata(it) }
     }
+
+    private fun isArcadeBios(file: StorageFile): Boolean =
+        file.extension.lowercase(Locale.US) == "zip" &&
+            file.extensionlessName.lowercase(Locale.US) in ARCADE_BIOS &&
+            isInArcadeFolder(file.path)
 
     private fun isInArcadeFolder(path: String?): Boolean {
         val segments = path?.lowercase(Locale.US)?.split('/', ':') ?: return false

@@ -29,4 +29,7 @@ data class LibretroRom(
     val crc32: String?,
     @ColumnInfo(name = "serial")
     val serial: String?,
+    /** Lemuroid-S: the name to show when it differs from [name], which also names the covers. */
+    @ColumnInfo(name = "title")
+    val title: String?,
 )
