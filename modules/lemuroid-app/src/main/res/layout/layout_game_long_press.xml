@@ -24,6 +24,7 @@
         app:indicatorColor="@color/touch_control_text"/>
 
     <ImageView
+        android:contentDescription="@null"
         android:id="@+id/settings_loading_icon"
         android:layout_width="@dimen/loading_circle_icon"
         android:layout_height="@dimen/loading_circle_icon"

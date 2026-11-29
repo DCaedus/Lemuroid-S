@@ -53,10 +53,8 @@ fun GameMenuVideoFilterScreen(
     val globalKey = stringResource(R.string.pref_key_shader_filter)
     val values = stringListResource(R.array.pref_key_shader_filter_values)
     val names = stringListResource(R.array.pref_key_shader_filter_display_names)
-    val systemName =
-        remember(systemId) {
-            runCatching { context.getString(GameSystem.findById(systemId).titleResId) }.getOrDefault(systemId)
-        }
+    val systemTitle = remember(systemId) { runCatching { GameSystem.findById(systemId).titleResId }.getOrNull() }
+    val systemName = systemTitle?.let { stringResource(it) } ?: systemId
 
     fun global() =
         preferences.getString(globalKey, SettingsManager.DEFAULT_SHADER_FILTER)?.takeIf { it in values }

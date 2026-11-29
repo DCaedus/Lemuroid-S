@@ -46,12 +46,14 @@ fun FastForwardButtonSettingsScreen(modifier: Modifier = Modifier) {
 
     var resetCount by remember { mutableIntStateOf(0) }
 
+    val resetPrefix = stringResource(R.string.pref_key_fast_forward_button_system_prefix)
+
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button_per_system)) },
         ) {
             ResetAllSystemsButton(onReset = {
-                resetPreferencesWithPrefix(context, context.getString(R.string.pref_key_fast_forward_button_system_prefix))
+                resetPreferencesWithPrefix(context, resetPrefix)
                 resetCount++
             })
             key(resetCount) {

@@ -45,12 +45,14 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
     val systems = remember(resources) { GameSystem.all().sortedBy { resources.getString(it.titleResId) } }
     var resetCount by remember { mutableIntStateOf(0) }
 
+    val resetPrefix = stringResource(R.string.pref_key_shader_filter_system_prefix)
+
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_title_video_filter_per_system)) },
         ) {
             ResetAllSystemsButton(onReset = {
-                resetPreferencesWithPrefix(context, context.getString(R.string.pref_key_shader_filter_system_prefix))
+                resetPreferencesWithPrefix(context, resetPrefix)
                 resetCount++
             })
             key(resetCount) {
