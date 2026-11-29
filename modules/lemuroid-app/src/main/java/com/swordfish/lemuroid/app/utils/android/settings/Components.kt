@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.alorma.compose.settings.storage.base.SettingValueState
 import kotlin.math.roundToInt
@@ -180,7 +181,8 @@ fun LemuroidSettingsGroup(
     title: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface {
+    // Lemuroid-S: transparent, so the page behind (e.g. the see-through in-game menu) shows through.
+    Surface(color = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface) {
         Column(
             modifier = modifier.fillMaxWidth(),
         ) {
@@ -227,9 +229,10 @@ fun LemuroidSettingsSlider(
     icon: (@Composable () -> Unit)? = null,
     valueLabels: List<String> = emptyList(),
 ) {
-    val defaultColors = ListItemDefaults.colors()
+    val defaultColors = ListItemDefaults.colors(containerColor = Color.Transparent)
     val disabledColors =
         ListItemDefaults.colors(
+            containerColor = Color.Transparent,
             headlineColor = defaultColors.disabledHeadlineColor,
             leadingIconColor = defaultColors.disabledLeadingIconColor,
             trailingIconColor = defaultColors.disabledTrailingIconColor,
@@ -348,13 +351,16 @@ private fun SettingsGroupTitleSmall(title: @Composable () -> Unit) {
 
 @Composable
 private fun lemuroidSettingsColor(enabled: Boolean): ListItemColors {
-    val defaultColors = ListItemDefaults.colors()
+    // Lemuroid-S: rows have no background of their own: the card or the see-through in-game menu
+    // behind them shows instead.
+    val defaultColors = ListItemDefaults.colors(containerColor = Color.Transparent)
 
     if (enabled) {
         return defaultColors
     }
 
     return ListItemDefaults.colors(
+        containerColor = Color.Transparent,
         headlineColor = defaultColors.disabledHeadlineColor,
         leadingIconColor = defaultColors.disabledLeadingIconColor,
         trailingIconColor = defaultColors.disabledTrailingIconColor,

@@ -10,6 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.animation.AnimatedVisibility
 import com.swordfish.lemuroid.app.utils.android.settings.LocalCompactSettingsRowHeight
@@ -303,11 +304,15 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     minOf(maxWidth * 0.8f, 400f.dp)
                 }
 
-            // Lemuroid-S: tapping the game around the menu closes it.
+            // Lemuroid-S: tapping the game around the menu closes it. The game is dimmed here, beside
+            // the panel only (not by the window), so it still shows through the see-through panel.
             Box(
                 modifier =
                     Modifier
-                        .fillMaxSize()
+                        .align(Alignment.CenterStart)
+                        .fillMaxHeight()
+                        .width(maxWidth - panelWidth)
+                        .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = SCRIM_ALPHA))
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -324,6 +329,9 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         .fillMaxHeight()
                         .width(panelWidth),
                 color = MaterialTheme.colorScheme.surface.copy(alpha = MENU_ALPHA),
+                // A see-through colour isn't one of the theme's, so the text colour is set explicitly
+                // (otherwise it falls back to black, unreadable in dark mode).
+                contentColor = MaterialTheme.colorScheme.onSurface,
             ) {
                 Column(
                     modifier =
@@ -391,6 +399,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
     private companion object {
         const val MENU_ALPHA = 0.9f
+        const val SCRIM_ALPHA = 0.75f
         const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
         val MENU_ROW_HEIGHT = 56.dp
     }
