@@ -322,7 +322,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
             // Lemuroid-S: a plain side bar from the top to the bottom of the screen; its content
             // stays clear of the status bar, navigation bar and display cutout.
-            // Lemuroid-S: 5% see-through, so the game shows faintly behind the menu.
+            // Lemuroid-S: 4% see-through, so the game shows faintly behind the menu.
             Surface(
                 modifier =
                     Modifier
@@ -398,7 +398,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     abstract class Module
 
     private companion object {
-        const val MENU_ALPHA = 0.95f
+        const val MENU_ALPHA = 0.96f
         const val SCRIM_ALPHA = 0.75f
         const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
         val MENU_ROW_HEIGHT = 56.dp

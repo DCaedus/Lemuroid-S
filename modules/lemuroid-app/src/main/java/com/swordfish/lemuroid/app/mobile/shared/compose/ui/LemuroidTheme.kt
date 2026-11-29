@@ -1,6 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import android.content.SharedPreferences
 import android.os.Build
@@ -12,8 +11,6 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -142,56 +139,14 @@ private fun AppColors(
     val colors =
         when {
             pureBlack && darkTheme -> baseColors.pureBlack()
-            // Lemuroid-S: Material You's backgrounds are nearly neutral; tint them with the
-            // wallpaper's colour so it shows through more than on buttons alone.
-            dynamicColor -> baseColors.wallpaperTinted()
             else -> baseColors
         }
 
-    // Lemuroid-S: settings cards are tinted less than game tiles and bars with wallpaper colors.
-    val settingsCardColor =
-        if (dynamicColor && !(pureBlack && darkTheme)) {
-            lerp(baseColors.surfaceContainerLow, baseColors.primaryContainer, SETTINGS_CARD_TINT)
-        } else {
-            colors.surfaceContainerLow
-        }
+    // Lemuroid-S: standard Material 3: with wallpaper colors on, Android's own scheme is used as is.
     MaterialTheme(colorScheme = colors) {
-        CompositionLocalProvider(LocalSettingsCardColor provides settingsCardColor) {
-            content()
-        }
+        content()
     }
 }
-
-/** Lemuroid-S: the background of the cards grouping settings. */
-val LocalSettingsCardColor = staticCompositionLocalOf<Color?> { null }
-
-/**
- * Backgrounds and surfaces blended toward the wallpaper's main colour (its container shade, so dark
- * in dark mode and light in light mode): a little for the page itself, more for everything raised
- * on it (game tiles and bars most, dialogs and the search bar, settings cards least), so they
- * stand out and the screen has some depth.
- */
-private fun ColorScheme.wallpaperTinted(): ColorScheme {
-    val tint = primaryContainer
-    fun Color.tinted(amount: Float) = lerp(this, tint, amount)
-    return copy(
-        background = background.tinted(PAGE_TINT),
-        surface = surface.tinted(PAGE_TINT),
-        surfaceDim = surfaceDim.tinted(PAGE_TINT),
-        surfaceContainerLowest = surfaceContainerLowest.tinted(PAGE_TINT),
-        surfaceContainerLow = surfaceContainerLow.tinted(TILES_BARS_TINT),
-        surfaceContainer = surfaceContainer.tinted(TILES_BARS_TINT),
-        surfaceContainerHigh = surfaceContainerHigh.tinted(RAISED_TINT),
-        surfaceContainerHighest = surfaceContainerHighest.tinted(RAISED_TINT),
-    )
-}
-
-private const val PAGE_TINT = 0.04f
-private const val RAISED_TINT = 0.30f
-
-/** Game tiles and the top and bottom bars. */
-private const val TILES_BARS_TINT = 0.38f
-private const val SETTINGS_CARD_TINT = 0.20f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
