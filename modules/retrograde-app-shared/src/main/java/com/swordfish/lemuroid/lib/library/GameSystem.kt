@@ -670,33 +670,11 @@ data class GameSystem(
                             exposedSettings =
                                 listOf(
                                     ExposedSetting(
-                                        "mupen64plus-43screensize",
-                                        R.string.setting_mupen64plus_43screensize,
-                                    ),
-                                    ExposedSetting(
                                         "mupen64plus-aspect",
                                         R.string.setting_mupen64plus_aspect,
                                         arrayListOf(
                                             ExposedSetting.Value("4:3", R.string.value_mupen64plus_aspect_original),
                                             ExposedSetting.Value("16:9 adjusted", R.string.value_mupen64plus_aspect_wide),
-                                        ),
-                                    ),
-                                    ExposedSetting(
-                                        "mupen64plus-cpucore",
-                                        R.string.setting_mupen64plus_cpucore,
-                                        arrayListOf(
-                                            ExposedSetting.Value(
-                                                "dynamic_recompiler",
-                                                R.string.value_mupen64plus_cpucore_dynamicrecompiler,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "pure_interpreter",
-                                                R.string.value_mupen64plus_cpucore_pureinterpreter,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "cached_interpreter",
-                                                R.string.value_mupen64plus_cpucore_cachedinterpreter,
-                                            ),
                                         ),
                                     ),
                                     ExposedSetting(
@@ -749,6 +727,8 @@ data class GameSystem(
                             defaultSettings =
                                 listOf(
                                     CoreVariable("mupen64plus-43screensize", "320x240"),
+                                    // Lemuroid-S: always the fastest CPU emulation (no longer a setting).
+                                    CoreVariable("mupen64plus-cpucore", "dynamic_recompiler"),
                                     // Widescreen uses its own resolution: the lowest, like 4:3.
                                     CoreVariable("mupen64plus-169screensize", "640x360"),
                                     CoreVariable("mupen64plus-FrameDuping", "True"),
@@ -839,31 +819,15 @@ data class GameSystem(
                                     CoreVariable("ppsspp_auto_frameskip", "disabled"),
                                     CoreVariable("ppsspp_frameskip", "0"),
                                     CoreVariable("ppsspp_frame_duplication", "enabled"),
+                                    // Lemuroid-S: fastest CPU emulation and the PSP's own resolution.
+                                    CoreVariable("ppsspp_cpu_core", "JIT"),
+                                    CoreVariable("ppsspp_internal_resolution", "480x272"),
                                 ),
                             exposedSettings =
                                 listOf(
                                 ),
                             exposedAdvancedSettings =
                                 listOf(
-                                    ExposedSetting(
-                                        "ppsspp_cpu_core",
-                                        R.string.setting_ppsspp_cpu_core,
-                                        arrayListOf(
-                                            ExposedSetting.Value("JIT", R.string.value_ppsspp_cpu_core_jit),
-                                            ExposedSetting.Value(
-                                                "IR JIT",
-                                                R.string.value_ppsspp_cpu_core_irjit,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "Interpreter",
-                                                R.string.value_ppsspp_cpu_core_interpreter,
-                                            ),
-                                        ),
-                                    ),
-                                    ExposedSetting(
-                                        "ppsspp_internal_resolution",
-                                        R.string.setting_ppsspp_internal_resolution,
-                                    ),
                                     ExposedSetting(
                                         "ppsspp_texture_scaling_level",
                                         R.string.setting_ppsspp_texture_scaling_level,
@@ -998,16 +962,14 @@ data class GameSystem(
                                         "melonds_threaded_renderer",
                                         R.string.setting_melonds_threaded_renderer,
                                     ),
-                                    ExposedSetting(
-                                        "melonds_jit_enable",
-                                        R.string.setting_melonds_jit_enable,
-                                    ),
                                 ),
                             defaultSettings =
                                 listOf(
                                     CoreVariable("melonds_number_of_screen_layouts", "1"),
                                     CoreVariable("melonds_touch_mode", "touch"),
                                     CoreVariable("melonds_threaded_renderer", "enabled"),
+                                    // Lemuroid-S: always the fastest CPU emulation (no longer a setting).
+                                    CoreVariable("melonds_jit_enable", "enabled"),
                                     // melonDS DS: software rendering (its OpenGL renderer needs desktop
                                     // OpenGL); real BIOS/firmware from the bios folder when present,
                                     // otherwise its built-in replacements.
@@ -1544,6 +1506,9 @@ data class GameSystem(
                             defaultSettings =
                                 listOf(
                                     CoreVariable("citra_graphics_api", "OpenGL"),
+                                    // Lemuroid-S: the 3DS's own resolution and the fastest CPU emulation.
+                                    CoreVariable("citra_resolution_factor", "1"),
+                                    CoreVariable("citra_use_cpu_jit", "enabled"),
                                     CoreVariable("citra_shaders_accurate_mul", "disabled"),
                                     CoreVariable("citra_enable_touch_touchscreen", "enabled"),
                                     CoreVariable("citra_enable_mouse_touchscreen", "disabled"),
@@ -1564,10 +1529,6 @@ data class GameSystem(
                                                 R.string.value_citra_layout_option_sidebyside,
                                             ),
                                         ),
-                                    ),
-                                    ExposedSetting(
-                                        "citra_resolution_factor",
-                                        R.string.setting_citra_resolution_factor,
                                     ),
                                     ExposedSetting(
                                         "citra_shaders_accurate_mul",
