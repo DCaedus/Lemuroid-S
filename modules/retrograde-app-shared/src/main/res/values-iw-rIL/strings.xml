@@ -34,4 +34,8 @@
     <string name="value_enabled">מופעל</string>
     <string name="value_disabled">כבוי</string>
     <string name="value_fceumm_palette_default">ברירת מחדל</string>
+    <string name="setting_fceumm_crop_left">חיתוך הקצה השמאלי (פיקסלים)</string>
+    <string name="setting_fceumm_crop_right">חיתוך הקצה הימני (פיקסלים)</string>
+    <string name="setting_fceumm_crop_top">חיתוך הקצה העליון (פיקסלים)</string>
+    <string name="setting_fceumm_crop_bottom">חיתוך הקצה התחתון (פיקסלים)</string>
 </resources>

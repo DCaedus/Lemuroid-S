@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">テレビ効果</string>
     <string name="setting_stella_crop_hoverscan">水平方向のオーバースキャンをトリミングする</string>
-    <string name="setting_fceumm_overscan_h">水平方向のオーバースキャンをトリミングする</string>
-    <string name="setting_fceumm_overscan_v">縦方向のオーバースキャンをトリミングする</string>
     <string name="setting_fceumm_nospritelimit">スプライト制限なし</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">テレビ効果</string>
     <string name="setting_genesis_plus_gx_overscan">外枠</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">オン</string>
     <string name="value_disabled">オフ</string>
     <string name="value_fceumm_palette_default">デフォルト</string>
+    <string name="setting_fceumm_crop_left">左端をトリミング（ピクセル）</string>
+    <string name="setting_fceumm_crop_right">右端をトリミング（ピクセル）</string>
+    <string name="setting_fceumm_crop_top">上端をトリミング（ピクセル）</string>
+    <string name="setting_fceumm_crop_bottom">下端をトリミング（ピクセル）</string>
 </resources>

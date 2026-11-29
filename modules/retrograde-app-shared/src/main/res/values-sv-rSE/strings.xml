@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">TV-effekt</string>
     <string name="setting_stella_crop_hoverscan">Beskär horisontell överskanning</string>
-    <string name="setting_fceumm_overscan_h">Beskär horisontell överskanning</string>
-    <string name="setting_fceumm_overscan_v">Beskär vertikal överskanning</string>
     <string name="setting_fceumm_nospritelimit">Ingen sprite-gräns</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">TV-effekt</string>
     <string name="setting_genesis_plus_gx_overscan">Ramar</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">På</string>
     <string name="value_disabled">Av</string>
     <string name="value_fceumm_palette_default">Standard</string>
+    <string name="setting_fceumm_crop_left">Beskär vänsterkanten (pixlar)</string>
+    <string name="setting_fceumm_crop_right">Beskär högerkanten (pixlar)</string>
+    <string name="setting_fceumm_crop_top">Beskär överkanten (pixlar)</string>
+    <string name="setting_fceumm_crop_bottom">Beskär nederkanten (pixlar)</string>
 </resources>

@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">電視效果</string>
     <string name="setting_stella_crop_hoverscan">裁剪水平過掃描</string>
-    <string name="setting_fceumm_overscan_h">裁剪水平過掃描</string>
-    <string name="setting_fceumm_overscan_v">裁剪垂直過掃描</string>
     <string name="setting_fceumm_nospritelimit">沒有 sprite 限制</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">電視效果</string>
     <string name="setting_genesis_plus_gx_overscan">邊界</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">開</string>
     <string name="value_disabled">關</string>
     <string name="value_fceumm_palette_default">預設</string>
+    <string name="setting_fceumm_crop_left">裁切左邊緣（像素）</string>
+    <string name="setting_fceumm_crop_right">裁切右邊緣（像素）</string>
+    <string name="setting_fceumm_crop_top">裁切上邊緣（像素）</string>
+    <string name="setting_fceumm_crop_bottom">裁切下邊緣（像素）</string>
 </resources>

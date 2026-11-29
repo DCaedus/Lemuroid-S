@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">TV effect</string>
     <string name="setting_stella_crop_hoverscan">Horizontale overscan bijsnijden</string>
-    <string name="setting_fceumm_overscan_h">Horizontale overscan bijsnijden</string>
-    <string name="setting_fceumm_overscan_v">Verticale overscan bijsnijden</string>
     <string name="setting_fceumm_nospritelimit">Geen sprite-limiet</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">TV effect</string>
     <string name="setting_genesis_plus_gx_overscan">Randen</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Aan</string>
     <string name="value_disabled">Uit</string>
     <string name="value_fceumm_palette_default">Standaard</string>
+    <string name="setting_fceumm_crop_left">Linkerrand bijsnijden (pixels)</string>
+    <string name="setting_fceumm_crop_right">Rechterrand bijsnijden (pixels)</string>
+    <string name="setting_fceumm_crop_top">Bovenrand bijsnijden (pixels)</string>
+    <string name="setting_fceumm_crop_bottom">Onderrand bijsnijden (pixels)</string>
 </resources>

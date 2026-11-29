@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Televizní efekt</string>
     <string name="setting_stella_crop_hoverscan">Oříznout horizontální přeskenování</string>
-    <string name="setting_fceumm_overscan_h">Oříznout horizontální přeskenování</string>
-    <string name="setting_fceumm_overscan_v">Oříznout vertikální přeskenování</string>
     <string name="setting_fceumm_nospritelimit">Žádný limit spritů</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Televizní efekt</string>
     <string name="setting_genesis_plus_gx_overscan">Okraje</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Zapnuto</string>
     <string name="value_disabled">Vypnuto</string>
     <string name="value_fceumm_palette_default">Výchozí</string>
+    <string name="setting_fceumm_crop_left">Oříznout levý okraj (pixely)</string>
+    <string name="setting_fceumm_crop_right">Oříznout pravý okraj (pixely)</string>
+    <string name="setting_fceumm_crop_top">Oříznout horní okraj (pixely)</string>
+    <string name="setting_fceumm_crop_bottom">Oříznout dolní okraj (pixely)</string>
 </resources>

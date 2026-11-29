@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Effet TV</string>
     <string name="setting_stella_crop_hoverscan">Rogner la surbande horizontale</string>
-    <string name="setting_fceumm_overscan_h">Rogner la surbande horizontale</string>
-    <string name="setting_fceumm_overscan_v">Rogner la surbande verticale</string>
     <string name="setting_fceumm_nospritelimit">Pas de limite de sprites</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Effet TV</string>
     <string name="setting_genesis_plus_gx_overscan">Bordures</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Activé</string>
     <string name="value_disabled">Désactivé</string>
     <string name="value_fceumm_palette_default">Par défaut</string>
+    <string name="setting_fceumm_crop_left">Rogner le bord gauche (pixels)</string>
+    <string name="setting_fceumm_crop_right">Rogner le bord droit (pixels)</string>
+    <string name="setting_fceumm_crop_top">Rogner le bord supérieur (pixels)</string>
+    <string name="setting_fceumm_crop_bottom">Rogner le bord inférieur (pixels)</string>
 </resources>

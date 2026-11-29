@@ -40,4 +40,8 @@
     <string name="value_enabled">Activat</string>
     <string name="value_disabled">Desactivat</string>
     <string name="value_fceumm_palette_default">Per defecte</string>
+    <string name="setting_fceumm_crop_left">Retalla la vora esquerra (píxels)</string>
+    <string name="setting_fceumm_crop_right">Retalla la vora dreta (píxels)</string>
+    <string name="setting_fceumm_crop_top">Retalla la vora superior (píxels)</string>
+    <string name="setting_fceumm_crop_bottom">Retalla la vora inferior (píxels)</string>
 </resources>

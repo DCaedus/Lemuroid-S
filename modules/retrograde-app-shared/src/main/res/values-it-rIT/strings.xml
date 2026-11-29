@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Effetto TV</string>
     <string name="setting_stella_crop_hoverscan">Ritaglia sovrascrittura orizzontale</string>
-    <string name="setting_fceumm_overscan_h">Ritaglia sovrascrittura orizzontale</string>
-    <string name="setting_fceumm_overscan_v">Ritaglia sovrascrittura verticale</string>
     <string name="setting_fceumm_nospritelimit">Nessun limite di sprite</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Effetto TV</string>
     <string name="setting_genesis_plus_gx_overscan">Bordi</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Attivo</string>
     <string name="value_disabled">Disattivo</string>
     <string name="value_fceumm_palette_default">Predefinita</string>
+    <string name="setting_fceumm_crop_left">Ritaglia bordo sinistro (pixel)</string>
+    <string name="setting_fceumm_crop_right">Ritaglia bordo destro (pixel)</string>
+    <string name="setting_fceumm_crop_top">Ritaglia bordo superiore (pixel)</string>
+    <string name="setting_fceumm_crop_bottom">Ritaglia bordo inferiore (pixel)</string>
 </resources>

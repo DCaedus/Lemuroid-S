@@ -20,4 +20,8 @@
     <string name="value_enabled">Be</string>
     <string name="value_disabled">Ki</string>
     <string name="value_fceumm_palette_default">Alapértelmezett</string>
+    <string name="setting_fceumm_crop_left">Bal szél levágása (képpont)</string>
+    <string name="setting_fceumm_crop_right">Jobb szél levágása (képpont)</string>
+    <string name="setting_fceumm_crop_top">Felső szél levágása (képpont)</string>
+    <string name="setting_fceumm_crop_bottom">Alsó szél levágása (képpont)</string>
 </resources>

@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Efect TV</string>
     <string name="setting_stella_crop_hoverscan">Decupează overscan orizontal</string>
-    <string name="setting_fceumm_overscan_h">Decupează overscan orizontal</string>
-    <string name="setting_fceumm_overscan_v">Decupare suprascriere verticală</string>
     <string name="setting_fceumm_nospritelimit">Fără limită de personaje</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Efect TV</string>
     <string name="setting_genesis_plus_gx_overscan">Frontiere</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Activat</string>
     <string name="value_disabled">Dezactivat</string>
     <string name="value_fceumm_palette_default">Implicită</string>
+    <string name="setting_fceumm_crop_left">Decupează marginea stângă (pixeli)</string>
+    <string name="setting_fceumm_crop_right">Decupează marginea dreaptă (pixeli)</string>
+    <string name="setting_fceumm_crop_top">Decupează marginea de sus (pixeli)</string>
+    <string name="setting_fceumm_crop_bottom">Decupează marginea de jos (pixeli)</string>
 </resources>

@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Tv effekt</string>
     <string name="setting_stella_crop_hoverscan">Beskær horisontal overscanning</string>
-    <string name="setting_fceumm_overscan_h">Beskær horisontal overscanning</string>
-    <string name="setting_fceumm_overscan_v">Beskær vertikal overscanning</string>
     <string name="setting_fceumm_nospritelimit">Ingen sprite-grænse</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Tv effekt</string>
     <string name="setting_genesis_plus_gx_overscan">Kanter</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Til</string>
     <string name="value_disabled">Fra</string>
     <string name="value_fceumm_palette_default">Standard</string>
+    <string name="setting_fceumm_crop_left">Beskær venstre kant (pixels)</string>
+    <string name="setting_fceumm_crop_right">Beskær højre kant (pixels)</string>
+    <string name="setting_fceumm_crop_top">Beskær øverste kant (pixels)</string>
+    <string name="setting_fceumm_crop_bottom">Beskær nederste kant (pixels)</string>
 </resources>

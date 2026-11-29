@@ -109,13 +109,22 @@ data class GameSystem(
                                             ExposedSetting.Value("wii-vc", R.string.value_fceumm_palette_wii_vc),
                                         ),
                                     ),
+                                    // Lemuroid-S: FCEUmm now crops each edge separately, in pixels.
                                     ExposedSetting(
-                                        "fceumm_overscan_h",
-                                        R.string.setting_fceumm_overscan_h,
+                                        "fceumm_overscan_h_left",
+                                        R.string.setting_fceumm_crop_left,
                                     ),
                                     ExposedSetting(
-                                        "fceumm_overscan_v",
-                                        R.string.setting_fceumm_overscan_v,
+                                        "fceumm_overscan_h_right",
+                                        R.string.setting_fceumm_crop_right,
+                                    ),
+                                    ExposedSetting(
+                                        "fceumm_overscan_v_top",
+                                        R.string.setting_fceumm_crop_top,
+                                    ),
+                                    ExposedSetting(
+                                        "fceumm_overscan_v_bottom",
+                                        R.string.setting_fceumm_crop_bottom,
                                     ),
                                 ),
                             exposedAdvancedSettings =

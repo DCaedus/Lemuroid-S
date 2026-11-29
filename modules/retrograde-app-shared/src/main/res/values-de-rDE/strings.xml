@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">TV-Effekt</string>
     <string name="setting_stella_crop_hoverscan">Horizontalen Overscan abschneiden</string>
-    <string name="setting_fceumm_overscan_h">Horizontalen Overscan abschneiden</string>
-    <string name="setting_fceumm_overscan_v">Vertikalen Overscan abschneiden</string>
     <string name="setting_fceumm_nospritelimit">Kein Sprite-Limit</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">TV-Effekt</string>
     <string name="setting_genesis_plus_gx_overscan">Ränder</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">An</string>
     <string name="value_disabled">Aus</string>
     <string name="value_fceumm_palette_default">Standard</string>
+    <string name="setting_fceumm_crop_left">Linken Rand abschneiden (Pixel)</string>
+    <string name="setting_fceumm_crop_right">Rechten Rand abschneiden (Pixel)</string>
+    <string name="setting_fceumm_crop_top">Oberen Rand abschneiden (Pixel)</string>
+    <string name="setting_fceumm_crop_bottom">Unteren Rand abschneiden (Pixel)</string>
 </resources>

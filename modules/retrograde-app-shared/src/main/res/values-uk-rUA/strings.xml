@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Ефект ТБ</string>
     <string name="setting_stella_crop_hoverscan">Обрізати горизонтальну розгортку</string>
-    <string name="setting_fceumm_overscan_h">Обрізати горизонтальну розгортку</string>
-    <string name="setting_fceumm_overscan_v">Обрізати вертикальну розгортку</string>
     <string name="setting_fceumm_nospritelimit">Без обмежень спрайтів</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Ефект ТБ</string>
     <string name="setting_genesis_plus_gx_overscan">Межі</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Увімк.</string>
     <string name="value_disabled">Вимк.</string>
     <string name="value_fceumm_palette_default">За замовчуванням</string>
+    <string name="setting_fceumm_crop_left">Обрізати лівий край (пікселі)</string>
+    <string name="setting_fceumm_crop_right">Обрізати правий край (пікселі)</string>
+    <string name="setting_fceumm_crop_top">Обрізати верхній край (пікселі)</string>
+    <string name="setting_fceumm_crop_bottom">Обрізати нижній край (пікселі)</string>
 </resources>

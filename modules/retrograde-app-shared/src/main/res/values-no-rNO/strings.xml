@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">TV effekt</string>
     <string name="setting_stella_crop_hoverscan">Beskjær horisontalt overskann</string>
-    <string name="setting_fceumm_overscan_h">Beskjær horisontalt overskann</string>
-    <string name="setting_fceumm_overscan_v">Beskjær vertikalt overskann</string>
     <string name="setting_fceumm_nospritelimit">Ingen figur grense</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">TV effekt</string>
     <string name="setting_genesis_plus_gx_overscan">Kantlinjer</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">På</string>
     <string name="value_disabled">Av</string>
     <string name="value_fceumm_palette_default">Standard</string>
+    <string name="setting_fceumm_crop_left">Beskjær venstre kant (piksler)</string>
+    <string name="setting_fceumm_crop_right">Beskjær høyre kant (piksler)</string>
+    <string name="setting_fceumm_crop_top">Beskjær øvre kant (piksler)</string>
+    <string name="setting_fceumm_crop_bottom">Beskjær nedre kant (piksler)</string>
 </resources>

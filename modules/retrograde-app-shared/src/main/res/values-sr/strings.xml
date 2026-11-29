@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Телевизијски ефекат</string>
     <string name="setting_stella_crop_hoverscan">Одсеци хоризонтални превелики скен</string>
-    <string name="setting_fceumm_overscan_h">Одсеци хоризонтални превелики скен</string>
-    <string name="setting_fceumm_overscan_v">Одсеци вертикални превелики скен</string>
     <string name="setting_fceumm_nospritelimit">Без ограничења на спрајтове</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Телевизијски ефекат</string>
     <string name="setting_genesis_plus_gx_overscan">Ивице</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Укључено</string>
     <string name="value_disabled">Искључено</string>
     <string name="value_fceumm_palette_default">Подразумевано</string>
+    <string name="setting_fceumm_crop_left">Опсеци леву ивицу (пиксели)</string>
+    <string name="setting_fceumm_crop_right">Опсеци десну ивицу (пиксели)</string>
+    <string name="setting_fceumm_crop_top">Опсеци горњу ивицу (пиксели)</string>
+    <string name="setting_fceumm_crop_bottom">Опсеци доњу ивицу (пиксели)</string>
 </resources>

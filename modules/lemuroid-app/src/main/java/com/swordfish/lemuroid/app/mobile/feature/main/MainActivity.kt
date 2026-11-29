@@ -1,5 +1,10 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.res.stringResource
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppNightMode
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.videofilter.VideoFilterSettingsScreen
@@ -143,6 +148,8 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
         setContent {
             val navController = rememberNavController()
             val coreDownloads = remember { CoreDownloads(applicationContext, retrogradeDb, coreUpdater) }
+            val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
+            LaunchedEffect(themeChoice) { AppNightMode.apply(this@MainActivity) }
             AppTheme {
                 ThemedSystemBars()
                 CompositionLocalProvider(LocalCoreDownloads provides coreDownloads) {

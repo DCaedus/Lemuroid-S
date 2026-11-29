@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Εφέ τηλεόρασης</string>
     <string name="setting_stella_crop_hoverscan">Περικοπή οριζόντιου overscan</string>
-    <string name="setting_fceumm_overscan_h">Περικοπή οριζόντιου overscan</string>
-    <string name="setting_fceumm_overscan_v">Περικοπή κάθετου overscan</string>
     <string name="setting_fceumm_nospritelimit">Χωρίς όριο αντικειμένου</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Εφέ τηλεόρασης</string>
     <string name="setting_genesis_plus_gx_overscan">Περιθώρια</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Ενεργό</string>
     <string name="value_disabled">Ανενεργό</string>
     <string name="value_fceumm_palette_default">Προεπιλογή</string>
+    <string name="setting_fceumm_crop_left">Περικοπή αριστερού άκρου (pixel)</string>
+    <string name="setting_fceumm_crop_right">Περικοπή δεξιού άκρου (pixel)</string>
+    <string name="setting_fceumm_crop_top">Περικοπή επάνω άκρου (pixel)</string>
+    <string name="setting_fceumm_crop_bottom">Περικοπή κάτω άκρου (pixel)</string>
 </resources>

@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Efeito de TV</string>
     <string name="setting_stella_crop_hoverscan">Cortar overscan horizontal</string>
-    <string name="setting_fceumm_overscan_h">Cortar overscan horizontal</string>
-    <string name="setting_fceumm_overscan_v">Cortar overscan vertical</string>
     <string name="setting_fceumm_nospritelimit">Sem limite de sprites</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Efeito de TV</string>
     <string name="setting_genesis_plus_gx_overscan">Bordas</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">Ativado</string>
     <string name="value_disabled">Desativado</string>
     <string name="value_fceumm_palette_default">Predefinida</string>
+    <string name="setting_fceumm_crop_left">Cortar margem esquerda (píxeis)</string>
+    <string name="setting_fceumm_crop_right">Cortar margem direita (píxeis)</string>
+    <string name="setting_fceumm_crop_top">Cortar margem superior (píxeis)</string>
+    <string name="setting_fceumm_crop_bottom">Cortar margem inferior (píxeis)</string>
 </resources>

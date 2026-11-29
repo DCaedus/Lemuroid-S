@@ -27,4 +27,8 @@
     <string name="value_enabled">Bật</string>
     <string name="value_disabled">Tắt</string>
     <string name="value_fceumm_palette_default">Mặc định</string>
+    <string name="setting_fceumm_crop_left">Cắt mép trái (pixel)</string>
+    <string name="setting_fceumm_crop_right">Cắt mép phải (pixel)</string>
+    <string name="setting_fceumm_crop_top">Cắt mép trên (pixel)</string>
+    <string name="setting_fceumm_crop_bottom">Cắt mép dưới (pixel)</string>
 </resources>

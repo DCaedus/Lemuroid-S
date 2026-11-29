@@ -20,4 +20,8 @@
     <string name="value_enabled">Aan</string>
     <string name="value_disabled">Af</string>
     <string name="value_fceumm_palette_default">Verstek</string>
+    <string name="setting_fceumm_crop_left">Sny linkerkant af (pixels)</string>
+    <string name="setting_fceumm_crop_right">Sny regterkant af (pixels)</string>
+    <string name="setting_fceumm_crop_top">Sny bokant af (pixels)</string>
+    <string name="setting_fceumm_crop_bottom">Sny onderkant af (pixels)</string>
 </resources>

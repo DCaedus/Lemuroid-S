@@ -34,6 +34,8 @@
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="elevationOverlayColor">?attr/colorOnSurface</item>
         <item name="android:windowAnimationStyle">@style/LemuroidScreenFade</item>
+        <!-- Lemuroid-S: light or dark (Settings > Theme) from the very first frame. -->
+        <item name="android:windowBackground">@color/launch_background</item>
     </style>
 
     <!-- Lemuroid-S: screens open and close with a quick fade instead of the system animation. -->

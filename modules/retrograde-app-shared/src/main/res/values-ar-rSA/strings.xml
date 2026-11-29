@@ -14,8 +14,6 @@
     <!-- Core settings titles -->
     <string name="setting_stella_filter">تأثير التلفاز</string>
     <string name="setting_stella_crop_hoverscan">قص المسح الضوئي الأفقي</string>
-    <string name="setting_fceumm_overscan_h">قص المسح الضوئي الأفقي</string>
-    <string name="setting_fceumm_overscan_v">قص الفحص العمودي</string>
     <string name="setting_fceumm_nospritelimit">لا يوجد حد للكائن</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">تأثير التلفاز</string>
     <string name="setting_genesis_plus_gx_overscan">الحدود</string>
@@ -117,4 +115,8 @@
     <string name="value_enabled">تشغيل</string>
     <string name="value_disabled">إيقاف</string>
     <string name="value_fceumm_palette_default">الافتراضية</string>
+    <string name="setting_fceumm_crop_left">قص الحافة اليسرى (بكسل)</string>
+    <string name="setting_fceumm_crop_right">قص الحافة اليمنى (بكسل)</string>
+    <string name="setting_fceumm_crop_top">قص الحافة العلوية (بكسل)</string>
+    <string name="setting_fceumm_crop_bottom">قص الحافة السفلية (بكسل)</string>
 </resources>

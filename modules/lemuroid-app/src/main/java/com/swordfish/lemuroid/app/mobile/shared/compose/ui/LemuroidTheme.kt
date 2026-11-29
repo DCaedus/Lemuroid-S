@@ -241,3 +241,29 @@ fun ThemedSystemBars() {
         }
     }
 }
+
+/**
+ * Lemuroid-S: tells Android 12+ the Theme setting, so the window shown while the app opens (before
+ * any of its own drawing) is already light or dark as chosen, instead of following the phone.
+ */
+object AppNightMode {
+    private const val PREF_APPLIED = "app_theme_night_mode_applied"
+
+    fun apply(context: android.content.Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val preferences = SharedPreferencesHelper.getSharedPreferences(context)
+        val choice = preferences.getString(context.getString(R.string.pref_key_theme), THEME_SYSTEM)
+        val mode =
+            when (choice) {
+                THEME_DARK -> android.app.UiModeManager.MODE_NIGHT_YES
+                THEME_LIGHT -> android.app.UiModeManager.MODE_NIGHT_NO
+                else -> android.app.UiModeManager.MODE_NIGHT_AUTO
+            }
+        // Only when it changes: setting it again would restart the screen for nothing.
+        if (preferences.getInt(PREF_APPLIED, -1) == mode) return
+        runCatching {
+            context.getSystemService(android.app.UiModeManager::class.java)?.setApplicationNightMode(mode)
+            preferences.edit().putInt(PREF_APPLIED, mode).apply()
+        }
+    }
+}
