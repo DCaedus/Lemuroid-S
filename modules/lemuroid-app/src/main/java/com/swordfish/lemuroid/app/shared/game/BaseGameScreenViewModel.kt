@@ -408,6 +408,9 @@ class BaseGameScreenViewModel(
 
     override fun onPause(owner: LifecycleOwner) {
         super.onPause(owner)
+        // Button releases made while the game is in the background (or the menu is open) never
+        // arrive: let go of every turbo button now, so none keeps firing afterwards.
+        turbo.releaseAll()
         periodicAutoSaveJob?.cancel()
         periodicAutoSaveJob = null
     }

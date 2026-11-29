@@ -133,7 +133,9 @@ class CoverStore(private val appContext: Context) {
                     }
                 }.getOrNull()
 
-            if (bytes != null && bytes.isNotEmpty()) {
+            // Only real images: a Wi-Fi login page (public networks) or an error page answered with
+            // "OK" would otherwise be stored as the cover for good.
+            if (bytes != null && isImage(bytes)) {
                 // Saved under the exact game name, as RetroArch would, even if a fallback name matched.
                 saveToMainFolder(target, bytes)?.let { return it }
 
@@ -146,6 +148,12 @@ class CoverStore(private val appContext: Context) {
             }
         }
         return null
+    }
+
+    private fun isImage(bytes: ByteArray): Boolean {
+        fun startsWith(vararg prefix: Int) = bytes.size > prefix.size && prefix.indices.all { bytes[it] == prefix[it].toByte() }
+        return startsWith(0x89, 0x50, 0x4E, 0x47) || startsWith(0xFF, 0xD8, 0xFF) ||
+            (startsWith(0x52, 0x49, 0x46, 0x46) && bytes.size > 12 && String(bytes, 8, 4, Charsets.US_ASCII) == "WEBP")
     }
 
     companion object {

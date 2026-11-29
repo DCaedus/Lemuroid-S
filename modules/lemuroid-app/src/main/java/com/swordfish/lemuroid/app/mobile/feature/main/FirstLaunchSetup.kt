@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_DARK
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
@@ -194,9 +195,11 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
     var importSkipped by remember { mutableStateOf(false) }
     var microphoneSkipped by remember { mutableStateOf(false) }
     var downloadsDone by remember { mutableStateOf(false) }
-    var themeDone by remember { mutableStateOf(ThemeSetup.isChosen(context)) }
+    // Lemuroid-S: the TV app has its own (dark) look: no Theme or Wallpaper colors cards there.
+    val isTV = remember { TVHelper.isTV(context) }
+    var themeDone by remember { mutableStateOf(isTV || ThemeSetup.isChosen(context)) }
     var wallpaperColorsDone by remember {
-        mutableStateOf(Build.VERSION.SDK_INT < Build.VERSION_CODES.S || WallpaperColorsSetup.isChosen(context))
+        mutableStateOf(isTV || Build.VERSION.SDK_INT < Build.VERSION_CODES.S || WallpaperColorsSetup.isChosen(context))
     }
     var showDownloads by remember { mutableStateOf(false) }
     var showImportDialog by remember { mutableStateOf(false) }
@@ -275,7 +278,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                     refresh()
                 },
             )
-            SetupCard(
+            if (!isTV) SetupCard(
                 titleId = R.string.settings_title_theme,
                 messageId = R.string.setup_theme_message,
                 actionId = R.string.theme_system,
@@ -296,7 +299,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                 },
             )
             // Lemuroid-S: wallpaper colors (Material You) exist from Android 12.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (!isTV && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 SetupCard(
                     titleId = R.string.settings_title_wallpaper_colors,
                     messageId = R.string.setup_wallpaper_colors_message,

@@ -73,6 +73,17 @@ class GameViewModelTurbo(
         return true
     }
 
+    /** Stops every repeating button and forgets held turbo buttons (the game is being paused). */
+    fun releaseAll() {
+        repeaters.forEach { (key, job) ->
+            job.cancel()
+            send(KeyEvent.ACTION_UP, key)
+        }
+        repeaters.clear()
+        toggleKeys.clear()
+        turboHeld.clear()
+    }
+
     private fun send(
         action: Int,
         key: PortKey,

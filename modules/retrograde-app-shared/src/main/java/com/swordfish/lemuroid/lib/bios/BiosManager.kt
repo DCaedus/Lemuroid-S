@@ -86,7 +86,14 @@ class BiosManager(private val directoriesManager: DirectoriesManager) {
             Timber.d("Bios file not available. Copying new file.")
             // Some cores keep their BIOS in a subfolder (e.g. neocd/, dc/).
             biosFile.parentFile?.mkdirs()
-            inputStream.writeToFile(biosFile)
+            // Copied under a temporary name first: an interrupted copy must not leave a broken BIOS
+            // that later scans would take as already there.
+            val tempFile = File(biosFile.parentFile, biosFile.name + ".tmp")
+            inputStream.writeToFile(tempFile)
+            if (!tempFile.renameTo(biosFile)) {
+                tempFile.delete()
+                throw java.io.IOException("Could not save ${biosFile.name}")
+            }
         }
         return true
     }

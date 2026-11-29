@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.tv.setup
 
+import com.swordfish.lemuroid.app.shared.library.DownloadSettings
+import androidx.activity.compose.BackHandler
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -48,6 +50,14 @@ class TVSetupActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val appFolderOnly = intent.getBooleanExtra(EXTRA_APP_FOLDER_INFO, false)
         setContent {
+            // Leaving the setup early with Back: what it held back (library scan, downloads waiting
+            // for the Data saver answer) goes ahead with the default answer instead of staying on hold.
+            BackHandler {
+                if (DownloadSettings.isChoicePending(applicationContext)) {
+                    DownloadSettings.choose(applicationContext, DownloadSettings.wifiOnly(applicationContext))
+                }
+                done()
+            }
             AppTheme(darkTheme = true) {
                 if (!appFolderOnly && TVHelper.isSAFSupported(this)) {
                     FirstLaunchSetupScreen(onDone = { done() })
