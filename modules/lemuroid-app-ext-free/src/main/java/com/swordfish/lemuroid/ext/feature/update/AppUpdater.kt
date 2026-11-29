@@ -57,7 +57,8 @@ class AppUpdater(context: Context) {
                         .header("User-Agent", "Lemuroid-S")
                         .build()
                 val body = client.newCall(request).execute().use { if (it.isSuccessful) it.body?.string() else null }
-                preferences.edit().putLong(PREF_LAST_CHECK, System.currentTimeMillis()).apply()
+                // Only a check that got an answer counts: a failed one is tried again next time.
+                if (body != null) preferences.edit().putLong(PREF_LAST_CHECK, System.currentTimeMillis()).apply()
                 body?.let { parseRelease(JSONObject(it)) }?.takeIf { isNewer(it.version, currentVersion()) }
             }.onFailure { Timber.w(it, "Update check failed") }.getOrNull()
         }

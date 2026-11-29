@@ -28,7 +28,9 @@ object NativeLibraries {
             return "$apk!/$entry"
         }
 
-        return context.filesDir.walkBottomUp().firstOrNull { it.name == fileName }?.absolutePath
+        // Cores downloaded by the GitHub version: only those of the current snapshot, so a core left
+        // from an older one is never loaded (or mistaken for the new one) after an update.
+        return File(context.filesDir, "cores/${CoresRelease.VERSION}/$fileName").takeIf { it.exists() }?.absolutePath
     }
 
     /** File names of the libraries shipped in the app's APKs (and any unpacked copies). */

@@ -376,8 +376,9 @@ class BaseGameScreenViewModel(
                 // Compressing it and writing it to the Lemuroid-S folder can take seconds for large
                 // states (PSP, 3DS...), so it runs in the game process after the screen has closed;
                 // the process stays alive until it's done (see GameService).
-                val snapshot = saves.captureSaveSnapshot(true) ?: return@launch
-                GameService.schedule { saves.writeSaveSnapshot(snapshot) }
+                // With no game running (it failed to start) there's nothing to save: just close.
+                val snapshot = saves.captureSaveSnapshot(true)
+                if (snapshot != null) GameService.schedule { saves.writeSaveSnapshot(snapshot) }
                 sideEffects.requestSuccessfulFinish()
             }
         }

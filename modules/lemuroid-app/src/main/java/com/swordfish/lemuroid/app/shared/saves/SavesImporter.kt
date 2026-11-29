@@ -256,6 +256,12 @@ class SavesImporter(
             // is kept next to it as "<name>.backup1" (".backup2"... when there are older backups).
             if (importedTime == null) {
                 target.folder.backup(targetName)
+                // A state's info file (disk, state version) belongs to the state it replaces; keep it
+                // with that one, unless this import brought its own.
+                val metadataName = "$targetName.metadata"
+                if (file.isState && !file.name.endsWith(".metadata") && metadataName !in target.imported) {
+                    target.folder.backup(metadataName)
+                }
                 if (!file.isState) {
                     backupFallbackSave(targetName)
                     backupAutoSaveState(targetName, statesTarget())

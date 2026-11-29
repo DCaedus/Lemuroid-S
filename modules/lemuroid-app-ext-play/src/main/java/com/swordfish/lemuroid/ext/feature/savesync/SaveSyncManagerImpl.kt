@@ -424,7 +424,10 @@ class SaveSyncManagerImpl(
                     } else if (child.size > 0 && !child.name.endsWith(DocumentFolder.TEMP_SUFFIX)) {
                         val path = prefix + child.name
                         result[path] =
-                            Entry(path, child.lastModified, child.size) { folder.read(child) ?: ByteArray(0) }
+                            // A file that can't be read is skipped this time (never sent as empty).
+                            Entry(path, child.lastModified, child.size) {
+                                folder.read(child) ?: throw java.io.IOException("Could not read $path")
+                            }
                     }
                 }
             }

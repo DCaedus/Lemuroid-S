@@ -256,6 +256,8 @@ class StatesManager(
             if (targetTime != null && isCurrent(targetTime, sourceTime)) continue
             val external = source.read(name) ?: continue
             target.write(name, external.data)
+            // The info file of the state it replaces (disk, state version) doesn't fit it.
+            target.delete(metadataName(name))
         }
     }
 

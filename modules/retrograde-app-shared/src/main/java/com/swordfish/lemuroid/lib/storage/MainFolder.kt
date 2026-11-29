@@ -11,8 +11,8 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
  * Lemuroid-S's main folder in phone storage ("Lemuroid-S"), laid out like RetroArch's:
  *
  *   Lemuroid-S/roms/<system>/      ROMs, one folder per system (ES-DE names), if chosen
- *   Lemuroid-S/saves/              in-game (battery) saves, <rom name>.srm
- *   Lemuroid-S/states/<core>/      save states
+ *   Lemuroid-S/saves/<system>/     in-game (battery) saves, <rom name>.srm
+ *   Lemuroid-S/states/<system>/    save states
  *   Lemuroid-S/covers/<system>/boxarts|screenshots|titles/
  *
  * The user picks it once with Android's folder picker; without full file access Android doesn't let
@@ -111,11 +111,13 @@ class MainFolder(private val appContext: Context) {
         for (duplicate in children.values.filter { it.isDirectory }) {
             val baseName = DUPLICATE_NAME.matchEntire(duplicate.name)?.groupValues?.get(1) ?: continue
             val original = children[baseName]?.takeIf { it.isDirectory } ?: continue
-            copyMissing(
-                DocumentFolder(appContext.contentResolver, duplicate.uri),
-                DocumentFolder(appContext.contentResolver, original.uri),
-            )
-            folder.delete(duplicate)
+            val complete =
+                copyMissing(
+                    DocumentFolder(appContext.contentResolver, duplicate.uri),
+                    DocumentFolder(appContext.contentResolver, original.uri),
+                )
+            // Only once everything in it is safe in the original folder.
+            if (complete) folder.delete(duplicate)
         }
         if (depth >= MAX_MERGE_DEPTH) return
         folder.children().values
@@ -123,19 +125,38 @@ class MainFolder(private val appContext: Context) {
             .forEach { mergeDuplicates(DocumentFolder(appContext.contentResolver, it.uri), depth + 1) }
     }
 
+    /**
+     * Copies [from]'s files into [to]: missing ones, and newer ones (the older copy is kept as a
+     * backup). Returns false if anything couldn't be copied, so the duplicate isn't deleted.
+     */
     private fun copyMissing(
         from: DocumentFolder,
         to: DocumentFolder,
-    ) {
+    ): Boolean {
+        var complete = true
         val existing = to.children()
         for (child in from.children().values) {
-            if (child.isDirectory) {
-                val target = to.subFolder(child.name) ?: continue
-                copyMissing(DocumentFolder(appContext.contentResolver, child.uri), target)
-            } else if (child.name !in existing) {
-                from.read(child)?.let { to.write(child.name, it, null) }
-            }
+            val copied =
+                runCatching {
+                    if (child.isDirectory) {
+                        val target = to.subFolder(child.name) ?: return@runCatching false
+                        copyMissing(DocumentFolder(appContext.contentResolver, child.uri), target)
+                    } else {
+                        val current = existing[child.name]
+                        if (current != null && current.lastModified >= child.lastModified) return@runCatching true
+                        val data = from.read(child) ?: return@runCatching false
+                        if (current != null) {
+                            val backupName =
+                                generateSequence(1) { it + 1 }.map { "${child.name}.backup$it" }.first { it !in existing }
+                            if (!to.rename(current, backupName)) return@runCatching false
+                        }
+                        to.write(child.name, data, null)
+                        true
+                    }
+                }.getOrDefault(false)
+            if (!copied) complete = false
         }
+        return complete
     }
 
     fun folder(

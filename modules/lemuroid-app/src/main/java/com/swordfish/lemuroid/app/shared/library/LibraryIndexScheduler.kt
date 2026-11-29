@@ -46,12 +46,25 @@ object LibraryIndexScheduler {
         cores: List<CoreID>,
         wifiOnly: Boolean,
     ) {
+        if (wifiOnly) {
+            WorkManager.getInstance(applicationContext)
+                .beginUniqueWork(
+                    CORE_UPDATE_WORK_ID,
+                    ExistingWorkPolicy.APPEND_OR_REPLACE,
+                    coreWorkRequest(applicationContext, cores, true),
+                )
+                .enqueue()
+            return
+        }
+        // Asked for on any connection: it must not wait behind downloads waiting for Wi-Fi. It
+        // replaces them and the automatic core update is queued again after it.
         WorkManager.getInstance(applicationContext)
             .beginUniqueWork(
                 CORE_UPDATE_WORK_ID,
-                ExistingWorkPolicy.APPEND_OR_REPLACE,
-                coreWorkRequest(applicationContext, cores, wifiOnly),
+                ExistingWorkPolicy.REPLACE,
+                coreWorkRequest(applicationContext, cores, false),
             )
+            .then(coreWorkRequest(applicationContext, null, DownloadSettings.wifiOnly(applicationContext)))
             .enqueue()
     }
 
