@@ -371,4 +371,17 @@
     <string name="settings_title_volume">音量</string>
     <string name="settings_title_turbo_button_per_system">按系统设置连发按钮</string>
     <string name="settings_description_turbo_button_per_system">为特定系统显示或隐藏连发按钮</string>
+    <string name="settings_title_about">关于</string>
+    <string name="settings_description_about">版本、致谢和许可</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_developer">作者：%1$s</string>
+    <string name="about_source_code">源代码</string>
+    <string name="about_source_code_description">免费开源，采用 GPL-3.0 许可</string>
+    <string name="about_report_problem">报告问题</string>
+    <string name="about_report_problem_description">在 GitHub 上提交 issue</string>
+    <string name="about_credits">致谢</string>
+    <string name="about_credits_lemuroid">Lemuroid-S 基于 Swordfish90 及其贡献者开发的 Lemuroid</string>
+    <string name="about_credits_libretro">模拟器核心、游戏数据库和封面来自 libretro 及其作者</string>
+    <string name="about_cores">模拟器核心</string>
+    <string name="about_license_noncommercial">非商业用途免费</string>
 </resources>

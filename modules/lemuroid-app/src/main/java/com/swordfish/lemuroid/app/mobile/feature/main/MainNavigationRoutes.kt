@@ -87,6 +87,12 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_ABOUT(
+        route = "settings/about",
+        titleId = R.string.settings_title_about,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_TURBO_BUTTON(
         route = "settings/turbobutton",
         titleId = R.string.settings_title_turbo_button_per_system,

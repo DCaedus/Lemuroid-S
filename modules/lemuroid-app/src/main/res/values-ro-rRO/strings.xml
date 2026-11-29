@@ -359,4 +359,17 @@
     <string name="settings_title_volume">Volum</string>
     <string name="settings_title_turbo_button_per_system">Buton turbo pe sistem</string>
     <string name="settings_description_turbo_button_per_system">Afișează sau ascunde butonul turbo pentru anumite sisteme</string>
+    <string name="settings_title_about">Despre</string>
+    <string name="settings_description_about">Versiune, mulțumiri și licențe</string>
+    <string name="about_version">Versiunea %1$s</string>
+    <string name="about_developer">De %1$s</string>
+    <string name="about_source_code">Cod sursă</string>
+    <string name="about_source_code_description">Gratuit și open source, licențiat sub GPL-3.0</string>
+    <string name="about_report_problem">Raportează o problemă</string>
+    <string name="about_report_problem_description">Deschide un issue pe GitHub</string>
+    <string name="about_credits">Mulțumiri</string>
+    <string name="about_credits_lemuroid">Lemuroid-S are la bază Lemuroid de Swordfish90 și contributorii săi</string>
+    <string name="about_credits_libretro">Nuclee de emulator, baze de date de jocuri și coperți de la libretro și autorii lor</string>
+    <string name="about_cores">Nuclee de emulator</string>
+    <string name="about_license_noncommercial">Gratuit pentru uz necomercial</string>
 </resources>

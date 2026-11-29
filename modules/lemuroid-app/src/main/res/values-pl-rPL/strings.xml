@@ -371,4 +371,17 @@
     <string name="settings_title_volume">Głośność</string>
     <string name="settings_title_turbo_button_per_system">Przycisk turbo dla systemu</string>
     <string name="settings_description_turbo_button_per_system">Pokaż lub ukryj przycisk turbo dla wybranych systemów</string>
+    <string name="settings_title_about">O aplikacji</string>
+    <string name="settings_description_about">Wersja, podziękowania i licencje</string>
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_developer">Autor: %1$s</string>
+    <string name="about_source_code">Kod źródłowy</string>
+    <string name="about_source_code_description">Darmowa i otwartoźródłowa, na licencji GPL-3.0</string>
+    <string name="about_report_problem">Zgłoś problem</string>
+    <string name="about_report_problem_description">Otwórz zgłoszenie na GitHubie</string>
+    <string name="about_credits">Podziękowania</string>
+    <string name="about_credits_lemuroid">Lemuroid-S powstał na bazie Lemuroid autorstwa Swordfish90 i współtwórców</string>
+    <string name="about_credits_libretro">Rdzenie emulatorów, bazy danych gier i okładki od libretro i ich autorów</string>
+    <string name="about_cores">Rdzenie emulatorów</string>
+    <string name="about_license_noncommercial">Darmowe do użytku niekomercyjnego</string>
 </resources>

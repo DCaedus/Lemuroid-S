@@ -352,4 +352,17 @@
     <string name="settings_title_volume">Volum</string>
     <string name="settings_title_turbo_button_per_system">Botó turbo per sistema</string>
     <string name="settings_description_turbo_button_per_system">Mostra o amaga el botó turbo per a sistemes concrets</string>
+    <string name="settings_title_about">Quant a</string>
+    <string name="settings_description_about">Versió, crèdits i llicències</string>
+    <string name="about_version">Versió %1$s</string>
+    <string name="about_developer">Per %1$s</string>
+    <string name="about_source_code">Codi font</string>
+    <string name="about_source_code_description">Lliure i de codi obert, amb llicència GPL-3.0</string>
+    <string name="about_report_problem">Informa d\'un problema</string>
+    <string name="about_report_problem_description">Obre una incidència a GitHub</string>
+    <string name="about_credits">Crèdits</string>
+    <string name="about_credits_lemuroid">Lemuroid-S està basat en Lemuroid de Swordfish90 i els seus col·laboradors</string>
+    <string name="about_credits_libretro">Nuclis d\'emulador, bases de dades de jocs i caràtules de libretro i els seus autors</string>
+    <string name="about_cores">Nuclis d\'emulador</string>
+    <string name="about_license_noncommercial">Gratuït per a ús no comercial</string>
 </resources>

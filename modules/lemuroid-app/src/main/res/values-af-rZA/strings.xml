@@ -352,4 +352,17 @@
     <string name="settings_title_volume">Volume</string>
     <string name="settings_title_turbo_button_per_system">Turbo-knoppie per stelsel</string>
     <string name="settings_description_turbo_button_per_system">Wys of versteek die turbo-knoppie vir spesifieke stelsels</string>
+    <string name="settings_title_about">Oor</string>
+    <string name="settings_description_about">Weergawe, erkennings en lisensies</string>
+    <string name="about_version">Weergawe %1$s</string>
+    <string name="about_developer">Deur %1$s</string>
+    <string name="about_source_code">Bronkode</string>
+    <string name="about_source_code_description">Gratis en oopbron, gelisensieer onder GPL-3.0</string>
+    <string name="about_report_problem">Rapporteer \'n probleem</string>
+    <string name="about_report_problem_description">Open \'n kwessie op GitHub</string>
+    <string name="about_credits">Erkennings</string>
+    <string name="about_credits_lemuroid">Lemuroid-S is gebou op Lemuroid deur Swordfish90 en sy bydraers</string>
+    <string name="about_credits_libretro">Emulator-kerne, speletjiedatabasisse en omslae deur libretro en hul outeurs</string>
+    <string name="about_cores">Emulator-kerne</string>
+    <string name="about_license_noncommercial">Gratis vir nie-kommersiële gebruik</string>
 </resources>

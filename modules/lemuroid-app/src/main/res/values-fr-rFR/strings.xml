@@ -371,4 +371,17 @@
     <string name="settings_title_volume">Volume</string>
     <string name="settings_title_turbo_button_per_system">Bouton turbo par système</string>
     <string name="settings_description_turbo_button_per_system">Afficher ou masquer le bouton turbo pour certains systèmes</string>
+    <string name="settings_title_about">À propos</string>
+    <string name="settings_description_about">Version, crédits et licences</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_developer">Par %1$s</string>
+    <string name="about_source_code">Code source</string>
+    <string name="about_source_code_description">Gratuit et open source, sous licence GPL-3.0</string>
+    <string name="about_report_problem">Signaler un problème</string>
+    <string name="about_report_problem_description">Ouvrir un ticket sur GitHub</string>
+    <string name="about_credits">Crédits</string>
+    <string name="about_credits_lemuroid">Lemuroid-S est basé sur Lemuroid de Swordfish90 et ses contributeurs</string>
+    <string name="about_credits_libretro">Cœurs d\'émulation, bases de données de jeux et jaquettes par libretro et leurs auteurs</string>
+    <string name="about_cores">Cœurs d\'émulation</string>
+    <string name="about_license_noncommercial">Gratuit pour un usage non commercial</string>
 </resources>

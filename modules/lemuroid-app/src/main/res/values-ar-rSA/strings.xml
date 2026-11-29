@@ -370,4 +370,17 @@
     <string name="settings_title_volume">مستوى الصوت</string>
     <string name="settings_title_turbo_button_per_system">زر التيربو لكل نظام</string>
     <string name="settings_description_turbo_button_per_system">إظهار زر التيربو أو إخفاؤه لأنظمة معيّنة</string>
+    <string name="settings_title_about">حول</string>
+    <string name="settings_description_about">الإصدار والشكر والتراخيص</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_developer">بواسطة %1$s</string>
+    <string name="about_source_code">الشيفرة المصدرية</string>
+    <string name="about_source_code_description">مجاني ومفتوح المصدر، مرخّص بموجب GPL-3.0</string>
+    <string name="about_report_problem">الإبلاغ عن مشكلة</string>
+    <string name="about_report_problem_description">افتح مشكلة على GitHub</string>
+    <string name="about_credits">شكر وتقدير</string>
+    <string name="about_credits_lemuroid">Lemuroid-S مبني على Lemuroid من Swordfish90 والمساهمين فيه</string>
+    <string name="about_credits_libretro">نوى المحاكيات وقواعد بيانات الألعاب والأغلفة من libretro ومؤلفيها</string>
+    <string name="about_cores">نوى المحاكيات</string>
+    <string name="about_license_noncommercial">مجاني للاستخدام غير التجاري</string>
 </resources>

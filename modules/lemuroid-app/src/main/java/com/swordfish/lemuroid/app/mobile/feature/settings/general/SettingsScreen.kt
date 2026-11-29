@@ -162,6 +162,11 @@ private fun MiscSettings(navController: NavController) {
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
         )
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_about)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_about)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ABOUT) },
+        )
     }
 }
 

@@ -371,4 +371,17 @@
     <string name="settings_title_volume">Громкость</string>
     <string name="settings_title_turbo_button_per_system">Кнопка турбо для систем</string>
     <string name="settings_description_turbo_button_per_system">Показать или скрыть кнопку турбо для отдельных систем</string>
+    <string name="settings_title_about">О приложении</string>
+    <string name="settings_description_about">Версия, благодарности и лицензии</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_developer">Автор: %1$s</string>
+    <string name="about_source_code">Исходный код</string>
+    <string name="about_source_code_description">Бесплатно и с открытым кодом, лицензия GPL-3.0</string>
+    <string name="about_report_problem">Сообщить о проблеме</string>
+    <string name="about_report_problem_description">Открыть issue на GitHub</string>
+    <string name="about_credits">Благодарности</string>
+    <string name="about_credits_lemuroid">Lemuroid-S основан на Lemuroid от Swordfish90 и его участников</string>
+    <string name="about_credits_libretro">Ядра эмуляторов, базы данных игр и обложки — от libretro и их авторов</string>
+    <string name="about_cores">Ядра эмуляторов</string>
+    <string name="about_license_noncommercial">Бесплатно для некоммерческого использования</string>
 </resources>

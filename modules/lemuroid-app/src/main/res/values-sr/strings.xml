@@ -371,4 +371,17 @@
     <string name="settings_title_volume">Јачина звука</string>
     <string name="settings_title_turbo_button_per_system">Турбо дугме по систему</string>
     <string name="settings_description_turbo_button_per_system">Прикажи или сакриј турбо дугме за одређене системе</string>
+    <string name="settings_title_about">О апликацији</string>
+    <string name="settings_description_about">Верзија, захвалнице и лиценце</string>
+    <string name="about_version">Верзија %1$s</string>
+    <string name="about_developer">Аутор: %1$s</string>
+    <string name="about_source_code">Изворни код</string>
+    <string name="about_source_code_description">Бесплатно и отвореног кода, под лиценцом GPL-3.0</string>
+    <string name="about_report_problem">Пријави проблем</string>
+    <string name="about_report_problem_description">Отвори issue на GitHub-у</string>
+    <string name="about_credits">Захвалнице</string>
+    <string name="about_credits_lemuroid">Lemuroid-S је заснован на Lemuroid-у који су направили Swordfish90 и сарадници</string>
+    <string name="about_credits_libretro">Језгра емулатора, базе података игара и омоти од libretro-а и њихових аутора</string>
+    <string name="about_cores">Језгра емулатора</string>
+    <string name="about_license_noncommercial">Бесплатно за некомерцијалну употребу</string>
 </resources>

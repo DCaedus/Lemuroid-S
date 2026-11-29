@@ -369,4 +369,17 @@
     <string name="settings_title_volume">Âm lượng</string>
     <string name="settings_title_turbo_button_per_system">Nút turbo theo hệ máy</string>
     <string name="settings_description_turbo_button_per_system">Hiện hoặc ẩn nút turbo cho từng hệ máy</string>
+    <string name="settings_title_about">Giới thiệu</string>
+    <string name="settings_description_about">Phiên bản, ghi công và giấy phép</string>
+    <string name="about_version">Phiên bản %1$s</string>
+    <string name="about_developer">Bởi %1$s</string>
+    <string name="about_source_code">Mã nguồn</string>
+    <string name="about_source_code_description">Miễn phí và mã nguồn mở, cấp phép theo GPL-3.0</string>
+    <string name="about_report_problem">Báo cáo sự cố</string>
+    <string name="about_report_problem_description">Mở issue trên GitHub</string>
+    <string name="about_credits">Ghi công</string>
+    <string name="about_credits_lemuroid">Lemuroid-S được xây dựng dựa trên Lemuroid của Swordfish90 và những người đóng góp</string>
+    <string name="about_credits_libretro">Lõi giả lập, cơ sở dữ liệu trò chơi và ảnh bìa từ libretro và các tác giả</string>
+    <string name="about_cores">Lõi giả lập</string>
+    <string name="about_license_noncommercial">Miễn phí cho mục đích phi thương mại</string>
 </resources>

@@ -370,4 +370,17 @@
     <string name="settings_title_volume">Hlasitost</string>
     <string name="settings_title_turbo_button_per_system">Tlačítko turbo pro každý systém</string>
     <string name="settings_description_turbo_button_per_system">Zobrazit nebo skrýt tlačítko turbo pro konkrétní systémy</string>
+    <string name="settings_title_about">O aplikaci</string>
+    <string name="settings_description_about">Verze, poděkování a licence</string>
+    <string name="about_version">Verze %1$s</string>
+    <string name="about_developer">Autor: %1$s</string>
+    <string name="about_source_code">Zdrojový kód</string>
+    <string name="about_source_code_description">Zdarma a open source, pod licencí GPL-3.0</string>
+    <string name="about_report_problem">Nahlásit problém</string>
+    <string name="about_report_problem_description">Založit issue na GitHubu</string>
+    <string name="about_credits">Poděkování</string>
+    <string name="about_credits_lemuroid">Lemuroid-S je postaven na aplikaci Lemuroid od Swordfish90 a jejích přispěvatelů</string>
+    <string name="about_credits_libretro">Jádra emulátorů, databáze her a obaly od libretro a jejich autorů</string>
+    <string name="about_cores">Jádra emulátorů</string>
+    <string name="about_license_noncommercial">Zdarma pro nekomerční použití</string>
 </resources>

@@ -372,4 +372,17 @@ $SYSTEMS.
     <string name="settings_title_volume">Ses düzeyi</string>
     <string name="settings_title_turbo_button_per_system">Sisteme göre turbo düğmesi</string>
     <string name="settings_description_turbo_button_per_system">Belirli sistemlerde turbo düğmesini göster veya gizle</string>
+    <string name="settings_title_about">Hakkında</string>
+    <string name="settings_description_about">Sürüm, emeği geçenler ve lisanslar</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_developer">Geliştiren: %1$s</string>
+    <string name="about_source_code">Kaynak kodu</string>
+    <string name="about_source_code_description">Ücretsiz ve açık kaynak, GPL-3.0 lisanslı</string>
+    <string name="about_report_problem">Sorun bildir</string>
+    <string name="about_report_problem_description">GitHub\'da bir issue aç</string>
+    <string name="about_credits">Emeği geçenler</string>
+    <string name="about_credits_lemuroid">Lemuroid-S, Swordfish90 ve katkıda bulunanların Lemuroid\'i üzerine kuruludur</string>
+    <string name="about_credits_libretro">Emülatör çekirdekleri, oyun veritabanları ve kapaklar: libretro ve yazarları</string>
+    <string name="about_cores">Emülatör çekirdekleri</string>
+    <string name="about_license_noncommercial">Ticari olmayan kullanım için ücretsiz</string>
 </resources>

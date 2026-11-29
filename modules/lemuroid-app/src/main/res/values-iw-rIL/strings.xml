@@ -363,4 +363,17 @@
     <string name="settings_title_volume">עוצמת קול</string>
     <string name="settings_title_turbo_button_per_system">כפתור טורבו לפי מערכת</string>
     <string name="settings_description_turbo_button_per_system">הצגה או הסתרה של כפתור הטורבו במערכות מסוימות</string>
+    <string name="settings_title_about">אודות</string>
+    <string name="settings_description_about">גרסה, קרדיטים ורישיונות</string>
+    <string name="about_version">גרסה %1$s</string>
+    <string name="about_developer">מאת %1$s</string>
+    <string name="about_source_code">קוד מקור</string>
+    <string name="about_source_code_description">חינמי וקוד פתוח, ברישיון GPL-3.0</string>
+    <string name="about_report_problem">דיווח על בעיה</string>
+    <string name="about_report_problem_description">פתיחת דיווח ב-GitHub</string>
+    <string name="about_credits">קרדיטים</string>
+    <string name="about_credits_lemuroid">Lemuroid-S מבוסס על Lemuroid של Swordfish90 והתורמים שלו</string>
+    <string name="about_credits_libretro">ליבות אמולטור, מסדי נתוני משחקים ועטיפות מאת libretro והיוצרים שלהם</string>
+    <string name="about_cores">ליבות אמולטור</string>
+    <string name="about_license_noncommercial">חינמי לשימוש לא מסחרי</string>
 </resources>

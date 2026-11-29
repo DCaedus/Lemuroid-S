@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppNightMode
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.AboutScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.videofilter.VideoFilterSettingsScreen
@@ -351,6 +352,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                                 ),
                             navController = navController,
                         )
+                    }
+                    composable(MainRoute.SETTINGS_ABOUT) {
+                        AboutScreen(modifier = Modifier.padding(padding))
                     }
                     composable(MainRoute.SETTINGS_CORES) {
                         CoreSettingsScreen(modifier = Modifier.padding(padding))
