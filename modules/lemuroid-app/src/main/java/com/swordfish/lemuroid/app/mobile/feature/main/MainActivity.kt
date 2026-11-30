@@ -235,6 +235,8 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                 // Lemuroid-S: the page background, with soft light in two corners (see softCornerLight).
                 modifier = Modifier.softCornerLight(),
                 containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                // A transparent container has no matching text colour: set it, or text turns black.
+                contentColor = MaterialTheme.colorScheme.onBackground,
                 topBar = {
                     MainTopBar(
                         currentRoute = currentRoute,

@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Alignment
@@ -63,7 +65,13 @@ fun LemuroidSystemListRow(
     val title = remember(system.metaSystem.titleResId) { system.getName(context) }
     val subtitle = stringResource(R.string.system_grid_details, system.count.toString())
 
-    Surface(modifier = modifier.fillMaxWidth(), onClick = onClick) {
+    // Lemuroid-S: no band behind each row: the page background (and its corner lights) shows.
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        onClick = onClick,
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = LemuroidGrid.LIST_ROW_VERTICAL_PADDING),
             verticalAlignment = Alignment.CenterVertically,

@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import android.content.SharedPreferences
 import android.os.Build
@@ -139,14 +140,28 @@ private fun AppColors(
     val colors =
         when {
             pureBlack && darkTheme -> baseColors.pureBlack()
+            dynamicColor -> baseColors.withColorfulTilesAndBars()
             else -> baseColors
         }
 
-    // Lemuroid-S: standard Material 3: with wallpaper colors on, Android's own scheme is used as is.
+    // Lemuroid-S: standard Material 3; with wallpaper colors on, game tiles and bars get more colour.
     MaterialTheme(colorScheme = colors) {
         content()
     }
 }
+
+/**
+ * Lemuroid-S: with wallpaper colors, game tiles (surfaceContainerLow) and the top and bottom bars
+ * (surfaceContainer) are blended toward the wallpaper's main colour (its container shade, dark in
+ * dark mode, light in light mode), so they carry more of it. Page and dialogs stay standard.
+ */
+private fun ColorScheme.withColorfulTilesAndBars(): ColorScheme =
+    copy(
+        surfaceContainerLow = lerp(surfaceContainerLow, primaryContainer, TILES_BARS_TINT),
+        surfaceContainer = lerp(surfaceContainer, primaryContainer, TILES_BARS_TINT),
+    )
+
+private const val TILES_BARS_TINT = 0.38f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =

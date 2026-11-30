@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -32,6 +34,9 @@ fun LemuroidGameListRow(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 ),
+        // Lemuroid-S: no band behind each row: the page background (and its corner lights) shows.
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         Row(
             modifier =
