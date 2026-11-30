@@ -385,6 +385,6 @@
     <string name="about_cores">Core di emulazione</string>
     <string name="about_license_noncommercial">Gratuito per uso non commerciale</string>
     <string name="about_credits_description">Lemuroid, libretro e i core di emulazione</string>
-    <string name="settings_title_half_frame_rate">Modalità 30 fps</string>
-    <string name="settings_description_half_frame_rate">Mostra metà dei fotogrammi per risparmiare batteria. I giochi vanno a velocità normale, ma il movimento è meno fluido</string>
+    <string name="settings_title_half_frame_rate">Modalità 30 FPS</string>
+    <string name="settings_description_half_frame_rate">Alleggerisci i giochi e risparmia batteria eseguendoli a 30 FPS</string>
 </resources>

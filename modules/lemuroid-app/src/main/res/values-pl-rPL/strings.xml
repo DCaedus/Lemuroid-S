@@ -385,6 +385,6 @@
     <string name="about_cores">Rdzenie emulatorów</string>
     <string name="about_license_noncommercial">Darmowe do użytku niekomercyjnego</string>
     <string name="about_credits_description">Lemuroid, libretro i rdzenie emulatorów</string>
-    <string name="settings_title_half_frame_rate">Tryb 30 kl./s</string>
-    <string name="settings_description_half_frame_rate">Wyświetla połowę klatek, aby oszczędzać baterię. Gry działają z normalną prędkością, ale ruch jest mniej płynny</string>
+    <string name="settings_title_half_frame_rate">Tryb 30 FPS</string>
+    <string name="settings_description_half_frame_rate">Odciąż gry i oszczędzaj baterię, uruchamiając je w 30 FPS</string>
 </resources>

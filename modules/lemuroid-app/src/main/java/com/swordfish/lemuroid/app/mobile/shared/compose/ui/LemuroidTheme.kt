@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import android.content.SharedPreferences
@@ -145,10 +147,60 @@ private fun AppColors(
         }
 
     // Lemuroid-S: standard Material 3; with wallpaper colors on, game tiles and bars get more colour.
-    MaterialTheme(colorScheme = colors) {
+    // Switching theme, wallpaper colors or pure black fades the colours instead of jumping.
+    MaterialTheme(colorScheme = animateColorScheme(colors)) {
         content()
     }
 }
+
+/** Lemuroid-S: every colour of [target], animated when it changes (theme switches). */
+@Composable
+private fun animateColorScheme(target: ColorScheme): ColorScheme {
+    val spec = tween<Color>(THEME_FADE_MS)
+
+    @Composable
+    fun Color.animated() = animateColorAsState(this, spec, label = "theme").value
+    return target.copy(
+        primary = target.primary.animated(),
+        onPrimary = target.onPrimary.animated(),
+        primaryContainer = target.primaryContainer.animated(),
+        onPrimaryContainer = target.onPrimaryContainer.animated(),
+        inversePrimary = target.inversePrimary.animated(),
+        secondary = target.secondary.animated(),
+        onSecondary = target.onSecondary.animated(),
+        secondaryContainer = target.secondaryContainer.animated(),
+        onSecondaryContainer = target.onSecondaryContainer.animated(),
+        tertiary = target.tertiary.animated(),
+        onTertiary = target.onTertiary.animated(),
+        tertiaryContainer = target.tertiaryContainer.animated(),
+        onTertiaryContainer = target.onTertiaryContainer.animated(),
+        background = target.background.animated(),
+        onBackground = target.onBackground.animated(),
+        surface = target.surface.animated(),
+        onSurface = target.onSurface.animated(),
+        surfaceVariant = target.surfaceVariant.animated(),
+        onSurfaceVariant = target.onSurfaceVariant.animated(),
+        surfaceTint = target.surfaceTint.animated(),
+        inverseSurface = target.inverseSurface.animated(),
+        inverseOnSurface = target.inverseOnSurface.animated(),
+        error = target.error.animated(),
+        onError = target.onError.animated(),
+        errorContainer = target.errorContainer.animated(),
+        onErrorContainer = target.onErrorContainer.animated(),
+        outline = target.outline.animated(),
+        outlineVariant = target.outlineVariant.animated(),
+        scrim = target.scrim.animated(),
+        surfaceBright = target.surfaceBright.animated(),
+        surfaceDim = target.surfaceDim.animated(),
+        surfaceContainer = target.surfaceContainer.animated(),
+        surfaceContainerHigh = target.surfaceContainerHigh.animated(),
+        surfaceContainerHighest = target.surfaceContainerHighest.animated(),
+        surfaceContainerLow = target.surfaceContainerLow.animated(),
+        surfaceContainerLowest = target.surfaceContainerLowest.animated(),
+    )
+}
+
+private const val THEME_FADE_MS = 400
 
 /**
  * Lemuroid-S: with wallpaper colors, game tiles (surfaceContainerLow) and the top and bottom bars

@@ -385,6 +385,6 @@
     <string name="about_cores">Πυρήνες εξομοιωτών</string>
     <string name="about_license_noncommercial">Δωρεάν για μη εμπορική χρήση</string>
     <string name="about_credits_description">Lemuroid, libretro και οι πυρήνες εξομοιωτών</string>
-    <string name="settings_title_half_frame_rate">Λειτουργία 30 fps</string>
-    <string name="settings_description_half_frame_rate">Εμφανίζει τα μισά καρέ για εξοικονόμηση μπαταρίας. Τα παιχνίδια τρέχουν κανονικά, αλλά η κίνηση φαίνεται λιγότερο ομαλή</string>
+    <string name="settings_title_half_frame_rate">Λειτουργία 30 FPS</string>
+    <string name="settings_description_half_frame_rate">Κάντε τα παιχνίδια πιο ελαφριά και εξοικονομήστε μπαταρία τρέχοντάς τα στα 30 FPS</string>
 </resources>

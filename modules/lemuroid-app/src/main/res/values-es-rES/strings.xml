@@ -385,6 +385,6 @@
     <string name="about_cores">Núcleos de emulador</string>
     <string name="about_license_noncommercial">Gratis para uso no comercial</string>
     <string name="about_credits_description">Lemuroid, libretro y los núcleos de emulador</string>
-    <string name="settings_title_half_frame_rate">Modo 30 fps</string>
-    <string name="settings_description_half_frame_rate">Muestra la mitad de los fotogramas para ahorrar batería. Los juegos van a velocidad normal, pero el movimiento se ve menos fluido</string>
+    <string name="settings_title_half_frame_rate">Modo 30 FPS</string>
+    <string name="settings_description_half_frame_rate">Haz los juegos más ligeros y ahorra batería ejecutándolos a 30 FPS</string>
 </resources>

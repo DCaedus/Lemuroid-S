@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.animation.AnimatedVisibility
@@ -23,8 +26,9 @@ fun MainNavigationBar(
 ) {
     AnimatedVisibility(
         visible = currentRoute?.showBottomNavigation != false,
-        enter = expandVertically(),
-        exit = shrinkVertically(),
+        // Lemuroid-S: in step with the screen crossfade.
+        enter = expandVertically(tween(SCREEN_FADE_MS)) + fadeIn(tween(SCREEN_FADE_MS)),
+        exit = shrinkVertically(tween(SCREEN_FADE_MS)) + fadeOut(tween(SCREEN_FADE_MS)),
     ) {
         LemuroidNavigationBar(currentRoute, navController)
     }

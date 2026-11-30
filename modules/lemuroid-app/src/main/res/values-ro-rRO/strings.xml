@@ -373,6 +373,6 @@
     <string name="about_cores">Nuclee de emulator</string>
     <string name="about_license_noncommercial">Gratuit pentru uz necomercial</string>
     <string name="about_credits_description">Lemuroid, libretro și nucleele de emulator</string>
-    <string name="settings_title_half_frame_rate">Mod 30 fps</string>
-    <string name="settings_description_half_frame_rate">Afișează jumătate din cadre pentru a economisi bateria. Jocurile rulează la viteză normală, dar mișcarea e mai puțin fluidă</string>
+    <string name="settings_title_half_frame_rate">Mod 30 FPS</string>
+    <string name="settings_description_half_frame_rate">Fă jocurile mai ușoare și economisește bateria rulându-le la 30 FPS</string>
 </resources>

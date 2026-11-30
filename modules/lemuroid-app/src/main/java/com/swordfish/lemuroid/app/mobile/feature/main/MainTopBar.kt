@@ -1,5 +1,10 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.AnimatedContent
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidViewMode
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
@@ -7,7 +12,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -84,14 +88,22 @@ fun LemuroidTopAppBar(
     val topBarColor = BottomAppBarDefaults.containerColor
 
     TopAppBar(
+        // Lemuroid-S: the title and buttons crossfade with the screen, as the content does.
         title = {
-            if (route == MainRoute.SEARCH) {
-                LemuroidSearchView(
-                    mainUIState = mainUIState,
-                    onUpdateQueryString = onUpdateQueryString,
-                )
-            } else {
-                Text(text = stringResource(route.titleId))
+            AnimatedContent(
+                targetState = route,
+                contentKey = { (it == MainRoute.SEARCH) to it.titleId },
+                transitionSpec = { topBarFade() },
+                label = "topBarTitle",
+            ) { shownRoute ->
+                if (shownRoute == MainRoute.SEARCH) {
+                    LemuroidSearchView(
+                        mainUIState = mainUIState,
+                        onUpdateQueryString = onUpdateQueryString,
+                    )
+                } else {
+                    Text(text = stringResource(shownRoute.titleId))
+                }
             }
         },
         colors =
@@ -102,8 +114,8 @@ fun LemuroidTopAppBar(
         navigationIcon = {
             AnimatedVisibility(
                 visible = route.parent != null,
-                enter = fadeIn(),
-                exit = fadeOut(),
+                enter = fadeIn(tween(SCREEN_FADE_MS)),
+                exit = fadeOut(tween(SCREEN_FADE_MS)),
             ) {
                 IconButton(onClick = { navController.popBackStack() }) {
                     Icon(
@@ -114,17 +126,26 @@ fun LemuroidTopAppBar(
             }
         },
         actions = {
-            LemuroidTopBarActions(
-                route = route,
-                navController = navController,
-                context = context,
-                saveSyncEnabled = mainUIState.saveSyncEnabled,
-                onHelpPressed = onHelpPressed,
-                operationsInProgress = mainUIState.operationInProgress,
-            )
+            AnimatedContent(
+                targetState = route,
+                transitionSpec = { topBarFade() },
+                label = "topBarActions",
+            ) { shownRoute ->
+                LemuroidTopBarActions(
+                    route = shownRoute,
+                    navController = navController,
+                    context = context,
+                    saveSyncEnabled = mainUIState.saveSyncEnabled,
+                    onHelpPressed = onHelpPressed,
+                    operationsInProgress = mainUIState.operationInProgress,
+                )
+            }
         },
     )
 }
+
+private fun topBarFade(): ContentTransform =
+    fadeIn(tween(SCREEN_FADE_MS)) togetherWith fadeOut(tween(SCREEN_FADE_MS))
 
 @Composable
 fun LemuroidTopBarActions(

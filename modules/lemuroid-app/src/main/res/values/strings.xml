@@ -126,7 +126,7 @@
     <string name="import_saves_failed">No saves found there, or the Lemuroid-S folder isn\'t set up.</string>
     <string name="settings_title_show_framerate">Show FPS</string>
     <string name="settings_description_show_framerate">Show game FPS and speed overlay</string>
-    <string name="framerate_overlay">%1$d fps (%2$d%%)</string>
+    <string name="framerate_overlay">%1$d FPS (%2$d%%)</string>
     <string name="settings_title_periodic_autosave">Autosave while playing</string>
     <string name="periodic_autosave_names_off">Off</string>
     <string name="periodic_autosave_names_5">Every 5 minutes</string>
@@ -438,6 +438,6 @@
     <string name="about_cores">Emulator cores</string>
     <string name="about_license_noncommercial">Free for non-commercial use</string>
     <string name="about_credits_description">Lemuroid, libretro and the emulator cores</string>
-    <string name="settings_title_half_frame_rate">30 fps mode</string>
-    <string name="settings_description_half_frame_rate">Shows half the frames to save battery. Games still run at normal speed, but movement looks less smooth</string>
+    <string name="settings_title_half_frame_rate">30 FPS mode</string>
+    <string name="settings_description_half_frame_rate">Make games lighter and save battery by running them at 30 FPS</string>
 </resources>

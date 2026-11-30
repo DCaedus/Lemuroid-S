@@ -388,6 +388,6 @@
     <string name="about_cores">エミュレーターコア</string>
     <string name="about_license_noncommercial">非商用利用は無料</string>
     <string name="about_credits_description">Lemuroid、libretro、エミュレーターコア</string>
-    <string name="settings_title_half_frame_rate">30fpsモード</string>
-    <string name="settings_description_half_frame_rate">バッテリー節約のためフレームを半分だけ表示します。ゲームは通常速度で動きますが、動きのなめらかさは下がります</string>
+    <string name="settings_title_half_frame_rate">30 FPSモード</string>
+    <string name="settings_description_half_frame_rate">ゲームを30 FPSで動かして負荷を軽くし、バッテリーを節約します</string>
 </resources>

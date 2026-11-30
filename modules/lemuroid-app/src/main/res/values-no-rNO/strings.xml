@@ -385,6 +385,6 @@
     <string name="about_cores">Emulatorkjerner</string>
     <string name="about_license_noncommercial">Gratis for ikke-kommersiell bruk</string>
     <string name="about_credits_description">Lemuroid, libretro og emulatorkjernene</string>
-    <string name="settings_title_half_frame_rate">30 fps-modus</string>
-    <string name="settings_description_half_frame_rate">Viser halvparten av bildene for å spare batteri. Spill kjører fortsatt i normal hastighet, men bevegelser ser mindre jevne ut</string>
+    <string name="settings_title_half_frame_rate">30 FPS-modus</string>
+    <string name="settings_description_half_frame_rate">Gjør spill lettere og spar batteri ved å kjøre dem i 30 FPS</string>
 </resources>

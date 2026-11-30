@@ -366,6 +366,6 @@
     <string name="about_cores">Emulátormagok</string>
     <string name="about_license_noncommercial">Nem kereskedelmi célra ingyenes</string>
     <string name="about_credits_description">Lemuroid, libretro és az emulátormagok</string>
-    <string name="settings_title_half_frame_rate">30 fps mód</string>
-    <string name="settings_description_half_frame_rate">Akkumulátorkímélés céljából csak minden második képkockát jeleníti meg. A játékok normál sebességgel futnak, de a mozgás kevésbé folyamatos</string>
+    <string name="settings_title_half_frame_rate">30 FPS mód</string>
+    <string name="settings_description_half_frame_rate">Könnyebb futás és kisebb akkumulátorhasználat a játékok 30 FPS-sel futtatásával</string>
 </resources>

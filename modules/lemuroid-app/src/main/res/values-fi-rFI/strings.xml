@@ -381,6 +381,6 @@
     <string name="about_cores">Emulaattoriytimet</string>
     <string name="about_license_noncommercial">Ilmainen ei-kaupalliseen käyttöön</string>
     <string name="about_credits_description">Lemuroid, libretro ja emulaattoriytimet</string>
-    <string name="settings_title_half_frame_rate">30 fps -tila</string>
-    <string name="settings_description_half_frame_rate">Näyttää puolet kuvista akun säästämiseksi. Pelit toimivat normaalinopeudella, mutta liike näyttää vähemmän sulavalta</string>
+    <string name="settings_title_half_frame_rate">30 FPS -tila</string>
+    <string name="settings_description_half_frame_rate">Kevennä pelejä ja säästä akkua ajamalla ne 30 FPS:n nopeudella</string>
 </resources>

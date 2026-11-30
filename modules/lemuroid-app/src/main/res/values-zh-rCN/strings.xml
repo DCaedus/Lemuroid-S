@@ -385,6 +385,6 @@
     <string name="about_cores">模拟器核心</string>
     <string name="about_license_noncommercial">非商业用途免费</string>
     <string name="about_credits_description">Lemuroid、libretro 和模拟器核心</string>
-    <string name="settings_title_half_frame_rate">30 帧模式</string>
-    <string name="settings_description_half_frame_rate">只显示一半的画面帧以节省电量。游戏仍以正常速度运行，但动作不够流畅</string>
+    <string name="settings_title_half_frame_rate">30 FPS 模式</string>
+    <string name="settings_description_half_frame_rate">以 30 FPS 运行游戏，减轻负担并节省电量</string>
 </resources>
