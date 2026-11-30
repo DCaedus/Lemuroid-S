@@ -1,6 +1,6 @@
 # Lemuroid-S Privacy Policy
 
-_Last updated: 27 November 2026_
+_Last updated: 30 November 2026_
 
 Lemuroid-S is a free, open-source emulator for Android. It has no ads, no analytics and no tracking,
 and it does not collect, store or share any personal data. This page explains what the app does with
@@ -41,6 +41,20 @@ Lemuroid-S connects to the internet only for these things:
 These services see the usual information any internet request includes, such as your IP address. Their
 own privacy policies apply: [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement),
 [Google](https://policies.google.com/privacy), [libretro](https://www.libretro.com/).
+
+## Deleting your data
+
+The developer holds no data about you, so there is nothing to request from us. Everything Lemuroid-S
+stores is on your device or in your own Google Drive, and you can delete it yourself at any time:
+
+- **On your device:** delete the Lemuroid-S folder (saves, states, covers), or uninstall the app and
+  clear its data in Android Settings > Apps > Lemuroid-S > Storage.
+- **In Google Drive (save sync):** turn off save sync in the app, then open
+  [Google Drive](https://drive.google.com) > Settings > Manage apps > Lemuroid-S > Options >
+  Delete hidden app data. You can also remove Lemuroid-S's access at
+  [myaccount.google.com/connections](https://myaccount.google.com/connections).
+
+If you need help, open an issue at https://github.com/DCaedus/Lemuroid-S/issues.
 
 ## Permissions
 
