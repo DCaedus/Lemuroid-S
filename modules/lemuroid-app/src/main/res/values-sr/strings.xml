@@ -387,4 +387,13 @@
     <string name="about_credits_description">Lemuroid, libretro и језгра емулатора</string>
     <string name="settings_title_half_frame_rate">Режим 30 FPS</string>
     <string name="settings_description_half_frame_rate">Олакшајте игре и уштедите батерију покрећући их на 30 FPS</string>
+    <string name="shortcut_menu">Отвори мени</string>
+    <string name="shortcut_quick_load">Брзо учитавање</string>
+    <string name="shortcut_quick_save">Брзо чување</string>
+    <string name="shortcut_fast_forward">Убрзавање</string>
+    <string name="shortcut_turbo">Турбо</string>
+    <string name="settings_gamepad_not_set">Није подешено</string>
+    <string name="settings_gamepad_analog_trigger">Аналогни окидач, подешава се аутоматски</string>
+    <string name="settings_gamepad_no_devices">Нема повезаних контролера</string>
+    <string name="settings_gamepad_no_devices_description">Повежите контролер да бисте подесили његове тастере</string>
 </resources>

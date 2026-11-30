@@ -368,4 +368,13 @@
     <string name="about_credits_description">Lemuroid, libretro en die emulator-kerne</string>
     <string name="settings_title_half_frame_rate">30 FPS-modus</string>
     <string name="settings_description_half_frame_rate">Maak speletjies ligter en spaar battery deur hulle teen 30 FPS te laat loop</string>
+    <string name="shortcut_menu">Maak kieslys oop</string>
+    <string name="shortcut_quick_load">Vinnige laai</string>
+    <string name="shortcut_quick_save">Vinnige stoor</string>
+    <string name="shortcut_fast_forward">Vinnig vorentoe</string>
+    <string name="shortcut_turbo">Turbo</string>
+    <string name="settings_gamepad_not_set">Nie gestel nie</string>
+    <string name="settings_gamepad_analog_trigger">Analoog-sneller, outomaties gestel</string>
+    <string name="settings_gamepad_no_devices">Geen beheerders gekoppel nie</string>
+    <string name="settings_gamepad_no_devices_description">Koppel \'n beheerder om sy knoppies op te stel</string>
 </resources>

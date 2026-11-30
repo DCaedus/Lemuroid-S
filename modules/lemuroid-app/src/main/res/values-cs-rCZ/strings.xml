@@ -386,4 +386,13 @@
     <string name="about_credits_description">Lemuroid, libretro a jádra emulátorů</string>
     <string name="settings_title_half_frame_rate">Režim 30 FPS</string>
     <string name="settings_description_half_frame_rate">Odlehčete hrám a ušetřete baterii jejich spuštěním při 30 FPS</string>
+    <string name="shortcut_menu">Otevřít nabídku</string>
+    <string name="shortcut_quick_load">Rychlé načtení</string>
+    <string name="shortcut_quick_save">Rychlé uložení</string>
+    <string name="shortcut_fast_forward">Přetáčení vpřed</string>
+    <string name="shortcut_turbo">Turbo</string>
+    <string name="settings_gamepad_not_set">Nenastaveno</string>
+    <string name="settings_gamepad_analog_trigger">Analogová spoušť, nastaveno automaticky</string>
+    <string name="settings_gamepad_no_devices">Není připojen žádný ovladač</string>
+    <string name="settings_gamepad_no_devices_description">Připojte ovladač a nastavte jeho tlačítka</string>
 </resources>

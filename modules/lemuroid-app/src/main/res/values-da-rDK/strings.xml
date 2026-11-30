@@ -387,4 +387,13 @@
     <string name="about_credits_description">Lemuroid, libretro og emulatorkernerne</string>
     <string name="settings_title_half_frame_rate">30 FPS-tilstand</string>
     <string name="settings_description_half_frame_rate">Gør spil lettere og spar batteri ved at køre dem ved 30 FPS</string>
+    <string name="shortcut_menu">Åbn menu</string>
+    <string name="shortcut_quick_load">Hurtig indlæsning</string>
+    <string name="shortcut_quick_save">Hurtig gemning</string>
+    <string name="shortcut_fast_forward">Spol frem</string>
+    <string name="shortcut_turbo">Turbo</string>
+    <string name="settings_gamepad_not_set">Ikke angivet</string>
+    <string name="settings_gamepad_analog_trigger">Analog aftrækker, indstilles automatisk</string>
+    <string name="settings_gamepad_no_devices">Ingen controllere tilsluttet</string>
+    <string name="settings_gamepad_no_devices_description">Tilslut en controller for at indstille dens knapper</string>
 </resources>

@@ -390,4 +390,13 @@
     <string name="about_credits_description">Lemuroid、libretro、エミュレーターコア</string>
     <string name="settings_title_half_frame_rate">30 FPSモード</string>
     <string name="settings_description_half_frame_rate">ゲームを30 FPSで動かして負荷を軽くし、バッテリーを節約します</string>
+    <string name="shortcut_menu">メニューを開く</string>
+    <string name="shortcut_quick_load">クイックロード</string>
+    <string name="shortcut_quick_save">クイックセーブ</string>
+    <string name="shortcut_fast_forward">早送り</string>
+    <string name="shortcut_turbo">連射</string>
+    <string name="settings_gamepad_not_set">未設定</string>
+    <string name="settings_gamepad_analog_trigger">アナログトリガー（自動設定）</string>
+    <string name="settings_gamepad_no_devices">コントローラーが接続されていません</string>
+    <string name="settings_gamepad_no_devices_description">ボタンを設定するにはコントローラーを接続してください</string>
 </resources>

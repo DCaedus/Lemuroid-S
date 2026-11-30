@@ -26,7 +26,7 @@ class ShortcutBindingUpdater(
     private var firstKeyCodeInCombo: Int? = null
 
     fun getTitle(context: Context): String {
-        return context.getString(R.string.shortcut_binding_update_title, extras.shortcutType.displayName())
+        return context.getString(R.string.shortcut_binding_update_title, extras.shortcutType.displayName(context))
     }
 
     fun getMessage(context: Context): String {

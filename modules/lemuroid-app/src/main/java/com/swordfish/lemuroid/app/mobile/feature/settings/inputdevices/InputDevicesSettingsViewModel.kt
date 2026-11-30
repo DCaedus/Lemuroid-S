@@ -86,10 +86,13 @@ class InputDevicesSettingsViewModel(
 
         return combine(devicesFlow, bindingsFlow, shortcutsFlow) { devices, allBindings, allShortcuts ->
             devices.associateWith { device ->
+                // Lemuroid-S: every supported shortcut is listed, set or not (unset ones used to be
+                // hidden, so fast-forward, turbo and quick save/load could never be assigned).
+                val deviceShortcuts = allShortcuts[device] ?: emptyList()
                 val shortcuts =
-                    allShortcuts[device]?.filter {
-                        it.type in device.getLemuroidInputDevice().getSupportedShortcuts()
-                    } ?: emptyList()
+                    device.getLemuroidInputDevice().getSupportedShortcuts().map { type ->
+                        deviceShortcuts.firstOrNull { it.type == type } ?: GameShortcut(type, emptySet())
+                    }
                 val keys = allBindings(device).reverseLookup()
 
                 BindingsView(keys, shortcuts)

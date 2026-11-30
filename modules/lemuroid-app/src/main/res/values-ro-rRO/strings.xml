@@ -375,4 +375,13 @@
     <string name="about_credits_description">Lemuroid, libretro și nucleele de emulator</string>
     <string name="settings_title_half_frame_rate">Mod 30 FPS</string>
     <string name="settings_description_half_frame_rate">Fă jocurile mai ușoare și economisește bateria rulându-le la 30 FPS</string>
+    <string name="shortcut_menu">Deschide meniul</string>
+    <string name="shortcut_quick_load">Încărcare rapidă</string>
+    <string name="shortcut_quick_save">Salvare rapidă</string>
+    <string name="shortcut_fast_forward">Derulare rapidă</string>
+    <string name="shortcut_turbo">Turbo</string>
+    <string name="settings_gamepad_not_set">Nesetat</string>
+    <string name="settings_gamepad_analog_trigger">Trăgaci analogic, setat automat</string>
+    <string name="settings_gamepad_no_devices">Niciun controller conectat</string>
+    <string name="settings_gamepad_no_devices_description">Conectează un controller pentru a-i configura butoanele</string>
 </resources>

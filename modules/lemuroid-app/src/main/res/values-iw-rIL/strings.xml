@@ -379,4 +379,13 @@
     <string name="about_credits_description">Lemuroid, libretro וליבות האמולטור</string>
     <string name="settings_title_half_frame_rate">מצב 30 FPS</string>
     <string name="settings_description_half_frame_rate">משחקים קלים יותר וחיסכון בסוללה על ידי הרצתם ב-30 FPS</string>
+    <string name="shortcut_menu">פתיחת התפריט</string>
+    <string name="shortcut_quick_load">טעינה מהירה</string>
+    <string name="shortcut_quick_save">שמירה מהירה</string>
+    <string name="shortcut_fast_forward">הרצה מהירה</string>
+    <string name="shortcut_turbo">טורבו</string>
+    <string name="settings_gamepad_not_set">לא הוגדר</string>
+    <string name="settings_gamepad_analog_trigger">הדק אנלוגי, מוגדר אוטומטית</string>
+    <string name="settings_gamepad_no_devices">אין בקרים מחוברים</string>
+    <string name="settings_gamepad_no_devices_description">חבר בקר כדי להגדיר את הכפתורים שלו</string>
 </resources>

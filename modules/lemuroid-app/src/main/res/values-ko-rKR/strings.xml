@@ -387,4 +387,13 @@
     <string name="about_credits_description">Lemuroid, libretro 및 에뮬레이터 코어</string>
     <string name="settings_title_half_frame_rate">30 FPS 모드</string>
     <string name="settings_description_half_frame_rate">게임을 30 FPS로 실행해 부담을 줄이고 배터리를 절약합니다</string>
+    <string name="shortcut_menu">메뉴 열기</string>
+    <string name="shortcut_quick_load">빠른 불러오기</string>
+    <string name="shortcut_quick_save">빠른 저장</string>
+    <string name="shortcut_fast_forward">빨리 감기</string>
+    <string name="shortcut_turbo">터보</string>
+    <string name="settings_gamepad_not_set">설정 안 됨</string>
+    <string name="settings_gamepad_analog_trigger">아날로그 트리거, 자동 설정</string>
+    <string name="settings_gamepad_no_devices">연결된 컨트롤러 없음</string>
+    <string name="settings_gamepad_no_devices_description">버튼을 설정하려면 컨트롤러를 연결하세요</string>
 </resources>

@@ -387,4 +387,13 @@
     <string name="about_credits_description">Lemuroid, libretro и ядра эмуляторов</string>
     <string name="settings_title_half_frame_rate">Режим 30 FPS</string>
     <string name="settings_description_half_frame_rate">Снизьте нагрузку и сэкономьте батарею, запуская игры с частотой 30 FPS</string>
+    <string name="shortcut_menu">Открыть меню</string>
+    <string name="shortcut_quick_load">Быстрая загрузка</string>
+    <string name="shortcut_quick_save">Быстрое сохранение</string>
+    <string name="shortcut_fast_forward">Перемотка</string>
+    <string name="shortcut_turbo">Турбо</string>
+    <string name="settings_gamepad_not_set">Не задано</string>
+    <string name="settings_gamepad_analog_trigger">Аналоговый курок, задаётся автоматически</string>
+    <string name="settings_gamepad_no_devices">Контроллеры не подключены</string>
+    <string name="settings_gamepad_no_devices_description">Подключите контроллер, чтобы настроить его кнопки</string>
 </resources>

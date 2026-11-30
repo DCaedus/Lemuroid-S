@@ -383,4 +383,13 @@
     <string name="about_credits_description">Lemuroid, libretro ja emulaattoriytimet</string>
     <string name="settings_title_half_frame_rate">30 FPS -tila</string>
     <string name="settings_description_half_frame_rate">Kevennä pelejä ja säästä akkua ajamalla ne 30 FPS:n nopeudella</string>
+    <string name="shortcut_menu">Avaa valikko</string>
+    <string name="shortcut_quick_load">Pikalataus</string>
+    <string name="shortcut_quick_save">Pikatallennus</string>
+    <string name="shortcut_fast_forward">Pikakelaus</string>
+    <string name="shortcut_turbo">Turbo</string>
+    <string name="settings_gamepad_not_set">Ei asetettu</string>
+    <string name="settings_gamepad_analog_trigger">Analoginen liipaisin, asetetaan automaattisesti</string>
+    <string name="settings_gamepad_no_devices">Ei yhdistettyjä ohjaimia</string>
+    <string name="settings_gamepad_no_devices_description">Yhdistä ohjain asettaaksesi sen painikkeet</string>
 </resources>

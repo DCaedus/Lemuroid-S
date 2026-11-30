@@ -387,4 +387,13 @@
     <string name="about_credits_description">Lemuroid, libretro e os núcleos de emulação</string>
     <string name="settings_title_half_frame_rate">Modo 30 FPS</string>
     <string name="settings_description_half_frame_rate">Deixe os jogos mais leves e economize bateria rodando-os a 30 FPS</string>
+    <string name="shortcut_menu">Abrir menu</string>
+    <string name="shortcut_quick_load">Carregamento rápido</string>
+    <string name="shortcut_quick_save">Salvamento rápido</string>
+    <string name="shortcut_fast_forward">Avanço rápido</string>
+    <string name="shortcut_turbo">Turbo</string>
+    <string name="settings_gamepad_not_set">Não definido</string>
+    <string name="settings_gamepad_analog_trigger">Gatilho analógico, definido automaticamente</string>
+    <string name="settings_gamepad_no_devices">Nenhum controle conectado</string>
+    <string name="settings_gamepad_no_devices_description">Conecte um controle para configurar os botões</string>
 </resources>

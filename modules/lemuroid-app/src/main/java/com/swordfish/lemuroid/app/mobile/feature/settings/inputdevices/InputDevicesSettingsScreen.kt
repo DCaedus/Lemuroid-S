@@ -16,6 +16,7 @@ import com.swordfish.lemuroid.app.mobile.feature.input.GamePadBindingActivity
 import com.swordfish.lemuroid.app.mobile.feature.input.GamePadShortcutBindingActivity
 import com.swordfish.lemuroid.app.shared.input.InputBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.InputKey
+import com.swordfish.lemuroid.app.shared.input.RetroKey
 import com.swordfish.lemuroid.app.shared.input.ShortcutBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
@@ -51,6 +52,12 @@ private fun DeviceBindingCategory(
 ) {
     val context = LocalContext.current
     val customizableKeys = device.getLemuroidInputDevice().getCustomizableKeys()
+    // Lemuroid-S: L2/R2 on analog triggers are mapped automatically (and a trigger can't be
+    // recorded as a button), so they are shown as information instead of being left out.
+    val analogTriggers =
+        listOf(KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2)
+            .map { RetroKey(it) }
+            .filter { it !in customizableKeys }
 
     LemuroidCardSettingsGroup(title = { Text(text = device.name) }) {
         customizableKeys.forEach { retroKey ->
@@ -70,6 +77,15 @@ private fun DeviceBindingCategory(
             )
         }
 
+        analogTriggers.forEach { retroKey ->
+            LemuroidSettingsMenuLink(
+                enabled = false,
+                title = { Text(text = retroKey.displayName(LocalContext.current)) },
+                subtitle = { Text(text = stringResource(R.string.settings_gamepad_analog_trigger)) },
+                onClick = { },
+            )
+        }
+
         bindings.shortcuts.forEach {
             DeviceShortcutBinding(context, device, it)
         }
@@ -83,8 +99,10 @@ private fun DeviceShortcutBinding(
     shortcut: GameShortcut,
 ) {
     LemuroidSettingsMenuLink(
-        title = { Text(text = shortcut.type.displayName()) },
-        subtitle = { Text(text = shortcut.name) },
+        title = { Text(text = shortcut.type.displayName(context)) },
+        subtitle = {
+            Text(text = shortcut.name.ifEmpty { stringResource(R.string.settings_gamepad_not_set) })
+        },
         onClick = {
             val intent =
                 Intent(context, GamePadShortcutBindingActivity::class.java).apply {
@@ -99,6 +117,14 @@ private fun DeviceShortcutBinding(
 @Composable
 private fun EnabledDeviceCategory(state: InputDevicesSettingsViewModel.State) {
     LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.settings_gamepad_category_enabled)) }) {
+        if (state.devices.isEmpty()) {
+            LemuroidSettingsMenuLink(
+                enabled = false,
+                title = { Text(text = stringResource(R.string.settings_gamepad_no_devices)) },
+                subtitle = { Text(text = stringResource(R.string.settings_gamepad_no_devices_description)) },
+                onClick = { },
+            )
+        }
         state.devices.forEach { device ->
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(key = device.key, default = device.enabledByDefault),

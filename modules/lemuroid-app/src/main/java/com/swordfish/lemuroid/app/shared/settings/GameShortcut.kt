@@ -1,6 +1,9 @@
 package com.swordfish.lemuroid.app.shared.settings
 
+import android.content.Context
 import android.view.InputDevice
+import androidx.annotation.StringRes
+import com.swordfish.lemuroid.R
 import android.view.KeyEvent
 import com.swordfish.lemuroid.app.shared.input.InputKey
 
@@ -27,13 +30,16 @@ data class GameShortcut(
     }
 }
 
-enum class GameShortcutType {
-    MENU,
-    QUICK_LOAD,
-    QUICK_SAVE,
-    TOGGLE_FAST_FORWARD,
-    TURBO,
+enum class GameShortcutType(
+    @StringRes private val titleId: Int,
+) {
+    MENU(R.string.shortcut_menu),
+    QUICK_LOAD(R.string.shortcut_quick_load),
+    QUICK_SAVE(R.string.shortcut_quick_save),
+    TOGGLE_FAST_FORWARD(R.string.shortcut_fast_forward),
+    TURBO(R.string.shortcut_turbo),
     ;
 
-    fun displayName() = name.split('_').joinToString(" ") { it.lowercase().replaceFirstChar { it.uppercase() } }
+    /** Lemuroid-S: translated name (was the English enum name). */
+    fun displayName(context: Context): String = context.getString(titleId)
 }

@@ -387,4 +387,13 @@
     <string name="about_credits_description">Lemuroid、libretro 和模拟器核心</string>
     <string name="settings_title_half_frame_rate">30 FPS 模式</string>
     <string name="settings_description_half_frame_rate">以 30 FPS 运行游戏，减轻负担并节省电量</string>
+    <string name="shortcut_menu">打开菜单</string>
+    <string name="shortcut_quick_load">快速读取</string>
+    <string name="shortcut_quick_save">快速保存</string>
+    <string name="shortcut_fast_forward">快进</string>
+    <string name="shortcut_turbo">连发</string>
+    <string name="settings_gamepad_not_set">未设置</string>
+    <string name="settings_gamepad_analog_trigger">模拟扳机，自动设置</string>
+    <string name="settings_gamepad_no_devices">未连接控制器</string>
+    <string name="settings_gamepad_no_devices_description">连接控制器以设置其按键</string>
 </resources>
