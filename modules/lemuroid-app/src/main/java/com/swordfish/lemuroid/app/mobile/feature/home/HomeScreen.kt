@@ -1,5 +1,10 @@
 package com.swordfish.lemuroid.app.mobile.feature.home
 
+import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -53,7 +58,7 @@ fun HomeScreen(
     }
 
 
-    val state = viewModel.getViewStates().collectAsState(HomeViewModel.UIState())
+    val state = viewModel.getViewStates().collectAsState()
 
     // Lemuroid-S: the setup cards (folders, notifications, microphone, Import Saves) are on the
     // first-launch setup layer (FirstLaunchSetup.kt).
@@ -160,10 +165,12 @@ private fun HomeRow(
     onGameClicked: (Game) -> Unit,
     onGameLongClick: (Game) -> Unit,
 ) {
-    if (games.isEmpty()) {
-        return
-    }
-
+    // Lemuroid-S: a row that fills in (e.g. on first launch) fades in instead of popping up.
+    AnimatedVisibility(
+        visible = games.isNotEmpty(),
+        enter = fadeIn(tween(SCREEN_FADE_MS)),
+        exit = fadeOut(tween(SCREEN_FADE_MS)),
+    ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = title,
@@ -191,5 +198,6 @@ private fun HomeRow(
                 )
             }
         }
+    }
     }
 }
