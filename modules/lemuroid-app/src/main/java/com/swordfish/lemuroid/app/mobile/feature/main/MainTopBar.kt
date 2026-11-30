@@ -24,7 +24,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.CloudSync
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -85,7 +84,6 @@ fun LemuroidTopAppBar(
     onUpdateQueryString: (String) -> Unit,
 ) {
     val context = LocalContext.current
-    val topBarColor = BottomAppBarDefaults.containerColor
 
     TopAppBar(
         // Lemuroid-S: the title and buttons crossfade with the screen, as the content does.
@@ -108,8 +106,9 @@ fun LemuroidTopAppBar(
         },
         colors =
             TopAppBarDefaults.topAppBarColors(
-                scrolledContainerColor = topBarColor,
-                containerColor = topBarColor,
+                // Lemuroid-S: standard look: the bar is part of the page (with its corner light).
+                scrolledContainerColor = Color.Transparent,
+                containerColor = Color.Transparent,
             ),
         navigationIcon = {
             AnimatedVisibility(

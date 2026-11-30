@@ -3,8 +3,6 @@ package com.swordfish.lemuroid.app.mobile.feature.main
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.core.tween
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -53,13 +51,6 @@ private fun LemuroidNavigationBar(
                 },
                 label = { Text(stringResource(destination.titleId)) },
                 selected = isSelected,
-                // Lemuroid-S: the selected button in the accent colour (wallpaper's with wallpaper colors).
-                colors =
-                    NavigationBarItemDefaults.colors(
-                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                        selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        selectedTextColor = MaterialTheme.colorScheme.primary,
-                    ),
                 onClick = {
                     navController.navigate(destination.route.route) {
                         // Pop up to the start destination of the graph to
