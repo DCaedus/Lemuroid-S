@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Only the libraries the engine needs; the large prebuilt cores repo is not required.
       - name: Fetch LibretroDroid dependencies
@@ -21,7 +21,7 @@ jobs:
             modules/libretrodroid/src/main/cpp/libretro/libretro-common
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -33,7 +33,7 @@ jobs:
           ./gradlew assembleFreeDynamicDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: lemuroid-s-test-apk
           path: modules/lemuroid-app/build/outputs/apk/freeDynamic/debug/*.apk

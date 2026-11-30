@@ -13,8 +13,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag of the existing release (e.g. 1.1.0)"
+        description: "Tag of the existing release (e.g. v1.1.0)"
         required: true
+      play_bundle_only:
+        description: "Only rebuild the Play bundle (leave the release's APKs as they are)"
+        type: boolean
+        default: false
 
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
@@ -28,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ env.TAG }}
 
@@ -39,7 +43,7 @@ jobs:
             modules/libretrodroid/src/main/cpp/libretro/libretro-common
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -87,12 +91,25 @@ jobs:
           echo "changelog=fastlane/metadata/android/en-US/changelogs/$code.txt" >> "$GITHUB_OUTPUT"
 
       - name: Keep the Play bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: play-bundle
           path: "*.aab"
 
+      # The Play bundle also goes to a draft release: drafts are only visible to the repository's
+      # owner and download like normal files (Actions artifacts often fail to download on phones).
+      # Never publish this draft; the .aab is only for uploading to Google Play.
+      - name: Keep the Play bundle in a private draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: play-${{ env.TAG }}
+          name: "Play bundle ${{ env.TAG }} (private draft, don't publish)"
+          body: "Upload the .aab to Google Play Console. This draft is only visible to you: don't publish it."
+          draft: true
+          files: "*.aab"
+
       - name: Create the release
+        if: ${{ !inputs.play_bundle_only }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
