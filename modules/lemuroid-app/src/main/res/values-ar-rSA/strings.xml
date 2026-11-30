@@ -52,7 +52,7 @@
     <string name="settings_title_enable_device_rumble">اهتزاز الجهاز</string>
     <string name="settings_description_enable_device_rumble">عندما لا يتم توصيل أي وحدة تحكم يهتز الجهاز بدلاً من ذلك</string>
     <string name="reset_settings_warning_message_title">هل أنت متأكد؟</string>
-    <string name="reset_settings_warning_message_description">سيؤدي هذا إلى إعادة ضبط المحاكي إلى إعدادات المصنع. سيتم حفظ حالات التقدم.</string>
+    <string name="reset_settings_warning_message_description">سيؤدي هذا إلى إعادة Lemuroid-S إلى إعداداته الافتراضية. سيتم الاحتفاظ بملفات الحفظ والحالات.</string>
     <string name="settings_title_save_sync">الحفظ السحابي</string>
     <string name="settings_description_save_sync">النسخ الاحتياطي ومزامنة عمليات الحفظ على السحابة</string>
     <string name="settings_save_sync_refresh">مزامنة يدويّة</string>

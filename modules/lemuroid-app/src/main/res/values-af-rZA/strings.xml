@@ -205,7 +205,7 @@
     <string name="settings_title_enable_device_rumble">Toestelvibrasie</string>
     <string name="settings_description_enable_device_rumble">Vibreer die toestel as geen beheerder gekoppel is nie</string>
     <string name="reset_settings_warning_message_title">Is jy seker?</string>
-    <string name="reset_settings_warning_message_description">Dit stel Lemuroid terug na sy fabrieksinstellings. Gestoorde speletjies en toestande bly behou.</string>
+    <string name="reset_settings_warning_message_description">Dit stel Lemuroid-S terug na sy verstekinstellings. Jou stoorlêers en toestande word behou.</string>
     <string name="settings_title_save_sync">Wolkstoor</string>
     <string name="settings_description_save_sync">Rugsteun en sinkroniseer jou gestoorde speletjies in die wolk</string>
     <string name="settings_save_sync_refresh">Sinkroniseer nou</string>
