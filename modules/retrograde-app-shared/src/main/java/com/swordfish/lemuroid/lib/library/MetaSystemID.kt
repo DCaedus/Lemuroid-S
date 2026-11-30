@@ -115,52 +115,52 @@ enum class MetaSystemID(val titleResId: Int, val imageResId: Int, val systemIDs:
     ),
     SG1000(
         R.string.game_system_title_sg1000,
-        R.drawable.game_system_sms,
+        R.drawable.game_system_sg1000,
         listOf(SystemID.SG1000),
     ),
     SEGA32X(
         R.string.game_system_title_sega32x,
-        R.drawable.game_system_genesis,
+        R.drawable.game_system_sega32x,
         listOf(SystemID.SEGA32X),
     ),
     ATARI5200(
         R.string.game_system_title_atari5200,
-        R.drawable.game_system_atari7800,
+        R.drawable.game_system_atari5200,
         listOf(SystemID.ATARI5200),
     ),
     DREAMCAST(
         R.string.game_system_title_dreamcast,
-        R.drawable.game_system_psx,
+        R.drawable.game_system_dreamcast,
         listOf(SystemID.DREAMCAST),
     ),
     NEOGEOCD(
         R.string.game_system_title_neogeocd,
-        R.drawable.game_system_arcade,
+        R.drawable.game_system_neogeocd,
         listOf(SystemID.NEOGEOCD),
     ),
     VIRTUALBOY(
         R.string.game_system_title_virtualboy,
-        R.drawable.game_system_gb,
+        R.drawable.game_system_virtualboy,
         listOf(SystemID.VIRTUALBOY),
     ),
     POKEMINI(
         R.string.game_system_title_pokemini,
-        R.drawable.game_system_gb,
+        R.drawable.game_system_pokemini,
         listOf(SystemID.POKEMINI),
     ),
     VECTREX(
         R.string.game_system_title_vectrex,
-        R.drawable.game_system_atari2600,
+        R.drawable.game_system_vectrex,
         listOf(SystemID.VECTREX),
     ),
     COLECOVISION(
         R.string.game_system_title_colecovision,
-        R.drawable.game_system_atari2600,
+        R.drawable.game_system_colecovision,
         listOf(SystemID.COLECOVISION),
     ),
     INTELLIVISION(
         R.string.game_system_title_intellivision,
-        R.drawable.game_system_atari7800,
+        R.drawable.game_system_intellivision,
         listOf(SystemID.INTELLIVISION),
     ),
     ;
