@@ -124,6 +124,11 @@ app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first
 
 Lemuroid-S doesn't include any games: use your own legally obtained game files.
 
+## Support development
+
+Lemuroid-S is free and always will be. If you'd like to support it, you can leave a voluntary tip on
+[Ko-fi](https://ko-fi.com/dcxzero). Thank you!
+
 ## Credits
 
 [Lemuroid](https://github.com/Swordfish90/Lemuroid) and [LibretroDroid](https://github.com/Swordfish90/LibretroDroid) by
