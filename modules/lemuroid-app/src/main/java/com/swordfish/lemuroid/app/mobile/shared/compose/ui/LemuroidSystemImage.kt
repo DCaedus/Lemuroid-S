@@ -25,10 +25,9 @@ import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 
 /**
  * Lemuroid-S: the system's icon (RetroArch's Retrosystem theme, in colour) on a neutral tile that
- * follows the theme, lit like a small stage: a soft light from the top (in the wallpaper's colour
- * with wallpaper colors), a glow of the theme's
- * accent colour (the wallpaper's, with wallpaper colors) behind the console, and a soft shadow
- * under it.
+ * follows the theme, lit like a small stage: a soft light of the accent colour from the top, a glow
+ * of the accent colour behind the console, and a soft shadow under it. The accent is the
+ * wallpaper's with wallpaper colors.
  */
 @Composable
 fun LemuroidSystemImage(system: MetaSystemInfo) {
@@ -36,16 +35,16 @@ fun LemuroidSystemImage(system: MetaSystemInfo) {
     val tile = colors.surfaceContainerHigh
     val accent = colors.primary
     val light = tile.luminance() > 0.5f
-    // With wallpaper colors the top light takes the wallpaper's colour.
+    // The top light has the theme's accent colour, like the page's corner lights (the wallpaper's
+    // with wallpaper colors). Pure black stays black: no top light.
     val wallpaper = LocalWallpaperColors.current
-    val topLight = if (!wallpaper) Color.White else if (light) colors.primaryContainer else colors.primary
-    // Pure black stays black: no top light.
+    val topLight = if (wallpaper && !light) colors.primary else colors.primaryContainer
     val topLightAlpha =
         when {
             LocalPureBlack.current -> 0f
-            !wallpaper -> if (light) TOP_LIGHT_LIGHT else TOP_LIGHT_DARK
             light -> TOP_LIGHT_LIGHT
-            else -> TOP_LIGHT_TINTED_DARK
+            wallpaper -> TOP_LIGHT_WALLPAPER_DARK
+            else -> TOP_LIGHT_DARK
         }
     Box(
         modifier =
@@ -115,9 +114,9 @@ private fun DrawScope.ellipseGlow(
 
 private const val ICON_SIZE = 0.78f
 private const val ICON_LIFT = 0.05f
-private const val TOP_LIGHT_DARK = 0.13f
+private const val TOP_LIGHT_DARK = 0.55f
 private const val TOP_LIGHT_LIGHT = 0.9f
-private const val TOP_LIGHT_TINTED_DARK = 0.3f
+private const val TOP_LIGHT_WALLPAPER_DARK = 0.3f
 private const val ACCENT_GLOW_DARK = 0.4f
 private const val ACCENT_GLOW_LIGHT = 0.35f
 private const val SHADOW_DARK = 0.55f
