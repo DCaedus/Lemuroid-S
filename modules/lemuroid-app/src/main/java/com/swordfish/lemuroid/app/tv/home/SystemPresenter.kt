@@ -29,19 +29,26 @@ class SystemPresenter(private val cardSize: Int, private val cardPadding: Int) :
         viewHolder.mCardView.mainImageView?.setImageResource(systemInfo.metaSystem.imageResId)
         viewHolder.mCardView.mainImageView?.setPadding(cardPadding, cardPadding, cardPadding, cardPadding)
         viewHolder.mCardView.setMainImageScaleType(ImageView.ScaleType.FIT_CENTER)
-        // Lemuroid-S: the colour icon on a dark tile with a soft glow of the system's colour (as on phones).
-        viewHolder.mCardView.mainImageView?.background = systemTileBackground(systemInfo.metaSystem.color())
+        viewHolder.mCardView.mainImageView?.background = systemTileBackground()
     }
 
-    private fun systemTileBackground(systemColor: Int): Drawable {
-        val glow =
+    /** Lemuroid-S: as on phones: a dark tile, a soft light from the top and an accent glow behind the console. */
+    private fun systemTileBackground(): Drawable {
+        val topLight =
             GradientDrawable().apply {
                 gradientType = GradientDrawable.RADIAL_GRADIENT
-                colors = intArrayOf(ColorUtils.setAlphaComponent(systemColor, TV_GLOW_ALPHA), Color.TRANSPARENT)
-                gradientRadius = cardSize * 0.7f
-                setGradientCenter(0.5f, 0.55f)
+                colors = intArrayOf(ColorUtils.setAlphaComponent(Color.WHITE, TV_TOP_LIGHT_ALPHA), Color.TRANSPARENT)
+                gradientRadius = cardSize * 0.75f
+                setGradientCenter(0.5f, 0f)
             }
-        return LayerDrawable(arrayOf(ColorDrawable(TV_TILE_COLOR), glow))
+        val accentGlow =
+            GradientDrawable().apply {
+                gradientType = GradientDrawable.RADIAL_GRADIENT
+                colors = intArrayOf(ColorUtils.setAlphaComponent(TV_ACCENT, TV_ACCENT_ALPHA), Color.TRANSPARENT)
+                gradientRadius = cardSize * 0.6f
+                setGradientCenter(0.5f, 0.5f)
+            }
+        return LayerDrawable(arrayOf(ColorDrawable(TV_TILE_COLOR), topLight, accentGlow))
     }
 
     override fun onCreateViewHolder(parent: ViewGroup): Presenter.ViewHolder {
@@ -60,5 +67,7 @@ class SystemPresenter(private val cardSize: Int, private val cardPadding: Int) :
 }
 
 private const val TV_TILE_COLOR = 0xFF2B2E35.toInt()
-private const val TV_GLOW_ALPHA = 140
+private const val TV_TOP_LIGHT_ALPHA = 34
+private const val TV_ACCENT = 0xFF4BB2FF.toInt()
+private const val TV_ACCENT_ALPHA = 100
 

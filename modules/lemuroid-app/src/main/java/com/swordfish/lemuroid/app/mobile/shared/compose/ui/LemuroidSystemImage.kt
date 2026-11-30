@@ -14,6 +14,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -22,35 +25,58 @@ import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 
 /**
  * Lemuroid-S: the system's icon (RetroArch's Retrosystem theme, in colour) on a neutral tile that
- * follows the theme, with a soft glow of the system's own colour behind it, so each system stays
- * recognisable by colour without fighting the icon's colours.
+ * follows the theme, lit like a small stage: a soft light from the top, a glow of the theme's
+ * accent colour (the wallpaper's, with wallpaper colors) behind the console, and a soft shadow
+ * under it.
  */
 @Composable
 fun LemuroidSystemImage(system: MetaSystemInfo) {
-    val tile = MaterialTheme.colorScheme.surfaceContainerHigh
-    val glow = Color(system.metaSystem.color())
-    val glowAlpha = if (tile.luminance() > 0.5f) LIGHT_GLOW else DARK_GLOW
+    val colors = MaterialTheme.colorScheme
+    val tile = colors.surfaceContainerHigh
+    val accent = colors.primary
+    val light = tile.luminance() > 0.5f
     Box(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(1.0f)
-                // The glow is wider than the tile: keep it inside (not over the card's text).
+                // The lights are wider than the tile: keep them inside (not over the card's text).
                 .clipToBounds()
                 .drawBehind {
                     drawRect(tile)
-                    val center = Offset(size.width / 2f, size.height * 0.55f)
-                    val radius = size.minDimension * 0.7f
-                    drawCircle(
-                        brush = Brush.radialGradient(listOf(glow.copy(alpha = glowAlpha), glow.copy(alpha = 0f)), center, radius),
-                        radius = radius,
-                        center = center,
+                    // Light from the top.
+                    ellipseGlow(
+                        Color.White,
+                        if (light) TOP_LIGHT_LIGHT else TOP_LIGHT_DARK,
+                        Offset(size.width / 2f, 0f),
+                        size.width * 0.9f,
+                        size.height * 0.6f,
+                    )
+                    // Accent glow behind the console.
+                    ellipseGlow(
+                        accent,
+                        if (light) ACCENT_GLOW_LIGHT else ACCENT_GLOW_DARK,
+                        Offset(size.width / 2f, size.height * 0.5f),
+                        size.width * 0.6f,
+                        size.width * 0.6f,
+                    )
+                    // Shadow on the floor under it.
+                    ellipseGlow(
+                        Color.Black,
+                        if (light) SHADOW_LIGHT else SHADOW_DARK,
+                        Offset(size.width / 2f, size.height * 0.88f),
+                        size.width * 0.42f,
+                        size.height * 0.09f,
                     )
                 },
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            modifier = Modifier.fillMaxSize(ICON_SIZE),
+            modifier =
+                Modifier
+                    .fillMaxSize(ICON_SIZE)
+                    // Lifted a little, so the console sits on its shadow.
+                    .graphicsLayer { translationY = -size.height * ICON_LIFT },
             painter = painterResource(id = system.metaSystem.imageResId),
             contentDescription = stringResource(id = system.metaSystem.titleResId),
             contentScale = ContentScale.Fit,
@@ -58,6 +84,28 @@ fun LemuroidSystemImage(system: MetaSystemInfo) {
     }
 }
 
-private const val ICON_SIZE = 0.8f
-private const val DARK_GLOW = 0.55f
-private const val LIGHT_GLOW = 0.45f
+/** A radial glow of [color], fading out from [center] over an ellipse of the given radii. */
+private fun DrawScope.ellipseGlow(
+    color: Color,
+    alpha: Float,
+    center: Offset,
+    radiusX: Float,
+    radiusY: Float,
+) {
+    scale(scaleX = 1f, scaleY = radiusY / radiusX, pivot = center) {
+        drawCircle(
+            brush = Brush.radialGradient(listOf(color.copy(alpha = alpha), color.copy(alpha = 0f)), center, radiusX),
+            radius = radiusX,
+            center = center,
+        )
+    }
+}
+
+private const val ICON_SIZE = 0.78f
+private const val ICON_LIFT = 0.05f
+private const val TOP_LIGHT_DARK = 0.13f
+private const val TOP_LIGHT_LIGHT = 0.9f
+private const val ACCENT_GLOW_DARK = 0.4f
+private const val ACCENT_GLOW_LIGHT = 0.35f
+private const val SHADOW_DARK = 0.55f
+private const val SHADOW_LIGHT = 0.22f
