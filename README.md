@@ -13,6 +13,18 @@ On GitHub there's one APK per processor type: `-arm64-v8a.apk` for most phones a
 older 32-bit devices, `-x86_64.apk` / `-x86.apk` for Chromebooks and emulators. Most emulator cores are inside the
 app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first time a game needs them.
 
+## Screenshots
+
+<p>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_home.jpg" width="19%" alt="Home">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_games.jpg" width="19%" alt="Game list">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_game_portrait.jpg" width="19%" alt="Game in portrait">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_game_menu.jpg" width="19%" alt="In-game menu">
+</p>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_game_landscape.jpg" width="78%" alt="Game in landscape">
+
+<sub>Game shown: <i>Thwaite</i>, free homebrew by Damian Yerrick (pinobatch).</sub>
+
 ## New in Lemuroid-S
 
 **Systems and cores**
