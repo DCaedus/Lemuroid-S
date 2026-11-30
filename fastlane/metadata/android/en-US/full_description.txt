@@ -1,23 +1,20 @@
-Lemuroid-S is a free, open-source retro game emulator built on Lemuroid and libretro. It keeps Lemuroid's simplicity and adds features modeled on RetroArch: one folder for all your games, saves and covers, RetroArch-compatible saves, up-to-date emulator cores and more systems. It's light on battery and runs well on older phones. No ads, no tracking, no "All files access".
+Lemuroid-S is a free, open-source game emulator based on Lemuroid and libretro. It keeps Lemuroid's simple design and adds a few features inspired by RetroArch. No ads, no tracking.
 
 Features:
-- One Lemuroid-S folder for ROMs (optional), BIOS files, saves, save states and covers, sorted by system. Your saves stay in your storage, survive reinstalls and are easy to back up
-- Games load straight from your folders, zipped or not, without copying them first
-- RetroArch-compatible saves and states, and Import Saves from RetroArch, other emulators, a folder or a ZIP file
-- Autosave on exit and while playing, with an Autosave slot next to 4 save slots
-- Fast-forward up to 8x with lower or muted audio, a turbo button, a volume control and tilt input
-- Video filters: HD mode, xBR, Scale2x, CRT, LCD, sharp or smooth pixels, with Auto picking the best one for each console, or your own choice per console
-- Redesigned in-game menu, and a 6-button layout for Genesis and arcade games
-- Covers like RetroArch: box art, screenshot or title screen per console, downloaded or imported from RetroArch
-- Up-to-date cores and game databases, with proper names for arcade games. The most popular cores are built in, the others download when first needed
-- Settings for every core, with the fastest CPU mode and the console's own resolution already set
-- Data saver: covers and cores download over Wi-Fi only if you like
-- Light and dark themes, Material You wallpaper colors, pure black for OLED screens, tiles or list views
-- Gamepad support, local multiplayer, customizable touch controls, quick save/load and Google Drive save sync
+- One Lemuroid-S folder for your games, BIOS files, saves, save states and covers
+- RetroArch-compatible saves and states, and Import Saves from other emulators
+- Autosave, 4 save slots, fast-forward, turbo button and volume control
+- 30 FPS mode to save battery
+- Video filters, with a good default for each system
+- Covers: box art, screenshots or title screens
+- Controller support with button remapping, analog triggers and local multiplayer
+- Customizable touch controls
+- Light and dark themes, Material You colors and pure black
+- Optional Google Drive save sync (Google Play version)
 - Android TV support and 30 languages
 
 Supported systems:
-- Nintendo: NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Nintendo 3DS (64-bit ARM devices), Virtual Boy, Pokémon Mini
+- Nintendo: NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Nintendo 3DS (64-bit devices), Virtual Boy, Pokémon Mini
 - Sega: Master System, Game Gear, Genesis / Mega Drive, Sega CD, 32X, SG-1000, Dreamcast
 - Sony: PlayStation, PlayStation Portable
 - SNK: Neo Geo CD, Neo Geo Pocket, Neo Geo Pocket Color
@@ -25,9 +22,9 @@ Supported systems:
 - Arcade (FinalBurn Neo, MAME 2003-Plus)
 - Others: PC Engine / TurboGrafx-16, WonderSwan, WonderSwan Color, ColecoVision, Intellivision, Vectrex, DOS
 
-Not every device can run every system: Nintendo DS, 3DS, PSP and Dreamcast need a fast phone.
+Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
-Lemuroid-S is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. All credit for Lemuroid goes to its author and contributors. Licensed under GPL-3.0. Source code: https://github.com/DCaedus/Lemuroid-S
+Lemuroid-S is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. Licensed under GPL-3.0. Source code: https://github.com/DCaedus/Lemuroid-S
 
 Lemuroid-S is not affiliated with or endorsed by Nintendo, Sega, Sony, SNK, Atari or any other console maker. System names are used only to describe compatibility.
 
