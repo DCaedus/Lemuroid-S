@@ -216,7 +216,7 @@ private const val THEME_FADE_MS = 400
 private fun ColorScheme.withColorfulTiles(): ColorScheme =
     copy(surfaceContainerLow = lerp(surfaceContainerLow, primaryContainer, TILES_TINT))
 
-private const val TILES_TINT = 0.25f
+private const val TILES_TINT = 0.5f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
