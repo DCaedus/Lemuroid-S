@@ -39,8 +39,10 @@ fun LemuroidSystemImage(system: MetaSystemInfo) {
     // With wallpaper colors the top light takes the wallpaper's colour.
     val wallpaper = LocalWallpaperColors.current
     val topLight = if (!wallpaper) Color.White else if (light) colors.primaryContainer else colors.primary
+    // Pure black stays black: no top light.
     val topLightAlpha =
         when {
+            LocalPureBlack.current -> 0f
             !wallpaper -> if (light) TOP_LIGHT_LIGHT else TOP_LIGHT_DARK
             light -> TOP_LIGHT_LIGHT
             else -> TOP_LIGHT_TINTED_DARK

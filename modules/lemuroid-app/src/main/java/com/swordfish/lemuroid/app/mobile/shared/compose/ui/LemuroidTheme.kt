@@ -158,7 +158,10 @@ private fun AppColors(
     // Lemuroid-S: standard Material 3 colours (the main screens add soft light in two corners).
     // Switching theme, wallpaper colors or pure black fades the colours instead of jumping.
     MaterialTheme(colorScheme = animateColorScheme(colors)) {
-        CompositionLocalProvider(LocalWallpaperColors provides dynamicColor) {
+        CompositionLocalProvider(
+            LocalWallpaperColors provides dynamicColor,
+            LocalPureBlack provides (pureBlack && darkTheme),
+        ) {
             content()
         }
     }
@@ -166,6 +169,9 @@ private fun AppColors(
 
 /** Lemuroid-S: true when the app's colours come from the wallpaper. */
 val LocalWallpaperColors = staticCompositionLocalOf { false }
+
+/** Lemuroid-S: true when the pure black theme is showing. */
+val LocalPureBlack = staticCompositionLocalOf { false }
 
 /** Lemuroid-S: every colour of [target], animated when it changes (theme switches). */
 @Composable
