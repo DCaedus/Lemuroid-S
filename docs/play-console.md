@@ -56,8 +56,11 @@ Files in `fastlane/metadata/android/en-US/`:
 
 ## 5. App content (Policy > App content)
 
-**Privacy policy:** `https://github.com/DCaedus/Lemuroid-S/blob/master/PRIVACY.md`
-(after `lemuroid-s-setup` is merged into `master`).
+**Privacy policy:** `https://dcaedus.github.io/Lemuroid-S/privacy/` (GitHub Pages from `docs/`;
+`docs/privacy.md` is a copy of `PRIVACY.md`, keep them in sync). GitHub's own file pages answer
+automated checks with 503, so Play Console can't use them.
+
+**Data deletion link:** `https://dcaedus.github.io/Lemuroid-S/privacy/#deleting-your-data`
 
 **App access:** All functionality is available without special access (no login).
 
