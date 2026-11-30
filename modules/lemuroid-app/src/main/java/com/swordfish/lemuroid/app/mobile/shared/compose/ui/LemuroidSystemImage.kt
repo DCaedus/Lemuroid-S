@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -34,6 +35,8 @@ fun LemuroidSystemImage(system: MetaSystemInfo) {
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(1.0f)
+                // The glow is wider than the tile: keep it inside (not over the card's text).
+                .clipToBounds()
                 .drawBehind {
                     drawRect(tile)
                     val center = Offset(size.width / 2f, size.height * 0.55f)
