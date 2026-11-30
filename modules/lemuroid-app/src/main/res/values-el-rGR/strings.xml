@@ -400,5 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Πατήστε για απόκρυψη των κουμπιών</string>
     <string name="settings_gamepad_default">Προεπιλογή</string>
     <string name="settings_gamepad_forget">Διαγραφή αυτού του χειριστηρίου</string>
-    <string name="about_credits_icons">Εικονίδια συστημάτων: Retrosystem (libretro), CC BY 4.0 του RetroArch</string>
+    <string name="about_credits_icons">Εικονίδια συστημάτων: Retrosystem (libretro), CC BY 4.0 του RetroArch · BAXY Square, MIT</string>
 </resources>

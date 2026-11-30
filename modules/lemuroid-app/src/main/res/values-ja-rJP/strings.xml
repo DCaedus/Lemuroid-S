@@ -403,5 +403,5 @@
     <string name="settings_gamepad_hide_buttons">タップしてボタンを非表示</string>
     <string name="settings_gamepad_default">デフォルト</string>
     <string name="settings_gamepad_forget">このコントローラーを削除</string>
-    <string name="about_credits_icons">システムアイコン: RetroArch の Retrosystem (libretro), CC BY 4.0</string>
+    <string name="about_credits_icons">システムアイコン: RetroArch の Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
 </resources>

@@ -400,5 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Touchez pour masquer ses boutons</string>
     <string name="settings_gamepad_default">Par défaut</string>
     <string name="settings_gamepad_forget">Oublier cette manette</string>
-    <string name="about_credits_icons">Icônes des systèmes : Retrosystem (libretro), CC BY 4.0 de RetroArch</string>
+    <string name="about_credits_icons">Icônes des systèmes : Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
 </resources>

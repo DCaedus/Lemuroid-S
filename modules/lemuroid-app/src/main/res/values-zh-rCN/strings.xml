@@ -400,5 +400,5 @@
     <string name="settings_gamepad_hide_buttons">点按隐藏按键</string>
     <string name="settings_gamepad_default">默认</string>
     <string name="settings_gamepad_forget">忘记此控制器</string>
-    <string name="about_credits_icons">系统图标：RetroArch 的 Retrosystem (libretro), CC BY 4.0</string>
+    <string name="about_credits_icons">系统图标：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
 </resources>

@@ -381,5 +381,5 @@
     <string name="settings_gamepad_hide_buttons">Tik om sy knoppies te versteek</string>
     <string name="settings_gamepad_default">Verstek</string>
     <string name="settings_gamepad_forget">Vergeet hierdie beheerder</string>
-    <string name="about_credits_icons">Stelselikone: RetroArch se Retrosystem (libretro), CC BY 4.0</string>
+    <string name="about_credits_icons">Stelselikone: RetroArch se Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
 </resources>

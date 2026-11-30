@@ -399,5 +399,5 @@
     <string name="settings_gamepad_hide_buttons">اضغط لإخفاء أزراره</string>
     <string name="settings_gamepad_default">افتراضي</string>
     <string name="settings_gamepad_forget">نسيان ذراع التحكم هذا</string>
-    <string name="about_credits_icons">أيقونات الأنظمة: Retrosystem (libretro), CC BY 4.0 من RetroArch</string>
+    <string name="about_credits_icons">أيقونات الأنظمة: Retrosystem (libretro), CC BY 4.0 من RetroArch · BAXY Square, MIT</string>
 </resources>

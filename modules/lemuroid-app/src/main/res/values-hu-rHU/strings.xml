@@ -381,5 +381,5 @@
     <string name="settings_gamepad_hide_buttons">Koppints a gombok elrejtéséhez</string>
     <string name="settings_gamepad_default">Alapértelmezett</string>
     <string name="settings_gamepad_forget">Kontroller elfelejtése</string>
-    <string name="about_credits_icons">Rendszerikonok: a RetroArch Retrosystem (libretro), CC BY 4.0 témája</string>
+    <string name="about_credits_icons">Rendszerikonok: a RetroArch Retrosystem (libretro), CC BY 4.0 témája · BAXY Square, MIT</string>
 </resources>

@@ -400,5 +400,5 @@
     <string name="settings_gamepad_hide_buttons">탭하여 버튼 숨기기</string>
     <string name="settings_gamepad_default">기본값</string>
     <string name="settings_gamepad_forget">이 컨트롤러 삭제</string>
-    <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0</string>
+    <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
 </resources>

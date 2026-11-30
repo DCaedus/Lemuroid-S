@@ -400,5 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Tippen, um die Tasten auszublenden</string>
     <string name="settings_gamepad_default">Standard</string>
     <string name="settings_gamepad_forget">Diesen Controller vergessen</string>
-    <string name="about_credits_icons">Systemsymbole: Retrosystem (libretro), CC BY 4.0 von RetroArch</string>
+    <string name="about_credits_icons">Systemsymbole: Retrosystem (libretro), CC BY 4.0 von RetroArch · BAXY Square, MIT</string>
 </resources>

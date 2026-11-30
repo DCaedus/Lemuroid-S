@@ -381,5 +381,5 @@
     <string name="settings_gamepad_hide_buttons">Toca per amagar els botons</string>
     <string name="settings_gamepad_default">Per defecte</string>
     <string name="settings_gamepad_forget">Oblida aquest comandament</string>
-    <string name="about_credits_icons">Icones dels sistemes: Retrosystem (libretro), CC BY 4.0 de RetroArch</string>
+    <string name="about_credits_icons">Icones dels sistemes: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
 </resources>

@@ -399,5 +399,5 @@
     <string name="settings_gamepad_hide_buttons">Klepnutím skryjete tlačítka</string>
     <string name="settings_gamepad_default">Výchozí</string>
     <string name="settings_gamepad_forget">Zapomenout tento ovladač</string>
-    <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch</string>
+    <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
 </resources>

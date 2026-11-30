@@ -399,5 +399,5 @@
     <string name="settings_gamepad_hide_buttons">Торкніться, щоб сховати кнопки</string>
     <string name="settings_gamepad_default">За замовчуванням</string>
     <string name="settings_gamepad_forget">Забути цей контролер</string>
-    <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 з RetroArch</string>
+    <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 з RetroArch · BAXY Square, MIT</string>
 </resources>
