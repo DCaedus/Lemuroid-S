@@ -1,7 +1,8 @@
 First release of Lemuroid-S, a fork of Lemuroid.
 - One Lemuroid-S folder for ROMs, BIOS, saves, states and covers
 - RetroArch-compatible saves and states, plus Import Saves
-- Autosave slot, fast-forward, turbo and volume controls
-- Covers like RetroArch, new video filters per console
-- Up-to-date cores and 10 new systems, including Dreamcast, 3DS and Neo Geo CD
-- Light and dark themes, Data saver, new setup screen and settings
+- Up-to-date cores and 10 new systems, incl. Dreamcast, 3DS, Neo Geo CD
+- Autosave, fast-forward, turbo, volume and 30 FPS battery mode
+- Controller remapping, analog L2/R2, remembered controllers
+- Discover row, colour console icons, new video filters
+- Material 3 light/dark themes and new settings
