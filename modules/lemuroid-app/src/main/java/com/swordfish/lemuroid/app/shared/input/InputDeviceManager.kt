@@ -131,7 +131,13 @@ class InputDeviceManager(
         }
 
         val decoded = runCatching { Json.decodeFromString(bindingsMapSerializer, preference) }
-        return decoded.getOrDefault(defaultBindings)
+        // Lemuroid-S: entries saved as "not mapped" (defaults of their time, e.g. analog triggers
+        // before they acted as L2/R2) follow today's default; the binding screen never saves them.
+        return decoded.getOrNull()
+            ?.mapValues { (inputKey, retroKey) ->
+                if (retroKey.keyCode == KeyEvent.KEYCODE_UNKNOWN) defaultBindings[inputKey] ?: retroKey else retroKey
+            }
+            ?: defaultBindings
     }
 
     suspend fun updateBinding(

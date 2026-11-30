@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.shared.game
 
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.R
 import android.app.Activity
 import android.content.Intent
@@ -99,10 +100,17 @@ abstract class BaseGameActivity : ImmersiveActivity() {
      * The emulator follows whatever rate the display actually uses.
      */
     private fun applyDisplayRefreshRate(halfFrameRate: Boolean) {
+        // On TVs a display mode change switches the HDMI signal (a black screen for a moment).
+        if (TVHelper.isTV(applicationContext)) return
         runCatching {
             @Suppress("DEPRECATION")
             val display = windowManager.defaultDisplay
             val current = display.mode
+            // Nothing to save on a 60 Hz screen unless 30 fps mode might find a 30 Hz mode.
+            if (!halfFrameRate && current.refreshRate < HIGH_REFRESH_RATE) {
+                window.attributes = window.attributes.apply { preferredDisplayModeId = 0 }
+                return
+            }
             val sameSize =
                 display.supportedModes.filter {
                     it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight
@@ -463,6 +471,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
 
     companion object {
         private const val REFRESH_RATE_TOLERANCE = 1.5f
+        private const val HIGH_REFRESH_RATE = 61f
 
         private const val EXTRA_GAME = "GAME"
         private const val EXTRA_LOAD_SAVE = "LOAD_SAVE"

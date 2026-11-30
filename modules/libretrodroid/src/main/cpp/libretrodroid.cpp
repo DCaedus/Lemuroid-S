@@ -730,7 +730,7 @@ void LibretroDroid::setScreenRefreshRate(float refreshRate) {
 }
 
 void LibretroDroid::rebuildFpsSync() {
-    if (!fpsSync) return;
+    if (!fpsSync || targetFps.load() <= 0.0) return;
     fpsSync = std::make_unique<FPSSync>(targetFps.load(), screenRefreshRate, halfFrameRate ? 2u : 1u);
 }
 
@@ -853,8 +853,10 @@ void LibretroDroid::afterGameLoad() {
     struct retro_system_av_info system_av_info {};
     core->retro_get_system_av_info(&system_av_info);
 
-    fpsSync = std::make_unique<FPSSync>(system_av_info.timing.fps, screenRefreshRate, halfFrameRate ? 2u : 1u);
+    // Lemuroid-S: the frame rate is stored first, so a refresh-rate change arriving now (see
+    // rebuildFpsSync) never builds the frame pacing without it.
     targetFps = system_av_info.timing.fps;
+    fpsSync = std::make_unique<FPSSync>(system_av_info.timing.fps, screenRefreshRate, halfFrameRate ? 2u : 1u);
 
     double inputSampleRate = system_av_info.timing.sample_rate * fpsSync->getTimeStretchFactor();
 
