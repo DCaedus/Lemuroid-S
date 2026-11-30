@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -117,6 +118,10 @@ class GameMenuActivity : RetrogradeComponentActivity() {
             SystemBarStyle.dark(Color.TRANSPARENT),
         )
         GameSystemBars.showAll(this)
+        savedInstanceState?.let { state ->
+            @Suppress("DEPRECATION")
+            state.getParcelable<Intent>(STATE_PENDING_RESULT)?.let { pendingResult = it }
+        }
 
         val extras = intent.extras
 
@@ -193,7 +198,13 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         }
                     },
                     windowInsets = WindowInsets(0.dp),
-                    // Lemuroid-S: no close button; tapping outside the menu (or Back) closes it.
+                    // Lemuroid-S: the close button (top right, as on Material side sheets) closes the menu,
+                    // as do tapping the game beside it and Back. Needed where the menu covers the game.
+                    actions = {
+                        IconButton(onClick = { onResult { } }) {
+                            Icon(Icons.Filled.Close, stringResource(R.string.close))
+                        }
+                    },
                     navigationIcon = {
                         AnimatedVisibility(
                             visible = currentRoute.canGoBack(),
@@ -239,11 +250,11 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     }
                     composable(GameMenuRoute.VIDEO_FILTER) {
                         GameMenuVideoFilterScreen(gameMenuRequest.game.systemId) {
-                            onResult { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) }
+                            onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) }
                         }
                     }
                     composable(GameMenuRoute.HOME) {
-                        GameMenuHomeScreen(navController, gameMenuRequest, ::onResult)
+                        GameMenuHomeScreen(navController, gameMenuRequest, ::onResult, ::onSetting)
                     }
                     composable(GameMenuRoute.SAVE) {
                         GameMenuStatesScreen(
@@ -359,21 +370,33 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         GameSystemBars.showAll(this)
     }
 
+    // Lemuroid-S: Android's status and navigation bars always show while the menu is open.
+    override fun onResume() {
+        super.onResume()
+        GameSystemBars.showAll(this)
+    }
+
+    /** An action on the game (save, load, quit...): it closes the menu, with any settings changed. */
     private fun onResult(block: Intent.() -> Unit) {
-        val resultIntent = Intent()
-        resultIntent.block()
-        if (videoFilterChanged()) resultIntent.putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true)
-        setResult(RESULT_OK, resultIntent)
-        resultSet = true
+        pendingResult.block()
         finish()
     }
+
+    /**
+     * Lemuroid-S: a setting changed in the menu: the menu stays open, and the game applies it when
+     * the menu closes (tap on the game, the close button or Back).
+     */
+    private fun onSetting(block: Intent.() -> Unit) {
+        pendingResult.block()
+    }
+
+    private var pendingResult = Intent()
 
     // Lemuroid-S: the HD mode quality slider changes the setting without closing the menu, so the
     // game is told to reload its shader whenever the menu closes with a different quality.
     // The same goes for the Video filter page's "Only for <console>" switch.
     private var initialVideoFilter: String? = null
     private var systemId: String? = null
-    private var resultSet = false
 
     private fun videoFilterChanged(): Boolean {
         val id = systemId ?: return false
@@ -383,12 +406,12 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         initialVideoFilter?.let { outState.putString(STATE_INITIAL_VIDEO_FILTER, it) }
+        outState.putParcelable(STATE_PENDING_RESULT, pendingResult)
     }
 
     override fun finish() {
-        if (!resultSet && videoFilterChanged()) {
-            setResult(RESULT_OK, Intent().putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true))
-        }
+        if (videoFilterChanged()) pendingResult.putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true)
+        setResult(RESULT_OK, pendingResult)
         super.finish()
         // Lemuroid-S: the menu fades out over the game (a translucent screen otherwise just vanishes).
         overridePendingTransition(R.anim.screen_hold, R.anim.screen_fade_out)
@@ -401,6 +424,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         const val MENU_ALPHA = 0.96f
         const val SCRIM_ALPHA = 0.75f
         const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
+        const val STATE_PENDING_RESULT = "pending_result"
         val MENU_ROW_HEIGHT = 56.dp
     }
 }

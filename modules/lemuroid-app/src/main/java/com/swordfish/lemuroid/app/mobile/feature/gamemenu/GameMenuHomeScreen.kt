@@ -58,6 +58,8 @@ fun GameMenuHomeScreen(
     navController: NavController,
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
     onResult: KFunction1<Intent.() -> Unit, Unit>,
+    // Lemuroid-S: settings changed here are passed back when the menu closes; the menu stays open.
+    onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), play (sound, speed), the
@@ -134,6 +136,7 @@ fun GameMenuHomeScreen(
 
         // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
         var showVolumeDialog by remember { mutableStateOf(false) }
+        var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
             icon = {
@@ -146,9 +149,12 @@ fun GameMenuHomeScreen(
         )
         if (showVolumeDialog) {
             VolumeDialog(
-                muted = !gameMenuRequest.audioEnabled,
+                muted = !audioEnabled,
                 onDismiss = { showVolumeDialog = false },
-                onDone = { muted -> onResult { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) } },
+                onDone = { muted ->
+                    audioEnabled = !muted
+                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) }
+                },
             )
         }
 
@@ -163,7 +169,7 @@ fun GameMenuHomeScreen(
                 },
                 state = rememberMemoryBooleanSettingState(gameMenuRequest.fastForwardEnabled),
                 onCheckedChange = {
-                    onResult { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, it) }
+                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, it) }
                 },
             )
 
@@ -190,11 +196,10 @@ fun GameMenuHomeScreen(
                         speedValues,
                     ),
                 onItemSelected = { index, _ ->
-                    // Save right away: the menu closes immediately after this.
                     SharedPreferencesHelper.getSharedPreferences(context).edit()
                         .putString(speedKey, speedValues[index])
                         .apply()
-                    onResult { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, true) }
+                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, true) }
                 },
             )
         }
@@ -250,7 +255,7 @@ fun GameMenuHomeScreen(
                     contentDescription = stringResource(R.string.settings_title_hd_quality),
                 )
             },
-            onItemSelected = { _, _ -> onResult { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) } },
+            onItemSelected = { _, _ -> onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) } },
         )
 
         // Screen orientation for all games; portrait/landscape work even with auto-rotate locked.
@@ -273,7 +278,7 @@ fun GameMenuHomeScreen(
                 SharedPreferencesHelper.getSharedPreferences(orientationContext).edit()
                     .putString(orientationKey, orientationValues[index])
                     .apply()
-                onResult { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
+                onSetting { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
             },
         )
 
@@ -313,7 +318,7 @@ fun GameMenuHomeScreen(
                         if (shown) SettingsManager.FAST_FORWARD_BUTTON_SHOW else SettingsManager.FAST_FORWARD_BUTTON_HIDE,
                     )
                     .apply()
-                onResult { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
+                onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
             },
         )
 
@@ -337,7 +342,7 @@ fun GameMenuHomeScreen(
                 SharedPreferencesHelper.getSharedPreferences(turboContext).edit()
                     .putBoolean(halfFrameRateKey, enabled)
                     .apply()
-                onResult { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
+                onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
             },
         )
 
@@ -362,7 +367,7 @@ fun GameMenuHomeScreen(
                 },
                 state = rememberMemoryIntSettingState(selectedIndex),
                 onItemSelected = { index, _ ->
-                    onResult {
+                    onSetting {
                         putExtra(
                             GameMenuContract.RESULT_CHANGE_TILT_CONFIG,
                             tiltConfigurationEntries[index].configuration,
