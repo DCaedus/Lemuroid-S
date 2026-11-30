@@ -11,6 +11,8 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -156,9 +158,14 @@ private fun AppColors(
     // Lemuroid-S: standard Material 3 colours (the main screens add soft light in two corners).
     // Switching theme, wallpaper colors or pure black fades the colours instead of jumping.
     MaterialTheme(colorScheme = animateColorScheme(colors)) {
-        content()
+        CompositionLocalProvider(LocalWallpaperColors provides dynamicColor) {
+            content()
+        }
     }
 }
+
+/** Lemuroid-S: true when the app's colours come from the wallpaper. */
+val LocalWallpaperColors = staticCompositionLocalOf { false }
 
 /** Lemuroid-S: every colour of [target], animated when it changes (theme switches). */
 @Composable
