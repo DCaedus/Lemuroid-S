@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Sensors
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -281,6 +282,30 @@ fun GameMenuHomeScreen(
                     .putBoolean(halfFrameRateKey, enabled)
                     .apply()
                 onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
+            },
+        )
+
+        // Lemuroid-S: FPS counter (the same setting as in Settings > Display).
+        val showFramerateKey = stringResource(id = R.string.pref_key_show_framerate)
+        LemuroidSettingsSwitch(
+            title = { Text(text = stringResource(id = R.string.settings_title_show_framerate)) },
+            icon = {
+                Icon(
+                    imageVector = Icons.Filled.Speed,
+                    contentDescription = stringResource(id = R.string.settings_title_show_framerate),
+                )
+            },
+            state =
+                rememberMemoryBooleanSettingState(
+                    remember {
+                        SharedPreferencesHelper.getSharedPreferences(frameRateContext).getBoolean(showFramerateKey, false)
+                    },
+                ),
+            onCheckedChange = { enabled ->
+                SharedPreferencesHelper.getSharedPreferences(frameRateContext).edit()
+                    .putBoolean(showFramerateKey, enabled)
+                    .apply()
+                onSetting { putExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, true) }
             },
         )
 

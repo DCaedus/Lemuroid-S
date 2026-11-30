@@ -254,7 +254,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
             }
         }
 
-        val framerateCounterEnabled = remember { viewModel.isFramerateCounterEnabled() }.collectAsState(false)
+        val framerateCounterEnabled = remember { viewModel.isFramerateCounterEnabled() }.collectAsState()
         if (framerateCounterEnabled.value) {
             FramerateCounter(viewModel)
         }

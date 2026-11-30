@@ -429,6 +429,9 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             if (data?.getBooleanExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, false) == true) {
                 baseGameScreenViewModel.refreshTurboButton()
             }
+            if (data?.getBooleanExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, false) == true) {
+                baseGameScreenViewModel.refreshFramerateCounter()
+            }
             if (data?.getBooleanExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, false) == true) {
                 lifecycleScope.launch {
                     val halfFrameRate = settingsManager.halfFrameRate()
