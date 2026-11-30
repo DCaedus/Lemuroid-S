@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.tv.input
 
+import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
+import android.view.MotionEvent
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.leanback.app.GuidedStepSupportFragment
@@ -27,6 +29,22 @@ class TVGamePadBindingActivity : BaseTVActivity() {
                 )
             GuidedStepSupportFragment.addAsRoot(this, fragment, android.R.id.content)
         }
+    }
+
+    // Lemuroid-S: analog triggers are recorded as L2/R2.
+    private val analogTriggers = AnalogTriggerKeys()
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        val keyEvents = analogTriggers.keyEvents(event)
+        if (keyEvents.isEmpty()) return super.dispatchGenericMotionEvent(event)
+        keyEvents.forEach { keyEvent ->
+            if (keyEvent.action == KeyEvent.ACTION_DOWN) {
+                onKeyDown(keyEvent.keyCode, keyEvent)
+            } else {
+                onKeyUp(keyEvent.keyCode, keyEvent)
+            }
+        }
+        return true
     }
 
     override fun onKeyDown(

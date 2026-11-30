@@ -390,7 +390,11 @@
     <string name="shortcut_fast_forward">快轉</string>
     <string name="shortcut_turbo">連發</string>
     <string name="settings_gamepad_not_set">未設定</string>
-    <string name="settings_gamepad_analog_trigger">類比扳機，自動設定</string>
     <string name="settings_gamepad_no_devices">未連接控制器</string>
     <string name="settings_gamepad_no_devices_description">連接控制器以設定其按鍵</string>
+    <string name="settings_gamepad_disconnected">未連接</string>
+    <string name="settings_gamepad_show_buttons">輕觸查看按鍵</string>
+    <string name="settings_gamepad_hide_buttons">輕觸隱藏按鍵</string>
+    <string name="settings_gamepad_default">預設</string>
+    <string name="settings_gamepad_forget">忘記這個控制器</string>
 </resources>

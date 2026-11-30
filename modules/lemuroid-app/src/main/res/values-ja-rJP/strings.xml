@@ -396,7 +396,11 @@
     <string name="shortcut_fast_forward">早送り</string>
     <string name="shortcut_turbo">連射</string>
     <string name="settings_gamepad_not_set">未設定</string>
-    <string name="settings_gamepad_analog_trigger">アナログトリガー（自動設定）</string>
     <string name="settings_gamepad_no_devices">コントローラーが接続されていません</string>
     <string name="settings_gamepad_no_devices_description">ボタンを設定するにはコントローラーを接続してください</string>
+    <string name="settings_gamepad_disconnected">未接続</string>
+    <string name="settings_gamepad_show_buttons">タップしてボタンを表示</string>
+    <string name="settings_gamepad_hide_buttons">タップしてボタンを非表示</string>
+    <string name="settings_gamepad_default">デフォルト</string>
+    <string name="settings_gamepad_forget">このコントローラーを削除</string>
 </resources>

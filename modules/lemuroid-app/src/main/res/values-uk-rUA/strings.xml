@@ -392,7 +392,11 @@
     <string name="shortcut_fast_forward">Перемотування</string>
     <string name="shortcut_turbo">Турбо</string>
     <string name="settings_gamepad_not_set">Не задано</string>
-    <string name="settings_gamepad_analog_trigger">Аналоговий курок, задається автоматично</string>
     <string name="settings_gamepad_no_devices">Контролери не під\'єднано</string>
     <string name="settings_gamepad_no_devices_description">Під\'єднайте контролер, щоб налаштувати його кнопки</string>
+    <string name="settings_gamepad_disconnected">Не під\'єднано</string>
+    <string name="settings_gamepad_show_buttons">Торкніться, щоб побачити кнопки</string>
+    <string name="settings_gamepad_hide_buttons">Торкніться, щоб сховати кнопки</string>
+    <string name="settings_gamepad_default">За замовчуванням</string>
+    <string name="settings_gamepad_forget">Забути цей контролер</string>
 </resources>

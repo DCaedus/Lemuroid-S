@@ -392,7 +392,11 @@
     <string name="shortcut_fast_forward">Přetáčení vpřed</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nenastaveno</string>
-    <string name="settings_gamepad_analog_trigger">Analogová spoušť, nastaveno automaticky</string>
     <string name="settings_gamepad_no_devices">Není připojen žádný ovladač</string>
     <string name="settings_gamepad_no_devices_description">Připojte ovladač a nastavte jeho tlačítka</string>
+    <string name="settings_gamepad_disconnected">Odpojeno</string>
+    <string name="settings_gamepad_show_buttons">Klepnutím zobrazíte tlačítka</string>
+    <string name="settings_gamepad_hide_buttons">Klepnutím skryjete tlačítka</string>
+    <string name="settings_gamepad_default">Výchozí</string>
+    <string name="settings_gamepad_forget">Zapomenout tento ovladač</string>
 </resources>

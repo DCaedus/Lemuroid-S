@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Vooruitspoelen</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Niet ingesteld</string>
-    <string name="settings_gamepad_analog_trigger">Analoge trigger, automatisch ingesteld</string>
     <string name="settings_gamepad_no_devices">Geen controllers verbonden</string>
     <string name="settings_gamepad_no_devices_description">Verbind een controller om de knoppen in te stellen</string>
+    <string name="settings_gamepad_disconnected">Niet verbonden</string>
+    <string name="settings_gamepad_show_buttons">Tik om de knoppen te zien</string>
+    <string name="settings_gamepad_hide_buttons">Tik om de knoppen te verbergen</string>
+    <string name="settings_gamepad_default">Standaard</string>
+    <string name="settings_gamepad_forget">Deze controller vergeten</string>
 </resources>

@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Snabbspola</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Inte inställd</string>
-    <string name="settings_gamepad_analog_trigger">Analog avtryckare, ställs in automatiskt</string>
     <string name="settings_gamepad_no_devices">Inga handkontroller anslutna</string>
     <string name="settings_gamepad_no_devices_description">Anslut en handkontroll för att ställa in knapparna</string>
+    <string name="settings_gamepad_disconnected">Frånkopplad</string>
+    <string name="settings_gamepad_show_buttons">Tryck för att se knapparna</string>
+    <string name="settings_gamepad_hide_buttons">Tryck för att dölja knapparna</string>
+    <string name="settings_gamepad_default">Standard</string>
+    <string name="settings_gamepad_forget">Glöm den här handkontrollen</string>
 </resources>

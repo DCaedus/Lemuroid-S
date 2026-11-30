@@ -394,7 +394,11 @@ $SYSTEMS.
     <string name="shortcut_fast_forward">İleri sar</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Ayarlanmadı</string>
-    <string name="settings_gamepad_analog_trigger">Analog tetik, otomatik ayarlanır</string>
     <string name="settings_gamepad_no_devices">Bağlı kumanda yok</string>
     <string name="settings_gamepad_no_devices_description">Düğmelerini ayarlamak için bir kumanda bağlayın</string>
+    <string name="settings_gamepad_disconnected">Bağlı değil</string>
+    <string name="settings_gamepad_show_buttons">Düğmelerini görmek için dokunun</string>
+    <string name="settings_gamepad_hide_buttons">Düğmelerini gizlemek için dokunun</string>
+    <string name="settings_gamepad_default">Varsayılan</string>
+    <string name="settings_gamepad_forget">Bu kumandayı unut</string>
 </resources>

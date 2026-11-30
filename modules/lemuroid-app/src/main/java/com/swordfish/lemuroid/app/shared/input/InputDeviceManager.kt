@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onSubscription
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.MapSerializer
@@ -193,7 +194,74 @@ class InputDeviceManager(
 
         return result
             .onSubscription { inputManager.registerInputDeviceListener(listener, null) }
+            .onEach { rememberGamePads(it) }
             .onCompletion { inputManager.unregisterInputDeviceListener(listener) }
+    }
+
+    /** Lemuroid-S: a controller seen before, by its stable id ([InputDevice.getDescriptor]). */
+    @kotlinx.serialization.Serializable
+    data class KnownGamePad(val descriptor: String, val name: String)
+
+    /** Lemuroid-S: every controller ever connected (until forgotten), to list it when disconnected. */
+    fun getKnownGamePadsObservable(): Flow<List<KnownGamePad>> =
+        flowSharedPreferences.getString(KNOWN_GAME_PADS_KEY, "")
+            .asFlow()
+            .map { parseKnownGamePads(it) }
+            .flowOn(Dispatchers.IO)
+
+    private fun rememberGamePads(devices: List<InputDevice>) {
+        runCatching {
+            val known = parseKnownGamePads(sharedPreferences.getString(KNOWN_GAME_PADS_KEY, ""))
+            val knownIds = known.map { it.descriptor }.toSet()
+            val added = devices.distinctBy { it.descriptor }.filter { it.descriptor !in knownIds }
+            if (added.isEmpty()) return
+            val updated = known + added.map { KnownGamePad(it.descriptor, it.name) }
+            sharedPreferences.edit { putString(KNOWN_GAME_PADS_KEY, Json.encodeToString(knownGamePadsSerializer, updated)) }
+        }
+    }
+
+    suspend fun forgetGamePad(descriptor: String) =
+        withContext(Dispatchers.IO) {
+            val known = parseKnownGamePads(sharedPreferences.getString(KNOWN_GAME_PADS_KEY, ""))
+            val updated = known.filter { it.descriptor != descriptor }
+            sharedPreferences.edit(commit = true) {
+                putString(KNOWN_GAME_PADS_KEY, Json.encodeToString(knownGamePadsSerializer, updated))
+            }
+        }
+
+    private fun parseKnownGamePads(preference: String?): List<KnownGamePad> {
+        if (preference.isNullOrEmpty()) return emptyList()
+        return runCatching { Json.decodeFromString(knownGamePadsSerializer, preference) }.getOrDefault(emptyList())
+    }
+
+    /** Lemuroid-S: the button mapping saved for a controller (null: it uses the default mapping). */
+    fun getStoredBindingsObservable(descriptor: String): Flow<Map<InputKey, RetroKey>?> =
+        flowSharedPreferences.getString("${GAME_PAD_BINDING_PREFERENCE_BASE_KEY}_$descriptor", "")
+            .asFlow()
+            .map { preference ->
+                if (preference.isEmpty()) {
+                    null
+                } else {
+                    runCatching { Json.decodeFromString(bindingsMapSerializer, preference) }.getOrNull()
+                }
+            }
+            .flowOn(Dispatchers.IO)
+
+    /** Lemuroid-S: the shortcuts saved for a controller (only the ones set). */
+    fun getStoredShortcutsObservable(descriptor: String): Flow<Map<GameShortcutType, List<InputKey>>> {
+        val flows =
+            GameShortcutType.entries.map { type ->
+                flowSharedPreferences.getString("${GAME_PAD_BINDING_PREFERENCE_BASE_KEY}_${descriptor}_shortcut_$type.", "")
+                    .asFlow()
+                    .map { preference ->
+                        val combo =
+                            preference.takeIf { it.isNotEmpty() }
+                                ?.let { runCatching { Json.decodeFromString(bindingsComboSerializer, it) }.getOrNull() }
+                        type to combo?.let { listOf(it.first, it.second).distinct() }
+                    }
+            }
+        return combine(flows) { pairs -> pairs.mapNotNull { (type, keys) -> keys?.let { type to it } }.toMap() }
+            .flowOn(Dispatchers.IO)
     }
 
     fun getDistinctGamePadsObservable(): Flow<List<InputDevice>> {
@@ -246,6 +314,8 @@ class InputDeviceManager(
     companion object {
         private const val GAME_PAD_BINDING_PREFERENCE_BASE_KEY = "pref_key_gamepad_binding_key"
         private const val GAME_PAD_ENABLED_PREFERENCE_BASE_KEY = "pref_key_gamepad_enabled"
+        private const val KNOWN_GAME_PADS_KEY = "pref_key_known_gamepads"
+        private val knownGamePadsSerializer = kotlinx.serialization.builtins.ListSerializer(KnownGamePad.serializer())
 
         private val bindingsMapSerializer = MapSerializer(InputKey.serializer(), RetroKey.serializer())
         private val bindingsComboSerializer = PairSerializer(InputKey.serializer(), InputKey.serializer())

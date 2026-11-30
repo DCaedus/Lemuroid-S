@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Avance rapide</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Non défini</string>
-    <string name="settings_gamepad_analog_trigger">Gâchette analogique, réglée automatiquement</string>
     <string name="settings_gamepad_no_devices">Aucune manette connectée</string>
     <string name="settings_gamepad_no_devices_description">Connectez une manette pour configurer ses boutons</string>
+    <string name="settings_gamepad_disconnected">Déconnectée</string>
+    <string name="settings_gamepad_show_buttons">Touchez pour voir ses boutons</string>
+    <string name="settings_gamepad_hide_buttons">Touchez pour masquer ses boutons</string>
+    <string name="settings_gamepad_default">Par défaut</string>
+    <string name="settings_gamepad_forget">Oublier cette manette</string>
 </resources>

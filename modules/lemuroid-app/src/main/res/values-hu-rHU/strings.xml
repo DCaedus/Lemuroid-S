@@ -374,7 +374,11 @@
     <string name="shortcut_fast_forward">Gyorsítás</string>
     <string name="shortcut_turbo">Turbó</string>
     <string name="settings_gamepad_not_set">Nincs beállítva</string>
-    <string name="settings_gamepad_analog_trigger">Analóg ravasz, automatikusan beállítva</string>
     <string name="settings_gamepad_no_devices">Nincs csatlakoztatott kontroller</string>
     <string name="settings_gamepad_no_devices_description">Csatlakoztass egy kontrollert a gombjai beállításához</string>
+    <string name="settings_gamepad_disconnected">Nincs csatlakoztatva</string>
+    <string name="settings_gamepad_show_buttons">Koppints a gombok megjelenítéséhez</string>
+    <string name="settings_gamepad_hide_buttons">Koppints a gombok elrejtéséhez</string>
+    <string name="settings_gamepad_default">Alapértelmezett</string>
+    <string name="settings_gamepad_forget">Kontroller elfelejtése</string>
 </resources>

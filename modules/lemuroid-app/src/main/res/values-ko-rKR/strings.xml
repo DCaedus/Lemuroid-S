@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">빨리 감기</string>
     <string name="shortcut_turbo">터보</string>
     <string name="settings_gamepad_not_set">설정 안 됨</string>
-    <string name="settings_gamepad_analog_trigger">아날로그 트리거, 자동 설정</string>
     <string name="settings_gamepad_no_devices">연결된 컨트롤러 없음</string>
     <string name="settings_gamepad_no_devices_description">버튼을 설정하려면 컨트롤러를 연결하세요</string>
+    <string name="settings_gamepad_disconnected">연결 안 됨</string>
+    <string name="settings_gamepad_show_buttons">탭하여 버튼 보기</string>
+    <string name="settings_gamepad_hide_buttons">탭하여 버튼 숨기기</string>
+    <string name="settings_gamepad_default">기본값</string>
+    <string name="settings_gamepad_forget">이 컨트롤러 삭제</string>
 </resources>

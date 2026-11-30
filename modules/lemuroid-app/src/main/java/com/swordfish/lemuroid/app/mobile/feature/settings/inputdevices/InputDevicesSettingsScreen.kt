@@ -1,5 +1,11 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices
 
+import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.LemuroidInputDeviceGamePad
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import android.content.Context
 import android.content.Intent
 import android.view.InputDevice
@@ -16,7 +22,6 @@ import com.swordfish.lemuroid.app.mobile.feature.input.GamePadBindingActivity
 import com.swordfish.lemuroid.app.mobile.feature.input.GamePadShortcutBindingActivity
 import com.swordfish.lemuroid.app.shared.input.InputBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.InputKey
-import com.swordfish.lemuroid.app.shared.input.RetroKey
 import com.swordfish.lemuroid.app.shared.input.ShortcutBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
@@ -41,6 +46,9 @@ fun InputDevicesSettingsScreen(
         state.bindings.forEach { (device, bindings) ->
             DeviceBindingCategory(device, bindings)
         }
+        state.disconnected.forEach { device ->
+            DisconnectedDeviceCategory(device, onForget = { viewModel.forgetController(device.descriptor) })
+        }
         GeneralOptionsCategory(viewModel)
     }
 }
@@ -52,12 +60,6 @@ private fun DeviceBindingCategory(
 ) {
     val context = LocalContext.current
     val customizableKeys = device.getLemuroidInputDevice().getCustomizableKeys()
-    // Lemuroid-S: L2/R2 on analog triggers are mapped automatically (and a trigger can't be
-    // recorded as a button), so they are shown as information instead of being left out.
-    val analogTriggers =
-        listOf(KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2)
-            .map { RetroKey(it) }
-            .filter { it !in customizableKeys }
 
     LemuroidCardSettingsGroup(title = { Text(text = device.name) }) {
         customizableKeys.forEach { retroKey ->
@@ -77,17 +79,73 @@ private fun DeviceBindingCategory(
             )
         }
 
-        analogTriggers.forEach { retroKey ->
-            LemuroidSettingsMenuLink(
-                enabled = false,
-                title = { Text(text = retroKey.displayName(LocalContext.current)) },
-                subtitle = { Text(text = stringResource(R.string.settings_gamepad_analog_trigger)) },
-                onClick = { },
-            )
-        }
-
         bindings.shortcuts.forEach {
             DeviceShortcutBinding(context, device, it)
+        }
+    }
+}
+
+/**
+ * Lemuroid-S: a controller used before but not connected now: collapsed by default; expanded, its
+ * saved buttons and shortcuts are listed, greyed out, and it can be forgotten.
+ */
+@Composable
+private fun DisconnectedDeviceCategory(
+    device: InputDevicesSettingsViewModel.DisconnectedView,
+    onForget: () -> Unit,
+) {
+    var expanded by rememberSaveable(device.descriptor) { mutableStateOf(false) }
+    val context = LocalContext.current
+    val notSet = stringResource(R.string.settings_gamepad_not_set)
+    val default = stringResource(R.string.settings_gamepad_default)
+
+    LemuroidCardSettingsGroup(title = { Text(text = device.name) }) {
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(R.string.settings_gamepad_disconnected)) },
+            subtitle = {
+                Text(
+                    text =
+                        stringResource(
+                            if (expanded) R.string.settings_gamepad_hide_buttons else R.string.settings_gamepad_show_buttons,
+                        ),
+                )
+            },
+            onClick = { expanded = !expanded },
+        )
+        if (expanded) {
+            LemuroidInputDeviceGamePad.CUSTOMIZABLE_KEYS.forEach { retroKey ->
+                val keys = device.keys
+                val value =
+                    when {
+                        keys == null -> default
+                        else -> keys[retroKey]?.takeIf { it.keyCode != KeyEvent.KEYCODE_UNKNOWN }?.displayName() ?: notSet
+                    }
+                LemuroidSettingsMenuLink(
+                    enabled = false,
+                    title = { Text(text = retroKey.displayName(context)) },
+                    subtitle = { Text(text = value) },
+                    onClick = { },
+                )
+            }
+            GameShortcutType.entries.forEach { type ->
+                val keys = device.shortcuts[type]
+                val value =
+                    when {
+                        keys != null -> keys.joinToString(" + ") { it.displayName() }
+                        type == GameShortcutType.MENU -> default
+                        else -> notSet
+                    }
+                LemuroidSettingsMenuLink(
+                    enabled = false,
+                    title = { Text(text = type.displayName(context)) },
+                    subtitle = { Text(text = value) },
+                    onClick = { },
+                )
+            }
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(R.string.settings_gamepad_forget)) },
+                onClick = onForget,
+            )
         }
     }
 }

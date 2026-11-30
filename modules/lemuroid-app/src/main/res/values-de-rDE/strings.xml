@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Vorspulen</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nicht festgelegt</string>
-    <string name="settings_gamepad_analog_trigger">Analoger Trigger, automatisch belegt</string>
     <string name="settings_gamepad_no_devices">Keine Controller verbunden</string>
     <string name="settings_gamepad_no_devices_description">Verbinde einen Controller, um seine Tasten einzurichten</string>
+    <string name="settings_gamepad_disconnected">Nicht verbunden</string>
+    <string name="settings_gamepad_show_buttons">Tippen, um die Tasten zu sehen</string>
+    <string name="settings_gamepad_hide_buttons">Tippen, um die Tasten auszublenden</string>
+    <string name="settings_gamepad_default">Standard</string>
+    <string name="settings_gamepad_forget">Diesen Controller vergessen</string>
 </resources>

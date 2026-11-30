@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Przewijanie</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nie ustawiono</string>
-    <string name="settings_gamepad_analog_trigger">Spust analogowy, ustawiany automatycznie</string>
     <string name="settings_gamepad_no_devices">Brak podłączonych kontrolerów</string>
     <string name="settings_gamepad_no_devices_description">Podłącz kontroler, aby ustawić jego przyciski</string>
+    <string name="settings_gamepad_disconnected">Rozłączony</string>
+    <string name="settings_gamepad_show_buttons">Dotknij, aby zobaczyć przyciski</string>
+    <string name="settings_gamepad_hide_buttons">Dotknij, aby ukryć przyciski</string>
+    <string name="settings_gamepad_default">Domyślne</string>
+    <string name="settings_gamepad_forget">Zapomnij ten kontroler</string>
 </resources>

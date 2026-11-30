@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Avanço rápido</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Não definido</string>
-    <string name="settings_gamepad_analog_trigger">Gatilho analógico, definido automaticamente</string>
     <string name="settings_gamepad_no_devices">Nenhum comando ligado</string>
     <string name="settings_gamepad_no_devices_description">Ligue um comando para configurar os botões</string>
+    <string name="settings_gamepad_disconnected">Desligado</string>
+    <string name="settings_gamepad_show_buttons">Toque para ver os botões</string>
+    <string name="settings_gamepad_hide_buttons">Toque para ocultar os botões</string>
+    <string name="settings_gamepad_default">Predefinido</string>
+    <string name="settings_gamepad_forget">Esquecer este comando</string>
 </resources>

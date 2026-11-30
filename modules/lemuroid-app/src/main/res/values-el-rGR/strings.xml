@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Γρήγορη κίνηση</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Δεν έχει οριστεί</string>
-    <string name="settings_gamepad_analog_trigger">Αναλογική σκανδάλη, ορίζεται αυτόματα</string>
     <string name="settings_gamepad_no_devices">Δεν υπάρχουν συνδεδεμένα χειριστήρια</string>
     <string name="settings_gamepad_no_devices_description">Συνδέστε ένα χειριστήριο για να ρυθμίσετε τα κουμπιά του</string>
+    <string name="settings_gamepad_disconnected">Αποσυνδεδεμένο</string>
+    <string name="settings_gamepad_show_buttons">Πατήστε για να δείτε τα κουμπιά</string>
+    <string name="settings_gamepad_hide_buttons">Πατήστε για απόκρυψη των κουμπιών</string>
+    <string name="settings_gamepad_default">Προεπιλογή</string>
+    <string name="settings_gamepad_forget">Διαγραφή αυτού του χειριστηρίου</string>
 </resources>

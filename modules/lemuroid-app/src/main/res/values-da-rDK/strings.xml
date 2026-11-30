@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Spol frem</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Ikke angivet</string>
-    <string name="settings_gamepad_analog_trigger">Analog aftrækker, indstilles automatisk</string>
     <string name="settings_gamepad_no_devices">Ingen controllere tilsluttet</string>
     <string name="settings_gamepad_no_devices_description">Tilslut en controller for at indstille dens knapper</string>
+    <string name="settings_gamepad_disconnected">Afbrudt</string>
+    <string name="settings_gamepad_show_buttons">Tryk for at se knapperne</string>
+    <string name="settings_gamepad_hide_buttons">Tryk for at skjule knapperne</string>
+    <string name="settings_gamepad_default">Standard</string>
+    <string name="settings_gamepad_forget">Glem denne controller</string>
 </resources>

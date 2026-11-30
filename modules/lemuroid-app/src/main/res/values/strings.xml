@@ -446,7 +446,11 @@
     <string name="shortcut_fast_forward">Fast-forward</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Not set</string>
-    <string name="settings_gamepad_analog_trigger">Analog trigger, set automatically</string>
     <string name="settings_gamepad_no_devices">No controllers connected</string>
     <string name="settings_gamepad_no_devices_description">Connect a controller to set up its buttons</string>
+    <string name="settings_gamepad_disconnected">Disconnected</string>
+    <string name="settings_gamepad_show_buttons">Tap to see its buttons</string>
+    <string name="settings_gamepad_hide_buttons">Tap to hide its buttons</string>
+    <string name="settings_gamepad_default">Default</string>
+    <string name="settings_gamepad_forget">Forget this controller</string>
 </resources>

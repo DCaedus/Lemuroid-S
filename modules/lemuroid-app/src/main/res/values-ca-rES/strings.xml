@@ -374,7 +374,11 @@
     <string name="shortcut_fast_forward">Avançament ràpid</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Sense assignar</string>
-    <string name="settings_gamepad_analog_trigger">Gatell analògic, s\'assigna automàticament</string>
     <string name="settings_gamepad_no_devices">No hi ha cap comandament connectat</string>
     <string name="settings_gamepad_no_devices_description">Connecta un comandament per configurar-ne els botons</string>
+    <string name="settings_gamepad_disconnected">Desconnectat</string>
+    <string name="settings_gamepad_show_buttons">Toca per veure els botons</string>
+    <string name="settings_gamepad_hide_buttons">Toca per amagar els botons</string>
+    <string name="settings_gamepad_default">Per defecte</string>
+    <string name="settings_gamepad_forget">Oblida aquest comandament</string>
 </resources>

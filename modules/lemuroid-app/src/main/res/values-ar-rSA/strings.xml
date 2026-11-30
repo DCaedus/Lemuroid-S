@@ -392,7 +392,11 @@
     <string name="shortcut_fast_forward">تقديم سريع</string>
     <string name="shortcut_turbo">تيربو</string>
     <string name="settings_gamepad_not_set">غير محدد</string>
-    <string name="settings_gamepad_analog_trigger">زناد تناظري، يُضبط تلقائيًا</string>
     <string name="settings_gamepad_no_devices">لا توجد أذرع تحكم متصلة</string>
     <string name="settings_gamepad_no_devices_description">وصّل ذراع تحكم لإعداد أزراره</string>
+    <string name="settings_gamepad_disconnected">غير متصل</string>
+    <string name="settings_gamepad_show_buttons">اضغط لعرض أزراره</string>
+    <string name="settings_gamepad_hide_buttons">اضغط لإخفاء أزراره</string>
+    <string name="settings_gamepad_default">افتراضي</string>
+    <string name="settings_gamepad_forget">نسيان ذراع التحكم هذا</string>
 </resources>

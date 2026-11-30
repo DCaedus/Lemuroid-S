@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.shared.game.viewmodel
 
+import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
 import android.content.Context
 import android.graphics.PointF
 import android.view.InputDevice
@@ -59,7 +60,6 @@ class GameViewModelInput(
     private val sideEffects: GameViewModelSideEffects,
     private val scope: CoroutineScope,
 ) : DefaultLifecycleObserver {
-    private data class SingleAxisEvent(val axis: Int, val action: Int, val keyCode: Int, val port: Int)
 
     private val controllerConfigsState = MutableStateFlow<Map<Int, ControllerConfig>>(mapOf())
     private val keyEventsFlow: MutableSharedFlow<KeyEvent?> = MutableSharedFlow()
@@ -359,38 +359,15 @@ class GameViewModelInput(
             }
     }
 
+    /**
+     * Lemuroid-S: analog triggers become L2/R2 key events and join the buttons' path, so they follow
+     * the controller's mapping (they used to reach the game as L2/R2 directly, whatever the mapping).
+     */
     private suspend fun initializeVirtualGamePadMotionsFlow() {
-        val events =
-            combine(
-                inputDeviceManager.getGamePadsPortMapperObservable(),
-                motionEventsFlow,
-                ::NTuple2,
-            )
-
-        events
-            .mapNotNull { (ports, event) ->
-                ports(event.device)?.let { it to event }
-            }
-            .map { (port, event) ->
-                val axes = event.device.getInputClass().getAxesMap().entries
-
-                axes.map { (axis, button) ->
-                    val action =
-                        if (event.getAxisValue(axis) > 0.5) {
-                            KeyEvent.ACTION_DOWN
-                        } else {
-                            KeyEvent.ACTION_UP
-                        }
-                    SingleAxisEvent(axis, action, button, port)
-                }.toSet()
-            }
-            .scan(emptySet<SingleAxisEvent>()) { prev, next ->
-                next.minus(prev).forEach {
-                    retroGameView.retroGameView?.sendKeyEvent(it.action, it.keyCode, it.port)
-                }
-                next
-            }
-            .safeCollect { }
+        val triggers = AnalogTriggerKeys()
+        motionEventsFlow.safeCollect { event ->
+            triggers.keyEvents(event).forEach { keyEventsFlow.emit(it) }
+        }
     }
 
     private suspend fun initializeGamePadMotionsFlow() {

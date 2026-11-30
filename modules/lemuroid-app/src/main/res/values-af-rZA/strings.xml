@@ -374,7 +374,11 @@
     <string name="shortcut_fast_forward">Vinnig vorentoe</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nie gestel nie</string>
-    <string name="settings_gamepad_analog_trigger">Analoog-sneller, outomaties gestel</string>
     <string name="settings_gamepad_no_devices">Geen beheerders gekoppel nie</string>
     <string name="settings_gamepad_no_devices_description">Koppel \'n beheerder om sy knoppies op te stel</string>
+    <string name="settings_gamepad_disconnected">Ontkoppel</string>
+    <string name="settings_gamepad_show_buttons">Tik om sy knoppies te sien</string>
+    <string name="settings_gamepad_hide_buttons">Tik om sy knoppies te versteek</string>
+    <string name="settings_gamepad_default">Verstek</string>
+    <string name="settings_gamepad_forget">Vergeet hierdie beheerder</string>
 </resources>

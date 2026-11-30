@@ -385,7 +385,11 @@
     <string name="shortcut_fast_forward">הרצה מהירה</string>
     <string name="shortcut_turbo">טורבו</string>
     <string name="settings_gamepad_not_set">לא הוגדר</string>
-    <string name="settings_gamepad_analog_trigger">הדק אנלוגי, מוגדר אוטומטית</string>
     <string name="settings_gamepad_no_devices">אין בקרים מחוברים</string>
     <string name="settings_gamepad_no_devices_description">חבר בקר כדי להגדיר את הכפתורים שלו</string>
+    <string name="settings_gamepad_disconnected">מנותק</string>
+    <string name="settings_gamepad_show_buttons">הקש כדי לראות את הכפתורים</string>
+    <string name="settings_gamepad_hide_buttons">הקש כדי להסתיר את הכפתורים</string>
+    <string name="settings_gamepad_default">ברירת מחדל</string>
+    <string name="settings_gamepad_forget">שכח את הבקר הזה</string>
 </resources>

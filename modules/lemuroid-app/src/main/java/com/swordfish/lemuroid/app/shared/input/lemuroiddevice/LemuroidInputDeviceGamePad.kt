@@ -36,8 +36,9 @@ class LemuroidInputDeviceGamePad(private val device: InputDevice) : LemuroidInpu
         device: InputDevice,
         it: RetroKey,
     ): RetroKey {
+        // Lemuroid-S: analog triggers count as L2/R2 buttons (see AnalogTriggerKeys).
         val defaultBinding =
-            if (device.hasKeys(it.keyCode).first()) {
+            if (device.hasKeys(it.keyCode).first() || it.keyCode in keysMappedToAxes()) {
                 RetroKey(it.keyCode)
             } else {
                 RetroKey(KeyEvent.KEYCODE_UNKNOWN)
@@ -60,20 +61,15 @@ class LemuroidInputDeviceGamePad(private val device: InputDevice) : LemuroidInpu
         ).all { it }
     }
 
-    override fun getCustomizableKeys(): List<RetroKey> {
-        val deviceAxis =
-            device.motionRanges
-                .map { it.axis }
-                .toSet()
+    // Lemuroid-S: analog triggers can be remapped too (they act as L2/R2 buttons).
+    override fun getCustomizableKeys(): List<RetroKey> = CUSTOMIZABLE_KEYS
 
-        val keysMappedToAxis =
-            device.getInputClass().getAxesMap()
-                .filter { it.key in deviceAxis }
-                .map { it.value }
-                .toSet()
-
-        return CUSTOMIZABLE_KEYS
-            .filter { it.keyCode !in keysMappedToAxis }
+    private fun keysMappedToAxes(): Set<Int> {
+        val deviceAxes = device.motionRanges.map { it.axis }.toSet()
+        return device.getInputClass().getAxesMap()
+            .filter { it.key in deviceAxes }
+            .map { it.value }
+            .toSet()
     }
 
     companion object {
@@ -92,7 +88,7 @@ class LemuroidInputDeviceGamePad(private val device: InputDevice) : LemuroidInpu
                     KeyEvent.KEYCODE_BUTTON_SELECT,
                 )
 
-        private val CUSTOMIZABLE_KEYS: List<RetroKey> =
+        val CUSTOMIZABLE_KEYS: List<RetroKey> =
             retroKeysOf(
                 KeyEvent.KEYCODE_BUTTON_A,
                 KeyEvent.KEYCODE_BUTTON_B,

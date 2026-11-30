@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices
 
+import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flatMapLatest
 import android.content.Context
 import android.view.InputDevice
 import androidx.lifecycle.ViewModel
@@ -18,6 +21,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class InputDevicesSettingsViewModel(
     appContext: Context,
     private val inputDeviceManager: InputDeviceManager,
@@ -42,14 +46,28 @@ class InputDevicesSettingsViewModel(
         val shortcuts: List<GameShortcut> = emptyList(),
     )
 
+    /** Lemuroid-S: a controller seen before but not connected now, with what it has saved. */
+    data class DisconnectedView(
+        val descriptor: String,
+        val name: String,
+        // Null: it uses the default mapping.
+        val keys: Map<RetroKey, InputKey>?,
+        val shortcuts: Map<GameShortcutType, List<InputKey>>,
+    )
+
     data class State(
         val devices: List<DeviceView> = emptyList(),
         val bindings: Map<InputDevice, BindingsView> = emptyMap(),
+        val disconnected: List<DisconnectedView> = emptyList(),
     )
 
     val uiState =
         initializeState(appContext)
             .stateIn(viewModelScope, started = SharingStarted.Lazily, State())
+
+    fun forgetController(descriptor: String) {
+        viewModelScope.launch { inputDeviceManager.forgetGamePad(descriptor) }
+    }
 
     fun resetAllBindings() {
         viewModelScope.launch {
@@ -60,8 +78,29 @@ class InputDevicesSettingsViewModel(
     private fun initializeState(context: Context): Flow<State> {
         val devicesViews = getEnabledDevicesViews(context)
         val bindingsViews = getDevicesBindingViews()
-        return combine(devicesViews, bindingsViews, ::State)
+        return combine(devicesViews, bindingsViews, getDisconnectedViews(), ::State)
     }
+
+    private fun getDisconnectedViews(): Flow<List<DisconnectedView>> =
+        combine(
+            inputDeviceManager.getKnownGamePadsObservable(),
+            inputDeviceManager.getDistinctGamePadsObservable(),
+        ) { known, connected ->
+            val connectedIds = connected.map { it.descriptor }.toSet()
+            known.filter { it.descriptor !in connectedIds }
+        }.flatMapLatest { disconnected ->
+            if (disconnected.isEmpty()) return@flatMapLatest flowOf(emptyList())
+            combine(
+                disconnected.map { pad ->
+                    combine(
+                        inputDeviceManager.getStoredBindingsObservable(pad.descriptor),
+                        inputDeviceManager.getStoredShortcutsObservable(pad.descriptor),
+                    ) { bindings, shortcuts ->
+                        DisconnectedView(pad.descriptor, pad.name, bindings?.reverseLookup(), shortcuts)
+                    }
+                },
+            ) { it.toList() }
+        }
 
     private fun getEnabledDevicesViews(context: Context): Flow<List<DeviceView>> {
         return inputDeviceManager.getDistinctGamePadsObservable()

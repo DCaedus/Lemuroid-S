@@ -393,7 +393,11 @@
     <string name="shortcut_fast_forward">Убрзавање</string>
     <string name="shortcut_turbo">Турбо</string>
     <string name="settings_gamepad_not_set">Није подешено</string>
-    <string name="settings_gamepad_analog_trigger">Аналогни окидач, подешава се аутоматски</string>
     <string name="settings_gamepad_no_devices">Нема повезаних контролера</string>
     <string name="settings_gamepad_no_devices_description">Повежите контролер да бисте подесили његове тастере</string>
+    <string name="settings_gamepad_disconnected">Није повезан</string>
+    <string name="settings_gamepad_show_buttons">Додирните да видите тастере</string>
+    <string name="settings_gamepad_hide_buttons">Додирните да сакријете тастере</string>
+    <string name="settings_gamepad_default">Подразумевано</string>
+    <string name="settings_gamepad_forget">Заборави овај контролер</string>
 </resources>

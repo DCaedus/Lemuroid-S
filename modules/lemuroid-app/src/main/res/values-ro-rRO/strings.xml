@@ -381,7 +381,11 @@
     <string name="shortcut_fast_forward">Derulare rapidă</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nesetat</string>
-    <string name="settings_gamepad_analog_trigger">Trăgaci analogic, setat automat</string>
     <string name="settings_gamepad_no_devices">Niciun controller conectat</string>
     <string name="settings_gamepad_no_devices_description">Conectează un controller pentru a-i configura butoanele</string>
+    <string name="settings_gamepad_disconnected">Deconectat</string>
+    <string name="settings_gamepad_show_buttons">Atinge pentru a vedea butoanele</string>
+    <string name="settings_gamepad_hide_buttons">Atinge pentru a ascunde butoanele</string>
+    <string name="settings_gamepad_default">Implicit</string>
+    <string name="settings_gamepad_forget">Uită acest controller</string>
 </resources>
