@@ -1,4 +1,5 @@
-# Lemuroid-S: publishes a GitHub release when a version tag is pushed (e.g. "v1.1.0").
+# Lemuroid-S: builds and attaches the APKs when a GitHub release is published (tag "1.1.0" or
+# "v1.1.0"). It can also be run by hand (Actions > Publish > Run workflow) for an existing release.
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   RELEASE_KEYSTORE_BASE64   the release keystore file, base64-encoded
 #   RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD
@@ -7,9 +8,16 @@
 name: Publish
 
 on:
-  push:
-    tags:
-      - "v*"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of the existing release (e.g. 1.1.0)"
+        required: true
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
 
 permissions:
   contents: write
@@ -21,6 +29,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
 
       - name: Fetch LibretroDroid dependencies
         run: |
@@ -65,7 +75,8 @@ jobs:
       - name: Collect files
         id: files
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="${TAG#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           code=$(grep -oP 'versionCode = \K[0-9]+' modules/lemuroid-app/build.gradle.kts)
           out=modules/lemuroid-app/build/outputs
           mkdir release
@@ -84,6 +95,7 @@ jobs:
       - name: Create the release
         uses: softprops/action-gh-release@v2
         with:
-          name: Lemuroid-S ${{ github.ref_name }}
+          tag_name: ${{ env.TAG }}
+          name: Lemuroid-S v${{ steps.files.outputs.version }}
           body_path: ${{ steps.files.outputs.changelog }}
           files: release/*.apk
