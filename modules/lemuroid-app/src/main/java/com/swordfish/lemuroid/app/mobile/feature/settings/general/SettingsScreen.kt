@@ -76,11 +76,11 @@ fun SettingsScreen(
         InputSettings(navController = navController)
         FastForwardSettings(navController)
         SavesSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
+        DownloadsSettings()
         EmulationSettings(
             indexingInProgress = indexingInProgress,
             navController = navController,
         )
-        DownloadsSettings()
         MiscSettings(navController = navController)
     }
 }
@@ -95,17 +95,17 @@ private fun EmulationSettings(
         title = { Text(text = stringResource(id = R.string.settings_category_emulation)) },
     ) {
         LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_core_settings)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_core_settings)) },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORES) },
-        )
-        LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_display_bios_info))
             },
             enabled = !indexingInProgress,
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_BIOS) },
+        )
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_core_settings)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_core_settings)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORES) },
         )
     }
 }
