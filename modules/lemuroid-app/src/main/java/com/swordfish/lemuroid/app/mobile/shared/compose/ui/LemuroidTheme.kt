@@ -159,6 +159,7 @@ private fun AppColors(
         CompositionLocalProvider(
             LocalWallpaperColors provides dynamicColor,
             LocalPureBlack provides (pureBlack && darkTheme),
+            LocalDarkTheme provides darkTheme,
         ) {
             content()
         }
@@ -167,6 +168,9 @@ private fun AppColors(
 
 /** Lemuroid-S: true when the app's colours come from the wallpaper. */
 val LocalWallpaperColors = staticCompositionLocalOf { false }
+
+/** Lemuroid-S: true when the app shows its dark theme (from the Theme setting or the system). */
+val LocalDarkTheme = staticCompositionLocalOf { true }
 
 /** Lemuroid-S: true when the pure black theme is showing. */
 val LocalPureBlack = staticCompositionLocalOf { false }

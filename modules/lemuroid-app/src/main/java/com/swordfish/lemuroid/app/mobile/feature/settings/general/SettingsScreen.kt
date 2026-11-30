@@ -6,6 +6,7 @@ import android.net.Uri
 import android.provider.Settings
 import android.content.Intent
 import android.os.Build
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
@@ -431,7 +432,9 @@ private fun InterfaceSettings() {
                 subtitle = { Text(text = stringResource(id = R.string.settings_description_wallpaper_colors)) },
             )
         }
+        // Pure black only applies to the dark theme: greyed out while the app is light.
         LemuroidSettingsSwitch(
+            enabled = LocalDarkTheme.current,
             state = booleanPreferenceState(R.string.pref_key_pure_black, false),
             title = { Text(text = stringResource(id = R.string.settings_title_pure_black)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_pure_black)) },
