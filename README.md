@@ -9,6 +9,8 @@ No ads, no tracking, no "All files access".
 
 **Download:** [GitHub Releases](https://github.com/DCaedus/Lemuroid-S/releases) (from version 1.1) · Google Play (coming soon)
 
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/dcxzero)
+
 On GitHub there's one APK per processor type: `-arm64-v8a.apk` for most phones and TVs, `-armeabi-v7a.apk` for
 older 32-bit devices, `-x86_64.apk` / `-x86.apk` for Chromebooks and emulators. Most emulator cores are inside the
 app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first time a game needs them.
