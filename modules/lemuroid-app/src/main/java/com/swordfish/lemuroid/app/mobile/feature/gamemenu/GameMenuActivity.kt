@@ -315,14 +315,12 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     minOf(maxWidth * 0.8f, 400f.dp)
                 }
 
-            // Lemuroid-S: tapping the game around the menu closes it. The game is dimmed here, beside
-            // the panel only (not by the window), so it still shows through the see-through panel.
+            // Lemuroid-S: tapping the game around the menu closes it. The whole game is dimmed, and
+            // shows softly through the see-through panel.
             Box(
                 modifier =
                     Modifier
-                        .align(Alignment.CenterStart)
-                        .fillMaxHeight()
-                        .width(maxWidth - panelWidth)
+                        .fillMaxSize()
                         .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = SCRIM_ALPHA))
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
@@ -333,7 +331,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
             // Lemuroid-S: a plain side bar from the top to the bottom of the screen; its content
             // stays clear of the status bar, navigation bar and display cutout.
-            // Lemuroid-S: 2% see-through, so the game shows faintly behind the menu.
+            // Lemuroid-S: 20% see-through, so the dimmed game shows softly behind the menu (text stays solid).
             Surface(
                 modifier =
                     Modifier
@@ -421,8 +419,8 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     abstract class Module
 
     private companion object {
-        const val MENU_ALPHA = 0.98f
-        const val SCRIM_ALPHA = 0.75f
+        const val MENU_ALPHA = 0.80f
+        const val SCRIM_ALPHA = 0.60f
         const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
         const val STATE_PENDING_RESULT = "pending_result"
         val MENU_ROW_HEIGHT = 56.dp
