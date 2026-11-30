@@ -117,6 +117,7 @@ private fun CreditsDialog(onDismiss: () -> Unit) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 CreditsParagraph(stringResource(R.string.about_credits_lemuroid))
                 CreditsParagraph(stringResource(R.string.about_credits_libretro))
+                CreditsParagraph(stringResource(R.string.about_credits_icons))
                 Text(
                     text = stringResource(R.string.about_cores),
                     style = MaterialTheme.typography.titleSmall,

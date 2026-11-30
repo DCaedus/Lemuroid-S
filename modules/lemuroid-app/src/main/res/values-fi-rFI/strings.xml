@@ -396,4 +396,5 @@
     <string name="settings_gamepad_hide_buttons">Piilota painikkeet napauttamalla</string>
     <string name="settings_gamepad_default">Oletus</string>
     <string name="settings_gamepad_forget">Unohda tämä ohjain</string>
+    <string name="about_credits_icons">Järjestelmäkuvakkeet: RetroArchin Retrosystem (libretro), CC BY 4.0</string>
 </resources>

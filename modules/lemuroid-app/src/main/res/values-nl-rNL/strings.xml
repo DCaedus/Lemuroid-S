@@ -400,4 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Tik om de knoppen te verbergen</string>
     <string name="settings_gamepad_default">Standaard</string>
     <string name="settings_gamepad_forget">Deze controller vergeten</string>
+    <string name="about_credits_icons">Systeempictogrammen: Retrosystem (libretro), CC BY 4.0 van RetroArch</string>
 </resources>

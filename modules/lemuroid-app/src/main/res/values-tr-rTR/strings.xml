@@ -401,4 +401,5 @@ $SYSTEMS.
     <string name="settings_gamepad_hide_buttons">Düğmelerini gizlemek için dokunun</string>
     <string name="settings_gamepad_default">Varsayılan</string>
     <string name="settings_gamepad_forget">Bu kumandayı unut</string>
+    <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması</string>
 </resources>

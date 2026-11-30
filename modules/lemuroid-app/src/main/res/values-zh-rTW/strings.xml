@@ -397,4 +397,5 @@
     <string name="settings_gamepad_hide_buttons">輕觸隱藏按鍵</string>
     <string name="settings_gamepad_default">預設</string>
     <string name="settings_gamepad_forget">忘記這個控制器</string>
+    <string name="about_credits_icons">系統圖示：RetroArch 的 Retrosystem (libretro), CC BY 4.0</string>
 </resources>

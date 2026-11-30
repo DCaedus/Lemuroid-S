@@ -400,4 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Tocca per nascondere i pulsanti</string>
     <string name="settings_gamepad_default">Predefinito</string>
     <string name="settings_gamepad_forget">Dimentica questo controller</string>
+    <string name="about_credits_icons">Icone dei sistemi: Retrosystem (libretro), CC BY 4.0 di RetroArch</string>
 </resources>

@@ -392,4 +392,5 @@
     <string name="settings_gamepad_hide_buttons">הקש כדי להסתיר את הכפתורים</string>
     <string name="settings_gamepad_default">ברירת מחדל</string>
     <string name="settings_gamepad_forget">שכח את הבקר הזה</string>
+    <string name="about_credits_icons">סמלי מערכות: Retrosystem (libretro), CC BY 4.0 של RetroArch</string>
 </resources>

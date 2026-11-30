@@ -453,4 +453,5 @@
     <string name="settings_gamepad_hide_buttons">Tap to hide its buttons</string>
     <string name="settings_gamepad_default">Default</string>
     <string name="settings_gamepad_forget">Forget this controller</string>
+    <string name="about_credits_icons">System icons: RetroArch\'s Retrosystem (libretro), CC BY 4.0</string>
 </resources>

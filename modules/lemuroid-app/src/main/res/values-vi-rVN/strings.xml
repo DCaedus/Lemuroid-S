@@ -398,4 +398,5 @@
     <string name="settings_gamepad_hide_buttons">Nhấn để ẩn các nút</string>
     <string name="settings_gamepad_default">Mặc định</string>
     <string name="settings_gamepad_forget">Quên tay cầm này</string>
+    <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch</string>
 </resources>

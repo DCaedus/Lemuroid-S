@@ -400,4 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Додирните да сакријете тастере</string>
     <string name="settings_gamepad_default">Подразумевано</string>
     <string name="settings_gamepad_forget">Заборави овај контролер</string>
+    <string name="about_credits_icons">Иконе система: Retrosystem (libretro), CC BY 4.0 из RetroArch-а</string>
 </resources>

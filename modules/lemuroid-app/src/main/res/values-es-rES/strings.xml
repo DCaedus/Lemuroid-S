@@ -400,4 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Toca para ocultar sus botones</string>
     <string name="settings_gamepad_default">Predeterminado</string>
     <string name="settings_gamepad_forget">Olvidar este mando</string>
+    <string name="about_credits_icons">Iconos de sistemas: Retrosystem (libretro), CC BY 4.0 de RetroArch</string>
 </resources>

@@ -400,4 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Dotknij, aby ukryć przyciski</string>
     <string name="settings_gamepad_default">Domyślne</string>
     <string name="settings_gamepad_forget">Zapomnij ten kontroler</string>
+    <string name="about_credits_icons">Ikony systemów: Retrosystem (libretro), CC BY 4.0 z RetroArch</string>
 </resources>

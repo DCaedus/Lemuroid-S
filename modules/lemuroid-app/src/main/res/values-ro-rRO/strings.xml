@@ -388,4 +388,5 @@
     <string name="settings_gamepad_hide_buttons">Atinge pentru a ascunde butoanele</string>
     <string name="settings_gamepad_default">Implicit</string>
     <string name="settings_gamepad_forget">Uită acest controller</string>
+    <string name="about_credits_icons">Pictogramele sistemelor: Retrosystem (libretro), CC BY 4.0 din RetroArch</string>
 </resources>

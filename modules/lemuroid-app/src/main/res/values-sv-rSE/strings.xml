@@ -400,4 +400,5 @@
     <string name="settings_gamepad_hide_buttons">Tryck för att dölja knapparna</string>
     <string name="settings_gamepad_default">Standard</string>
     <string name="settings_gamepad_forget">Glöm den här handkontrollen</string>
+    <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0</string>
 </resources>
