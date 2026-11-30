@@ -386,4 +386,6 @@ $SYSTEMS.
     <string name="about_cores">Emülatör çekirdekleri</string>
     <string name="about_license_noncommercial">Ticari olmayan kullanım için ücretsiz</string>
     <string name="about_credits_description">Lemuroid, libretro ve emülatör çekirdekleri</string>
+    <string name="settings_title_half_frame_rate">30 fps modu</string>
+    <string name="settings_description_half_frame_rate">Pil tasarrufu için karelerin yarısını gösterir. Oyunlar normal hızda çalışır ancak hareket daha az akıcı görünür</string>
 </resources>

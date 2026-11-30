@@ -99,6 +99,7 @@ class GameViewModelRetroGameView(
         val lowLatencyAudio = settingsManager.lowLatencyAudio()
         val enableRumble = settingsManager.enableRumble()
         val enableImmersiveMode = settingsManager.enableImmersiveMode()
+        val halfFrameRate = settingsManager.halfFrameRate()
 
         val hasMicrophonePermission =
             ContextCompat.checkSelfPermission(
@@ -145,6 +146,7 @@ class GameViewModelRetroGameView(
                                 enableRumble,
                                 enableMicrophone,
                                 enableImmersiveMode,
+                                halfFrameRate,
                             )
                         GameState.Loaded(
                             gameData = loadingState.gameData,
@@ -216,6 +218,7 @@ class GameViewModelRetroGameView(
         requestRumble: Boolean,
         requestMicrophone: Boolean,
         enableImmersiveMode: Boolean,
+        halfFrameRate: Boolean,
     ): GLRetroViewData {
         return GLRetroViewData(appContext).apply {
             coreFilePath = gameData.coreLibrary
@@ -253,6 +256,7 @@ class GameViewModelRetroGameView(
             skipDuplicateFrames = systemCoreConfig.skipDuplicateFrames
             enableMicrophone = requestMicrophone
             immersiveMode = buildImmersiveModeConfiguration(enableImmersiveMode)
+            this.halfFrameRate = halfFrameRate
         }
     }
 

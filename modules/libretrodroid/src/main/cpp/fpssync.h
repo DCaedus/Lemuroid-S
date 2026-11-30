@@ -28,7 +28,9 @@ typedef std::chrono::duration<long, std::micro> Duration;
 
 class FPSSync {
 public:
-    FPSSync(double contentRefreshRate, double screenRefreshRate);
+    // Lemuroid-S: framesPerPicture > 1 shows one picture every that many content frames (30 fps
+    // mode), paced by the clock; the content itself keeps running at its normal speed.
+    FPSSync(double contentRefreshRate, double screenRefreshRate, unsigned framesPerPicture = 1);
     ~FPSSync() { }
 
     void reset();
@@ -40,6 +42,7 @@ private:
     double screenRefreshRate;
     double contentRefreshRate;
     bool useVSync;
+    unsigned framesPerPicture = 1;
     const double FPS_TOLERANCE = 5;
 
     const TimePoint MIN_TIME = TimePoint::min();

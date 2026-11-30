@@ -384,4 +384,6 @@
     <string name="about_cores">نوى المحاكيات</string>
     <string name="about_license_noncommercial">مجاني للاستخدام غير التجاري</string>
     <string name="about_credits_description">Lemuroid وlibretro ونوى المحاكيات</string>
+    <string name="settings_title_half_frame_rate">وضع 30 إطارًا/ث</string>
+    <string name="settings_description_half_frame_rate">يعرض نصف الإطارات لتوفير البطارية. تعمل الألعاب بسرعتها العادية، لكن الحركة تبدو أقل سلاسة</string>
 </resources>

@@ -45,6 +45,9 @@ class GLRetroViewData(context: Context) {
     var rumbleEventsEnabled: Boolean = true
     var preferLowLatencyAudio: Boolean = true
     var skipDuplicateFrames: Boolean = false
+
+    /** Lemuroid-S: 30 fps mode: one picture every two frames; the game keeps its normal speed. */
+    var halfFrameRate: Boolean = false
     var enableMicrophone: Boolean = false
     var immersiveMode: ImmersiveMode? = null
 }

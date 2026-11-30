@@ -519,6 +519,11 @@ private fun DisplaySettings(navController: NavController) {
             subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
         )
         LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_half_frame_rate, false),
+            title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_half_frame_rate)) },
+        )
+        LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_show_framerate, false),
             title = { Text(text = stringResource(id = R.string.settings_title_show_framerate)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_show_framerate)) },

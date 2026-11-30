@@ -129,6 +129,8 @@ public:
     void handleRumbleUpdates(const std::function<void(int, float, float)> &handler);
 
     void setFrameSpeed(unsigned int speed);
+    void setHalfFrameRate(bool enabled);
+    void setScreenRefreshRate(float refreshRate);
 
     void setAudioEnabled(bool enabled);
     void setAudioVolume(float volume);
@@ -164,6 +166,9 @@ protected:
 
 private:
     unsigned int frameSpeed = 1;
+    // Lemuroid-S: 30 fps mode: one picture every two frames.
+    bool halfFrameRate = false;
+    void rebuildFpsSync();
     bool audioEnabled = true;
     float audioVolume = 1.0f;
     bool skipVideoForCurrentRun = false;

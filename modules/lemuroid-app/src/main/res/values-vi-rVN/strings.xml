@@ -383,4 +383,6 @@
     <string name="about_cores">Lõi giả lập</string>
     <string name="about_license_noncommercial">Miễn phí cho mục đích phi thương mại</string>
     <string name="about_credits_description">Lemuroid, libretro và các lõi giả lập</string>
+    <string name="settings_title_half_frame_rate">Chế độ 30 fps</string>
+    <string name="settings_description_half_frame_rate">Chỉ hiển thị một nửa số khung hình để tiết kiệm pin. Trò chơi vẫn chạy ở tốc độ bình thường nhưng chuyển động kém mượt hơn</string>
 </resources>

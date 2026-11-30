@@ -438,4 +438,6 @@
     <string name="about_cores">Emulator cores</string>
     <string name="about_license_noncommercial">Free for non-commercial use</string>
     <string name="about_credits_description">Lemuroid, libretro and the emulator cores</string>
+    <string name="settings_title_half_frame_rate">30 fps mode</string>
+    <string name="settings_description_half_frame_rate">Shows half the frames to save battery. Games still run at normal speed, but movement looks less smooth</string>
 </resources>

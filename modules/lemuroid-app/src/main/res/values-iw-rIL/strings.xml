@@ -377,4 +377,6 @@
     <string name="about_cores">ליבות אמולטור</string>
     <string name="about_license_noncommercial">חינמי לשימוש לא מסחרי</string>
     <string name="about_credits_description">Lemuroid, libretro וליבות האמולטור</string>
+    <string name="settings_title_half_frame_rate">מצב 30 פריימים</string>
+    <string name="settings_description_half_frame_rate">מציג חצי מהפריימים כדי לחסוך בסוללה. המשחקים רצים במהירות רגילה, אבל התנועה פחות חלקה</string>
 </resources>

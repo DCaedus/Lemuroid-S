@@ -30,6 +30,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -226,6 +232,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                     .value
 
             Scaffold(
+                // Lemuroid-S: the page background, with soft light in two corners (see softCornerLight).
+                modifier = Modifier.softCornerLight(),
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
                 topBar = {
                     MainTopBar(
                         currentRoute = currentRoute,
@@ -501,3 +510,40 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
 private const val START_SCREEN_HOME = "home"
 private const val START_SCREEN_FAVORITES = "favorites"
 private const val START_SCREEN_SYSTEMS = "systems"
+
+/**
+ * Lemuroid-S: the page background with a soft glow of the theme's accent colour from the top-left
+ * corner and a fainter one from the bottom-right, for a little depth. A static gradient, so it costs
+ * no battery. Pure black mode keeps a plain black background.
+ */
+@Composable
+private fun Modifier.softCornerLight(): Modifier {
+    val colors = MaterialTheme.colorScheme
+    val background = colors.background
+    val light = colors.primaryContainer
+    val strength = if (background.luminance() > 0.5f) LIGHT_THEME_GLOW else DARK_THEME_GLOW
+    return drawBehind {
+        drawRect(background)
+        if (background == androidx.compose.ui.graphics.Color.Black) return@drawBehind
+        fun glow(
+            center: Offset,
+            radiusX: Float,
+            radiusY: Float,
+            alpha: Float,
+        ) {
+            scale(scaleX = 1f, scaleY = radiusY / radiusX, pivot = center) {
+                drawCircle(
+                    brush = Brush.radialGradient(listOf(light.copy(alpha = alpha), light.copy(alpha = 0f)), center, radiusX),
+                    radius = radiusX,
+                    center = center,
+                )
+            }
+        }
+        glow(Offset.Zero, size.width * 0.9f, size.height * 0.45f, strength)
+        glow(Offset(size.width, size.height), size.width * 0.8f, size.height * 0.4f, strength * 0.7f)
+    }
+}
+
+private const val DARK_THEME_GLOW = 0.45f
+private const val LIGHT_THEME_GLOW = 0.6f
+

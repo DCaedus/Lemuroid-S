@@ -116,6 +116,8 @@ public class LibretroDroid {
 
     public static native void setRumbleEnabled(boolean enabled);
     public static native void setFrameSpeed(int speed);
+    public static native void setHalfFrameRate(boolean enabled);
+    public static native void setScreenRefreshRate(float refreshRate);
     public static native void setAudioEnabled(boolean enabled);
     public static native void setAudioVolume(float volume);
     public static native long[] getFrameCounters();

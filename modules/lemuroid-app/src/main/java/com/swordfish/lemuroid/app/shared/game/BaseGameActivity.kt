@@ -48,6 +48,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import kotlin.math.abs
 import javax.inject.Inject
 
 @OptIn(DelicateCoroutinesApi::class)
@@ -91,6 +92,27 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     private val startGameTime = System.currentTimeMillis()
     private var finishTriggered = false
 
+    /**
+     * Lemuroid-S: on screens faster than 60 Hz (90, 120 Hz...), asks Android for 60 Hz while
+     * playing, since games run at 60 fps or less: the screen refreshes less often, which saves
+     * battery. In 30 fps mode it asks for 30 Hz where the screen supports it (otherwise 60 Hz).
+     * The emulator follows whatever rate the display actually uses.
+     */
+    private fun applyDisplayRefreshRate(halfFrameRate: Boolean) {
+        runCatching {
+            @Suppress("DEPRECATION")
+            val display = windowManager.defaultDisplay
+            val current = display.mode
+            val sameSize =
+                display.supportedModes.filter {
+                    it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight
+                }
+            fun modeNear(rate: Float) = sameSize.firstOrNull { abs(it.refreshRate - rate) < REFRESH_RATE_TOLERANCE }
+            val mode = (if (halfFrameRate) modeNear(30f) else null) ?: modeNear(60f)
+            window.attributes = window.attributes.apply { preferredDisplayModeId = mode?.modeId ?: 0 }
+        }.onFailure { Timber.w(it, "Could not set the display refresh rate") }
+    }
+
     /** Lemuroid-S: applies the in-game screen orientation setting (phones only; TV stays landscape). */
     protected open fun applyOrientationSetting() {}
 
@@ -126,6 +148,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         baseGameScreenViewModel = viewModel
 
         lifecycle.addObserver(baseGameScreenViewModel)
+        lifecycleScope.launch { applyDisplayRefreshRate(settingsManager.halfFrameRate()) }
 
         setContent {
             AppTheme(darkTheme = true) {
@@ -398,6 +421,13 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             if (data?.getBooleanExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, false) == true) {
                 baseGameScreenViewModel.refreshTurboButton()
             }
+            if (data?.getBooleanExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, false) == true) {
+                lifecycleScope.launch {
+                    val halfFrameRate = settingsManager.halfFrameRate()
+                    baseGameScreenViewModel.retroGameView.retroGameView?.halfFrameRate = halfFrameRate
+                    applyDisplayRefreshRate(halfFrameRate)
+                }
+            }
             if (data?.getBooleanExtra(GameMenuContract.RESULT_SHADER_CHANGED, false) == true) {
                 baseGameScreenViewModel.refreshShader()
             }
@@ -432,6 +462,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     }
 
     companion object {
+        private const val REFRESH_RATE_TOLERANCE = 1.5f
 
         private const val EXTRA_GAME = "GAME"
         private const val EXTRA_LOAD_SAVE = "LOAD_SAVE"

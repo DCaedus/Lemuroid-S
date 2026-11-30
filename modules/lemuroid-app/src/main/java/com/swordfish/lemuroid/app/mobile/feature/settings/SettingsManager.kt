@@ -110,6 +110,9 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
 
     suspend fun showFramerate() = booleanPreference(R.string.pref_key_show_framerate, false)
 
+    /** Lemuroid-S: 30 fps mode, to save battery. */
+    suspend fun halfFrameRate() = booleanPreference(R.string.pref_key_half_frame_rate, false)
+
     private suspend fun booleanPreference(
         keyId: Int,
         default: Boolean,

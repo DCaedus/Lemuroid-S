@@ -21,8 +21,12 @@ import android.app.ActivityManager
 import android.content.Context
 import android.graphics.PointF
 import android.graphics.RectF
+import android.hardware.display.DisplayManager
+import android.os.Handler
+import android.os.Looper
 import android.opengl.GLSurfaceView
 import android.util.Log
+import android.view.Display
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -67,6 +71,31 @@ class GLRetroView(
     var frameSpeed: Int by Delegates.observable(1) { _, _, value ->
         LibretroDroid.setFrameSpeed(value)
     }
+
+    /** Lemuroid-S: 30 fps mode (see [GLRetroViewData.halfFrameRate]). */
+    var halfFrameRate: Boolean by Delegates.observable(data.halfFrameRate) { _, _, value ->
+        LibretroDroid.setHalfFrameRate(value)
+    }
+
+    private val displayManager by lazy {
+        context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+    }
+
+    /**
+     * Lemuroid-S: the display can switch refresh rate while playing (the app asks for 60 or 30 Hz
+     * on phones with faster screens): the game's frame pacing follows the rate actually in use.
+     */
+    private val displayListener =
+        object : DisplayManager.DisplayListener {
+            override fun onDisplayAdded(displayId: Int) {}
+
+            override fun onDisplayRemoved(displayId: Int) {}
+
+            override fun onDisplayChanged(displayId: Int) {
+                if (displayId != Display.DEFAULT_DISPLAY) return
+                catchExceptions { LibretroDroid.setScreenRefreshRate(getDefaultRefreshRate()) }
+            }
+        }
 
     var shader: ShaderConfig by Delegates.observable(data.shader) { _, _, value ->
         LibretroDroid.setShaderConfig(buildShader(value))
@@ -124,10 +153,13 @@ class GLRetroView(
         )
         LibretroDroid.setRumbleEnabled(data.rumbleEventsEnabled)
         LibretroDroid.setViewportAlignment(data.viewportAlignment.value)
+        LibretroDroid.setHalfFrameRate(data.halfFrameRate)
+        displayManager.registerDisplayListener(displayListener, Handler(Looper.getMainLooper()))
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
     fun onDestroy() = catchExceptions {
+        displayManager.unregisterDisplayListener(displayListener)
         LibretroDroid.destroy()
         lifecycle = null
     }

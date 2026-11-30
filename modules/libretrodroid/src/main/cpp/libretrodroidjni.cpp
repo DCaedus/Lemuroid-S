@@ -584,6 +584,22 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setFrameSp
     LibretroDroid::getInstance().setFrameSpeed(speed);
 }
 
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setHalfFrameRate(
+    JNIEnv* env,
+    jclass obj,
+    jboolean enabled
+) {
+    LibretroDroid::getInstance().setHalfFrameRate(enabled);
+}
+
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setScreenRefreshRate(
+    JNIEnv* env,
+    jclass obj,
+    jfloat refreshRate
+) {
+    LibretroDroid::getInstance().setScreenRefreshRate(refreshRate);
+}
+
 JNIEXPORT jlongArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getFrameCounters(
     JNIEnv* env,
     jclass obj

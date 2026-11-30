@@ -385,4 +385,6 @@
     <string name="about_cores">Emulatorcores</string>
     <string name="about_license_noncommercial">Gratis voor niet-commercieel gebruik</string>
     <string name="about_credits_description">Lemuroid, libretro en de emulatorcores</string>
+    <string name="settings_title_half_frame_rate">30 fps-modus</string>
+    <string name="settings_description_half_frame_rate">Toont de helft van de beelden om batterij te besparen. Games draaien op normale snelheid, maar bewegingen zijn minder vloeiend</string>
 </resources>

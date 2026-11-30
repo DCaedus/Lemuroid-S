@@ -29,16 +29,17 @@ unsigned FPSSync::advanceFrames() {
     }
 
     auto now = std::chrono::steady_clock::now();
-    auto frames = std::max((now - lastFrame) / sampleInterval, (long long) 1);
+    auto frames = std::max((now - lastFrame) / sampleInterval, (long long) framesPerPicture);
     lastFrame = lastFrame + sampleInterval * frames;
 
     return frames;
 }
 
-FPSSync::FPSSync(double contentRefreshRate, double screenRefreshRate) {
+FPSSync::FPSSync(double contentRefreshRate, double screenRefreshRate, unsigned framesPerPicture) {
     this->contentRefreshRate = contentRefreshRate;
     this->screenRefreshRate = screenRefreshRate;
-    this->useVSync = std::abs(contentRefreshRate - screenRefreshRate) < FPS_TOLERANCE;
+    this->framesPerPicture = std::max(framesPerPicture, 1u);
+    this->useVSync = this->framesPerPicture == 1 && std::abs(contentRefreshRate - screenRefreshRate) < FPS_TOLERANCE;
     this->sampleInterval = std::chrono::microseconds((long) ((1000000L / contentRefreshRate)));
     reset();
 }

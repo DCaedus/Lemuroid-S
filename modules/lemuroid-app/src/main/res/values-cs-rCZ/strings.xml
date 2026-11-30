@@ -384,4 +384,6 @@
     <string name="about_cores">Jádra emulátorů</string>
     <string name="about_license_noncommercial">Zdarma pro nekomerční použití</string>
     <string name="about_credits_description">Lemuroid, libretro a jádra emulátorů</string>
+    <string name="settings_title_half_frame_rate">Režim 30 fps</string>
+    <string name="settings_description_half_frame_rate">Zobrazuje polovinu snímků pro úsporu baterie. Hry běží normální rychlostí, ale pohyb je méně plynulý</string>
 </resources>

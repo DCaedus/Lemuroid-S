@@ -15,6 +15,7 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <cmath>
 #include <jni.h>
 
 #include <EGL/egl.h>
@@ -294,6 +295,7 @@ void LibretroDroid::create(
     audioEnabled = true;
     audioVolume = 1.0f;
     frameSpeed = 1;
+    halfFrameRate = false;
 
     core = std::make_unique<Core>(soFilePath);
 
@@ -638,7 +640,7 @@ void LibretroDroid::step() {
         unsigned requestedFrames = fpsSync->advanceFrames();
 
         // If the application runs too slow it's better to just skip those frames.
-        frames = std::min(requestedFrames, 2u);
+        frames = std::min(requestedFrames, halfFrameRate ? 3u : 2u);
     }
 
     // Lemuroid-S frameskip: when fast-forwarding, only the last frame of every other step gets a new
@@ -650,7 +652,10 @@ void LibretroDroid::step() {
     const size_t totalRuns = frames * frameSpeed;
     const uint32_t picturesBefore = newPictures.load();
     for (size_t i = 0; i < totalRuns; i++) {
-        skipVideoForCurrentRun = fastForwarding && (!showNewPicture || i + 1 < totalRuns);
+        // Lemuroid-S 30 fps mode: like fast-forward, only the last frame of each step is drawn.
+        skipVideoForCurrentRun =
+            (fastForwarding && (!showNewPicture || i + 1 < totalRuns)) ||
+            (!fastForwarding && halfFrameRate && i + 1 < totalRuns);
         Environment::getInstance().setVideoEnabled(!skipVideoForCurrentRun);
         core->retro_run();
         emulatedFrames++;
@@ -707,6 +712,26 @@ void LibretroDroid::setRumbleEnabled(bool enabled) {
 
 bool LibretroDroid::isRumbleEnabled() const {
     return rumbleEnabled;
+}
+
+void LibretroDroid::setHalfFrameRate(bool enabled) {
+    std::lock_guard<std::mutex> lock(coreLock);
+    if (halfFrameRate == enabled) return;
+    halfFrameRate = enabled;
+    rebuildFpsSync();
+}
+
+/** Lemuroid-S: the display switched to another refresh rate while playing. */
+void LibretroDroid::setScreenRefreshRate(float refreshRate) {
+    std::lock_guard<std::mutex> lock(coreLock);
+    if (std::abs(screenRefreshRate - refreshRate) < 0.5f) return;
+    screenRefreshRate = refreshRate;
+    rebuildFpsSync();
+}
+
+void LibretroDroid::rebuildFpsSync() {
+    if (!fpsSync) return;
+    fpsSync = std::make_unique<FPSSync>(targetFps.load(), screenRefreshRate, halfFrameRate ? 2u : 1u);
 }
 
 void LibretroDroid::setFrameSpeed(unsigned int speed) {
@@ -828,7 +853,7 @@ void LibretroDroid::afterGameLoad() {
     struct retro_system_av_info system_av_info {};
     core->retro_get_system_av_info(&system_av_info);
 
-    fpsSync = std::make_unique<FPSSync>(system_av_info.timing.fps, screenRefreshRate);
+    fpsSync = std::make_unique<FPSSync>(system_av_info.timing.fps, screenRefreshRate, halfFrameRate ? 2u : 1u);
     targetFps = system_av_info.timing.fps;
 
     double inputSampleRate = system_av_info.timing.sample_rate * fpsSync->getTimeStretchFactor();

@@ -366,4 +366,6 @@
     <string name="about_cores">Nuclis d\'emulador</string>
     <string name="about_license_noncommercial">Gratuït per a ús no comercial</string>
     <string name="about_credits_description">Lemuroid, libretro i els nuclis d\'emulador</string>
+    <string name="settings_title_half_frame_rate">Mode 30 fps</string>
+    <string name="settings_description_half_frame_rate">Mostra la meitat dels fotogrames per estalviar bateria. Els jocs van a velocitat normal, però el moviment es veu menys fluid</string>
 </resources>

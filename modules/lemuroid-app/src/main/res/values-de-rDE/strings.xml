@@ -385,4 +385,6 @@
     <string name="about_cores">Emulator-Cores</string>
     <string name="about_license_noncommercial">Kostenlos für nicht-kommerzielle Nutzung</string>
     <string name="about_credits_description">Lemuroid, libretro und die Emulator-Cores</string>
+    <string name="settings_title_half_frame_rate">30-fps-Modus</string>
+    <string name="settings_description_half_frame_rate">Zeigt nur jedes zweite Bild, um Akku zu sparen. Spiele laufen weiter mit normaler Geschwindigkeit, Bewegungen wirken aber weniger flüssig</string>
 </resources>

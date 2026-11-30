@@ -385,4 +385,6 @@
     <string name="about_cores">Језгра емулатора</string>
     <string name="about_license_noncommercial">Бесплатно за некомерцијалну употребу</string>
     <string name="about_credits_description">Lemuroid, libretro и језгра емулатора</string>
+    <string name="settings_title_half_frame_rate">Режим 30 fps</string>
+    <string name="settings_description_half_frame_rate">Приказује половину кадрова ради уштеде батерије. Игре раде нормалном брзином, али је кретање мање глатко</string>
 </resources>
