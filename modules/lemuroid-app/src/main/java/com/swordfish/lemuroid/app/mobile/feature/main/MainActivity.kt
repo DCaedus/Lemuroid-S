@@ -547,5 +547,5 @@ private fun Modifier.softCornerLight(): Modifier {
 }
 
 private const val DARK_THEME_GLOW = 0.55f
-private const val LIGHT_THEME_GLOW = 0.72f
+private const val LIGHT_THEME_GLOW = 0.5f
 
