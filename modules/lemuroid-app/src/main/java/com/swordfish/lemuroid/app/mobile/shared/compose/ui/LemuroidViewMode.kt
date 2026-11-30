@@ -45,7 +45,7 @@ enum class LemuroidViewMode(
     FAVORITES("view_layout_favorites", LemuroidLayout.TILES_LARGE),
     SEARCH("view_layout_search", LemuroidLayout.LIST),
     SYSTEMS("view_layout_systems", LemuroidLayout.TILES_LARGE),
-    SYSTEM_GAMES("view_layout_system_games", LemuroidLayout.TILES_SMALL),
+    SYSTEM_GAMES("view_layout_system_games", LemuroidLayout.LIST),
     ;
 
     private fun read(preferences: SharedPreferences): LemuroidLayout =
