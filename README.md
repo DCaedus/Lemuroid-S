@@ -38,8 +38,12 @@ app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first
 - **Turbo button**, shown or hidden per console
 - **Volume** slider and Mute in the game menu
 - **Tilt input** in every game
+- **30 FPS mode** to save battery and run games lighter, from Settings or the in-game menu
+- **Smooth on fast screens:** 90/120 Hz phones switch to 60 Hz while playing, which also saves battery
 - **Redesigned in-game menu:** a side panel with grouped options, video filters and quick switches
 - **Touch controls:** a 6-button layout for Genesis and arcade, and better placement in landscape
+- **Controllers:** analog triggers can be remapped like L2/R2, shortcuts for fast-forward, turbo and quick
+  save/load, and controllers you've used before are remembered with their buttons
 
 **Video**
 - **Video filters:** HD mode (Low, Mid, High), Sharp, Smooth, CRT, LCD, Scale2x and xBR, plus Auto, which picks
@@ -51,6 +55,8 @@ app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first
 - **Light, dark or system theme**, Material You wallpaper colors, and pure black for OLED screens
 - **Large tiles, small tiles or list** for every screen
 - **Frequently played** row on Home
+- **Discover** row on Home: unplayed games in a daily shuffle that favors well-known, acclaimed games
+- **Console icons in color** on soft lit tiles, and a subtle two-corner light behind the main screens
 - **New icon**
 
 **Setup and downloads**
