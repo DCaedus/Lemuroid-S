@@ -258,6 +258,32 @@ fun GameMenuHomeScreen(
             onItemSelected = { _, _ -> onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) } },
         )
 
+        // Lemuroid-S: 30 fps mode (the same setting as in Settings > Display).
+        // Placed with the display options, next to HD quality: both trade looks for speed/battery.
+        val frameRateContext = LocalContext.current
+        val halfFrameRateKey = stringResource(id = R.string.pref_key_half_frame_rate)
+        LemuroidSettingsSwitch(
+            title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
+            icon = {
+                Icon(
+                    imageVector = Icons.Filled.BatterySaver,
+                    contentDescription = stringResource(id = R.string.settings_title_half_frame_rate),
+                )
+            },
+            state =
+                rememberMemoryBooleanSettingState(
+                    remember {
+                        SharedPreferencesHelper.getSharedPreferences(frameRateContext).getBoolean(halfFrameRateKey, false)
+                    },
+                ),
+            onCheckedChange = { enabled ->
+                SharedPreferencesHelper.getSharedPreferences(frameRateContext).edit()
+                    .putBoolean(halfFrameRateKey, enabled)
+                    .apply()
+                onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
+            },
+        )
+
         // Screen orientation for all games; portrait/landscape work even with auto-rotate locked.
         val orientationContext = LocalContext.current
         val orientationKey = stringResource(id = R.string.pref_key_game_orientation)
@@ -319,30 +345,6 @@ fun GameMenuHomeScreen(
                     )
                     .apply()
                 onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
-            },
-        )
-
-        // Lemuroid-S: 30 fps mode (the same setting as in Settings > Display).
-        val halfFrameRateKey = stringResource(id = R.string.pref_key_half_frame_rate)
-        LemuroidSettingsSwitch(
-            title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.BatterySaver,
-                    contentDescription = stringResource(id = R.string.settings_title_half_frame_rate),
-                )
-            },
-            state =
-                rememberMemoryBooleanSettingState(
-                    remember {
-                        SharedPreferencesHelper.getSharedPreferences(turboContext).getBoolean(halfFrameRateKey, false)
-                    },
-                ),
-            onCheckedChange = { enabled ->
-                SharedPreferencesHelper.getSharedPreferences(turboContext).edit()
-                    .putBoolean(halfFrameRateKey, enabled)
-                    .apply()
-                onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
             },
         )
 
