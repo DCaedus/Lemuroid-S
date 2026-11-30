@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.luminance
@@ -141,6 +142,7 @@ private fun AppColors(
     val colors =
         when {
             pureBlack && darkTheme -> baseColors.pureBlack()
+            dynamicColor -> baseColors.withColorfulTiles()
             else -> baseColors
         }
 
@@ -199,6 +201,15 @@ private fun animateColorScheme(target: ColorScheme): ColorScheme {
 }
 
 private const val THEME_FADE_MS = 400
+
+/**
+ * Lemuroid-S: with wallpaper colors, game tiles (surfaceContainerLow) are blended toward the
+ * wallpaper's main colour (its container shade: dark in dark mode, light in light mode).
+ */
+private fun ColorScheme.withColorfulTiles(): ColorScheme =
+    copy(surfaceContainerLow = lerp(surfaceContainerLow, primaryContainer, TILES_TINT))
+
+private const val TILES_TINT = 0.25f
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
