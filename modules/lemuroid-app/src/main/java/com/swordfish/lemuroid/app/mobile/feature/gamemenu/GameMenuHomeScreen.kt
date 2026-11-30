@@ -259,33 +259,9 @@ fun GameMenuHomeScreen(
             onItemSelected = { _, _ -> onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) } },
         )
 
-        // Lemuroid-S: 30 fps mode (the same setting as in Settings > Display).
-        // Placed with the display options, next to HD quality: both trade looks for speed/battery.
+        // Lemuroid-S: FPS counter and 30 fps mode, with the display options after HD quality.
         val frameRateContext = LocalContext.current
-        val halfFrameRateKey = stringResource(id = R.string.pref_key_half_frame_rate)
-        LemuroidSettingsSwitch(
-            title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.BatterySaver,
-                    contentDescription = stringResource(id = R.string.settings_title_half_frame_rate),
-                )
-            },
-            state =
-                rememberMemoryBooleanSettingState(
-                    remember {
-                        SharedPreferencesHelper.getSharedPreferences(frameRateContext).getBoolean(halfFrameRateKey, false)
-                    },
-                ),
-            onCheckedChange = { enabled ->
-                SharedPreferencesHelper.getSharedPreferences(frameRateContext).edit()
-                    .putBoolean(halfFrameRateKey, enabled)
-                    .apply()
-                onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
-            },
-        )
-
-        // Lemuroid-S: FPS counter (the same setting as in Settings > Display).
+        // FPS counter (the same setting as in Settings > Display).
         val showFramerateKey = stringResource(id = R.string.pref_key_show_framerate)
         LemuroidSettingsSwitch(
             title = { Text(text = stringResource(id = R.string.settings_title_show_framerate)) },
@@ -306,6 +282,30 @@ fun GameMenuHomeScreen(
                     .putBoolean(showFramerateKey, enabled)
                     .apply()
                 onSetting { putExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, true) }
+            },
+        )
+
+        // Lemuroid-S: 30 fps mode (the same setting as in Settings > Display).
+        val halfFrameRateKey = stringResource(id = R.string.pref_key_half_frame_rate)
+        LemuroidSettingsSwitch(
+            title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
+            icon = {
+                Icon(
+                    imageVector = Icons.Filled.BatterySaver,
+                    contentDescription = stringResource(id = R.string.settings_title_half_frame_rate),
+                )
+            },
+            state =
+                rememberMemoryBooleanSettingState(
+                    remember {
+                        SharedPreferencesHelper.getSharedPreferences(frameRateContext).getBoolean(halfFrameRateKey, false)
+                    },
+                ),
+            onCheckedChange = { enabled ->
+                SharedPreferencesHelper.getSharedPreferences(frameRateContext).edit()
+                    .putBoolean(halfFrameRateKey, enabled)
+                    .apply()
+                onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
             },
         )
 

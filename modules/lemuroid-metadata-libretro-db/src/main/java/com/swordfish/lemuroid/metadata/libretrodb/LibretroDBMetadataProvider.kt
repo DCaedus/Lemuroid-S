@@ -76,6 +76,14 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
                 null
             }
 
+        // Lemuroid-S: PS2 discs have the same "PLAYSTATION" header (and serials like SLUS/SLES) as
+        // PS1 discs, so they'd be listed as PS1 games. A "PS1" disc bigger than any CD is a DVD:
+        // a PS2 game, which isn't supported.
+        if (metadata?.system == SystemID.PSX.dbname && storageFile.size > PSX_MAX_DISC_SIZE) {
+            Timber.d("Skipping $storageFile: too big for a PS1 disc (likely PS2)")
+            return null
+        }
+
         metadata?.let { Timber.d("Metadata retrieved for item: $it") }
 
         return metadata
@@ -248,3 +256,6 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
         return "https://thumbnails.libretro.com/$systemName/$imageType/$thumbGameName.png"
     }
 }
+
+/** Lemuroid-S: a full 80-minute CD as a raw image is ~847 MB; anything above 1 GB is a DVD. */
+private const val PSX_MAX_DISC_SIZE = 1_000_000_000L
