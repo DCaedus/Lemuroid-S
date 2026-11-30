@@ -25,15 +25,13 @@ import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 
 /**
  * Lemuroid-S: the system's icon (RetroArch's Retrosystem theme, in colour) on a neutral tile that
- * follows the theme, lit like a small stage: a soft light of the accent colour from the top, a glow
- * of the accent colour behind the console, and a soft shadow under it. The accent is the
- * wallpaper's with wallpaper colors.
+ * follows the theme, with a soft light of the accent colour from the top (blue, like the page's
+ * corner lights; the wallpaper's with wallpaper colors; none on pure black).
  */
 @Composable
 fun LemuroidSystemImage(system: MetaSystemInfo) {
     val colors = MaterialTheme.colorScheme
     val tile = colors.surfaceContainerHigh
-    val accent = colors.primary
     val light = tile.luminance() > 0.5f
     // The top light has the theme's accent colour, like the page's corner lights (the wallpaper's
     // with wallpaper colors). Pure black stays black: no top light.
@@ -63,22 +61,6 @@ fun LemuroidSystemImage(system: MetaSystemInfo) {
                         size.width * 0.9f,
                         size.height * 0.6f,
                     )
-                    // Accent glow behind the console.
-                    ellipseGlow(
-                        accent,
-                        if (light) ACCENT_GLOW_LIGHT else ACCENT_GLOW_DARK,
-                        Offset(size.width / 2f, size.height * 0.5f),
-                        size.width * 0.6f,
-                        size.width * 0.6f,
-                    )
-                    // Shadow on the floor under it.
-                    ellipseGlow(
-                        Color.Black,
-                        if (light) SHADOW_LIGHT else SHADOW_DARK,
-                        Offset(size.width / 2f, size.height * 0.88f),
-                        size.width * 0.42f,
-                        size.height * 0.09f,
-                    )
                 },
         contentAlignment = Alignment.Center,
     ) {
@@ -86,7 +68,7 @@ fun LemuroidSystemImage(system: MetaSystemInfo) {
             modifier =
                 Modifier
                     .fillMaxSize(ICON_SIZE)
-                    // Lifted a little, so the console sits on its shadow.
+                    // Lifted a little, toward the light.
                     .graphicsLayer { translationY = -size.height * ICON_LIFT },
             painter = painterResource(id = system.metaSystem.imageResId),
             contentDescription = stringResource(id = system.metaSystem.titleResId),
@@ -117,7 +99,3 @@ private const val ICON_LIFT = 0.05f
 private const val TOP_LIGHT_DARK = 0.55f
 private const val TOP_LIGHT_LIGHT = 0.9f
 private const val TOP_LIGHT_WALLPAPER_DARK = 0.3f
-private const val ACCENT_GLOW_DARK = 0.4f
-private const val ACCENT_GLOW_LIGHT = 0.35f
-private const val SHADOW_DARK = 0.55f
-private const val SHADOW_LIGHT = 0.22f
