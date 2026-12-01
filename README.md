@@ -88,11 +88,18 @@ If the Play Store says the app isn't available, wait a few minutes after joining
 ## Kept from Lemuroid
 
 - Android TV support
-- Automatic save and restore of game states
-- ROM scanning and indexing
+- Automatically save and restore game states.
+- ROMs scanning and indexing
+- Optimized touch controls
 - Quick save/load
-- Customizable touch controls (size and position)
+- Support for Zipped ROMs
+- Display simulation (LCD/CRT)
+- Gamepad support
 - Local multiplayer
+- Tilt input
+- Customizable touch controls (size and position)
+- Cloud save sync
+- HD mode
 
 ## Supported systems
 
