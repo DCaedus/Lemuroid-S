@@ -1,34 +1,20 @@
 # Lemuroid-S
 
-A free, open-source retro game emulator for Android, based on [Lemuroid](https://github.com/Swordfish90/Lemuroid) and
-libretro. Lemuroid's simplicity, with features inspired by [RetroArch](https://github.com/libretro/RetroArch).
-No ads, no tracking, no "All files access".
-
-> Unofficial fork of Lemuroid by [Swordfish90](https://github.com/Swordfish90), not affiliated with the original project.
-> It has its own app ID, so it installs next to Lemuroid.
-
-[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/dcxzero)
+Free and open-source retro game emulator for Android.
+Lemuroid's ease of use with [RetroArch's](https://github.com/libretro/RetroArch) features.
+Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid) and Libretro. 
 
 ## Download
 
-**GitHub:** [latest release](https://github.com/DCaedus/Lemuroid-S/releases/latest). There's one APK per processor
-type: `-arm64-v8a.apk` for most phones and TVs, `-armeabi-v7a.apk` for older 32-bit devices, `-x86_64.apk` /
-`-x86.apk` for Chromebooks and emulators.
+Lemuroid-S is currently in Google Play closed test stage.
+Help me pass closed test by joining it and installing the app to publish to Google Play Store.
 
-**Google Play (closed test):** Lemuroid-S is in a closed test, which Google requires before an app can be
-published on Google Play. Joining helps it get there:
-
-1. Join the Google test group, with the Google account you use on your phone:
+1. Join the Google Test Group to get access to the closed test:
    https://groups.google.com/g/lemuroid-s-closed-test
-2. Open this link, tap **Become a tester**, then open the Google Play link to install the app:
+2. **Become a tester** and open the Google Play link to install the app:
    https://play.google.com/apps/testing/app.dcxzero.lemuroids
 
-Please keep it installed for at least 14 days. If Google Play says the app isn't available, wait a few minutes
-after joining the group and try again.
-
-Both versions are signed with the same key, so you can switch between them without uninstalling. Most emulator
-cores are inside the app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first time a game
-needs them.
+If Google Play Store says the app isn't available, wait a few minutes after joining the group and try again.
 
 ## Screenshots
 
