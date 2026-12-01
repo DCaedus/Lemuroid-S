@@ -7,15 +7,28 @@ No ads, no tracking, no "All files access".
 > Unofficial fork of Lemuroid by [Swordfish90](https://github.com/Swordfish90), not affiliated with the original project.
 > It has its own app ID, so it installs next to Lemuroid.
 
-**Download:** [GitHub Releases](https://github.com/DCaedus/Lemuroid-S/releases) (from version 1.1) · Google Play (coming soon)
-
 [![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/dcxzero)
 
-On GitHub there's one APK per processor type: `-arm64-v8a.apk` for most phones and TVs, `-armeabi-v7a.apk` for
-older 32-bit devices, `-x86_64.apk` / `-x86.apk` for Chromebooks and emulators. Most emulator cores are inside the
-app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first time a game needs them.
-The GitHub and Google Play versions are signed with the same key, so you can switch between them without
-uninstalling.
+## Download
+
+**GitHub:** [latest release](https://github.com/DCaedus/Lemuroid-S/releases/latest). There's one APK per processor
+type: `-arm64-v8a.apk` for most phones and TVs, `-armeabi-v7a.apk` for older 32-bit devices, `-x86_64.apk` /
+`-x86.apk` for Chromebooks and emulators.
+
+**Google Play (closed test):** Lemuroid-S is in a closed test, which Google requires before an app can be
+published on Google Play. Joining helps it get there:
+
+1. Join the Google test group, with the Google account you use on your phone:
+   https://groups.google.com/g/lemuroid-s-closed-testing
+2. Open this link, tap **Become a tester**, then open the Google Play link to install the app:
+   https://play.google.com/apps/testing/app.dcxzero.lemuroids
+
+Please keep it installed for at least 14 days. If Google Play says the app isn't available, wait a few minutes
+after joining the group and try again.
+
+Both versions are signed with the same key, so you can switch between them without uninstalling. Most emulator
+cores are inside the app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first time a game
+needs them.
 
 ## Screenshots
 
