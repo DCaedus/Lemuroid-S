@@ -1,20 +1,21 @@
 # Lemuroid-S
 
-Multi-system retro game emulator for Android. Free and open-source.  
+Multi-system retro game emulator for Android. Free and open-source.<br>
 Lemuroid's ease of use with [RetroArch's](https://github.com/libretro/RetroArch) features.<br>
 Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid) and Libretro.
 
 ## Download
 
-Lemuroid-S is currently in Google Play closed test stage.
-Help me pass closed test by joining it and installing the app to publish to Google Play Store.
+Lemuroid-S is currently in Google Play's closed testing stage.<br>
+Help it get published on the Google Play Store by joining the test and installing the app:<br>
 
-1. Join the Google Test Group to get access to the closed test:
+1. Join the Google test group to get access to the closed test:<br>
    https://groups.google.com/g/lemuroid-s-closed-test
-2. **Become a tester** and open the Google Play link to install the app:
+2. Open this link, **Become a tester**, then open the Google Play link to install the app:<br>
    https://play.google.com/apps/testing/app.dcxzero.lemuroids
 
-If Google Play Store says the app isn't available, wait a few minutes after joining the group and try again.
+You need to join both links to join the closed test and install the app.<br>
+If the Play Store says the app isn't available, wait a few minutes after joining the group and try again.
 
 ## Screenshots
 
