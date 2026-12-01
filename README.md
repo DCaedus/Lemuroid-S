@@ -15,7 +15,7 @@ Help it get published on Google Play Store by joining the test and installing th
    https://play.google.com/apps/testing/app.dcxzero.lemuroids
 
 You need to join both links to join the closed test and install the app.<br>
-If the Play Store says the app isn't available, wait a few minutes after joining the group and try again.
+If Play Store says the app isn't available, wait a few minutes after joining the group and try again.
 
 ## Screenshots
 
