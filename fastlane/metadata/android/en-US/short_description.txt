@@ -1,1 +1,1 @@
-Game emulator for 30+ systems.
+Multi-system retro game emulator for Android.
