@@ -14,6 +14,8 @@ No ads, no tracking, no "All files access".
 On GitHub there's one APK per processor type: `-arm64-v8a.apk` for most phones and TVs, `-armeabi-v7a.apk` for
 older 32-bit devices, `-x86_64.apk` / `-x86.apk` for Chromebooks and emulators. Most emulator cores are inside the
 app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first time a game needs them.
+The GitHub and Google Play versions are signed with the same key, so you can switch between them without
+uninstalling.
 
 ## Screenshots
 
@@ -46,6 +48,7 @@ app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first
 - **RetroArch-compatible saves and save states**
 - **Import Saves** from RetroArch, other emulators, a folder or a ZIP file; replaced saves are kept as backups
 - **Autosave slot**, filled on exit and every 5–30 minutes while playing
+- **Google Drive save sync** (Google Play version) on Google's current sign-in, showing the linked account
 
 **Playing**
 - **Fast-forward** up to 8x, with normal, lower or muted audio and an on-screen button
@@ -74,7 +77,7 @@ app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first
 - **New icon**
 
 **Setup and downloads**
-- **First-launch setup** for Data saver, theme, folders, permissions, downloads and importing saves
+- **First-launch setup** for Data saver, folders, permissions and importing saves
 - **Data saver:** downloads over Wi-Fi only
 - **Download all cores and covers** at once
 - **Covers like RetroArch:** box art, screenshot or title screen per console, or import RetroArch's
@@ -95,7 +98,7 @@ app; the big ones (PSP, 3DS, Dreamcast, arcade, DOS...) are downloaded the first
 - Local multiplayer
 - Tilt input
 - Customizable touch controls (size and position)
-- Cloud save sync
+- Cloud save sync (Google Play version)
 - HD mode
 
 ## Supported systems
