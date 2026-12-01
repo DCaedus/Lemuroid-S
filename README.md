@@ -109,6 +109,8 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Vectrex (VEC) ([vecx](https://docs.libretro.com/library/vecx/))
 - DOS ([dosbox_pure](https://github.com/schellingb/dosbox-pure))
 
+Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
+
 Lemuroid-S doesn't include any games: use your own legally obtained game files.
 
 ## Support development
