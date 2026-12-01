@@ -32,35 +32,30 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 ## Lemuroid-S Features
 
 - 10 new systems
-- All your games, saves, states and covers in one Lemuroid-S folder
-- Saves and states compatible with RetroArch
+- Main Lemuroid-S folder stores games, saves and covers
 - Import saves from RetroArch and other emulators
 - Autosave when you exit a game and every 5–30 minutes
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
-- Volume control in the game menu
+- Game volume slider
 - 30 FPS mode to save battery and run games lighter
-- Smoother play on 90/120 Hz screens
 - More screen orientation options
-- Tilt controls in every game
-- Controllers: remap analog triggers as L2/R2, set buttons for fast-forward, turbo and quick save/load, and previously used controllers are remembered
+- Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
 - Redesigned home screen and in-game menu
 - Light, dark, pure black and wallpaper color themes (Material 3)
 - New console icons
-- Discover row with games to try, and tile or list views
 - New video filters: Scale2x and xBR
-- 30 languages
-- Data saver: download over Wi-Fi only
-- Download all cores and covers at once
+- Data saver: downloads over Wi-Fi only
+- Download all cores and covers menu
 - All emulator cores and Android libraries updated
-- Nintendo DS now uses melonDS DS, and 3DS uses Azahar (replacing Citra)
+- Nintendo DS now uses melonDS DS, and 3DS uses Azahar instead of Citra
 - Arcade: FinalBurn Neo as the main core, with MAME 2003-Plus for games it can't run
 - Updated game databases and names; arcade BIOS files no longer show up as games
-- Faster game loading: games open straight from your folders, without copying them first
-- Game covers fixed, with a choice of box art, screenshot or title screen
-- Google Drive save sync (Google Play version)
+- Updated game loading code, app cache removed
+- Downloading game covers fixed, can choose between box art, screenshot or title screen covers
+- Google Drive save sync updated (Google Play version)
 
-## Kept from Lemuroid
+## Lemuroid Features
 
 - Android TV support
 - Automatically save and restore game states.
