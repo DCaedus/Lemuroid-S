@@ -7,11 +7,11 @@ Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid) and Libre
 ## Download
 
 Lemuroid-S is currently in Google Play's closed testing stage.<br>
-Help it get published on the Google Play Store by joining the test and installing the app:<br>
+Help it get published on Google Play Store by joining the test and installing the app:<br>
 
-1. Join the Google test group to get access to the closed test:<br>
+1. Join the Google test group:<br>
    https://groups.google.com/g/lemuroid-s-closed-test
-2. Open this link, **Become a tester**, then open the Google Play link to install the app:<br>
+2. **Become a tester**, then open the Google Play link to install the app:<br>
    https://play.google.com/apps/testing/app.dcxzero.lemuroids
 
 You need to join both links to join the closed test and install the app.<br>
