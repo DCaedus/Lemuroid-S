@@ -1,8 +1,8 @@
 # Lemuroid-S
 
 Multi-system retro game emulator for Android. Free and open-source.<br>
-Lemuroid's ease of use with [RetroArch's](https://github.com/libretro/RetroArch) features.<br>
-Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid) and Libretro.
+Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).<br>
+Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on [libretro](https://www.libretro.com/).
 
 ## Download
 
