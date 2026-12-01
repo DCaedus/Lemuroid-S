@@ -1,2 +1,1 @@
 - The Google Play, GitHub and IzzyOnDroid versions now share the same signature, so they can update each other
-- Game lists of each system open as a list by default
