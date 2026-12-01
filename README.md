@@ -19,7 +19,7 @@ type: `-arm64-v8a.apk` for most phones and TVs, `-armeabi-v7a.apk` for older 32-
 published on Google Play. Joining helps it get there:
 
 1. Join the Google test group, with the Google account you use on your phone:
-   https://groups.google.com/g/lemuroid-s-closed-testing
+   https://groups.google.com/g/lemuroid-s-closed-test
 2. Open this link, tap **Become a tester**, then open the Google Play link to install the app:
    https://play.google.com/apps/testing/app.dcxzero.lemuroids
 
