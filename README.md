@@ -31,41 +31,22 @@ uninstalling.
 
 ## New in Lemuroid-S
 
-**Systems and cores**
+**Systems**
 - **10 new systems:** SG-1000, 32X, Atari 5200, Dreamcast, Neo Geo CD, Virtual Boy, Pokémon Mini, Vectrex,
   ColecoVision and Intellivision
-- **Up-to-date cores**, including melonDS DS for DS and Azahar for 3DS (with save states)
-- **Arcade:** FinalBurn Neo first, MAME 2003-Plus for games FBNeo can't run, with proper game titles
-- **Updated game databases** for every system (No-Intro, Redump and the current FBNeo and MAME 2003-Plus lists)
-- **Core settings for every core**, even before its first game. CPU and resolution are always set to the fastest
-  mode and the console's own resolution, so there's nothing to tune
-- **Smaller install:** the most popular cores are built in, the big ones download the first time a game needs them
 
 **Saves and storage**
 - **One Lemuroid-S folder** for ROMs, BIOS, saves, states and covers, sorted by system. It survives reinstalls and
   is easy to back up
-- **Games load straight from your folders**, zipped or not, without copying them first
 - **RetroArch-compatible saves and save states**
 - **Import Saves** from RetroArch, other emulators, a folder or a ZIP file; replaced saves are kept as backups
 - **Autosave slot**, filled on exit and every 5–30 minutes while playing
-- **Google Drive save sync** (Google Play version) on Google's current sign-in, showing the linked account
 
 **Playing**
-- **Fast-forward** up to 8x, with normal, lower or muted audio and an on-screen button
 - **Turbo button**, shown or hidden per console
 - **Volume** slider and Mute in the game menu
-- **Tilt input** in every game
 - **30 FPS mode** to save battery and run games lighter, from Settings or the in-game menu
 - **Smooth on fast screens:** 90/120 Hz phones switch to 60 Hz while playing, which also saves battery
-- **Redesigned in-game menu:** a side panel with grouped options, video filters and quick switches
-- **Touch controls:** a 6-button layout for Genesis and arcade, and better placement in landscape
-- **Controllers:** analog triggers can be remapped like L2/R2, shortcuts for fast-forward, turbo and quick
-  save/load, and controllers you've used before are remembered with their buttons
-
-**Video**
-- **Video filters:** HD mode (Low, Mid, High), Sharp, Smooth, CRT, LCD, Scale2x and xBR, plus Auto, which picks
-  the best one for each console
-- **A filter per console**, also from the in-game menu
 - **Screen orientation:** system, portrait or landscape
 
 **Look and feel**
@@ -80,26 +61,38 @@ uninstalling.
 - **First-launch setup** for Data saver, folders, permissions and importing saves
 - **Data saver:** downloads over Wi-Fi only
 - **Download all cores and covers** at once
-- **Covers like RetroArch:** box art, screenshot or title screen per console, or import RetroArch's
 - **30 languages**, with a per-app language on Android 13+
 - **Update checker** (GitHub version): daily, weekly or monthly, and asks first on mobile data
 - **About page** with credits and the license of each core
 
-## From Lemuroid
+## Improved from Lemuroid
+
+- **Cores:** up to date, including melonDS DS for DS and Azahar for 3DS (with save states). The most popular are
+  built in; the big ones download the first time a game needs them
+- **Core settings for every core**, even before its first game. CPU and resolution are set to the fastest mode
+  and the console's own resolution, so there's nothing to tune
+- **Arcade:** FinalBurn Neo first, MAME 2003-Plus for games FBNeo can't run, with proper game titles
+- **Game databases** updated for every system (No-Intro, Redump and the current FBNeo and MAME 2003-Plus lists)
+- **ROM loading:** games load straight from your folders, zipped or not, without copying them first
+- **Fast-forward:** up to 8x, with normal, lower or muted audio and an on-screen button
+- **In-game menu:** redesigned as a side panel with grouped options, video filters and quick switches
+- **Video filters** (was LCD/CRT and HD mode): HD mode (Low, Mid, High), Sharp, Smooth, CRT, LCD, Scale2x and
+  xBR, plus Auto, which picks the best one for each console, and a filter per console
+- **Touch controls:** a 6-button layout for Genesis and arcade, and better placement in landscape
+- **Controllers:** analog triggers can be remapped like L2/R2, shortcuts for fast-forward, turbo and quick
+  save/load, and controllers you've used before are remembered with their buttons
+- **Tilt input** in every game
+- **Covers like RetroArch:** box art, screenshot or title screen per console, or import RetroArch's
+- **Google Drive save sync** (Google Play version): Google's current sign-in, showing the linked account
+
+## Kept from Lemuroid
 
 - Android TV support
-- Automatically save and restore game states.
-- ROMs scanning and indexing
-- Optimized touch controls
+- Automatic save and restore of game states
+- ROM scanning and indexing
 - Quick save/load
-- Support for Zipped ROMs
-- Display simulation (LCD/CRT)
-- Gamepad support
-- Local multiplayer
-- Tilt input
 - Customizable touch controls (size and position)
-- Cloud save sync (Google Play version)
-- HD mode
+- Local multiplayer
 
 ## Supported systems
 
