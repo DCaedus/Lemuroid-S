@@ -122,6 +122,14 @@ Only needed if Drive sync stays in the Play version.
    **app signing key** (Play Console > Test and release > App integrity > App signing). Add a second
    Android client with the upload key's SHA-1 to test locally signed builds.
 
+## Pending
+
+- [ ] **Google Auth Platform › Audience › Publish app** (status Testing → In production). Until then
+      only accounts under Test users can sign in to Drive sync, and sign-ins expire after 7 days. Do
+      this before closed testing starts.
+- [ ] Foreground service video (one unlisted YouTube video for all four data sync tasks, Drive sync
+      included), once Drive sync works on the Play version.
+
 ## 7. Testing and release
 
 - [ ] **Internal testing:** upload the .aab, add yourself, install from the Play link, check that
