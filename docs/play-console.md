@@ -7,7 +7,7 @@ Keep the answers in sync with [PRIVACY.md](../PRIVACY.md).
 
 - [ ] **Upload key.** Create it once and keep it safe (password manager + a backup copy). With Play
       App Signing, Google holds the key that signs the app for users; if the upload key is lost,
-      Google can reset it. The same key signs the GitHub/IzzyOnDroid APKs, and those can't be updated
+      Google can reset it. The same key signs the GitHub APKs, and those can't be updated
       without it, so don't lose it.
 
       ```
