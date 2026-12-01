@@ -32,28 +32,28 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 ## Lemuroid-S Features
 
 - 10 new systems
-- Main Lemuroid-S folder stores games, saves and covers
-- Import saves from RetroArch and other emulators
-- Autosave when you exit a game and every 5–30 minutes
-- Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
-- Turbo button
-- Game volume slider
-- 30 FPS mode to save battery and run games lighter
-- More screen orientation options
-- Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
-- Redesigned home screen and in-game menu
-- Light, dark, pure black and wallpaper color themes (Material 3)
-- New console icons
-- New video filters: Scale2x and xBR
-- Data saver: downloads over Wi-Fi only
-- Download all cores and covers menu
 - All emulator cores and Android libraries updated
 - Nintendo DS now uses melonDS DS, and 3DS uses Azahar instead of Citra
 - Arcade: FinalBurn Neo as the main core, with MAME 2003-Plus for games it can't run
 - Updated game databases and names; arcade BIOS files no longer show up as games
-- Updated game loading code, app cache removed
-- Downloading game covers fixed, can choose between box art, screenshot or title screen covers
+- Main Lemuroid-S folder stores games, saves and covers
+- Import saves from RetroArch and other emulators
+- Autosave when you exit a game and every 5–30 minutes
 - Google Drive save sync updated (Google Play version)
+- Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
+- Turbo button
+- Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
+- Game volume slider
+- 30 FPS mode to save battery and run games lighter
+- New video filters: Scale2x and xBR
+- More screen orientation options
+- Redesigned home screen and in-game menu
+- Light, dark, pure black and wallpaper color themes (Material 3)
+- New console icons
+- Downloading game covers fixed, can choose between box art, screenshot or title screen covers
+- Download all cores and covers menu
+- Data saver: downloads over Wi-Fi only
+- Updated game loading code, app cache removed
 
 ## Lemuroid Features
 
