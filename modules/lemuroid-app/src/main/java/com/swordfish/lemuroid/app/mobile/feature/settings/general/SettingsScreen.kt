@@ -427,7 +427,7 @@ private fun InterfaceSettings() {
         )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             LemuroidSettingsSwitch(
-                state = booleanPreferenceState(R.string.pref_key_wallpaper_colors, true),
+                state = booleanPreferenceState(R.string.pref_key_wallpaper_colors, false),
                 title = { Text(text = stringResource(id = R.string.settings_title_wallpaper_colors)) },
                 subtitle = { Text(text = stringResource(id = R.string.settings_description_wallpaper_colors)) },
             )

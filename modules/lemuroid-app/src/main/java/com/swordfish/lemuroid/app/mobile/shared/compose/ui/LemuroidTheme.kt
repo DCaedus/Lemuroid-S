@@ -136,7 +136,7 @@ private fun AppColors(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val wallpaperColors by rememberBooleanPreference(stringResource(R.string.pref_key_wallpaper_colors), true)
+    val wallpaperColors by rememberBooleanPreference(stringResource(R.string.pref_key_wallpaper_colors), false)
     val pureBlack by rememberBooleanPreference(stringResource(R.string.pref_key_pure_black), false)
 
     val dynamicColor = wallpaperColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S

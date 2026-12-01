@@ -12,7 +12,10 @@ import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.api.services.drive.DriveScopes
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import org.json.JSONObject
 import timber.log.Timber
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.concurrent.TimeUnit
 
 /**
@@ -26,6 +29,8 @@ object DriveAuth {
     private const val ACCOUNT_TYPE = "com.google"
     private const val EMAIL_SCOPE = "email"
     private const val TOKEN_TIMEOUT_SECONDS = 30L
+    private const val USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
+    private const val USERINFO_TIMEOUT_MS = 15_000
 
     private val driveScope = Scope(DriveScopes.DRIVE_APPDATA)
 
@@ -34,6 +39,30 @@ object DriveAuth {
     fun accountEmail(context: Context): String? = preferences(context).getString(PREF_ACCOUNT_EMAIL, null)
 
     fun isConnected(context: Context): Boolean = accountEmail(context) != null
+
+    /**
+     * Lemuroid-S: the Authorization API often doesn't say which account was picked. Asks Google for
+     * the account's email with the granted token (the "email" scope covers it) and remembers it.
+     * Blocks: call it off the main thread.
+     */
+    fun fetchAndStoreEmail(
+        context: Context,
+        token: String,
+    ): String? =
+        runCatching {
+            val connection = URL(USERINFO_URL).openConnection() as HttpURLConnection
+            try {
+                connection.setRequestProperty("Authorization", "Bearer $token")
+                connection.connectTimeout = USERINFO_TIMEOUT_MS
+                connection.readTimeout = USERINFO_TIMEOUT_MS
+                val body = connection.inputStream.bufferedReader().use { it.readText() }
+                JSONObject(body).optString("email").takeIf { it.isNotEmpty() }
+            } finally {
+                connection.disconnect()
+            }
+        }.onFailure { Timber.e(it, "Could not read the Google account's email") }
+            .getOrNull()
+            ?.also { preferences(context).edit().putString(PREF_ACCOUNT_EMAIL, it).apply() }
 
     /** Asks for Drive access. The result may need the user's consent ([AuthorizationResult.hasResolution]). */
     fun authorize(
@@ -68,6 +97,9 @@ object DriveAuth {
         return runCatching {
             val result = Tasks.await(authorize(context, email), TOKEN_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             if (result.hasResolution()) null else result.accessToken
+        }.onSuccess { token ->
+            // Signed in before the email was known: find it out now, for Settings.
+            if (token != null && email == null) fetchAndStoreEmail(context, token)
         }.onFailure { Timber.e(it, "Could not get a Google Drive access token") }.getOrNull()
     }
 

@@ -65,6 +65,9 @@ class SaveSyncManagerImpl(
         val email = DriveAuth.accountEmail(appContext)
         return if (!email.isNullOrEmpty()) {
             appContext.getString(R.string.gdrive_connected_summary, email)
+        } else if (email != null) {
+            // Lemuroid-S: linked, but the account's email isn't known (yet).
+            appContext.getString(R.string.gdrive_connected_summary, getProvider())
         } else {
             appContext.getString(R.string.gdrive_connected_none_summary)
         }

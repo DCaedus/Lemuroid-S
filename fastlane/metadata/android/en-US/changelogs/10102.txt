@@ -1,0 +1,4 @@
+- Shorter first-launch setup: Theme, Wallpaper colors and Downloads moved to Settings only
+- Follows the system theme, with wallpaper colors off, by default
+- Google Drive save sync: the screen updates right after signing in and shows the linked account
+- Sync states moved below Auto-sync

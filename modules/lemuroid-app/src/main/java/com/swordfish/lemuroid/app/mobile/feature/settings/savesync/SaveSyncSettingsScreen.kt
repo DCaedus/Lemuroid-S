@@ -8,8 +8,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
+import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsListMultiSelect
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
@@ -34,6 +36,9 @@ fun SaveSyncSettingsScreen(
         viewModel.saveSyncInProgress
             .collectAsState(true)
             .value
+
+    // Lemuroid-S: signing in happens in another screen: re-read the state when coming back.
+    ComposableLifecycle { _, event -> if (event == Lifecycle.Event.ON_RESUME) viewModel.refresh() }
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         LemuroidCardSettingsGroup {
@@ -65,6 +70,12 @@ fun SaveSyncSettingsScreen(
                 },
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
             )
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_save_sync_auto, default = false),
+                title = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto_description)) },
+                enabled = saveSyncState.isConfigured && !isSyncInProgress,
+            )
             LemuroidSettingsListMultiSelect(
                 state =
                     stringsSetPreferenceState(
@@ -77,12 +88,6 @@ fun SaveSyncSettingsScreen(
                 entries = saveSyncState.coreVisibleNames,
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
                 confirmButton = stringResource(id = R.string.ok),
-            )
-            LemuroidSettingsSwitch(
-                state = booleanPreferenceState(R.string.pref_key_save_sync_auto, default = false),
-                title = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto)) },
-                subtitle = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto_description)) },
-                enabled = saveSyncState.isConfigured && !isSyncInProgress,
             )
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_refresh)) },

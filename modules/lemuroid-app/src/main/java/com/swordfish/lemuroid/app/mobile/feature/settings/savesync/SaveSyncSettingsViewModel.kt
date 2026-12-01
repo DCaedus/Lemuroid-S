@@ -9,9 +9,10 @@ import androidx.lifecycle.viewModelScope
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 class SaveSyncSettingsViewModel(
     private val application: Application,
@@ -39,13 +40,17 @@ class SaveSyncSettingsViewModel(
         val settingsActivity: Class<out Activity>? = null,
     )
 
-    val uiState =
-        flow { emit(buildState()) }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.Lazily,
-                State(),
-            )
+    private val state = MutableStateFlow(State())
+    val uiState: StateFlow<State> = state
+
+    init {
+        refresh()
+    }
+
+    /** Lemuroid-S: re-reads everything, e.g. when coming back from the Google sign-in screen. */
+    fun refresh() {
+        viewModelScope.launch(Dispatchers.IO) { state.value = buildState() }
+    }
 
     private fun buildState(): State {
         return State(

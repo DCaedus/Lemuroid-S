@@ -1,9 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
-import com.swordfish.lemuroid.app.tv.shared.TVHelper
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_DARK
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.Button
@@ -58,7 +54,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.lifecycle.Lifecycle
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.feature.settings.general.DownloadsDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.rememberMainFolderPicker
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.useMainRomsFolder
@@ -110,42 +105,6 @@ object FirstLaunchSetup {
     private fun preferences(context: Context) = SharedPreferencesHelper.getSharedPreferences(context)
 }
 
-/** Lemuroid-S: the setup's Theme card: the same setting as in Settings > Interface. */
-private object ThemeSetup {
-    private const val PREF_CHOSEN = "app_theme_chosen"
-
-    fun isChosen(context: Context) =
-        SharedPreferencesHelper.getSharedPreferences(context).getBoolean(PREF_CHOSEN, false)
-
-    fun choose(
-        context: Context,
-        theme: String,
-    ) {
-        SharedPreferencesHelper.getSharedPreferences(context).edit {
-            putString(context.getString(R.string.pref_key_theme), theme)
-            putBoolean(PREF_CHOSEN, true)
-        }
-    }
-}
-
-/** Lemuroid-S: the setup's Wallpaper colors card: the same setting as in Settings > Interface. */
-private object WallpaperColorsSetup {
-    private const val PREF_CHOSEN = "wallpaper_colors_chosen"
-
-    fun isChosen(context: Context) =
-        SharedPreferencesHelper.getSharedPreferences(context).getBoolean(PREF_CHOSEN, false)
-
-    fun choose(
-        context: Context,
-        enabled: Boolean,
-    ) {
-        SharedPreferencesHelper.getSharedPreferences(context).edit {
-            putBoolean(context.getString(R.string.pref_key_wallpaper_colors), enabled)
-            putBoolean(PREF_CHOSEN, true)
-        }
-    }
-}
-
 /** Shows [content] with the first-launch setup layer on top of it while that's open. */
 @Composable
 fun FirstLaunchSetupLayer(content: @Composable () -> Unit) {
@@ -194,14 +153,6 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
     var importStarted by remember { mutableStateOf(false) }
     var importSkipped by remember { mutableStateOf(false) }
     var microphoneSkipped by remember { mutableStateOf(false) }
-    var downloadsDone by remember { mutableStateOf(false) }
-    // Lemuroid-S: the TV app has its own (dark) look: no Theme or Wallpaper colors cards there.
-    val isTV = remember { TVHelper.isTV(context) }
-    var themeDone by remember { mutableStateOf(isTV || ThemeSetup.isChosen(context)) }
-    var wallpaperColorsDone by remember {
-        mutableStateOf(isTV || Build.VERSION.SDK_INT < Build.VERSION_CODES.S || WallpaperColorsSetup.isChosen(context))
-    }
-    var showDownloads by remember { mutableStateOf(false) }
     var showImportDialog by remember { mutableStateOf(false) }
     val refresh = { status = readStatus(context) }
 
@@ -229,9 +180,6 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
             if (!granted) microphoneSkipped = true
             refresh()
         }
-    if (showDownloads) {
-        DownloadsDialog(onDismiss = { showDownloads = false }, onStarted = { downloadsDone = true })
-    }
     ImportSavesDialog(
         show = showImportDialog,
         onDismiss = { showImportDialog = false },
@@ -278,44 +226,6 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                     refresh()
                 },
             )
-            if (!isTV) SetupCard(
-                titleId = R.string.settings_title_theme,
-                messageId = R.string.setup_theme_message,
-                actionId = R.string.theme_system,
-                done = themeDone,
-                onAction = {
-                    ThemeSetup.choose(context, THEME_SYSTEM)
-                    themeDone = true
-                },
-                secondaryActionId = R.string.theme_dark,
-                onSecondaryAction = {
-                    ThemeSetup.choose(context, THEME_DARK)
-                    themeDone = true
-                },
-                tertiaryActionId = R.string.theme_light,
-                onTertiaryAction = {
-                    ThemeSetup.choose(context, THEME_LIGHT)
-                    themeDone = true
-                },
-            )
-            // Lemuroid-S: wallpaper colors (Material You) exist from Android 12.
-            if (!isTV && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                SetupCard(
-                    titleId = R.string.settings_title_wallpaper_colors,
-                    messageId = R.string.setup_wallpaper_colors_message,
-                    actionId = R.string.data_saver_turn_on,
-                    done = wallpaperColorsDone,
-                    onAction = {
-                        WallpaperColorsSetup.choose(context, true)
-                        wallpaperColorsDone = true
-                    },
-                    secondaryActionId = R.string.data_saver_turn_off,
-                    onSecondaryAction = {
-                        WallpaperColorsSetup.choose(context, false)
-                        wallpaperColorsDone = true
-                    },
-                )
-            }
             SetupCard(
                 titleId = R.string.main_folder_card_title,
                 messageId = R.string.main_folder_card_message,
@@ -358,16 +268,6 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                 onSecondaryAction = { microphoneSkipped = true },
             )
             SetupCard(
-                titleId = R.string.downloads_title,
-                messageId = R.string.downloads_message,
-                actionId = R.string.downloads_action,
-                done = downloadsDone,
-                enabled = status.romsFolder,
-                onAction = { showDownloads = true },
-                secondaryActionId = R.string.first_launch_setup_not_now,
-                onSecondaryAction = { downloadsDone = true },
-            )
-            SetupCard(
                 titleId = R.string.home_import_saves_title,
                 messageId = R.string.home_import_saves_message,
                 actionId = R.string.home_import_saves_action,
@@ -389,8 +289,8 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
 
     // Lemuroid-S: on first launch there's no Done button: the setup closes by itself once every card
     // is done or dismissed. Opened again from Settings, everything is done already: Done closes it.
-    val allDone = status.dataSaver && themeDone && wallpaperColorsDone && status.mainFolder && status.romsFolder && status.notifications &&
-        (status.microphone || microphoneSkipped) && downloadsDone && (importStarted || importSkipped)
+    val allDone = status.dataSaver && status.mainFolder && status.romsFolder && status.notifications &&
+        (status.microphone || microphoneSkipped) && (importStarted || importSkipped)
     LaunchedEffect(allDone, reviewing) {
         if (allDone && !reviewing) {
             delay(CARD_FADE_MS.toLong())

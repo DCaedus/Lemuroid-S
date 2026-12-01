@@ -61,8 +61,22 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
     }
 
     private fun onConnected(result: AuthorizationResult) {
-        val email = DriveAuth.onAuthorized(this, result) ?: "Google Drive"
-        Toast.makeText(this, getString(R.string.gdrive_sign_in_success, email), Toast.LENGTH_SHORT).show()
+        val email = DriveAuth.onAuthorized(this, result)
+        val token = result.accessToken
+        if (email != null || token == null) {
+            onSignedIn(email)
+            return
+        }
+        // Lemuroid-S: the account's email wasn't given: ask Google for it before closing, so
+        // Settings shows which account is linked.
+        Thread {
+            val fetched = DriveAuth.fetchAndStoreEmail(applicationContext, token)
+            runOnUiThread { onSignedIn(fetched) }
+        }.start()
+    }
+
+    private fun onSignedIn(email: String?) {
+        Toast.makeText(this, getString(R.string.gdrive_sign_in_success, email ?: "Google Drive"), Toast.LENGTH_SHORT).show()
         finish()
     }
 
