@@ -41,10 +41,10 @@ enum class LemuroidViewMode(
     private val default: LemuroidLayout,
     private val layouts: List<LemuroidLayout> = LemuroidLayout.entries,
 ) {
-    HOME("view_layout_home", LemuroidLayout.TILES_SMALL, listOf(LemuroidLayout.TILES_LARGE, LemuroidLayout.TILES_SMALL)),
+    HOME("view_layout_home", LemuroidLayout.TILES_LARGE, listOf(LemuroidLayout.TILES_LARGE, LemuroidLayout.TILES_SMALL)),
     FAVORITES("view_layout_favorites", LemuroidLayout.TILES_LARGE),
     SEARCH("view_layout_search", LemuroidLayout.LIST),
-    SYSTEMS("view_layout_systems", LemuroidLayout.TILES_LARGE),
+    SYSTEMS("view_layout_systems", LemuroidLayout.TILES_SMALL),
     SYSTEM_GAMES("view_layout_system_games", LemuroidLayout.LIST),
     ;
 

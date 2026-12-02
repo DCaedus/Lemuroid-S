@@ -1,1 +1,2 @@
 - Covers and other images in the Lemuroid-S folder no longer show up in Gallery
+- New default views: large tiles for Home and Favorites, small tiles for Systems, a list for each system's games
