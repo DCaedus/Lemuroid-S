@@ -14,6 +14,7 @@ import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import dagger.multibindings.ClassKey
 import com.swordfish.lemuroid.lib.library.LemuroidLibrary
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.storage.MainFolder
 import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.IntoMap
@@ -47,6 +48,8 @@ class LibraryIndexWork(context: Context, workerParams: WorkerParameters) :
         val result =
             withContext(Dispatchers.IO) {
                 kotlin.runCatching {
+                    // Lemuroid-S: keeps the Lemuroid-S folder out of Gallery (folders chosen before 1.1.3 too).
+                    MainFolder(applicationContext).ensureNoMedia()
                     RomsFolder.createMissingSystemFolders(applicationContext)
                     lemuroidLibrary.indexLibrary()
                 }

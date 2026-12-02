@@ -1,0 +1,1 @@
+- Covers and other images in the Lemuroid-S folder no longer show up in Gallery

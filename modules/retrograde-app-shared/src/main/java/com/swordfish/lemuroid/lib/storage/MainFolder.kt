@@ -87,7 +87,24 @@ class MainFolder(private val appContext: Context) {
             .putString(appContext.getString(R.string.pref_key_main_folder), root.uri.toString())
             .putString(appContext.getString(R.string.pref_key_main_folder_tree), treeUri.toString())
             .apply()
+        ensureNoMedia()
         return true
+    }
+
+    /**
+     * Lemuroid-S: puts an empty ".nomedia" file in the Lemuroid-S folder, so covers, screenshots and
+     * game files inside it (and in all its subfolders) don't show up in Gallery or music apps. One
+     * file is enough: Android applies it to every folder below. Done once per folder: some storage
+     * providers hide dot files from listings, and creating it again would leave ".nomedia (1)" copies.
+     */
+    fun ensureNoMedia() {
+        val root = getRoot() ?: return
+        val doneFor = preferences().getString(PREF_NOMEDIA_DONE, null)
+        if (doneFor == root.uri.toString()) return
+        runCatching {
+            if (NOMEDIA !in root.children()) root.write(NOMEDIA, ByteArray(0), null)
+            preferences().edit().putString(PREF_NOMEDIA_DONE, root.uri.toString()).apply()
+        }
     }
 
     /**
@@ -169,6 +186,8 @@ class MainFolder(private val appContext: Context) {
 
     companion object {
         const val FOLDER_NAME = "Lemuroid-S"
+        private const val NOMEDIA = ".nomedia"
+        private const val PREF_NOMEDIA_DONE = "main_folder_nomedia_done"
         private val DUPLICATE_NAME = Regex("""^(.+) \(\d+\)$""")
         private const val MAX_MERGE_DEPTH = 2
         const val ROMS = "roms"
