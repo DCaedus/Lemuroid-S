@@ -10,12 +10,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-/** "Select ROMS folder": Lemuroid-S/roms or a custom folder, with ES-DE style system subfolders. */
+/** "Select ROMS folder": Lemuroid-S/ROMS or a custom folder, with ES-DE style system subfolders. */
 object RomsFolder {
     const val LOCATION_MAIN = "main"
     const val LOCATION_CUSTOM = "custom"
 
-    /** Uses Lemuroid-S/roms as the ROMs folder. Returns false if the Lemuroid-S folder isn't chosen yet. */
+    /** Uses Lemuroid-S/ROMS as the ROMs folder. Returns false if the Lemuroid-S folder isn't chosen yet. */
     suspend fun useMainFolder(context: Context): Boolean =
         withContext(Dispatchers.IO) {
             val roms = MainFolder(context).folder(MainFolder.ROMS) ?: return@withContext false
@@ -34,14 +34,14 @@ object RomsFolder {
         setLocation(context, LOCATION_CUSTOM)
     }
 
-    /** True once a ROMs folder (Lemuroid-S/roms or a custom one) has been chosen. */
+    /** True once a ROMs folder (Lemuroid-S/ROMS or a custom one) has been chosen. */
     fun isSet(context: Context): Boolean {
         @Suppress("DEPRECATION")
         return SharedPreferencesHelper.getLegacySharedPreferences(context)
             .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null) != null
     }
 
-    /** True if the ROMs folder is Lemuroid-S/roms (the default) rather than a custom folder. */
+    /** True if the ROMs folder is Lemuroid-S/ROMS (the default) rather than a custom folder. */
     fun isMainLocation(context: Context): Boolean {
         val location =
             SharedPreferencesHelper.getSharedPreferences(context)

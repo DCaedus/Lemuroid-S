@@ -65,7 +65,12 @@ class DocumentFolder(
 
         synchronized(folderLock) {
             knownFolders[key]?.let { return DocumentFolder(contentResolver, it) }
-            val existing = children()[name]
+            // Lemuroid-S: phone storage ignores case, so "roms" and "ROMS" are the same folder: an
+            // existing folder in other capitals is used rather than creating "ROMS (1)".
+            val children = children()
+            val existing =
+                children[name]
+                    ?: children.values.firstOrNull { it.isDirectory && it.name.equals(name, ignoreCase = true) }
             val folderUri =
                 when {
                     existing != null && existing.isDirectory -> existing.uri

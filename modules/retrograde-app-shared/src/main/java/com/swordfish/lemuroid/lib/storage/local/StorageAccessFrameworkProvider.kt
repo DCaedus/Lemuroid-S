@@ -50,7 +50,7 @@ class StorageAccessFrameworkProvider(private val context: Context) : StorageProv
     private fun traverseDirectoryEntries(rootUri: Uri): Flow<List<BaseStorageFile>> =
         flow {
             val directoryDocumentIds = mutableListOf<String>()
-            // The ROMs folder can be a picked folder or a subfolder inside one (e.g. Lemuroid-S/roms).
+            // The ROMs folder can be a picked folder or a subfolder inside one (e.g. Lemuroid-S/ROMS).
             val rootDocumentId =
                 if (DocumentsContract.isDocumentUri(context, rootUri)) {
                     DocumentsContract.getDocumentId(rootUri)

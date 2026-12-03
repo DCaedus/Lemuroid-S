@@ -112,7 +112,7 @@ fun MainFolderSetting() {
 }
 
 /**
- * "Select ROMS folder": Lemuroid-S/roms or a custom folder. One entry: the selected option shows
+ * "Select ROMS folder": Lemuroid-S/ROMS or a custom folder. One entry: the selected option shows
  * where ROMs are, and choosing "Custom folder" (again) opens the folder picker.
  */
 @Composable
@@ -159,7 +159,7 @@ fun RomsFolderSettings(
     )
 }
 
-/** Uses Lemuroid-S/roms, or tells the user the Lemuroid-S folder has to be chosen first. */
+/** Uses Lemuroid-S/ROMS, or tells the user the Lemuroid-S folder has to be chosen first. */
 suspend fun useMainRomsFolder(context: Context) {
     if (!RomsFolder.useMainFolder(context)) {
         Toast.makeText(context, R.string.main_folder_required, Toast.LENGTH_LONG).show()

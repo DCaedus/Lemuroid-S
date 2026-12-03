@@ -10,10 +10,11 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 /**
  * Lemuroid-S's main folder in phone storage ("Lemuroid-S"), laid out like RetroArch's:
  *
- *   Lemuroid-S/roms/<system>/      ROMs, one folder per system (ES-DE names), if chosen
+ *   Lemuroid-S/ROMS/<system>/      ROMs, one folder per system (ES-DE names), if chosen
  *   Lemuroid-S/saves/<system>/     in-game (battery) saves, <rom name>.srm
  *   Lemuroid-S/states/<system>/    save states
  *   Lemuroid-S/covers/<system>/boxarts|screenshots|titles/
+ *   Lemuroid-S/cheats/<system>/    cheat files, <game>.cht
  *
  * The user picks it once with Android's folder picker; without full file access Android doesn't let
  * apps create folders in storage root on their own.
@@ -190,11 +191,17 @@ class MainFolder(private val appContext: Context) {
         private const val PREF_NOMEDIA_DONE = "main_folder_nomedia_done"
         private val DUPLICATE_NAME = Regex("""^(.+) \(\d+\)$""")
         private const val MAX_MERGE_DEPTH = 2
-        const val ROMS = "roms"
+        /**
+         * Lemuroid-S: in capitals since 1.1.3. A "roms" folder made by earlier versions keeps being
+         * used as it is (folders are found ignoring case): renaming it would change every game's
+         * address, and the library would see them as new games (favorites and recents lost).
+         */
+        const val ROMS = "ROMS"
         const val BIOS = "bios"
         const val SAVES = "saves"
         const val STATES = "states"
         const val COVERS = "covers"
+        const val CHEATS = "cheats"
 
         /** ROM folder names per system, following ES-DE's naming. */
         val SYSTEM_FOLDERS: Map<SystemID, String> =

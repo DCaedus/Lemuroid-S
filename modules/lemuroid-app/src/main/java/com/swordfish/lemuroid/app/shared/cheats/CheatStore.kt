@@ -1,0 +1,208 @@
+package com.swordfish.lemuroid.app.shared.cheats
+
+import android.content.Context
+import android.net.Uri
+import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
+import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.storage.DocumentFolder
+import com.swordfish.lemuroid.lib.storage.MainFolder
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import timber.log.Timber
+import java.io.File
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+
+/**
+ * Lemuroid-S: each game's cheats, kept like RetroArch's in Lemuroid-S/cheats/<system>/<game>.cht (the
+ * same system folder names as saves, states and covers). The first time a game's cheats are asked for,
+ * its file is downloaded from libretro's cheat database (libretro-database on GitHub, CC BY-SA 4.0) and
+ * saved there; cheats the user adds go in the same file.
+ *
+ * Without the Lemuroid-S folder, the files are kept in the app's own storage instead.
+ */
+class CheatStore(private val appContext: Context) {
+    sealed class Result {
+        data class Found(val cheats: List<Cheat>) : Result()
+
+        /** The game's cheats are in the database, but couldn't be downloaded (no connection...). */
+        object DownloadFailed : Result()
+    }
+
+    private val httpClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build()
+    }
+
+    /** [game]'s cheats: from its file, or downloaded first. Blocks: call it off the main thread. */
+    fun load(game: Game): Result {
+        val system = systemOf(game) ?: return Result.Found(emptyList())
+        readLocal(system, game)?.let { return Result.Found(ChtFile.parse(it)) }
+        val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
+        if (sources.isEmpty()) return Result.Found(emptyList())
+        val cheats = download(system, sources) ?: return Result.DownloadFailed
+        writeLocal(system, game, cheats)
+        return Result.Found(cheats)
+    }
+
+    /**
+     * Downloads [game]'s cheats if they're in the database and not on the device yet. Returns true when
+     * a file was downloaded. For "Download resources".
+     */
+    fun downloadIfMissing(game: Game): Boolean {
+        val system = systemOf(game) ?: return false
+        if (!supports(system)) return false
+        if (hasLocal(system, game)) return false
+        val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
+        if (sources.isEmpty()) return false
+        val cheats = download(system, sources) ?: return false
+        writeLocal(system, game, cheats)
+        return true
+    }
+
+    /** Adds a cheat typed by the user to [game]'s file. Returns the new list. */
+    fun addCustom(
+        game: Game,
+        cheat: Cheat,
+        current: List<Cheat>,
+    ): List<Cheat> {
+        val system = systemOf(game) ?: return current
+        val updated = current + cheat.copy(custom = true)
+        writeLocal(system, game, updated)
+        return updated
+    }
+
+    /** Removes a cheat the user added. Returns the new list. */
+    fun removeCustom(
+        game: Game,
+        cheat: Cheat,
+        current: List<Cheat>,
+    ): List<Cheat> {
+        val system = systemOf(game) ?: return current
+        val updated = current.filterNot { it.custom && it.key == cheat.key }
+        writeLocal(system, game, updated)
+        return updated
+    }
+
+    private fun systemOf(game: Game): GameSystem? = runCatching { GameSystem.findById(game.systemId) }.getOrNull()
+
+    private fun download(
+        system: GameSystem,
+        sources: List<String>,
+    ): List<Cheat>? {
+        val merged = LinkedHashMap<String, Cheat>()
+        var anyDownloaded = false
+        for (name in sources) {
+            val text = fetch(system.libretroFullName, name) ?: continue
+            anyDownloaded = true
+            for (cheat in ChtFile.parse(text)) {
+                // The same code from two files (e.g. "(USA)" and "(USA, Europe)") is shown once.
+                merged.putIfAbsent(normalizedCode(cheat.code), cheat.copy(custom = false))
+            }
+        }
+        return if (anyDownloaded) merged.values.toList() else null
+    }
+
+    private fun fetch(
+        systemFolder: String,
+        name: String,
+    ): String? {
+        val url = "$DATABASE_URL/${Uri.encode(systemFolder)}/${Uri.encode("$name.cht")}"
+        return runCatching {
+            httpClient.newCall(Request.Builder().url(url).build()).execute().use { response ->
+                if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
+                val text = response.body?.string() ?: throw IOException("Empty response")
+                // A Wi-Fi login page answered with "OK" isn't a cheat file.
+                if (!text.contains("cheat0_")) throw IOException("Not a cheat file")
+                text
+            }
+        }.onFailure { Timber.w(it, "Could not download cheats $name") }.getOrNull()
+    }
+
+    private fun normalizedCode(code: String): String = code.uppercase().replace(" ", "")
+
+    private fun fileName(game: Game): String = game.title.replace(FORBIDDEN_CHARACTERS, "_").trim() + EXTENSION
+
+    /** Lemuroid-S/cheats/<system>; only created when a file is written ([create]). */
+    private fun mainFolder(
+        system: GameSystem,
+        create: Boolean = false,
+    ): DocumentFolder? =
+        MainFolder(appContext).folder(MainFolder.CHEATS, MainFolder.SYSTEM_FOLDERS[system.id] ?: system.id.dbname, create = create)
+
+    private fun mainFolderIsSet(): Boolean = MainFolder(appContext).isSet()
+
+    private fun localFile(
+        system: GameSystem,
+        game: Game,
+    ): File = File(File(File(appContext.getExternalFilesDir(null), MainFolder.CHEATS), system.id.dbname), fileName(game))
+
+    private fun hasLocal(
+        system: GameSystem,
+        game: Game,
+    ): Boolean {
+        if (!mainFolderIsSet()) return localFile(system, game).exists()
+        val folder = runCatching { mainFolder(system) }.getOrNull() ?: return false
+        return runCatching { fileName(game) in folder.children() }.getOrDefault(false)
+    }
+
+    private fun readLocal(
+        system: GameSystem,
+        game: Game,
+    ): String? {
+        if (!mainFolderIsSet()) return localFile(system, game).takeIf { it.exists() }?.readText()
+        val folder = runCatching { mainFolder(system) }.getOrNull() ?: return null
+        return runCatching { folder.read(fileName(game))?.toString(Charsets.UTF_8) }.getOrNull()
+    }
+
+    private fun writeLocal(
+        system: GameSystem,
+        game: Game,
+        cheats: List<Cheat>,
+    ) {
+        val bytes = ChtFile.write(cheats).toByteArray(Charsets.UTF_8)
+        val folder = if (mainFolderIsSet()) runCatching { mainFolder(system, create = true) }.getOrNull() else null
+        runCatching {
+            if (folder != null) {
+                folder.writeSafely(fileName(game), bytes)
+            } else {
+                localFile(system, game).apply { parentFile?.mkdirs() }.writeBytesAtomic(bytes)
+            }
+        }.onFailure { Timber.w(it, "Could not save cheats of ${game.title}") }
+    }
+
+    companion object {
+        private const val DATABASE_URL = "https://raw.githubusercontent.com/libretro/libretro-database/master/cht"
+        private const val EXTENSION = ".cht"
+        private const val TIMEOUT_SECONDS = 20L
+        private val FORBIDDEN_CHARACTERS = Regex("[&*/:`<>?\\\\|\"]")
+
+        /**
+         * Cores that really apply cheats (their retro_cheat_set does something; in the others it's
+         * empty). Checked in the core libraries of the cores snapshot (CoresRelease.VERSION).
+         */
+        private val CORES_WITH_CHEATS =
+            setOf(
+                CoreID.FCEUMM,
+                CoreID.SNES9X,
+                CoreID.GAMBATTE,
+                CoreID.MGBA,
+                CoreID.MUPEN64_PLUS_NEXT,
+                CoreID.MELONDS,
+                CoreID.GENESIS_PLUS_GX,
+                CoreID.PICODRIVE,
+                CoreID.PCSX_REARMED,
+                CoreID.PPSSPP,
+                CoreID.MEDNAFEN_PCE_FAST,
+                CoreID.MEDNAFEN_WSWAN,
+            )
+
+        fun supports(coreID: CoreID): Boolean = coreID in CORES_WITH_CHEATS
+
+        fun supports(system: GameSystem): Boolean = supports(system.systemCoreConfigs.first().coreID)
+    }
+}

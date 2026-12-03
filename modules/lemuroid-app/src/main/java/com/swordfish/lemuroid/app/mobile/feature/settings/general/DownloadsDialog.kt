@@ -1,10 +1,9 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
-import com.swordfish.lemuroid.lib.library.SystemID
-import kotlinx.coroutines.delay
 import android.content.Context
 import android.text.format.Formatter
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,13 +14,18 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,19 +38,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoversDownloadWork
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import kotlinx.coroutines.delay
 
 /**
- * Lemuroid-S: "Download cores and covers". Cores and covers are normally fetched when needed; this
- * downloads them now (optionally only over Wi-Fi), for the consoles in the library.
+ * Lemuroid-S: "Download resources". Cores, covers and cheats are normally fetched when needed; this
+ * downloads them now (optionally only over Wi-Fi), for the games and consoles in the library.
  */
 class CoreDownloads(
     private val appContext: Context,
@@ -119,10 +127,12 @@ class CoreDownloads(
     fun start(
         cores: List<CoreID>,
         covers: Boolean,
+        cheats: Boolean,
         wifiOnly: Boolean,
     ) {
         if (cores.isNotEmpty()) LibraryIndexScheduler.scheduleCoreDownload(appContext, cores, wifiOnly)
         if (covers) CoversDownloadWork.start(appContext, wifiOnly)
+        if (cheats) CheatsDownloadWork.start(appContext, wifiOnly)
     }
 }
 
@@ -138,6 +148,8 @@ fun DownloadsDialog(
     var choices by remember { mutableStateOf<List<CoreDownloads.Choice>?>(null) }
     val selectedCores = remember { mutableStateListOf<CoreID>() }
     var covers by remember { mutableStateOf(true) }
+    var cheats by remember { mutableStateOf(true) }
+    var coresExpanded by remember { mutableStateOf(false) }
     var wifiOnly by remember { mutableStateOf(DownloadSettings.wifiOnly(context)) }
 
     LaunchedEffect(Unit) {
@@ -165,49 +177,85 @@ fun DownloadsDialog(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 CheckRow(stringResource(R.string.downloads_covers), null, covers, true) { covers = it }
-                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                CheckRow(stringResource(R.string.downloads_cheats), null, cheats, true) { cheats = it }
 
+                // Lemuroid-S: the cores are one row (all ticked or not); their list opens on request.
                 val loaded = choices
-                when {
-                    loaded == null ->
-                        Box(modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator()
-                        }
-                    else -> {
-                        val available = loaded.filter { !it.status.installed }.map { it.coreID }
-                        CheckRow(
-                            stringResource(R.string.downloads_all_cores),
-                            null,
-                            available.isNotEmpty() && selectedCores.containsAll(available),
-                            available.isNotEmpty(),
-                        ) { all ->
+                val available = loaded?.filter { !it.status.installed }?.map { it.coreID } ?: emptyList()
+                val coresState =
+                    when {
+                        available.isEmpty() || selectedCores.isEmpty() -> ToggleableState.Off
+                        selectedCores.containsAll(available) -> ToggleableState.On
+                        else -> ToggleableState.Indeterminate
+                    }
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { coresExpanded = !coresExpanded },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    TriStateCheckbox(
+                        state = coresState,
+                        enabled = available.isNotEmpty(),
+                        onClick = {
+                            val all = coresState != ToggleableState.On
                             selectedCores.clear()
                             if (all) selectedCores.addAll(available)
+                        },
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = stringResource(R.string.downloads_cores), style = MaterialTheme.typography.bodyMedium)
+                        if (loaded != null) {
+                            Text(
+                                text =
+                                    if (available.isEmpty()) {
+                                        stringResource(R.string.downloads_cores_all_installed)
+                                    } else {
+                                        stringResource(R.string.downloads_cores_selected, selectedCores.size, available.size)
+                                    },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
-                        loaded.forEachIndexed { index, choice ->
-                            if (index == 0 || loaded[index - 1].section != choice.section) {
-                                Text(
-                                    modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
-                                    text = stringResource(choice.section.titleId),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                            val size = choice.status.sizeBytes
-                            val detail =
-                                when (choice.section) {
-                                    CoreDownloads.Section.INCLUDED -> null
-                                    CoreDownloads.Section.DOWNLOADED -> stringResource(R.string.downloads_core_installed)
-                                    CoreDownloads.Section.AVAILABLE -> size?.let { Formatter.formatShortFileSize(context, it) }
+                    }
+                    Icon(
+                        imageVector = if (coresExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                        contentDescription = stringResource(if (coresExpanded) R.string.downloads_hide_cores else R.string.downloads_show_cores),
+                    )
+                }
+
+                AnimatedVisibility(visible = coresExpanded) {
+                    Column(modifier = Modifier.padding(start = 12.dp)) {
+                        when {
+                            loaded == null ->
+                                Box(modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp), contentAlignment = Alignment.Center) {
+                                    CircularProgressIndicator()
                                 }
-                            CheckRow(
-                                choice.label,
-                                detail,
-                                choice.coreID in selectedCores || choice.status.installed,
-                                !choice.status.installed,
-                            ) { checked ->
-                                if (checked) selectedCores.add(choice.coreID) else selectedCores.remove(choice.coreID)
-                            }
+                            else ->
+                                loaded.forEachIndexed { index, choice ->
+                                    if (index == 0 || loaded[index - 1].section != choice.section) {
+                                        Text(
+                                            modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
+                                            text = stringResource(choice.section.titleId),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.primary,
+                                        )
+                                    }
+                                    val size = choice.status.sizeBytes
+                                    val detail =
+                                        when (choice.section) {
+                                            CoreDownloads.Section.INCLUDED -> null
+                                            CoreDownloads.Section.DOWNLOADED -> stringResource(R.string.downloads_core_installed)
+                                            CoreDownloads.Section.AVAILABLE -> size?.let { Formatter.formatShortFileSize(context, it) }
+                                        }
+                                    CheckRow(
+                                        choice.label,
+                                        detail,
+                                        choice.coreID in selectedCores || choice.status.installed,
+                                        !choice.status.installed,
+                                    ) { checked ->
+                                        if (checked) selectedCores.add(choice.coreID) else selectedCores.remove(choice.coreID)
+                                    }
+                                }
                         }
                     }
                 }
@@ -217,9 +265,9 @@ fun DownloadsDialog(
         },
         confirmButton = {
             TextButton(
-                enabled = covers || selectedCores.isNotEmpty(),
+                enabled = covers || cheats || selectedCores.isNotEmpty(),
                 onClick = {
-                    downloads.start(selectedCores.toList(), covers, wifiOnly)
+                    downloads.start(selectedCores.toList(), covers, cheats, wifiOnly)
                     Toast.makeText(context, R.string.downloads_started, Toast.LENGTH_LONG).show()
                     onStarted()
                     onDismiss()

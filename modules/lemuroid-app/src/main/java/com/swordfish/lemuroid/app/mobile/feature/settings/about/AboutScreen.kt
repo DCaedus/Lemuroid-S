@@ -118,6 +118,7 @@ private fun CreditsDialog(onDismiss: () -> Unit) {
                 CreditsParagraph(stringResource(R.string.about_credits_lemuroid))
                 CreditsParagraph(stringResource(R.string.about_credits_libretro))
                 CreditsParagraph(stringResource(R.string.about_credits_icons))
+                CreditsParagraph(stringResource(R.string.about_credits_cheats))
                 Text(
                     text = stringResource(R.string.about_cores),
                     style = MaterialTheme.typography.titleSmall,

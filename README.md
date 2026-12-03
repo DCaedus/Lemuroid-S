@@ -43,6 +43,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
 - Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
+- Cheats: one switch per cheat, downloaded automatically from libretro's cheat database, or add your own codes
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
 - New video filters: Scale2x and xBR
@@ -51,7 +52,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Light, dark, pure black and wallpaper color themes (Material 3)
 - New console icons
 - Downloading game covers fixed, can choose between box art, screenshot or title screen covers
-- Download all cores and covers menu
+- Download resources menu: cores, covers and cheats for your games
 - Data saver: downloads over Wi-Fi only
 - Updated game loading code, app cache removed
 
@@ -124,6 +125,7 @@ Lemuroid-S is free and always will be. If you'd like to support it, you can leav
 Swordfish90, [RetroArch](https://github.com/libretro/RetroArch) and the [libretro](https://www.libretro.com/) project, and the
 authors of every emulator core and video filter. Each core keeps its own license. Game scores for Home's Discover row
 come from [Wikidata](https://www.wikidata.org/) (CC0).
+Cheats: libretro's cheat database ([libretro-database](https://github.com/libretro/libretro-database)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 System icons: the Retrosystem theme from [RetroArch's assets](https://github.com/libretro/retroarch-assets) (libretro),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), rendered from its SVG sources (the logo removed from the Atari 2600 icon). Retrosystem is based on BAXY Square's
 [Retroactive and Systematic themes](https://github.com/baxysquare/baxy-retroarch-themes) (MIT License). Full notices: 

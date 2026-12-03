@@ -71,6 +71,17 @@ class NotificationsManager(private val applicationContext: Context) {
             .build()
     }
 
+    fun cheatsDownloadNotification(): Notification {
+        createDefaultNotificationChannel()
+        return NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_lemuroid_tiny)
+            .setContentTitle(applicationContext.getString(R.string.cheats_download_notification_title))
+            .setContentText(applicationContext.getString(R.string.cheats_download_notification_message))
+            .setProgress(100, 0, true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .build()
+    }
+
     fun coversImportNotification(): Notification {
         createDefaultNotificationChannel()
         return NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
@@ -223,5 +234,7 @@ class NotificationsManager(private val applicationContext: Context) {
         const val COVERS_IMPORT_RESULT_NOTIFICATION_ID = 9
         const val COVERS_DOWNLOAD_NOTIFICATION_ID = 10
         const val COVERS_DOWNLOAD_RESULT_NOTIFICATION_ID = 11
+        const val CHEATS_DOWNLOAD_NOTIFICATION_ID = 12
+        const val CHEATS_DOWNLOAD_RESULT_NOTIFICATION_ID = 13
     }
 }

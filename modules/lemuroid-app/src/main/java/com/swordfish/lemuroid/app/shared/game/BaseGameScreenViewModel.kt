@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.swordfish.lemuroid.app.mobile.feature.game.GameService
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.shared.cheats.CheatSession
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelInput
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelRetroGameView
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelSaves
@@ -40,6 +41,7 @@ import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import gg.padkit.inputevents.InputEvent
 import gg.padkit.inputstate.InputState
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -247,6 +249,20 @@ class BaseGameScreenViewModel(
         return touchControls.isMenuPressed()
     }
 
+    /**
+     * Lemuroid-S: sends the game's cheats, and which are on, to the core. [onlyIfAnyEnabled]: after a
+     * restart or a state load, only when some cheat is on (otherwise there's nothing to restore).
+     */
+    fun applyCheats(onlyIfAnyEnabled: Boolean = false) {
+        if (onlyIfAnyEnabled && !CheatSession.anyEnabled()) return
+        val cheats = CheatSession.snapshot().map { (cheat, on) -> on to cheat.code }
+        if (cheats.isEmpty()) return
+        viewModelScope.launch(Dispatchers.Default) {
+            runCatching { retroGameView.retroGameViewFlow().setCheats(cheats) }
+                .onFailure { Timber.e(it, "Could not apply cheats") }
+        }
+    }
+
     suspend fun saveSlot(index: Int) {
         if (loadingState.value) return
         withLoading {
@@ -259,6 +275,7 @@ class BaseGameScreenViewModel(
         withLoading {
             saves.loadSlot(index)
         }
+        applyCheats(onlyIfAnyEnabled = true)
     }
 
     fun saveQuickSave() {
@@ -275,6 +292,7 @@ class BaseGameScreenViewModel(
         withLoading {
             saves.loadQuickSave()
         }
+        applyCheats(onlyIfAnyEnabled = true)
     }
 
     fun isFastForwardButtonVisible(): Flow<Boolean> =
@@ -376,7 +394,7 @@ class BaseGameScreenViewModel(
             } catch (e: Throwable) {
                 Timber.e(e, "Error in reset")
             }
-        }
+        }.also { applyCheats(onlyIfAnyEnabled = true) }
 
     fun requestFinish() {
         if (loadingState.value) return

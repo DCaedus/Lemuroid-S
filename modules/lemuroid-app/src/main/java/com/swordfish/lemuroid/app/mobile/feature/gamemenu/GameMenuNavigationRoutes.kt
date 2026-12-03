@@ -55,6 +55,13 @@ enum class GameMenuRoute(
         parent = HOME,
     ),
 
+    /** Lemuroid-S: the game's cheats. */
+    CHEATS(
+        route = "cheats",
+        titleId = R.string.game_menu_cheats,
+        parent = HOME,
+    ),
+
     /** Lemuroid-S: the choices of a list setting; its title comes from the setting. */
     CHOICE(
         route = "choice",

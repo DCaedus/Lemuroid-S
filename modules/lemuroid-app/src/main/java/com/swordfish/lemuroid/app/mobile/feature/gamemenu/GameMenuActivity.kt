@@ -253,6 +253,11 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                             onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) }
                         }
                     }
+                    composable(GameMenuRoute.CHEATS) {
+                        GameMenuCheatsScreen(gameMenuRequest.game) {
+                            onSetting { putExtra(GameMenuContract.RESULT_CHEATS_CHANGED, true) }
+                        }
+                    }
                     composable(GameMenuRoute.HOME) {
                         GameMenuHomeScreen(navController, gameMenuRequest, ::onResult, ::onSetting)
                     }

@@ -19,6 +19,7 @@
 
 package com.swordfish.lemuroid.app
 
+import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoversDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
 import com.swordfish.lemuroid.app.shared.library.CoreUpdateWork
@@ -44,6 +45,7 @@ import dagger.android.support.AndroidSupportInjectionModule
         SavesImportWork.Module::class,
         CoversImportWork.Module::class,
         CoversDownloadWork.Module::class,
+        CheatsDownloadWork.Module::class,
         SavesMoveWork.Module::class,
         SaveSyncWork.Module::class,
         ChannelUpdateWork.Module::class,

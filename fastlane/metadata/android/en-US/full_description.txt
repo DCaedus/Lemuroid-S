@@ -15,6 +15,7 @@ Lemuroid-S Features:
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
 - Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
+- Cheats: one switch per cheat, downloaded automatically from libretro's cheat database, or add your own codes
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
 - New video filters: Scale2x and xBR
@@ -23,7 +24,7 @@ Lemuroid-S Features:
 - Light, dark, pure black and wallpaper color themes (Material 3)
 - New console icons
 - Downloading game covers fixed, can choose between box art, screenshot or title screen covers
-- Download all cores and covers menu
+- Download resources menu: cores, covers and cheats for your games
 - Data saver: downloads over Wi-Fi only
 - Updated game loading code, app cache removed
 
