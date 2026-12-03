@@ -17,7 +17,7 @@ Lemuroid-S Features:
 - Google Drive save sync updated
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
-- Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
+- Added buttons for fast-forward, turbo and quick save/load
 - Cheats
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter

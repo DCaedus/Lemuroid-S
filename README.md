@@ -4,6 +4,10 @@ Multi-system retro game emulator for Android. Free and open-source.<br>
 Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).<br>
 Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on [libretro](https://www.libretro.com/).
 
+Works on phones, tablets and Android TV, with touch controls or a gamepad.<br>
+No ads, no tracking, no in-app purchases.<br>
+Website: https://dcxzero.github.io/Lemuroid-S
+
 ## Download
 
 Lemuroid-S is currently in Google Play's closed testing stage.<br>
@@ -42,7 +46,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Google Drive save sync updated (Google Play version)
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
-- Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
+- Added buttons for fast-forward, turbo and quick save/load
 - Cheats
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
