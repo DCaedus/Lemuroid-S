@@ -11,7 +11,7 @@ Help it get published on Google Play Store by joining the test and installing th
 
 1. Join the Google test group:<br>
    https://groups.google.com/g/lemuroid-s-closed-test
-2. **Become a tester**, then open the Google Play link to install the app:<br>
+2. **Become a tester** and install the app:<br>
    https://play.google.com/apps/testing/app.dcxzero.lemuroids
 
 You need to join both links to join the closed test and install the app.<br>
@@ -43,8 +43,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
 - Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
-- Per-game button remaps with RetroArch remap files (.rmp), with Metal Slug games set up for easier controls
-- Cheats: one switch per cheat, downloaded automatically from libretro's cheat database, add your own codes or import RetroArch and mGBA cheat files
+- Cheats
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
 - New video filters: Scale2x and xBR
