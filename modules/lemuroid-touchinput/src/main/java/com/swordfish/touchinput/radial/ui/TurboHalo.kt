@@ -14,13 +14,17 @@ import com.swordfish.touchinput.radial.LocalTurboKeys
 
 private val haloColor = Color(0xFF7FDBFF)
 
-/** Lemuroid-S: draws a halo of light around a button that has turbo on. */
+/**
+ * Lemuroid-S: draws a halo of light around a button that has turbo on, or that is switched on
+ * ([lit], e.g. fast-forward while it runs).
+ */
 @Composable
 fun TurboHalo(
     keyCode: Int,
+    lit: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val on = keyCode in LocalTurboKeys.current
+    val on = lit || keyCode in LocalTurboKeys.current
     val inset = LocalLemuroidPadTheme.current.foregroundPadding
     val modifier =
         if (on) {

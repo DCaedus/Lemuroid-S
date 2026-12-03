@@ -2,8 +2,6 @@ package com.swordfish.touchinput.radial.controls
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
 import com.swordfish.touchinput.radial.ui.LemuroidButtonForeground
@@ -28,9 +26,9 @@ fun LemuroidControlButton(
         modifier = modifier.padding(theme.padding),
         id = id,
         foreground = { pressed ->
-            // An active toggle (e.g. fast-forward on) keeps the pressed look.
-            val shown = remember(pressed, active) { derivedStateOf { pressed.value || active } }
-            TurboHalo(id.value) { LemuroidButtonForeground(pressed = shown, icon = icon, label = label) }
+            // Lemuroid-S: an active toggle (e.g. fast-forward on) lights up with a halo, like a turbo
+            // button, instead of looking held down: easier to see at a glance.
+            TurboHalo(id.value, lit = active) { LemuroidButtonForeground(pressed = pressed, icon = icon, label = label) }
         },
         background = { LemuroidControlBackground() },
     )
