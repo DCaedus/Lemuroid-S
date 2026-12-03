@@ -478,4 +478,12 @@
     <string name="cheats_download_notification_message">Downloading the cheats for your games</string>
     <string name="cheats_download_result_title">Cheats downloaded</string>
     <string name="cheats_download_result">Downloaded cheats for %1$d games.</string>
+    <string name="cheats_import">Import</string>
+    <string name="cheats_export">Export</string>
+    <string name="cheats_find_online">Find more cheats on GameHacking.org</string>
+    <string name="cheats_imported">Imported %1$d cheats</string>
+    <string name="cheats_import_none">No new cheats found in this file</string>
+    <string name="cheats_exported">Cheats exported</string>
+    <string name="cheats_export_failed">Couldn\'t export the cheats</string>
+    <string name="cheats_no_browser">No browser found to open the page</string>
 </resources>

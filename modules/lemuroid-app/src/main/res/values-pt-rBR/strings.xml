@@ -425,4 +425,12 @@
     <string name="cheats_download_notification_message">Baixando as trapaças dos seus jogos</string>
     <string name="cheats_download_result_title">Trapaças baixadas</string>
     <string name="cheats_download_result">Trapaças baixadas para %1$d jogos.</string>
+    <string name="cheats_import">Importar</string>
+    <string name="cheats_export">Exportar</string>
+    <string name="cheats_find_online">Encontrar mais trapaças no GameHacking.org</string>
+    <string name="cheats_imported">%1$d trapaças importadas</string>
+    <string name="cheats_import_none">Nenhuma trapaça nova neste arquivo</string>
+    <string name="cheats_exported">Trapaças exportadas</string>
+    <string name="cheats_export_failed">Não foi possível exportar as trapaças</string>
+    <string name="cheats_no_browser">Nenhum navegador encontrado para abrir a página</string>
 </resources>

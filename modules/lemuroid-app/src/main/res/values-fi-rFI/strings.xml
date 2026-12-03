@@ -421,4 +421,12 @@
     <string name="cheats_download_notification_message">Ladataan pelien huijauskoodeja</string>
     <string name="cheats_download_result_title">Huijauskoodit ladattu</string>
     <string name="cheats_download_result">Huijauskoodit ladattu %1$d pelille.</string>
+    <string name="cheats_import">Tuo</string>
+    <string name="cheats_export">Vie</string>
+    <string name="cheats_find_online">Etsi lisää huijauskoodeja GameHacking.orgista</string>
+    <string name="cheats_imported">%1$d huijauskoodia tuotu</string>
+    <string name="cheats_import_none">Tiedostossa ei ole uusia huijauskoodeja</string>
+    <string name="cheats_exported">Huijauskoodit viety</string>
+    <string name="cheats_export_failed">Huijauskoodien vienti epäonnistui</string>
+    <string name="cheats_no_browser">Sivun avaamiseen ei löytynyt selainta</string>
 </resources>

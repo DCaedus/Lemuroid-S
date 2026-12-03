@@ -406,4 +406,12 @@
     <string name="cheats_download_notification_message">A játékaid csalásainak letöltése</string>
     <string name="cheats_download_result_title">Csalások letöltve</string>
     <string name="cheats_download_result">%1$d játék csalásai letöltve.</string>
+    <string name="cheats_import">Importálás</string>
+    <string name="cheats_export">Exportálás</string>
+    <string name="cheats_find_online">További csalások a GameHacking.org oldalon</string>
+    <string name="cheats_imported">%1$d csalás importálva</string>
+    <string name="cheats_import_none">Ebben a fájlban nincs új csalás</string>
+    <string name="cheats_exported">Csalások exportálva</string>
+    <string name="cheats_export_failed">Nem sikerült exportálni a csalásokat</string>
+    <string name="cheats_no_browser">Nincs böngésző az oldal megnyitásához</string>
 </resources>

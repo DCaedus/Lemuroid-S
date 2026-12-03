@@ -76,6 +76,30 @@ class CheatStore(private val appContext: Context) {
         return updated
     }
 
+    /**
+     * Adds the cheats of an imported file to [game]'s file, as the user's own (they can be deleted).
+     * Codes the game already has are skipped. Returns the new list and how many were added.
+     */
+    fun importCheats(
+        game: Game,
+        imported: List<Cheat>,
+        current: List<Cheat>,
+    ): Pair<List<Cheat>, Int> {
+        val system = systemOf(game) ?: return current to 0
+        val known = current.map { normalizedCode(it.code) }.toMutableSet()
+        val added = imported.filter { known.add(normalizedCode(it.code)) }.map { it.copy(custom = true) }
+        if (added.isEmpty()) return current to 0
+        val updated = current + added
+        writeLocal(system, game, updated)
+        return updated to added.size
+    }
+
+    /** [game]'s cheats as a RetroArch .cht file, for "Export". */
+    fun export(cheats: List<Cheat>): ByteArray = ChtFile.write(cheats).toByteArray(Charsets.UTF_8)
+
+    /** File name for exporting [game]'s cheats, like RetroArch's. */
+    fun exportFileName(game: Game): String = fileName(game)
+
     /** Removes a cheat the user added. Returns the new list. */
     fun removeCustom(
         game: Game,

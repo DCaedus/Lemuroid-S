@@ -417,4 +417,12 @@
     <string name="cheats_download_notification_message">מוריד את הצ\'יטים למשחקים שלך</string>
     <string name="cheats_download_result_title">הצ\'יטים הורדו</string>
     <string name="cheats_download_result">הורדו צ\'יטים ל-%1$d משחקים.</string>
+    <string name="cheats_import">ייבוא</string>
+    <string name="cheats_export">ייצוא</string>
+    <string name="cheats_find_online">מצא עוד צ\'יטים ב-GameHacking.org</string>
+    <string name="cheats_imported">יובאו %1$d צ\'יטים</string>
+    <string name="cheats_import_none">אין צ\'יטים חדשים בקובץ הזה</string>
+    <string name="cheats_exported">הצ\'יטים יוצאו</string>
+    <string name="cheats_export_failed">לא ניתן היה לייצא את הצ\'יטים</string>
+    <string name="cheats_no_browser">לא נמצא דפדפן לפתיחת הדף</string>
 </resources>

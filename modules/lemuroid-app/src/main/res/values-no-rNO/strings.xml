@@ -425,4 +425,12 @@
     <string name="cheats_download_notification_message">Laster ned juksekodene for spillene dine</string>
     <string name="cheats_download_result_title">Juksekoder lastet ned</string>
     <string name="cheats_download_result">Juksekoder lastet ned for %1$d spill.</string>
+    <string name="cheats_import">Importer</string>
+    <string name="cheats_export">Eksporter</string>
+    <string name="cheats_find_online">Finn flere juksekoder på GameHacking.org</string>
+    <string name="cheats_imported">%1$d juksekoder importert</string>
+    <string name="cheats_import_none">Ingen nye juksekoder i denne filen</string>
+    <string name="cheats_exported">Juksekoder eksportert</string>
+    <string name="cheats_export_failed">Kunne ikke eksportere juksekodene</string>
+    <string name="cheats_no_browser">Fant ingen nettleser for å åpne siden</string>
 </resources>

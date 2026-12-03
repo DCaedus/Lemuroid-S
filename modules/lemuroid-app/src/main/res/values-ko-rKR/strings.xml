@@ -425,4 +425,12 @@
     <string name="cheats_download_notification_message">게임의 치트를 다운로드하는 중</string>
     <string name="cheats_download_result_title">치트 다운로드 완료</string>
     <string name="cheats_download_result">게임 %1$d개의 치트를 다운로드했습니다.</string>
+    <string name="cheats_import">가져오기</string>
+    <string name="cheats_export">내보내기</string>
+    <string name="cheats_find_online">GameHacking.org에서 치트 더 찾기</string>
+    <string name="cheats_imported">치트 %1$d개를 가져왔습니다</string>
+    <string name="cheats_import_none">이 파일에 새 치트가 없습니다</string>
+    <string name="cheats_exported">치트를 내보냈습니다</string>
+    <string name="cheats_export_failed">치트를 내보내지 못했습니다</string>
+    <string name="cheats_no_browser">페이지를 열 브라우저가 없습니다</string>
 </resources>

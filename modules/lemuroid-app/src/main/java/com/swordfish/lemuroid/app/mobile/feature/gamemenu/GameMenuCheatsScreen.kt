@@ -1,6 +1,14 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +22,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.WarningAmber
@@ -46,8 +55,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.cheats.Cheat
+import com.swordfish.lemuroid.app.shared.cheats.CheatFileImport
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -59,6 +70,7 @@ import kotlinx.coroutines.withContext
  * cheats come from its file in Lemuroid-S/cheats, downloaded from libretro's database the first time.
  * Switching a cheat applies it when the menu closes; it stays on until the game is closed.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GameMenuCheatsScreen(
     game: Game,
@@ -97,6 +109,52 @@ fun GameMenuCheatsScreen(
         enabledKeys = CheatSession.enabledKeys()
         onCheatsChanged()
     }
+
+    val systemName =
+        remember(game.systemId) { runCatching { GameSystem.findById(game.systemId).titleResId }.getOrNull() }
+            ?.let { stringResource(it) }
+            ?: game.systemId
+
+    // Lemuroid-S: Import reads RetroArch (.cht) and mGBA (.cheats) files; Export writes a .cht file.
+    val importLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            val current = cheats ?: emptyList()
+            scope.launch {
+                val result =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
+                            val imported = CheatFileImport.parse(text)
+                            if (imported.isEmpty()) null else store.importCheats(game, imported, current)
+                        }.getOrNull()
+                    }
+                if (result == null) {
+                    Toast.makeText(context, R.string.cheats_import_none, Toast.LENGTH_LONG).show()
+                } else {
+                    update(result.first)
+                    Toast.makeText(context, context.getString(R.string.cheats_imported, result.second), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    val exportLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            val current = cheats ?: emptyList()
+            scope.launch {
+                val done =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(store.export(current)) } != null
+                        }.getOrDefault(false)
+                    }
+                Toast.makeText(
+                    context,
+                    if (done) R.string.cheats_exported else R.string.cheats_export_failed,
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        }
 
     Column(
         modifier =
@@ -149,14 +207,35 @@ fun GameMenuCheatsScreen(
         }
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-        OutlinedButton(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            enabled = cheats != null,
-            onClick = { showAdd = true },
+        // The menu panel is narrow: the buttons wrap onto a second line when they don't fit.
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            OutlinedButton(enabled = cheats != null, onClick = { showAdd = true }) {
+                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(8.dp))
+                Text(stringResource(R.string.cheats_add))
+            }
+            OutlinedButton(enabled = cheats != null, onClick = { importLauncher.launch(arrayOf("*/*")) }) {
+                Text(stringResource(R.string.cheats_import))
+            }
+            OutlinedButton(
+                enabled = !cheats.isNullOrEmpty(),
+                onClick = { exportLauncher.launch(store.exportFileName(game)) },
+            ) {
+                Text(stringResource(R.string.cheats_export))
+            }
+        }
+        // Lemuroid-S: more cheats on GameHacking.org: the game's page there (found with a search,
+        // as the site has no link by game name), where its cheats can be downloaded and imported.
+        TextButton(
+            modifier = Modifier.padding(horizontal = 8.dp),
+            onClick = { openGameHacking(context, game, systemName) },
+        ) {
+            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.size(8.dp))
-            Text(stringResource(R.string.cheats_add))
+            Text(stringResource(R.string.cheats_find_online))
         }
         Text(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -287,4 +366,21 @@ private fun AddCheatDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
     )
+}
+
+/**
+ * Lemuroid-S: opens [game]'s page on GameHacking.org. The site has no address by game name, so this
+ * asks DuckDuckGo for its first GameHacking.org result ("!ducky" goes straight to it), searching for
+ * the game's name without tags ("(USA, Europe)"...) and its console.
+ */
+private fun openGameHacking(
+    context: Context,
+    game: Game,
+    systemName: String,
+) {
+    val name = game.title.replace(Regex("""\s*[(\[][^)\]]*[)\]]"""), "").trim()
+    val query = "!ducky site:gamehacking.org $name $systemName"
+    val uri = Uri.parse("https://duckduckgo.com/?q=" + Uri.encode(query))
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        .onFailure { Toast.makeText(context, R.string.cheats_no_browser, Toast.LENGTH_SHORT).show() }
 }

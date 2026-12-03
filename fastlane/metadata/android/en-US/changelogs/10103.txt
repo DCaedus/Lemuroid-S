@@ -1,5 +1,5 @@
-- Cheats in the game menu: one switch per cheat, downloaded automatically, or add your own. Games always start with cheats off
-- Download resources: cores, covers and cheats, with the cores list folded away
-- New default views: large tiles for Home and Favorites, small tiles for Systems, a list for each system's games
-- New Lemuroid-S folders use ROMS in capitals
+- Cheats in the game menu: one switch per cheat, downloaded automatically, add your own or import RetroArch/mGBA files, with a link to GameHacking.org. Games always start with cheats off
+- Download resources: cores, covers and cheats
+- New default views for Home, Favorites, Systems and game lists
+- New ROM folders in capitals: ROMS, GBA, SNES, FBNeo…
 - Images in the Lemuroid-S folder no longer show up in Gallery

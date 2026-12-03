@@ -243,6 +243,52 @@ class MainFolder(private val appContext: Context) {
                 SystemID.INTELLIVISION to "intellivision",
             )
 
+        /**
+         * Lemuroid-S: names of the system folders created inside the ROMs folder (Lemuroid-S/ROMS or a
+         * custom one): ES-DE's names, capitalized for reading ("GBA", "FBNeo", "MasterSystem").
+         * Folders made by earlier versions in lowercase keep working as they are: system folders are
+         * recognized ignoring case. Saves, states, covers and cheats keep [SYSTEM_FOLDERS] (lowercase),
+         * so existing files and Google Drive save sync aren't affected.
+         */
+        val ROM_FOLDERS: Map<SystemID, String> =
+            mapOf(
+                SystemID.ATARI2600 to "Atari2600",
+                SystemID.ATARI7800 to "Atari7800",
+                SystemID.LYNX to "AtariLynx",
+                SystemID.NES to "NES",
+                SystemID.SNES to "SNES",
+                SystemID.GB to "GB",
+                SystemID.GBC to "GBC",
+                SystemID.GBA to "GBA",
+                SystemID.GENESIS to "Genesis",
+                SystemID.SEGACD to "SegaCD",
+                SystemID.SMS to "MasterSystem",
+                SystemID.GG to "GameGear",
+                SystemID.N64 to "N64",
+                SystemID.PSX to "PSX",
+                SystemID.PSP to "PSP",
+                SystemID.FBNEO to "FBNeo",
+                SystemID.MAME2003PLUS to "MAME",
+                SystemID.NDS to "NDS",
+                SystemID.PC_ENGINE to "PCEngine",
+                SystemID.NGP to "NGP",
+                SystemID.NGC to "NGPC",
+                SystemID.WS to "WonderSwan",
+                SystemID.WSC to "WonderSwanColor",
+                SystemID.DOS to "DOS",
+                SystemID.NINTENDO_3DS to "N3DS",
+                SystemID.SG1000 to "SG-1000",
+                SystemID.SEGA32X to "Sega32X",
+                SystemID.ATARI5200 to "Atari5200",
+                SystemID.DREAMCAST to "Dreamcast",
+                SystemID.NEOGEOCD to "NeoGeoCD",
+                SystemID.VIRTUALBOY to "VirtualBoy",
+                SystemID.POKEMINI to "PokeMini",
+                SystemID.VECTREX to "Vectrex",
+                SystemID.COLECOVISION to "ColecoVision",
+                SystemID.INTELLIVISION to "Intellivision",
+            )
+
         /** ES-DE folder name for a system id (as stored in games), e.g. "md" -> "genesis". */
         fun systemFolderName(systemDbName: String): String {
             val systemId = SystemID.values().firstOrNull { it.dbname == systemDbName }
@@ -259,10 +305,12 @@ class MainFolder(private val appContext: Context) {
             onlyIfOrganized: Boolean = false,
         ) {
             val existing = romsFolder.children()
-            val hasSystemFolders = existing.values.any { it.isDirectory && it.name in SYSTEM_FOLDERS.values }
+            // Lemuroid-S: ignoring case, so lowercase folders from earlier versions count.
+            val existingNames = existing.values.filter { it.isDirectory }.map { it.name.lowercase() }.toSet()
+            val hasSystemFolders = ROM_FOLDERS.values.any { it.lowercase() in existingNames }
             if (onlyIfOrganized && existing.isNotEmpty() && !hasSystemFolders) return
-            SYSTEM_FOLDERS.values
-                .filter { it !in existing }
+            ROM_FOLDERS.values
+                .filter { it.lowercase() !in existingNames }
                 .sorted()
                 .forEach { runCatching { romsFolder.subFolder(it) } }
         }

@@ -15,7 +15,7 @@ Lemuroid-S Features:
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
 - Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
-- Cheats: one switch per cheat, downloaded automatically from libretro's cheat database, or add your own codes
+- Cheats: one switch per cheat, downloaded automatically from libretro's cheat database, add your own codes or import RetroArch and mGBA cheat files
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
 - New video filters: Scale2x and xBR

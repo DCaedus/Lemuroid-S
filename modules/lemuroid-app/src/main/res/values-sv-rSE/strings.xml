@@ -425,4 +425,12 @@
     <string name="cheats_download_notification_message">Laddar ner fusket för dina spel</string>
     <string name="cheats_download_result_title">Fusk nedladdat</string>
     <string name="cheats_download_result">Fusk nedladdat för %1$d spel.</string>
+    <string name="cheats_import">Importera</string>
+    <string name="cheats_export">Exportera</string>
+    <string name="cheats_find_online">Hitta mer fusk på GameHacking.org</string>
+    <string name="cheats_imported">%1$d fusk importerade</string>
+    <string name="cheats_import_none">Inget nytt fusk i den här filen</string>
+    <string name="cheats_exported">Fusk exporterat</string>
+    <string name="cheats_export_failed">Det gick inte att exportera fusket</string>
+    <string name="cheats_no_browser">Ingen webbläsare hittades för att öppna sidan</string>
 </resources>
