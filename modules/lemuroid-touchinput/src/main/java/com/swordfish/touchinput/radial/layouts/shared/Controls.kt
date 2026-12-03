@@ -131,10 +131,10 @@ fun SecondaryButtonMenuPlaceholder(
 }
 
 /**
- * Lemuroid-S: below-right of the d-pad, mirroring the right side's free spot, so the left controls
- * stay as wide as the right ones and both dials get the same size.
+ * Lemuroid-S: below the d-pad, next to the fast-forward button (at -120°) so the two read as a
+ * group: 35° apart, a little more than neighbouring buttons elsewhere (30°), so each is easy to hit.
  */
-const val TURBO_POSITION_FREE = -60f
+const val TURBO_POSITION_FREE = -85f
 
 /** Outside the d-pad, for layouts with an analog stick or other buttons below-right of it. */
 const val TURBO_POSITION_OUTER = -150f
