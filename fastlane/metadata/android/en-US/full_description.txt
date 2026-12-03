@@ -2,6 +2,9 @@ Multi-system retro game emulator for Android. Free and open-source.
 Lemuroid's ease of use with features inspired by RetroArch.
 Unofficial fork of Lemuroid, built on libretro.
 
+Works on phones, tablets and Android TV, with touch controls or a gamepad.
+No ads, no tracking, no in-app purchases.
+
 Lemuroid-S Features:
 - 10 new systems
 - All emulator cores and Android libraries updated
@@ -15,8 +18,7 @@ Lemuroid-S Features:
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
 - Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
-- Per-game button remaps with RetroArch remap files (.rmp), with Metal Slug games set up for easier controls
-- Cheats: one switch per cheat, downloaded automatically from libretro's cheat database, add your own codes or import RetroArch and mGBA cheat files
+- Cheats
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
 - New video filters: Scale2x and xBR
@@ -85,6 +87,8 @@ Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
 Lemuroid-S doesn't include any games: use your own legally obtained game files.
 
-Lemuroid-S is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. Licensed under GPL-3.0. Source code: https://github.com/DCaedus/Lemuroid-S
+Lemuroid-S is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. Licensed under GPL-3.0.
+Website: https://dcxzero.github.io/Lemuroid-S
+Source code: https://github.com/DCaedus/Lemuroid-S
 
 Lemuroid-S is not affiliated with or endorsed by Nintendo, Sega, Sony, SNK, Atari or any other console maker. System names are used only to describe compatibility.
