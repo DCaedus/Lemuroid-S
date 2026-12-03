@@ -48,8 +48,9 @@ class LibraryIndexWork(context: Context, workerParams: WorkerParameters) :
         val result =
             withContext(Dispatchers.IO) {
                 kotlin.runCatching {
-                    // Lemuroid-S: keeps the Lemuroid-S folder out of Gallery (folders chosen before 1.1.3 too).
+                    // Lemuroid-S: keeps the Lemuroid-S and ROMs folders out of Gallery (folders chosen before 1.1.3 too).
                     MainFolder(applicationContext).ensureNoMedia()
+                    RomsFolder.ensureNoMedia(applicationContext)
                     RomsFolder.createMissingSystemFolders(applicationContext)
                     lemuroidLibrary.indexLibrary()
                 }

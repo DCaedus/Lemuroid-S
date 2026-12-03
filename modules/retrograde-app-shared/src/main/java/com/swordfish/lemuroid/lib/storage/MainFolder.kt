@@ -100,12 +100,7 @@ class MainFolder(private val appContext: Context) {
      */
     fun ensureNoMedia() {
         val root = getRoot() ?: return
-        val doneFor = preferences().getString(PREF_NOMEDIA_DONE, null)
-        if (doneFor == root.uri.toString()) return
-        runCatching {
-            if (NOMEDIA !in root.children()) root.write(NOMEDIA, ByteArray(0), null)
-            preferences().edit().putString(PREF_NOMEDIA_DONE, root.uri.toString()).apply()
-        }
+        ensureNoMedia(appContext, root, PREF_NOMEDIA_DONE)
     }
 
     /**
@@ -288,6 +283,23 @@ class MainFolder(private val appContext: Context) {
                 SystemID.COLECOVISION to "ColecoVision",
                 SystemID.INTELLIVISION to "Intellivision",
             )
+
+        /**
+         * Lemuroid-S: puts an empty ".nomedia" file in [folder] once (remembered under [prefKey] for
+         * that folder), so media apps skip it and everything below it.
+         */
+        fun ensureNoMedia(
+            context: Context,
+            folder: DocumentFolder,
+            prefKey: String,
+        ) {
+            val preferences = SharedPreferencesHelper.getSharedPreferences(context)
+            if (preferences.getString(prefKey, null) == folder.uri.toString()) return
+            runCatching {
+                if (NOMEDIA !in folder.children()) folder.write(NOMEDIA, ByteArray(0), null)
+                preferences.edit().putString(prefKey, folder.uri.toString()).apply()
+            }
+        }
 
         /** ES-DE folder name for a system id (as stored in games), e.g. "md" -> "genesis". */
         fun systemFolderName(systemDbName: String): String {

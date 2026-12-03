@@ -50,6 +50,37 @@ object RomsFolder {
     }
 
     /**
+     * Lemuroid-S: a ".nomedia" file in the ROMs folder (Lemuroid-S/ROMS or a custom one), so media apps
+     * skip it and its system folders. Once per folder (run before each library scan).
+     */
+    fun ensureNoMedia(context: Context) {
+        val folder = romsDocumentFolder(context) ?: return
+        MainFolder.ensureNoMedia(context, folder, PREF_NOMEDIA_DONE)
+    }
+
+    private fun romsDocumentFolder(context: Context): DocumentFolder? {
+        @Suppress("DEPRECATION")
+        val folderUri =
+            SharedPreferencesHelper.getLegacySharedPreferences(context)
+                .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null)
+                ?.let { Uri.parse(it) } ?: return null
+        return runCatching {
+            val documentUri =
+                if (android.provider.DocumentsContract.isDocumentUri(context, folderUri)) {
+                    folderUri
+                } else {
+                    android.provider.DocumentsContract.buildDocumentUriUsingTree(
+                        folderUri,
+                        android.provider.DocumentsContract.getTreeDocumentId(folderUri),
+                    )
+                }
+            DocumentFolder(context.contentResolver, documentUri)
+        }.getOrNull()
+    }
+
+    private const val PREF_NOMEDIA_DONE = "roms_folder_nomedia_done"
+
+    /**
      * Adds folders for systems added since the ROMs folder was set up (run before each library scan).
      * A custom ROMs folder only gets them if it is already organized in system folders.
      */
