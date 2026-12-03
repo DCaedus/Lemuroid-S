@@ -43,6 +43,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
 - Controllers: remap L2/R2 analog triggers, added buttons for fast-forward, turbo and quick save/load
+- Per-game button remaps with RetroArch remap files (.rmp), with Metal Slug games set up for easier controls
 - Cheats: one switch per cheat, downloaded automatically from libretro's cheat database, add your own codes or import RetroArch and mGBA cheat files
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter

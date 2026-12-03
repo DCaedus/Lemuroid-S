@@ -170,8 +170,38 @@ class GLRetroView(
         return (context.getSystemService(Context.WINDOW_SERVICE) as WindowManager).defaultDisplay.refreshRate
     }
 
+    /**
+     * Lemuroid-S: button remaps for this game, like RetroArch's remap files: for each port, the button
+     * (Android key code) to send instead of each remapped one, or null to send nothing. Buttons not
+     * listed are sent as they are. Applied to every input (controllers, touch controls, turbo).
+     */
+    var buttonRemaps: Map<Int, Map<Int, Int?>> = emptyMap()
+        set(value) {
+            field = value
+            synchronized(remappedHeld) { remappedHeld.clear() }
+        }
+
+    /** Remapped buttons held, per (port, target key): which pressed buttons hold each target down. */
+    private val remappedHeld = HashMap<Pair<Int, Int>, MutableSet<Int>>()
+
     fun sendKeyEvent(action: Int, keyCode: Int, port: Int = 0) {
-        queueEvent { LibretroDroid.onKeyEvent(port, action, keyCode) }
+        val remap = buttonRemaps[port]
+        if (remap == null || !remap.containsKey(keyCode)) {
+            queueEvent { LibretroDroid.onKeyEvent(port, action, keyCode) }
+            return
+        }
+        val target = remap[keyCode] ?: return
+        // Two buttons can be remapped to the same one: it's pressed while either is held, and only
+        // released when both are (key repeats don't count twice).
+        synchronized(remappedHeld) {
+            val holders = remappedHeld.getOrPut(port to target) { HashSet() }
+            if (action == KeyEvent.ACTION_DOWN) {
+                if (!holders.add(keyCode) || holders.size > 1) return
+            } else {
+                if (!holders.remove(keyCode) || holders.isNotEmpty()) return
+            }
+        }
+        queueEvent { LibretroDroid.onKeyEvent(port, action, target) }
     }
 
     fun sendMotionEvent(source: Int, xAxis: Float, yAxis: Float, port: Int = 0) {

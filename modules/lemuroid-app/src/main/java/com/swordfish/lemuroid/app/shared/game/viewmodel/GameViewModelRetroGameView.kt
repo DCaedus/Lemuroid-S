@@ -11,6 +11,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsCache
 import com.swordfish.lemuroid.app.shared.game.ShaderChooser
+import com.swordfish.lemuroid.app.shared.input.ButtonRemaps
 import com.swordfish.lemuroid.app.shared.rumble.RumbleManager
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
 import com.swordfish.lemuroid.common.coroutines.MutableStateProperty
@@ -44,6 +45,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
@@ -73,6 +75,8 @@ class GameViewModelRetroGameView(
     }
 
     private val gameState: MutableStateFlow<GameState> = MutableStateFlow(GameState.Uninitialized)
+
+    private var buttonRemaps: Map<Int, Map<Int, Int?>> = emptyMap()
 
     private val retroGameViewFlow = MutableStateFlow<GLRetroView?>(null)
     var retroGameView: GLRetroView? by MutableStateProperty(retroGameViewFlow)
@@ -108,6 +112,9 @@ class GameViewModelRetroGameView(
             ) == PackageManager.PERMISSION_GRANTED
 
         val enableMicrophone = systemCoreConfig.supportsMicrophone && hasMicrophonePermission
+
+        // Lemuroid-S: the game's button remaps (RetroArch .rmp files), if it has any.
+        buttonRemaps = withContext(Dispatchers.IO) { ButtonRemaps.load(applicationContext, game, systemCoreConfig.coreID) }
 
         val loadingStatesFlow =
             gameLoader.load(
@@ -175,6 +182,7 @@ class GameViewModelRetroGameView(
         if (!system.hasTouchScreen) {
             result.disableTouchEvents()
         }
+        result.buttonRemaps = buttonRemaps
 
         lifecycle.lifecycle.addObserver(result)
 

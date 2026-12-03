@@ -1,5 +1,5 @@
-- Cheats in the game menu: one switch per cheat, downloaded automatically, add your own or import RetroArch/mGBA files, with a link to GameHacking.org. Games always start with cheats off
+- Cheats in the game menu: one switch per cheat, downloaded automatically, add your own or import RetroArch/mGBA files. Games always start with cheats off
+- Metal Slug: down jumps, left shoots, right and up throw bombs. RetroArch button remap files (.rmp) supported
 - Download resources: cores, covers and cheats
-- New default views for Home, Favorites, Systems and game lists
-- New ROM folders in capitals: ROMS, GBA, SNES, FBNeo…
+- New default views and ROM folders in capitals (ROMS, GBA, SNES…)
 - Images in the Lemuroid-S folder no longer show up in Gallery
