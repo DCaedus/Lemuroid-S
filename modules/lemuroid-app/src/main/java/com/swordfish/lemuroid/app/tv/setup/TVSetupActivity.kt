@@ -136,7 +136,7 @@ class TVSetupActivity : ComponentActivity() {
 
         /** The app's own ROMs folder (scanned when no other ROMs folder is set), with a folder per console. */
         fun prepareAppRomsFolder(context: Context): File {
-            val roms = DirectoriesManager(context.applicationContext).getInternalRomsDirectory()
+            val roms = DirectoriesManager(context.applicationContext).createInternalRomsDirectory()
             // Folders from earlier versions in other capitals (e.g. "gba") are kept: no "GBA" next to them.
             val existing = roms.list()?.map { it.lowercase() }?.toSet() ?: emptySet()
             MainFolder.ROM_FOLDERS.values.filter { it.lowercase() !in existing }.forEach { File(roms, it).mkdirs() }

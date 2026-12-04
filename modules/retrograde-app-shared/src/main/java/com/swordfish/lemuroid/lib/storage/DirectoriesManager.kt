@@ -38,8 +38,12 @@ class DirectoriesManager(private val appContext: Context) {
             mkdirs()
         }
 
-    fun getInternalRomsDirectory(): File =
-        File(appContext.getExternalFilesDir(null), "roms").apply {
-            mkdirs()
-        }
+    /**
+     * The app's own ROMs folder (Android/data/.../roms), for devices without a folder picker. Lemuroid-S:
+     * not created here, so phones don't get an empty "roms" folder; see [createInternalRomsDirectory].
+     */
+    fun getInternalRomsDirectory(): File = File(appContext.getExternalFilesDir(null), "roms")
+
+    /** [getInternalRomsDirectory], created: where the user is told to copy games (TVs without a folder picker). */
+    fun createInternalRomsDirectory(): File = getInternalRomsDirectory().apply { mkdirs() }
 }

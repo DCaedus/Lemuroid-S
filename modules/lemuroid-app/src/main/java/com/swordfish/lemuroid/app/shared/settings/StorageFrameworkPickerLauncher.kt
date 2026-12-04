@@ -44,7 +44,7 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
     }
 
     private fun showStorageAccessFrameworkNotSupportedDialog() {
-        val message = getString(R.string.dialog_saf_not_found, directoriesManager.getInternalRomsDirectory())
+        val message = getString(R.string.dialog_saf_not_found, directoriesManager.createInternalRomsDirectory())
         val actionLabel = getString(R.string.ok)
         displayErrorDialog(message, actionLabel) { finish() }
     }

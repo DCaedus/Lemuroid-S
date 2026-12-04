@@ -131,6 +131,55 @@ class SavesManager(
         file.delete()
     }
 
+    /**
+     * Lemuroid-S: some cores keep their own save files instead of a battery save: FinalBurn Neo writes
+     * each arcade game's settings and high scores (<game>.fs) and memory cards (<game>.memcard) to
+     * <app storage>/saves/fbneo. Cores can only write to app storage, so before a game starts its files
+     * are copied there from the game's SAVES folder (Lemuroid-S/saves/fbneo), if newer or missing.
+     */
+    suspend fun restoreCoreFiles(game: Game) {
+        val directory = coreFilesDirectory(game) ?: return
+        withContext(Dispatchers.IO) {
+            ExternalSavesStorage.safely("restore core files") {
+                val folder = externalSavesStorage.savesFolder(game) ?: return@safely
+                val stem = game.fileName.substringBeforeLast(".")
+                val folderTimes = folder.lastModifiedTimes()
+                for (extension in CORE_FILE_EXTENSIONS) {
+                    val name = "$stem.$extension"
+                    val folderTime = folderTimes[name] ?: continue
+                    val local = File(directory, name)
+                    if (local.exists() && local.lastModified() + SYNC_TOLERANCE_MS >= folderTime) continue
+                    val data = folder.read(name)?.data?.takeIf { it.isNotEmpty() } ?: continue
+                    directory.mkdirs()
+                    local.writeBytesAtomic(data)
+                    local.setLastModified(folderTime)
+                }
+            }
+        }
+    }
+
+    /**
+     * Lemuroid-S: moves the core's own save files (see [restoreCoreFiles]) of [game] from app storage
+     * into its SAVES folder, so they live with the other saves (and survive uninstalling). Run after
+     * playing (app start, back to the app); the game copies them back when it starts.
+     */
+    suspend fun moveCoreFilesToFolder(game: Game) {
+        val directory = coreFilesDirectory(game) ?: return
+        withContext(Dispatchers.IO) {
+            ExternalSavesStorage.safely("move core files") {
+                val folder = externalSavesStorage.savesFolder(game) ?: return@safely
+                val stem = game.fileName.substringBeforeLast(".")
+                for (extension in CORE_FILE_EXTENSIONS) {
+                    moveFallbackToFolder(File(directory, "$stem.$extension"), folder)
+                }
+            }
+        }
+    }
+
+    /** Lemuroid-S: the app storage folder where [game]'s core writes its own save files, if it does. */
+    private fun coreFilesDirectory(game: Game): File? =
+        CORE_FILE_FOLDERS[game.systemId]?.let { File(directoriesManager.getSavesDirectory(), it) }
+
     fun saveRAMFileName(game: Game) = getSaveRAMFileName(game)
 
     private fun getFallbackFile(fileName: String): File = File(directoriesManager.getSavesDirectory(), fileName)
@@ -139,6 +188,9 @@ class SavesManager(
     private fun getSaveRAMFileName(game: Game) = "${game.fileName.substringBeforeLast(".")}.srm"
 
     companion object {
+        /** Lemuroid-S: system id -> folder (in app storage saves) where its core writes its own save files. */
+        val CORE_FILE_FOLDERS = mapOf("fbneo" to "fbneo")
+        private val CORE_FILE_EXTENSIONS = listOf("fs", "memcard")
         private const val FILE_ACCESS_RETRIES = 3
         const val SYNC_TOLERANCE_MS = 10_000L
     }

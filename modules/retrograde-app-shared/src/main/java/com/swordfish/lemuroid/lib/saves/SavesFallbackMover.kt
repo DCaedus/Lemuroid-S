@@ -10,8 +10,8 @@ import java.io.File
 /**
  * Moves battery saves and states left in app storage (Android/data/.../saves and states/<core>)
  * into the SAVES folder, for every game in the library. This empties the copies older versions
- * kept there and anything saved while the folder couldn't be reached. Only Lemuroid's own files
- * are touched: files cores write themselves (PSP, DOS...) stay in app storage.
+ * kept there and anything saved while the folder couldn't be reached. Files cores write themselves
+ * are left in app storage (PSP, DOS...), except FinalBurn Neo's ([SavesManager.restoreCoreFiles]).
  */
 class SavesFallbackMover(
     private val directoriesManager: DirectoriesManager,
@@ -34,6 +34,23 @@ class SavesFallbackMover(
                         .filter { it.fileName.substringBeforeLast(".") == stem }
                         .forEach { savesManager.moveFallbackToFolder(it) }
                 }.onFailure { Timber.w(it, "Could not move save $stem") }
+            }
+
+            // Lemuroid-S: files cores write themselves (FinalBurn Neo's <game>.fs and .memcard).
+            for ((systemId, folderName) in SavesManager.CORE_FILE_FOLDERS) {
+                val stems =
+                    File(directoriesManager.getSavesDirectory(), folderName).listFiles()
+                        ?.filter { it.isFile }
+                        ?.map { it.name.substringBeforeLast(".") }
+                        ?.toSet()
+                        .orEmpty()
+                for (stem in stems) {
+                    runCatching {
+                        gameDao.selectByFileStem(stem)
+                            .filter { it.systemId == systemId && it.fileName.substringBeforeLast(".") == stem }
+                            .forEach { savesManager.moveCoreFilesToFolder(it) }
+                    }.onFailure { Timber.w(it, "Could not move core files of $stem") }
+                }
             }
 
             val coreFolders = directoriesManager.getStatesDirectory().listFiles()?.filter { it.isDirectory }.orEmpty()

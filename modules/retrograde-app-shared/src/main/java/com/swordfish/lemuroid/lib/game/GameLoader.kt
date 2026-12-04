@@ -117,6 +117,9 @@ class GameLoader(
                     coreVariablesManager.getOptionsForCore(system.id, systemCoreConfig)
                         .toTypedArray()
 
+                // Lemuroid-S: the core's own save files (FinalBurn Neo's), back from the SAVES folder.
+                runCatching { savesManager.restoreCoreFiles(game) }
+
                 val systemDirectory = directoriesManager.getSystemDirectory()
                 val savesDirectory = directoriesManager.getSavesDirectory()
 
