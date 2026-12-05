@@ -437,11 +437,13 @@
     <string name="settings_description_open_last_game">Po zavření hry se zobrazí úvodní obrazovka</string>
     <string name="cheats_section_yours">Vaše cheaty</string>
     <string name="cheats_section_database">Databáze RetroArch</string>
-    <string name="cheats_hold_hint">Podržením cheatu ho připnete nebo smažete</string>
     <string name="cheats_pin">Připnout nahoru</string>
     <string name="cheats_unpin">Odepnout</string>
     <string name="cheats_delete_confirm">Smazat „%1$s“? Přidané nebo importované cheaty nelze obnovit.</string>
     <string name="cheats_restore">Obnovit cheaty RetroArch</string>
     <string name="cheats_restored">Obnoveno cheatů: %1$d</string>
     <string name="cheats_restore_none">Všechny cheaty RetroArch už tu jsou</string>
+    <string name="cheats_delete_confirm_database">Smazat „%1$s“? Obnovíte ho pomocí „Obnovit cheaty RetroArch“.</string>
+    <string name="cheats_edit">Upravit</string>
+    <string name="cheats_edit_title">Upravit cheat</string>
 </resources>

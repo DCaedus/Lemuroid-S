@@ -441,11 +441,13 @@
     <string name="settings_description_open_last_game">ゲームを閉じるとスタート画面が表示されます</string>
     <string name="cheats_section_yours">自分のチート</string>
     <string name="cheats_section_database">RetroArchのデータベース</string>
-    <string name="cheats_hold_hint">チートを長押しすると固定・削除できます</string>
     <string name="cheats_pin">上に固定</string>
     <string name="cheats_unpin">固定を解除</string>
     <string name="cheats_delete_confirm">「%1$s」を削除しますか？追加・インポートしたチートは復元できません。</string>
     <string name="cheats_restore">RetroArchのチートを復元</string>
     <string name="cheats_restored">%1$d件のチートを復元しました</string>
     <string name="cheats_restore_none">RetroArchのチートはすべて揃っています</string>
+    <string name="cheats_delete_confirm_database">「%1$s」を削除しますか？「RetroArchのチートを復元」で元に戻せます。</string>
+    <string name="cheats_edit">編集</string>
+    <string name="cheats_edit_title">チートを編集</string>
 </resources>

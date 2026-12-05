@@ -439,11 +439,13 @@ $SYSTEMS.
     <string name="settings_description_open_last_game">Oyunu kapatınca başlangıç ekranı açılır</string>
     <string name="cheats_section_yours">Hilelerin</string>
     <string name="cheats_section_database">RetroArch veritabanı</string>
-    <string name="cheats_hold_hint">Sabitlemek veya silmek için bir hileye basılı tut</string>
     <string name="cheats_pin">Üste sabitle</string>
     <string name="cheats_unpin">Sabitlemeyi kaldır</string>
     <string name="cheats_delete_confirm">\"%1$s\" silinsin mi? Eklediğin veya içe aktardığın hileler geri getirilemez.</string>
     <string name="cheats_restore">RetroArch hilelerini geri yükle</string>
     <string name="cheats_restored">%1$d hile geri yüklendi</string>
     <string name="cheats_restore_none">RetroArch hilelerinin hepsi zaten burada</string>
+    <string name="cheats_delete_confirm_database">\"%1$s\" silinsin mi? \"RetroArch hilelerini geri yükle\" ile geri getirebilirsin.</string>
+    <string name="cheats_edit">Düzenle</string>
+    <string name="cheats_edit_title">Hileyi düzenle</string>
 </resources>

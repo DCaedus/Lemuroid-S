@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -74,7 +75,7 @@ import kotlinx.coroutines.withContext
 /**
  * Lemuroid-S: the in-game Cheats page. A warning, then one switch per cheat (a cheat with several code
  * lines is one switch), in two sections: the user's own (added or imported) and RetroArch's database.
- * Touch and hold pins a cheat to the top of its section or deletes it; "Restore RetroArch cheats"
+ * Touch and hold pins a cheat to the top of its section, edits or deletes it; "Restore RetroArch cheats"
  * downloads the database's again. The game's cheats come from its file in Lemuroid-S/cheats,
  * downloaded from libretro's database the first time. Switching a cheat applies it when the menu
  * closes; it stays on until the game is closed.
@@ -94,6 +95,7 @@ fun GameMenuCheatsScreen(
     var showAdd by remember { mutableStateOf(false) }
     var enabledKeys by remember { mutableStateOf(CheatSession.enabledKeys()) }
     var toDelete by remember { mutableStateOf<Cheat?>(null) }
+    var toEdit by remember { mutableStateOf<Cheat?>(null) }
     var restoring by remember { mutableStateOf(false) }
     var hasDatabase by remember { mutableStateOf(false) }
 
@@ -196,7 +198,6 @@ fun GameMenuCheatsScreen(
             }
             loaded.isEmpty() -> Message(stringResource(R.string.cheats_none))
             else -> {
-                Message(stringResource(R.string.cheats_hold_hint))
                 // Lemuroid-S: the user's own (added or imported) cheats, then RetroArch's database ones;
                 // pinned cheats first in each.
                 val sections =
@@ -222,16 +223,8 @@ fun GameMenuCheatsScreen(
                                     update(updated)
                                 }
                             },
-                            onDelete = {
-                                if (cheat.custom) {
-                                    toDelete = cheat
-                                } else {
-                                    scope.launch {
-                                        val updated = withContext(Dispatchers.IO) { store.remove(game, cheat, loaded) }
-                                        update(updated)
-                                    }
-                                }
-                            },
+                            onEdit = { toEdit = cheat },
+                            onDelete = { toDelete = cheat },
                         )
                     }
                 }
@@ -320,7 +313,15 @@ fun GameMenuCheatsScreen(
     toDelete?.let { cheat ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
-            text = { Text(stringResource(R.string.cheats_delete_confirm, cheat.description)) },
+            // Database cheats come back with "Restore RetroArch cheats"; the user's own don't.
+            text = {
+                Text(
+                    stringResource(
+                        if (cheat.custom) R.string.cheats_delete_confirm else R.string.cheats_delete_confirm_database,
+                        cheat.description,
+                    ),
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -339,8 +340,28 @@ fun GameMenuCheatsScreen(
         )
     }
 
+    toEdit?.let { cheat ->
+        CheatDialog(
+            title = stringResource(R.string.cheats_edit_title),
+            initial = cheat,
+            onDismiss = { toEdit = null },
+            onAdd = { edited ->
+                toEdit = null
+                val current = cheats ?: emptyList()
+                scope.launch {
+                    val updated = withContext(Dispatchers.IO) { store.edit(game, cheat, edited, current) }
+                    // A cheat that was on stays on with its new code.
+                    if (CheatSession.isEnabled(cheat)) CheatSession.setEnabled(edited, true)
+                    update(updated)
+                }
+            },
+        )
+    }
+
     if (showAdd) {
-        AddCheatDialog(
+        CheatDialog(
+            title = stringResource(R.string.cheats_add),
+            initial = null,
             onDismiss = { showAdd = false },
             onAdd = { cheat ->
                 showAdd = false
@@ -397,6 +418,7 @@ private fun CheatRow(
     enabled: Boolean,
     onToggle: (Boolean) -> Unit,
     onPin: (Boolean) -> Unit,
+    onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -454,6 +476,14 @@ private fun CheatRow(
                 },
             )
             DropdownMenuItem(
+                text = { Text(stringResource(R.string.cheats_edit)) },
+                leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
+                onClick = {
+                    menuOpen = false
+                    onEdit()
+                },
+            )
+            DropdownMenuItem(
                 text = { Text(stringResource(R.string.cheats_delete)) },
                 leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
                 onClick = {
@@ -479,17 +509,20 @@ private val PushPinIcon: ImageVector by lazy {
         ).build()
 }
 
+/** Adding a cheat ([initial] null) or editing [initial]: a name and its code lines. */
 @Composable
-private fun AddCheatDialog(
+private fun CheatDialog(
+    title: String,
+    initial: Cheat?,
     onDismiss: () -> Unit,
     onAdd: (Cheat) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var code by remember { mutableStateOf("") }
+    var name by remember { mutableStateOf(initial?.description.orEmpty()) }
+    var code by remember { mutableStateOf(initial?.let { Cheat.codeLines(it.code).joinToString("\n") }.orEmpty()) }
     val joinedCode = Cheat.codeFromLines(code)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.cheats_add)) },
+        title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
@@ -512,7 +545,11 @@ private fun AddCheatDialog(
         confirmButton = {
             TextButton(
                 enabled = joinedCode.isNotEmpty(),
-                onClick = { onAdd(Cheat(name.trim().ifEmpty { joinedCode }, joinedCode, custom = true)) },
+                onClick = {
+                    val cheat = Cheat(name.trim().ifEmpty { joinedCode }, joinedCode, custom = true)
+                    // An edited cheat keeps its section and pin.
+                    onAdd(if (initial != null) initial.copy(description = cheat.description, code = cheat.code) else cheat)
+                },
             ) { Text(stringResource(R.string.ok)) }
         },
         dismissButton = {

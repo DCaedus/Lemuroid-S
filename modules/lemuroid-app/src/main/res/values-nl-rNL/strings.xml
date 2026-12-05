@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Na het sluiten van de game zie je het startscherm</string>
     <string name="cheats_section_yours">Jouw cheats</string>
     <string name="cheats_section_database">RetroArch-database</string>
-    <string name="cheats_hold_hint">Houd een cheat ingedrukt om hem vast te zetten of te verwijderen</string>
     <string name="cheats_pin">Bovenaan vastzetten</string>
     <string name="cheats_unpin">Losmaken</string>
     <string name="cheats_delete_confirm">\"%1$s\" verwijderen? Toegevoegde of geïmporteerde cheats kunnen niet worden hersteld.</string>
     <string name="cheats_restore">RetroArch-cheats herstellen</string>
     <string name="cheats_restored">%1$d cheats hersteld</string>
     <string name="cheats_restore_none">Alle RetroArch-cheats zijn er al</string>
+    <string name="cheats_delete_confirm_database">\"%1$s\" verwijderen? Je kunt hem terughalen met \"RetroArch-cheats herstellen\".</string>
+    <string name="cheats_edit">Bewerken</string>
+    <string name="cheats_edit_title">Cheat bewerken</string>
 </resources>

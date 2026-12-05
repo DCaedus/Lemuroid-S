@@ -419,11 +419,13 @@
     <string name="settings_description_open_last_game">A játék bezárása után a kezdőképernyő jelenik meg</string>
     <string name="cheats_section_yours">Saját csalások</string>
     <string name="cheats_section_database">RetroArch adatbázis</string>
-    <string name="cheats_hold_hint">Tarts nyomva egy csalást a kitűzéshez vagy törléshez</string>
     <string name="cheats_pin">Kitűzés felülre</string>
     <string name="cheats_unpin">Kitűzés megszüntetése</string>
     <string name="cheats_delete_confirm">Törlöd: „%1$s”? A hozzáadott vagy importált csalások nem állíthatók vissza.</string>
     <string name="cheats_restore">RetroArch csalások visszaállítása</string>
     <string name="cheats_restored">%1$d csalás visszaállítva</string>
     <string name="cheats_restore_none">Minden RetroArch csalás megvan már</string>
+    <string name="cheats_delete_confirm_database">Törlöd: „%1$s”? A(z) „RetroArch csalások visszaállítása” gombbal visszahozhatod.</string>
+    <string name="cheats_edit">Szerkesztés</string>
+    <string name="cheats_edit_title">Csalás szerkesztése</string>
 </resources>

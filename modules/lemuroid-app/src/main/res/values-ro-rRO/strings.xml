@@ -426,11 +426,13 @@
     <string name="settings_description_open_last_game">La închiderea jocului apare ecranul de start</string>
     <string name="cheats_section_yours">Codurile tale</string>
     <string name="cheats_section_database">Baza de date RetroArch</string>
-    <string name="cheats_hold_hint">Ține apăsat pe un cod pentru a-l fixa sau șterge</string>
     <string name="cheats_pin">Fixează sus</string>
     <string name="cheats_unpin">Anulează fixarea</string>
     <string name="cheats_delete_confirm">Ștergi „%1$s”? Codurile adăugate sau importate nu pot fi restaurate.</string>
     <string name="cheats_restore">Restaurează codurile RetroArch</string>
     <string name="cheats_restored">%1$d coduri restaurate</string>
     <string name="cheats_restore_none">Toate codurile RetroArch sunt deja aici</string>
+    <string name="cheats_delete_confirm_database">Ștergi „%1$s”? Îl poți recupera cu „Restaurează codurile RetroArch”.</string>
+    <string name="cheats_edit">Editează</string>
+    <string name="cheats_edit_title">Editează codul</string>
 </resources>

@@ -437,11 +437,13 @@
     <string name="settings_description_open_last_game">Після закриття гри відкриється початковий екран</string>
     <string name="cheats_section_yours">Ваші чити</string>
     <string name="cheats_section_database">База даних RetroArch</string>
-    <string name="cheats_hold_hint">Натисніть і утримуйте чит, щоб закріпити або видалити його</string>
     <string name="cheats_pin">Закріпити вгорі</string>
     <string name="cheats_unpin">Відкріпити</string>
     <string name="cheats_delete_confirm">Видалити «%1$s»? Додані або імпортовані чити не можна відновити.</string>
     <string name="cheats_restore">Відновити чити RetroArch</string>
     <string name="cheats_restored">Відновлено читів: %1$d</string>
     <string name="cheats_restore_none">Усі чити RetroArch уже тут</string>
+    <string name="cheats_delete_confirm_database">Видалити «%1$s»? Його можна повернути кнопкою «Відновити чити RetroArch».</string>
+    <string name="cheats_edit">Змінити</string>
+    <string name="cheats_edit_title">Змінити чит</string>
 </resources>

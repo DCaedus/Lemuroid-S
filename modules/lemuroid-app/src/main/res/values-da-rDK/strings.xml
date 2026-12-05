@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Når spillet lukkes, vises startskærmen</string>
     <string name="cheats_section_yours">Dine snydekoder</string>
     <string name="cheats_section_database">RetroArch-database</string>
-    <string name="cheats_hold_hint">Hold en snydekode nede for at fastgøre eller slette den</string>
     <string name="cheats_pin">Fastgør øverst</string>
     <string name="cheats_unpin">Frigør</string>
     <string name="cheats_delete_confirm">Slet \"%1$s\"? Snydekoder, du har tilføjet eller importeret, kan ikke gendannes.</string>
     <string name="cheats_restore">Gendan RetroArch-snydekoder</string>
     <string name="cheats_restored">%1$d snydekoder gendannet</string>
     <string name="cheats_restore_none">Alle RetroArch-snydekoder er her allerede</string>
+    <string name="cheats_delete_confirm_database">Slet \"%1$s\"? Du kan få den tilbage med \"Gendan RetroArch-snydekoder\".</string>
+    <string name="cheats_edit">Rediger</string>
+    <string name="cheats_edit_title">Rediger snydekode</string>
 </resources>

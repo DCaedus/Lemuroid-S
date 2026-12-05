@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Chiudendo il gioco appare la schermata iniziale</string>
     <string name="cheats_section_yours">I tuoi trucchi</string>
     <string name="cheats_section_database">Database di RetroArch</string>
-    <string name="cheats_hold_hint">Tieni premuto un trucco per fissarlo o eliminarlo</string>
     <string name="cheats_pin">Fissa in alto</string>
     <string name="cheats_unpin">Sblocca</string>
     <string name="cheats_delete_confirm">Eliminare \"%1$s\"? I trucchi aggiunti o importati non si possono recuperare.</string>
     <string name="cheats_restore">Ripristina trucchi di RetroArch</string>
     <string name="cheats_restored">%1$d trucchi ripristinati</string>
     <string name="cheats_restore_none">Tutti i trucchi di RetroArch sono già presenti</string>
+    <string name="cheats_delete_confirm_database">Eliminare \"%1$s\"? Puoi recuperarlo con \"Ripristina trucchi di RetroArch\".</string>
+    <string name="cheats_edit">Modifica</string>
+    <string name="cheats_edit_title">Modifica trucco</string>
 </resources>

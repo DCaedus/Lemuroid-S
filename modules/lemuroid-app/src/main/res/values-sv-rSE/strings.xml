@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">När spelet stängs visas startskärmen</string>
     <string name="cheats_section_yours">Dina fusk</string>
     <string name="cheats_section_database">RetroArch-databas</string>
-    <string name="cheats_hold_hint">Tryck länge på ett fusk för att fästa eller radera det</string>
     <string name="cheats_pin">Fäst överst</string>
     <string name="cheats_unpin">Lossa</string>
     <string name="cheats_delete_confirm">Radera \"%1$s\"? Fusk du lagt till eller importerat kan inte återställas.</string>
     <string name="cheats_restore">Återställ RetroArch-fusk</string>
     <string name="cheats_restored">%1$d fusk återställda</string>
     <string name="cheats_restore_none">Alla RetroArch-fusk finns redan här</string>
+    <string name="cheats_delete_confirm_database">Radera \"%1$s\"? Du kan få tillbaka det med \"Återställ RetroArch-fusk\".</string>
+    <string name="cheats_edit">Redigera</string>
+    <string name="cheats_edit_title">Redigera fusk</string>
 </resources>

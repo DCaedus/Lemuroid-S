@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Når spillet lukkes, vises startskjermen</string>
     <string name="cheats_section_yours">Dine juksekoder</string>
     <string name="cheats_section_database">RetroArch-database</string>
-    <string name="cheats_hold_hint">Hold inne en juksekode for å feste eller slette den</string>
     <string name="cheats_pin">Fest øverst</string>
     <string name="cheats_unpin">Løsne</string>
     <string name="cheats_delete_confirm">Slette «%1$s»? Juksekoder du har lagt til eller importert, kan ikke gjenopprettes.</string>
     <string name="cheats_restore">Gjenopprett RetroArch-juksekoder</string>
     <string name="cheats_restored">%1$d juksekoder gjenopprettet</string>
     <string name="cheats_restore_none">Alle RetroArch-juksekodene er her allerede</string>
+    <string name="cheats_delete_confirm_database">Slette «%1$s»? Du kan hente den tilbake med «Gjenopprett RetroArch-juksekoder».</string>
+    <string name="cheats_edit">Rediger</string>
+    <string name="cheats_edit_title">Rediger juksekode</string>
 </resources>

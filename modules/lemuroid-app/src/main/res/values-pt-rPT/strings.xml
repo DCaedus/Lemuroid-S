@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Ao fechar o jogo, é mostrado o ecrã inicial</string>
     <string name="cheats_section_yours">Os seus cheats</string>
     <string name="cheats_section_database">Base de dados do RetroArch</string>
-    <string name="cheats_hold_hint">Toque sem soltar num cheat para o fixar ou eliminar</string>
     <string name="cheats_pin">Fixar no topo</string>
     <string name="cheats_unpin">Desafixar</string>
     <string name="cheats_delete_confirm">Eliminar \"%1$s\"? Os cheats que adicionou ou importou não podem ser restaurados.</string>
     <string name="cheats_restore">Restaurar cheats do RetroArch</string>
     <string name="cheats_restored">%1$d cheats restaurados</string>
     <string name="cheats_restore_none">Todos os cheats do RetroArch já estão aqui</string>
+    <string name="cheats_delete_confirm_database">Eliminar \"%1$s\"? Pode recuperá-lo com \"Restaurar cheats do RetroArch\".</string>
+    <string name="cheats_edit">Editar</string>
+    <string name="cheats_edit_title">Editar cheat</string>
 </resources>

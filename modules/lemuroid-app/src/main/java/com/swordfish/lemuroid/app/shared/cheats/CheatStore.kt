@@ -115,6 +115,19 @@ class CheatStore(private val appContext: Context) {
         return updated
     }
 
+    /** Replaces [old] with [edited] (same place in the list). Returns the new list. */
+    fun edit(
+        game: Game,
+        old: Cheat,
+        edited: Cheat,
+        current: List<Cheat>,
+    ): List<Cheat> {
+        val system = systemOf(game) ?: return current
+        val updated = current.map { if (it.key == old.key && it.custom == old.custom) edited else it }
+        writeLocal(system, game, updated)
+        return updated
+    }
+
     /** Pins [cheat] to the top of its section, or unpins it. Returns the new list. */
     fun setPinned(
         game: Game,

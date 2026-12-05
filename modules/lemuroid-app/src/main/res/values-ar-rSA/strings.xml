@@ -437,11 +437,13 @@
     <string name="settings_description_open_last_game">عند إغلاق اللعبة تظهر شاشة البدء</string>
     <string name="cheats_section_yours">غشّاتك</string>
     <string name="cheats_section_database">قاعدة بيانات RetroArch</string>
-    <string name="cheats_hold_hint">المس مطولًا غشًا لتثبيته أو حذفه</string>
     <string name="cheats_pin">تثبيت في الأعلى</string>
     <string name="cheats_unpin">إلغاء التثبيت</string>
     <string name="cheats_delete_confirm">حذف \"%1$s\"؟ لا يمكن استعادة الغشّات التي أضفتها أو استوردتها.</string>
     <string name="cheats_restore">استعادة غشّات RetroArch</string>
     <string name="cheats_restored">تمت استعادة %1$d غشًا</string>
     <string name="cheats_restore_none">كل غشّات RetroArch موجودة بالفعل</string>
+    <string name="cheats_delete_confirm_database">حذف \"%1$s\"؟ يمكنك استعادته عبر \"استعادة غشّات RetroArch\".</string>
+    <string name="cheats_edit">تعديل</string>
+    <string name="cheats_edit_title">تعديل الغش</string>
 </resources>

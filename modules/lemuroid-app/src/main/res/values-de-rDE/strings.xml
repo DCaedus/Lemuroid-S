@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Beim Schließen des Spiels erscheint der Startbildschirm</string>
     <string name="cheats_section_yours">Deine Cheats</string>
     <string name="cheats_section_database">RetroArch-Datenbank</string>
-    <string name="cheats_hold_hint">Halte einen Cheat gedrückt, um ihn anzuheften oder zu löschen</string>
     <string name="cheats_pin">Oben anheften</string>
     <string name="cheats_unpin">Loslösen</string>
     <string name="cheats_delete_confirm">„%1$s“ löschen? Hinzugefügte oder importierte Cheats können nicht wiederhergestellt werden.</string>
     <string name="cheats_restore">RetroArch-Cheats wiederherstellen</string>
     <string name="cheats_restored">%1$d Cheats wiederhergestellt</string>
     <string name="cheats_restore_none">Alle RetroArch-Cheats sind bereits da</string>
+    <string name="cheats_delete_confirm_database">„%1$s“ löschen? Mit „RetroArch-Cheats wiederherstellen“ kannst du ihn zurückholen.</string>
+    <string name="cheats_edit">Bearbeiten</string>
+    <string name="cheats_edit_title">Cheat bearbeiten</string>
 </resources>

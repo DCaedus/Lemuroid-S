@@ -434,11 +434,13 @@
     <string name="settings_description_open_last_game">Pelin sulkeminen näyttää aloitusnäkymän</string>
     <string name="cheats_section_yours">Omat huijauskoodit</string>
     <string name="cheats_section_database">RetroArch-tietokanta</string>
-    <string name="cheats_hold_hint">Kiinnitä tai poista koodi painamalla sitä pitkään</string>
     <string name="cheats_pin">Kiinnitä ylös</string>
     <string name="cheats_unpin">Irrota</string>
     <string name="cheats_delete_confirm">Poistetaanko \"%1$s\"? Lisäämiäsi tai tuomiasi koodeja ei voi palauttaa.</string>
     <string name="cheats_restore">Palauta RetroArch-koodit</string>
     <string name="cheats_restored">%1$d koodia palautettu</string>
     <string name="cheats_restore_none">Kaikki RetroArch-koodit ovat jo täällä</string>
+    <string name="cheats_delete_confirm_database">Poistetaanko \"%1$s\"? Saat sen takaisin valinnalla \"Palauta RetroArch-koodit\".</string>
+    <string name="cheats_edit">Muokkaa</string>
+    <string name="cheats_edit_title">Muokkaa koodia</string>
 </resources>

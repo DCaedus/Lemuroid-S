@@ -419,11 +419,13 @@
     <string name="settings_description_open_last_game">En tancar el joc es mostra la pantalla d\'inici</string>
     <string name="cheats_section_yours">Els teus trucs</string>
     <string name="cheats_section_database">Base de dades de RetroArch</string>
-    <string name="cheats_hold_hint">Mantén premut un truc per fixar-lo o suprimir-lo</string>
     <string name="cheats_pin">Fixa a dalt</string>
     <string name="cheats_unpin">Deixa de fixar</string>
     <string name="cheats_delete_confirm">Vols suprimir «%1$s»? Els trucs que has afegit o importat no es poden recuperar.</string>
     <string name="cheats_restore">Restaura els trucs de RetroArch</string>
     <string name="cheats_restored">S\'han restaurat %1$d trucs</string>
     <string name="cheats_restore_none">Ja hi són tots els trucs de RetroArch</string>
+    <string name="cheats_delete_confirm_database">Vols suprimir «%1$s»? El pots recuperar amb «Restaura els trucs de RetroArch».</string>
+    <string name="cheats_edit">Edita</string>
+    <string name="cheats_edit_title">Edita el truc</string>
 </resources>

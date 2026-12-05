@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Fermer le jeu affiche l\'écran de démarrage</string>
     <string name="cheats_section_yours">Vos codes</string>
     <string name="cheats_section_database">Base de données RetroArch</string>
-    <string name="cheats_hold_hint">Appuyez longuement sur un code pour l\'épingler ou le supprimer</string>
     <string name="cheats_pin">Épingler en haut</string>
     <string name="cheats_unpin">Désépingler</string>
     <string name="cheats_delete_confirm">Supprimer « %1$s » ? Les codes ajoutés ou importés ne peuvent pas être restaurés.</string>
     <string name="cheats_restore">Restaurer les codes RetroArch</string>
     <string name="cheats_restored">%1$d codes restaurés</string>
     <string name="cheats_restore_none">Tous les codes RetroArch sont déjà là</string>
+    <string name="cheats_delete_confirm_database">Supprimer « %1$s » ? Vous pourrez le récupérer avec « Restaurer les codes RetroArch ».</string>
+    <string name="cheats_edit">Modifier</string>
+    <string name="cheats_edit_title">Modifier le code</string>
 </resources>

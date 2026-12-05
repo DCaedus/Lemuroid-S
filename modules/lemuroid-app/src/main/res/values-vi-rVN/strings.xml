@@ -436,11 +436,13 @@
     <string name="settings_description_open_last_game">Khi đóng trò chơi sẽ hiện màn hình khởi động</string>
     <string name="cheats_section_yours">Mã gian lận của bạn</string>
     <string name="cheats_section_database">Cơ sở dữ liệu RetroArch</string>
-    <string name="cheats_hold_hint">Chạm và giữ một mã để ghim hoặc xóa</string>
     <string name="cheats_pin">Ghim lên đầu</string>
     <string name="cheats_unpin">Bỏ ghim</string>
     <string name="cheats_delete_confirm">Xóa \"%1$s\"? Mã bạn đã thêm hoặc nhập không thể khôi phục.</string>
     <string name="cheats_restore">Khôi phục mã của RetroArch</string>
     <string name="cheats_restored">Đã khôi phục %1$d mã</string>
     <string name="cheats_restore_none">Đã có đủ mã của RetroArch</string>
+    <string name="cheats_delete_confirm_database">Xóa \"%1$s\"? Bạn có thể lấy lại bằng \"Khôi phục mã của RetroArch\".</string>
+    <string name="cheats_edit">Sửa</string>
+    <string name="cheats_edit_title">Sửa mã</string>
 </resources>

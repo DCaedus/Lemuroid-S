@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">После закрытия игры откроется начальный экран</string>
     <string name="cheats_section_yours">Ваши читы</string>
     <string name="cheats_section_database">База данных RetroArch</string>
-    <string name="cheats_hold_hint">Нажмите и удерживайте чит, чтобы закрепить или удалить его</string>
     <string name="cheats_pin">Закрепить вверху</string>
     <string name="cheats_unpin">Открепить</string>
     <string name="cheats_delete_confirm">Удалить «%1$s»? Добавленные или импортированные читы нельзя восстановить.</string>
     <string name="cheats_restore">Восстановить читы RetroArch</string>
     <string name="cheats_restored">Восстановлено читов: %1$d</string>
     <string name="cheats_restore_none">Все читы RetroArch уже здесь</string>
+    <string name="cheats_delete_confirm_database">Удалить «%1$s»? Его можно вернуть кнопкой «Восстановить читы RetroArch».</string>
+    <string name="cheats_edit">Изменить</string>
+    <string name="cheats_edit_title">Изменить чит</string>
 </resources>

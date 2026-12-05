@@ -435,11 +435,13 @@
     <string name="settings_description_open_last_game">關閉遊戲後顯示起始畫面</string>
     <string name="cheats_section_yours">你的金手指</string>
     <string name="cheats_section_database">RetroArch 資料庫</string>
-    <string name="cheats_hold_hint">長按金手指可置頂或刪除</string>
     <string name="cheats_pin">置頂</string>
     <string name="cheats_unpin">取消置頂</string>
     <string name="cheats_delete_confirm">刪除「%1$s」？你新增或匯入的金手指無法復原。</string>
     <string name="cheats_restore">復原 RetroArch 金手指</string>
     <string name="cheats_restored">已復原 %1$d 個金手指</string>
     <string name="cheats_restore_none">RetroArch 的金手指已全部在此</string>
+    <string name="cheats_delete_confirm_database">刪除「%1$s」？可透過「復原 RetroArch 金手指」找回。</string>
+    <string name="cheats_edit">編輯</string>
+    <string name="cheats_edit_title">編輯金手指</string>
 </resources>

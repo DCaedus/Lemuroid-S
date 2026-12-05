@@ -419,11 +419,13 @@
     <string name="settings_description_open_last_game">Wanneer die speletjie toemaak, wys die beginskerm</string>
     <string name="cheats_section_yours">Jou kullery</string>
     <string name="cheats_section_database">RetroArch-databasis</string>
-    <string name="cheats_hold_hint">Hou \'n kode ingedruk om dit vas te speld of uit te vee</string>
     <string name="cheats_pin">Speld bo vas</string>
     <string name="cheats_unpin">Ontspeld</string>
     <string name="cheats_delete_confirm">Vee \"%1$s\" uit? Kodes wat jy bygevoeg of ingevoer het, kan nie herstel word nie.</string>
     <string name="cheats_restore">Herstel RetroArch-kodes</string>
     <string name="cheats_restored">%1$d kodes herstel</string>
     <string name="cheats_restore_none">Al RetroArch se kodes is reeds hier</string>
+    <string name="cheats_delete_confirm_database">Vee \"%1$s\" uit? Jy kan dit terugkry met \"Herstel RetroArch-kodes\".</string>
+    <string name="cheats_edit">Wysig</string>
+    <string name="cheats_edit_title">Wysig kode</string>
 </resources>

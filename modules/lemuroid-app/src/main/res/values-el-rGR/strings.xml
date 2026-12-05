@@ -438,11 +438,13 @@
     <string name="settings_description_open_last_game">Με το κλείσιμο του παιχνιδιού εμφανίζεται η αρχική οθόνη</string>
     <string name="cheats_section_yours">Τα cheats σου</string>
     <string name="cheats_section_database">Βάση δεδομένων RetroArch</string>
-    <string name="cheats_hold_hint">Πάτησε παρατεταμένα ένα cheat για καρφίτσωμα ή διαγραφή</string>
     <string name="cheats_pin">Καρφίτσωμα στην κορυφή</string>
     <string name="cheats_unpin">Ξεκαρφίτσωμα</string>
     <string name="cheats_delete_confirm">Διαγραφή «%1$s»; Τα cheats που πρόσθεσες ή εισήγαγες δεν επαναφέρονται.</string>
     <string name="cheats_restore">Επαναφορά cheats RetroArch</string>
     <string name="cheats_restored">Επαναφέρθηκαν %1$d cheats</string>
     <string name="cheats_restore_none">Όλα τα cheats του RetroArch υπάρχουν ήδη</string>
+    <string name="cheats_delete_confirm_database">Διαγραφή «%1$s»; Μπορείς να το επαναφέρεις με «Επαναφορά cheats RetroArch».</string>
+    <string name="cheats_edit">Επεξεργασία</string>
+    <string name="cheats_edit_title">Επεξεργασία cheat</string>
 </resources>

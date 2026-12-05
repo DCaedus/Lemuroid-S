@@ -491,10 +491,12 @@
     <string name="cheats_no_browser">No browser found to open the page</string>
     <string name="cheats_section_yours">Your cheats</string>
     <string name="cheats_section_database">RetroArch database</string>
-    <string name="cheats_hold_hint">Touch and hold a cheat to pin or delete it</string>
     <string name="cheats_pin">Pin to top</string>
     <string name="cheats_unpin">Unpin</string>
     <string name="cheats_delete_confirm">Delete \"%1$s\"? Cheats you added or imported can\'t be restored.</string>
+    <string name="cheats_delete_confirm_database">Delete \"%1$s\"? You can bring it back with Restore RetroArch cheats.</string>
+    <string name="cheats_edit">Edit</string>
+    <string name="cheats_edit_title">Edit cheat</string>
     <string name="cheats_restore">Restore RetroArch cheats</string>
     <string name="cheats_restored">Restored %1$d cheats</string>
     <string name="cheats_restore_none">All of RetroArch\'s cheats are already here</string>
