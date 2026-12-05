@@ -433,6 +433,16 @@
     <string name="cheats_exported">Fusk exporterat</string>
     <string name="cheats_export_failed">Det gick inte att exportera fusket</string>
     <string name="cheats_no_browser">Ingen webbläsare hittades för att öppna sidan</string>
-    <string name="settings_start_screen_last_game">Senast spelade spel</string>
     <string name="game_launcher_waiting_saves">Spelet startar när sparfilerna har synkats</string>
+    <string name="settings_title_open_last_game">Läs in senast spelade ROM när appen startar</string>
+    <string name="settings_description_open_last_game">När spelet stängs visas startskärmen</string>
+    <string name="cheats_section_yours">Dina fusk</string>
+    <string name="cheats_section_database">RetroArch-databas</string>
+    <string name="cheats_hold_hint">Tryck länge på ett fusk för att fästa eller radera det</string>
+    <string name="cheats_pin">Fäst överst</string>
+    <string name="cheats_unpin">Lossa</string>
+    <string name="cheats_delete_confirm">Radera \"%1$s\"? Fusk du lagt till eller importerat kan inte återställas.</string>
+    <string name="cheats_restore">Återställ RetroArch-fusk</string>
+    <string name="cheats_restored">%1$d fusk återställda</string>
+    <string name="cheats_restore_none">Alla RetroArch-fusk finns redan här</string>
 </resources>

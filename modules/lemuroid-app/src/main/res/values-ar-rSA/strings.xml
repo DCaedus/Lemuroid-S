@@ -432,6 +432,16 @@
     <string name="cheats_exported">تم تصدير أكواد الغش</string>
     <string name="cheats_export_failed">تعذّر تصدير أكواد الغش</string>
     <string name="cheats_no_browser">لا يوجد متصفح لفتح الصفحة</string>
-    <string name="settings_start_screen_last_game">آخر لعبة تم لعبها</string>
     <string name="game_launcher_waiting_saves">ستبدأ اللعبة بعد مزامنة الحفظ</string>
+    <string name="settings_title_open_last_game">تحميل آخر ROM تم لعبها عند فتح التطبيق</string>
+    <string name="settings_description_open_last_game">عند إغلاق اللعبة تظهر شاشة البدء</string>
+    <string name="cheats_section_yours">غشّاتك</string>
+    <string name="cheats_section_database">قاعدة بيانات RetroArch</string>
+    <string name="cheats_hold_hint">المس مطولًا غشًا لتثبيته أو حذفه</string>
+    <string name="cheats_pin">تثبيت في الأعلى</string>
+    <string name="cheats_unpin">إلغاء التثبيت</string>
+    <string name="cheats_delete_confirm">حذف \"%1$s\"؟ لا يمكن استعادة الغشّات التي أضفتها أو استوردتها.</string>
+    <string name="cheats_restore">استعادة غشّات RetroArch</string>
+    <string name="cheats_restored">تمت استعادة %1$d غشًا</string>
+    <string name="cheats_restore_none">كل غشّات RetroArch موجودة بالفعل</string>
 </resources>

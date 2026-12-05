@@ -415,6 +415,11 @@ private fun InterfaceSettings() {
             title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
             items = stringListResource(R.array.pref_key_start_screen_display_names),
         )
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_open_last_game, false),
+            title = { Text(text = stringResource(id = R.string.settings_title_open_last_game)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_open_last_game)) },
+        )
         LemuroidSettingsList(
             state =
                 indexPreferenceState(

@@ -6,9 +6,9 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,19 +18,18 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -48,9 +47,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
@@ -58,6 +64,7 @@ import com.swordfish.lemuroid.app.shared.cheats.Cheat
 import com.swordfish.lemuroid.app.shared.cheats.CheatFileImport
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
+import com.swordfish.lemuroid.app.shared.cheats.GameCrc
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.Dispatchers
@@ -66,11 +73,12 @@ import kotlinx.coroutines.withContext
 
 /**
  * Lemuroid-S: the in-game Cheats page. A warning, then one switch per cheat (a cheat with several code
- * lines is one switch), and "Add cheat" for codes typed by the user (which can be deleted). The game's
- * cheats come from its file in Lemuroid-S/cheats, downloaded from libretro's database the first time.
- * Switching a cheat applies it when the menu closes; it stays on until the game is closed.
+ * lines is one switch), in two sections: the user's own (added or imported) and RetroArch's database.
+ * Touch and hold pins a cheat to the top of its section or deletes it; "Restore RetroArch cheats"
+ * downloads the database's again. The game's cheats come from its file in Lemuroid-S/cheats,
+ * downloaded from libretro's database the first time. Switching a cheat applies it when the menu
+ * closes; it stays on until the game is closed.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GameMenuCheatsScreen(
     game: Game,
@@ -85,6 +93,13 @@ fun GameMenuCheatsScreen(
     var attempt by remember { mutableIntStateOf(0) }
     var showAdd by remember { mutableStateOf(false) }
     var enabledKeys by remember { mutableStateOf(CheatSession.enabledKeys()) }
+    var toDelete by remember { mutableStateOf<Cheat?>(null) }
+    var restoring by remember { mutableStateOf(false) }
+    var hasDatabase by remember { mutableStateOf(false) }
+
+    LaunchedEffect(game.id) {
+        hasDatabase = withContext(Dispatchers.IO) { runCatching { store.hasDatabaseCheats(game) }.getOrDefault(false) }
+    }
 
     LaunchedEffect(attempt) {
         failed = false
@@ -181,57 +196,114 @@ fun GameMenuCheatsScreen(
             }
             loaded.isEmpty() -> Message(stringResource(R.string.cheats_none))
             else -> {
-                loaded.forEach { cheat ->
-                    CheatRow(
-                        cheat = cheat,
-                        enabled = cheat.key in enabledKeys,
-                        onToggle = { on ->
-                            CheatSession.setEnabled(cheat, on)
-                            enabledKeys = CheatSession.enabledKeys()
-                            onCheatsChanged()
-                        },
-                        onDelete =
-                            if (cheat.custom) {
-                                {
+                Message(stringResource(R.string.cheats_hold_hint))
+                // Lemuroid-S: the user's own (added or imported) cheats, then RetroArch's database ones;
+                // pinned cheats first in each.
+                val sections =
+                    listOf(
+                        R.string.cheats_section_yours to loaded.filter { it.custom },
+                        R.string.cheats_section_database to loaded.filter { !it.custom },
+                    )
+                sections.forEach { (title, list) ->
+                    if (list.isEmpty()) return@forEach
+                    SectionHeader(stringResource(title))
+                    list.sortedByDescending { it.pinned }.forEach { cheat ->
+                        CheatRow(
+                            cheat = cheat,
+                            enabled = cheat.key in enabledKeys,
+                            onToggle = { on ->
+                                CheatSession.setEnabled(cheat, on)
+                                enabledKeys = CheatSession.enabledKeys()
+                                onCheatsChanged()
+                            },
+                            onPin = { pinned ->
+                                scope.launch {
+                                    val updated = withContext(Dispatchers.IO) { store.setPinned(game, cheat, pinned, loaded) }
+                                    update(updated)
+                                }
+                            },
+                            onDelete = {
+                                if (cheat.custom) {
+                                    toDelete = cheat
+                                } else {
                                     scope.launch {
-                                        val updated = withContext(Dispatchers.IO) { store.removeCustom(game, cheat, loaded) }
+                                        val updated = withContext(Dispatchers.IO) { store.remove(game, cheat, loaded) }
                                         update(updated)
                                     }
                                 }
-                            } else {
-                                null
                             },
-                    )
+                        )
+                    }
                 }
             }
         }
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-        // The menu panel is narrow: the buttons wrap onto a second line when they don't fit.
-        FlowRow(
+        // Lemuroid-S: two rows of two buttons: adding and restoring cheats, then files.
+        Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OutlinedButton(enabled = cheats != null, onClick = { showAdd = true }) {
-                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.size(8.dp))
-                Text(stringResource(R.string.cheats_add))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(modifier = Modifier.weight(1f), enabled = cheats != null, onClick = { showAdd = true }) {
+                    Text(stringResource(R.string.cheats_add), textAlign = TextAlign.Center)
+                }
+                OutlinedButton(
+                    modifier = Modifier.weight(1f),
+                    enabled = cheats != null && hasDatabase && !restoring,
+                    onClick = {
+                        val current = cheats ?: emptyList()
+                        restoring = true
+                        scope.launch {
+                            val result = withContext(Dispatchers.IO) { store.restoreDatabase(game, current) }
+                            restoring = false
+                            when {
+                                result == null ->
+                                    Toast.makeText(context, R.string.cheats_download_failed, Toast.LENGTH_LONG).show()
+                                result.second == 0 ->
+                                    Toast.makeText(context, R.string.cheats_restore_none, Toast.LENGTH_SHORT).show()
+                                else -> {
+                                    update(result.first)
+                                    Toast.makeText(
+                                        context,
+                                        context.getString(R.string.cheats_restored, result.second),
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                            }
+                        }
+                    },
+                ) {
+                    Text(stringResource(R.string.cheats_restore), textAlign = TextAlign.Center)
+                }
             }
-            OutlinedButton(enabled = cheats != null, onClick = { importLauncher.launch(arrayOf("*/*")) }) {
-                Text(stringResource(R.string.cheats_import))
-            }
-            OutlinedButton(
-                enabled = !cheats.isNullOrEmpty(),
-                onClick = { exportLauncher.launch(store.exportFileName(game)) },
-            ) {
-                Text(stringResource(R.string.cheats_export))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    modifier = Modifier.weight(1f),
+                    enabled = cheats != null,
+                    onClick = { importLauncher.launch(arrayOf("*/*")) },
+                ) {
+                    Text(stringResource(R.string.cheats_import))
+                }
+                OutlinedButton(
+                    modifier = Modifier.weight(1f),
+                    enabled = !cheats.isNullOrEmpty(),
+                    onClick = { exportLauncher.launch(store.exportFileName(game)) },
+                ) {
+                    Text(stringResource(R.string.cheats_export))
+                }
             }
         }
-        // Lemuroid-S: more cheats on GameHacking.org: the game's page there (found with a search,
-        // as the site has no link by game name), where its cheats can be downloaded and imported.
+        // Lemuroid-S: more cheats on GameHacking.org: the game's page there, found by the ROM's CRC32
+        // (or with a search for discs), where its cheats can be downloaded and imported.
         TextButton(
             modifier = Modifier.padding(horizontal = 8.dp),
-            onClick = { openGameHacking(context, game, systemName) },
+            onClick = {
+                scope.launch {
+                    val crc = withContext(Dispatchers.IO) { GameCrc.of(context.applicationContext, game) }
+                    openGameHacking(context, game, systemName, crc)
+                }
+            },
         ) {
             Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.size(8.dp))
@@ -242,6 +314,28 @@ fun GameMenuCheatsScreen(
             text = stringResource(R.string.cheats_credit),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+
+    toDelete?.let { cheat ->
+        AlertDialog(
+            onDismissRequest = { toDelete = null },
+            text = { Text(stringResource(R.string.cheats_delete_confirm, cheat.description)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        toDelete = null
+                        val current = cheats ?: emptyList()
+                        scope.launch {
+                            val updated = withContext(Dispatchers.IO) { store.remove(game, cheat, current) }
+                            update(updated)
+                        }
+                    },
+                ) { Text(stringResource(R.string.cheats_delete)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { toDelete = null }) { Text(stringResource(R.string.cancel)) }
+            },
         )
     }
 
@@ -286,44 +380,103 @@ private fun Message(text: String) {
 }
 
 @Composable
+private fun SectionHeader(text: String) {
+    Text(
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+/** Tap switches the cheat; touch and hold opens Pin/Delete. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
 private fun CheatRow(
     cheat: Cheat,
     enabled: Boolean,
     onToggle: (Boolean) -> Unit,
-    onDelete: (() -> Unit)?,
+    onPin: (Boolean) -> Unit,
+    onDelete: () -> Unit,
 ) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .toggleable(value = enabled, role = Role.Switch, onValueChange = onToggle)
-                .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = cheat.description,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            val lines = Cheat.codeLines(cheat.code).size
-            if (lines > 1) {
-                Text(
-                    text = stringResource(R.string.cheats_code_lines, lines),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    var menuOpen by remember { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
+    Box {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .combinedClickable(
+                        role = Role.Switch,
+                        onClick = { onToggle(!enabled) },
+                        onLongClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            menuOpen = true
+                        },
+                    )
+                    .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (cheat.pinned) {
+                Icon(
+                    imageVector = PushPinIcon,
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 12.dp).size(18.dp),
+                    tint = MaterialTheme.colorScheme.primary,
                 )
             }
-        }
-        if (onDelete != null) {
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.cheats_delete))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = cheat.description,
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                val lines = Cheat.codeLines(cheat.code).size
+                if (lines > 1) {
+                    Text(
+                        text = stringResource(R.string.cheats_code_lines, lines),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
+            Switch(checked = enabled, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
         }
-        Switch(checked = enabled, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(if (cheat.pinned) R.string.cheats_unpin else R.string.cheats_pin)) },
+                leadingIcon = { Icon(PushPinIcon, contentDescription = null) },
+                onClick = {
+                    menuOpen = false
+                    onPin(!cheat.pinned)
+                },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.cheats_delete)) },
+                leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
+                onClick = {
+                    menuOpen = false
+                    onDelete()
+                },
+            )
+        }
     }
+}
+
+/** Material's "push pin" (not in the core icons set). */
+private val PushPinIcon: ImageVector by lazy {
+    ImageVector.Builder("PushPin", 24.dp, 24.dp, 24f, 24f)
+        .addPath(
+            pathData =
+                addPathNodes(
+                    "M16,9V4l1,0c0.55,0 1,-0.45 1,-1v0c0,-0.55 -0.45,-1 -1,-1H7C6.45,2 6,2.45 6,3v0" +
+                        "c0,0.55 0.45,1 1,1l1,0v5c0,1.66 -1.34,3 -3,3h0v2h5.97v7l1,1l1,-1v-7H19v-2h0" +
+                        "C17.34,12 16,10.66 16,9z",
+                ),
+            fill = SolidColor(Color.Black),
+        ).build()
 }
 
 @Composable
@@ -369,18 +522,24 @@ private fun AddCheatDialog(
 }
 
 /**
- * Lemuroid-S: opens [game]'s page on GameHacking.org. The site has no address by game name, so this
- * asks DuckDuckGo for its first GameHacking.org result ("!ducky" goes straight to it), searching for
- * the game's name without tags ("(USA, Europe)"...) and its console.
+ * Lemuroid-S: opens [game]'s page on GameHacking.org. Cartridge games are found by their ROM's CRC32
+ * ([crc]), as Pizza Boy does. Without one (discs, unreadable files), this asks DuckDuckGo for its first
+ * GameHacking.org result ("!ducky" goes straight to it), searching for the game's name without tags
+ * ("(USA, Europe)"...) and its console.
  */
 private fun openGameHacking(
     context: Context,
     game: Game,
     systemName: String,
+    crc: String?,
 ) {
-    val name = game.title.replace(Regex("""\s*[(\[][^)\]]*[)\]]"""), "").trim()
-    val query = "!ducky site:gamehacking.org $name $systemName"
-    val uri = Uri.parse("https://duckduckgo.com/?q=" + Uri.encode(query))
+    val uri =
+        if (crc != null) {
+            Uri.parse("https://gamehacking.org/?page=game&crc32=$crc")
+        } else {
+            val name = game.title.replace(Regex("""\s*[(\[][^)\]]*[)\]]"""), "").trim()
+            Uri.parse("https://duckduckgo.com/?q=" + Uri.encode("!ducky site:gamehacking.org $name $systemName"))
+        }
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         .onFailure { Toast.makeText(context, R.string.cheats_no_browser, Toast.LENGTH_SHORT).show() }
 }

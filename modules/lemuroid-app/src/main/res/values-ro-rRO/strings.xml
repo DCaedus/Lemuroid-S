@@ -421,6 +421,16 @@
     <string name="cheats_exported">Trucuri exportate</string>
     <string name="cheats_export_failed">Trucurile nu au putut fi exportate</string>
     <string name="cheats_no_browser">Nu s-a găsit niciun browser pentru a deschide pagina</string>
-    <string name="settings_start_screen_last_game">Ultimul joc jucat</string>
     <string name="game_launcher_waiting_saves">Jocul va porni după sincronizarea salvărilor</string>
+    <string name="settings_title_open_last_game">Încarcă ultimul ROM jucat la pornirea aplicației</string>
+    <string name="settings_description_open_last_game">La închiderea jocului apare ecranul de start</string>
+    <string name="cheats_section_yours">Codurile tale</string>
+    <string name="cheats_section_database">Baza de date RetroArch</string>
+    <string name="cheats_hold_hint">Ține apăsat pe un cod pentru a-l fixa sau șterge</string>
+    <string name="cheats_pin">Fixează sus</string>
+    <string name="cheats_unpin">Anulează fixarea</string>
+    <string name="cheats_delete_confirm">Ștergi „%1$s”? Codurile adăugate sau importate nu pot fi restaurate.</string>
+    <string name="cheats_restore">Restaurează codurile RetroArch</string>
+    <string name="cheats_restored">%1$d coduri restaurate</string>
+    <string name="cheats_restore_none">Toate codurile RetroArch sunt deja aici</string>
 </resources>

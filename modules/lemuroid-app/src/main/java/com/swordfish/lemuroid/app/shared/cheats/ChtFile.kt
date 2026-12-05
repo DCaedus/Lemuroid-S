@@ -9,7 +9,8 @@ package com.swordfish.lemuroid.app.shared.cheats
  *   cheat0_enable = false
  *
  * Cheats are always written turned off: Lemuroid-S starts every game with all cheats off. Cheats the
- * user added are marked with "cheatN_lemuroids_custom = true", which RetroArch ignores. RetroArch's
+ * user added are marked with "cheatN_lemuroids_custom = true" and pinned ones with
+ * "cheatN_lemuroids_pinned = true", which RetroArch ignores. RetroArch's
  * memory-search cheats (an address instead of a code) aren't supported and are skipped.
  */
 object ChtFile {
@@ -33,6 +34,7 @@ object ChtFile {
                 description = fields["desc"]?.trim()?.takeIf { it.isNotEmpty() } ?: code,
                 code = code,
                 custom = fields[CUSTOM_KEY] == "true",
+                pinned = fields[PINNED_KEY] == "true",
             )
         }
     }
@@ -45,6 +47,7 @@ object ChtFile {
                 append("cheat").append(index).append("_code = ").append(quote(cheat.code)).append('\n')
                 append("cheat").append(index).append("_enable = false\n")
                 if (cheat.custom) append("cheat").append(index).append('_').append(CUSTOM_KEY).append(" = true\n")
+                if (cheat.pinned) append("cheat").append(index).append('_').append(PINNED_KEY).append(" = true\n")
                 append('\n')
             }
         }
@@ -63,4 +66,5 @@ object ChtFile {
     private fun quote(value: String): String = "\"" + value.replace("\"", "\\\"").replace("\n", " ") + "\""
 
     private const val CUSTOM_KEY = "lemuroids_custom"
+    private const val PINNED_KEY = "lemuroids_pinned"
 }

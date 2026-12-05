@@ -178,16 +178,16 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
     }
 
     /**
-     * Lemuroid-S: with "Last played game" as start screen, opening the app from the launcher starts
-     * that game straight away (Home is behind it). Not after the game closes, nor from shortcuts.
+     * Lemuroid-S: with "Open last game on start", opening the app from the launcher starts the last
+     * played game straight away; closing it shows the start screen. Not from shortcuts.
      */
     private fun openLastGameIfAsked() {
         if (intent?.action != Intent.ACTION_MAIN) return
         if (!FirstLaunchSetup.isDone(applicationContext)) return
-        val value =
+        val enabled =
             SharedPreferencesHelper.getSharedPreferences(applicationContext)
-                .getString(getString(R.string.pref_key_start_screen), START_SCREEN_HOME)
-        if (value != START_SCREEN_LAST_GAME) return
+                .getBoolean(getString(R.string.pref_key_open_last_game), false)
+        if (!enabled) return
         lifecycleScope.launch {
             val game = withContext(Dispatchers.IO) { retrogradeDb.gameDao().asyncSelectFirstRecents(1).firstOrNull() }
             if (game != null) gameInteractor.onGamePlay(game)
@@ -534,7 +534,6 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
 
 private const val START_SCREEN_HOME = "home"
 private const val START_SCREEN_FAVORITES = "favorites"
-private const val START_SCREEN_LAST_GAME = "last_game"
 private const val START_SCREEN_SYSTEMS = "systems"
 
 /**

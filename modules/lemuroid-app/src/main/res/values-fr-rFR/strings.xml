@@ -433,6 +433,16 @@
     <string name="cheats_exported">Codes exportés</string>
     <string name="cheats_export_failed">Impossible d\'exporter les codes</string>
     <string name="cheats_no_browser">Aucun navigateur pour ouvrir la page</string>
-    <string name="settings_start_screen_last_game">Dernier jeu joué</string>
     <string name="game_launcher_waiting_saves">Le jeu démarrera une fois les sauvegardes synchronisées</string>
+    <string name="settings_title_open_last_game">Charger la dernière ROM jouée au lancement</string>
+    <string name="settings_description_open_last_game">Fermer le jeu affiche l\'écran de démarrage</string>
+    <string name="cheats_section_yours">Vos codes</string>
+    <string name="cheats_section_database">Base de données RetroArch</string>
+    <string name="cheats_hold_hint">Appuyez longuement sur un code pour l\'épingler ou le supprimer</string>
+    <string name="cheats_pin">Épingler en haut</string>
+    <string name="cheats_unpin">Désépingler</string>
+    <string name="cheats_delete_confirm">Supprimer « %1$s » ? Les codes ajoutés ou importés ne peuvent pas être restaurés.</string>
+    <string name="cheats_restore">Restaurer les codes RetroArch</string>
+    <string name="cheats_restored">%1$d codes restaurés</string>
+    <string name="cheats_restore_none">Tous les codes RetroArch sont déjà là</string>
 </resources>

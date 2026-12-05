@@ -7,8 +7,10 @@ package com.swordfish.lemuroid.app.shared.cheats
 data class Cheat(
     val description: String,
     val code: String,
-    /** Added by the user in the app (can be deleted), rather than from libretro's database. */
+    /** Added or imported by the user, rather than from libretro's (RetroArch's) database. */
     val custom: Boolean = false,
+    /** Shown at the top of its section. */
+    val pinned: Boolean = false,
 ) {
     /** Identifies the cheat while the game runs, even if the list around it changes. */
     val key: String

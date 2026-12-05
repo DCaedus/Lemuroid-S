@@ -433,6 +433,16 @@
     <string name="cheats_exported">Οι κωδικοί εξήχθησαν</string>
     <string name="cheats_export_failed">Δεν ήταν δυνατή η εξαγωγή των κωδικών</string>
     <string name="cheats_no_browser">Δεν βρέθηκε πρόγραμμα περιήγησης για το άνοιγμα της σελίδας</string>
-    <string name="settings_start_screen_last_game">Τελευταίο παιχνίδι</string>
     <string name="game_launcher_waiting_saves">Το παιχνίδι θα ξεκινήσει μόλις συγχρονιστούν οι αποθηκεύσεις</string>
+    <string name="settings_title_open_last_game">Φόρτωση του τελευταίου ROM κατά την έναρξη</string>
+    <string name="settings_description_open_last_game">Με το κλείσιμο του παιχνιδιού εμφανίζεται η αρχική οθόνη</string>
+    <string name="cheats_section_yours">Τα cheats σου</string>
+    <string name="cheats_section_database">Βάση δεδομένων RetroArch</string>
+    <string name="cheats_hold_hint">Πάτησε παρατεταμένα ένα cheat για καρφίτσωμα ή διαγραφή</string>
+    <string name="cheats_pin">Καρφίτσωμα στην κορυφή</string>
+    <string name="cheats_unpin">Ξεκαρφίτσωμα</string>
+    <string name="cheats_delete_confirm">Διαγραφή «%1$s»; Τα cheats που πρόσθεσες ή εισήγαγες δεν επαναφέρονται.</string>
+    <string name="cheats_restore">Επαναφορά cheats RetroArch</string>
+    <string name="cheats_restored">Επαναφέρθηκαν %1$d cheats</string>
+    <string name="cheats_restore_none">Όλα τα cheats του RetroArch υπάρχουν ήδη</string>
 </resources>

@@ -100,16 +100,62 @@ class CheatStore(private val appContext: Context) {
     /** File name for exporting [game]'s cheats, like RetroArch's. */
     fun exportFileName(game: Game): String = fileName(game)
 
-    /** Removes a cheat the user added. Returns the new list. */
-    fun removeCustom(
+    /**
+     * Removes a cheat. One from the database comes back with [restoreDatabase]; one the user added or
+     * imported is gone for good. Returns the new list.
+     */
+    fun remove(
         game: Game,
         cheat: Cheat,
         current: List<Cheat>,
     ): List<Cheat> {
         val system = systemOf(game) ?: return current
-        val updated = current.filterNot { it.custom && it.key == cheat.key }
+        val updated = current.filterNot { it.key == cheat.key && it.custom == cheat.custom }
         writeLocal(system, game, updated)
         return updated
+    }
+
+    /** Pins [cheat] to the top of its section, or unpins it. Returns the new list. */
+    fun setPinned(
+        game: Game,
+        cheat: Cheat,
+        pinned: Boolean,
+        current: List<Cheat>,
+    ): List<Cheat> {
+        val system = systemOf(game) ?: return current
+        val updated = current.map { if (it.key == cheat.key && it.custom == cheat.custom) it.copy(pinned = pinned) else it }
+        writeLocal(system, game, updated)
+        return updated
+    }
+
+    /** Whether libretro's database has cheats for [game] (so they can be restored). Blocks. */
+    fun hasDatabaseCheats(game: Game): Boolean {
+        val system = systemOf(game) ?: return false
+        return CheatIndex.match(appContext, system.libretroFullName, game.title).isNotEmpty()
+    }
+
+    /**
+     * Downloads [game]'s cheats from the database again: deleted ones come back, in the database's
+     * order, and pinned ones stay pinned. The user's own cheats aren't touched. Returns the new list
+     * and how many cheats came back, or null if the download failed. Blocks.
+     */
+    fun restoreDatabase(
+        game: Game,
+        current: List<Cheat>,
+    ): Pair<List<Cheat>, Int>? {
+        val system = systemOf(game) ?: return null
+        val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
+        if (sources.isEmpty()) return current to 0
+        val downloaded = download(system, sources) ?: return null
+        val existing = current.filter { !it.custom }.associateBy { normalizedCode(it.code) }
+        val restored = downloaded.map { cheat -> existing[normalizedCode(cheat.code)] ?: cheat }
+        val restoredCodes = restored.map { normalizedCode(it.code) }.toSet()
+        // Database cheats from an older version of the file that aren't in the database any more stay.
+        val kept = current.filter { !it.custom && normalizedCode(it.code) !in restoredCodes }
+        val added = restored.count { normalizedCode(it.code) !in existing }
+        val updated = current.filter { it.custom } + restored + kept
+        writeLocal(system, game, updated)
+        return updated to added
     }
 
     private fun systemOf(game: Game): GameSystem? = runCatching { GameSystem.findById(game.systemId) }.getOrNull()

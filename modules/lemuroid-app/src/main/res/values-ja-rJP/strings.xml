@@ -436,6 +436,16 @@
     <string name="cheats_exported">チートをエクスポートしました</string>
     <string name="cheats_export_failed">チートをエクスポートできませんでした</string>
     <string name="cheats_no_browser">ページを開くブラウザが見つかりません</string>
-    <string name="settings_start_screen_last_game">最後にプレイしたゲーム</string>
     <string name="game_launcher_waiting_saves">セーブの同期が終わるとゲームが始まります</string>
+    <string name="settings_title_open_last_game">アプリ起動時に最後に遊んだROMを読み込む</string>
+    <string name="settings_description_open_last_game">ゲームを閉じるとスタート画面が表示されます</string>
+    <string name="cheats_section_yours">自分のチート</string>
+    <string name="cheats_section_database">RetroArchのデータベース</string>
+    <string name="cheats_hold_hint">チートを長押しすると固定・削除できます</string>
+    <string name="cheats_pin">上に固定</string>
+    <string name="cheats_unpin">固定を解除</string>
+    <string name="cheats_delete_confirm">「%1$s」を削除しますか？追加・インポートしたチートは復元できません。</string>
+    <string name="cheats_restore">RetroArchのチートを復元</string>
+    <string name="cheats_restored">%1$d件のチートを復元しました</string>
+    <string name="cheats_restore_none">RetroArchのチートはすべて揃っています</string>
 </resources>

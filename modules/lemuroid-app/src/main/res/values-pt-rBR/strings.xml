@@ -433,6 +433,16 @@
     <string name="cheats_exported">Trapaças exportadas</string>
     <string name="cheats_export_failed">Não foi possível exportar as trapaças</string>
     <string name="cheats_no_browser">Nenhum navegador encontrado para abrir a página</string>
-    <string name="settings_start_screen_last_game">Último jogo jogado</string>
     <string name="game_launcher_waiting_saves">O jogo vai começar quando os saves forem sincronizados</string>
+    <string name="settings_title_open_last_game">Carregar a última ROM jogada ao abrir o app</string>
+    <string name="settings_description_open_last_game">Ao fechar o jogo, a tela inicial é exibida</string>
+    <string name="cheats_section_yours">Seus cheats</string>
+    <string name="cheats_section_database">Banco de dados do RetroArch</string>
+    <string name="cheats_hold_hint">Toque e segure um cheat para fixar ou excluir</string>
+    <string name="cheats_pin">Fixar no topo</string>
+    <string name="cheats_unpin">Desafixar</string>
+    <string name="cheats_delete_confirm">Excluir \"%1$s\"? Cheats que você adicionou ou importou não podem ser restaurados.</string>
+    <string name="cheats_restore">Restaurar cheats do RetroArch</string>
+    <string name="cheats_restored">%1$d cheats restaurados</string>
+    <string name="cheats_restore_none">Todos os cheats do RetroArch já estão aqui</string>
 </resources>

@@ -425,6 +425,16 @@
     <string name="cheats_exported">הצ\'יטים יוצאו</string>
     <string name="cheats_export_failed">לא ניתן היה לייצא את הצ\'יטים</string>
     <string name="cheats_no_browser">לא נמצא דפדפן לפתיחת הדף</string>
-    <string name="settings_start_screen_last_game">המשחק האחרון ששוחק</string>
     <string name="game_launcher_waiting_saves">המשחק יתחיל לאחר סנכרון השמירות</string>
+    <string name="settings_title_open_last_game">טעינת ה-ROM האחרון בפתיחת האפליקציה</string>
+    <string name="settings_description_open_last_game">סגירת המשחק מציגה את מסך הפתיחה</string>
+    <string name="cheats_section_yours">הצ׳יטים שלך</string>
+    <string name="cheats_section_database">מסד הנתונים של RetroArch</string>
+    <string name="cheats_hold_hint">לחיצה ארוכה על צ׳יט כדי להצמיד או למחוק אותו</string>
+    <string name="cheats_pin">הצמדה למעלה</string>
+    <string name="cheats_unpin">ביטול הצמדה</string>
+    <string name="cheats_delete_confirm">למחוק את \"%1$s\"? לא ניתן לשחזר צ׳יטים שהוספת או ייבאת.</string>
+    <string name="cheats_restore">שחזור הצ׳יטים של RetroArch</string>
+    <string name="cheats_restored">שוחזרו %1$d צ׳יטים</string>
+    <string name="cheats_restore_none">כל הצ׳יטים של RetroArch כבר כאן</string>
 </resources>
