@@ -138,6 +138,9 @@ interface GameDao {
     @Delete
     fun delete(games: List<Game>)
 
+    @Query("DELETE FROM games WHERE systemId IN (:systemIds)")
+    fun deleteBySystems(systemIds: List<String>): Int
+
     @Update
     suspend fun update(game: Game)
 

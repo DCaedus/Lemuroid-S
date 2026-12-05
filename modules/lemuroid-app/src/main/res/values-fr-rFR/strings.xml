@@ -433,4 +433,6 @@
     <string name="cheats_exported">Codes exportés</string>
     <string name="cheats_export_failed">Impossible d\'exporter les codes</string>
     <string name="cheats_no_browser">Aucun navigateur pour ouvrir la page</string>
+    <string name="settings_start_screen_last_game">Dernier jeu joué</string>
+    <string name="game_launcher_waiting_saves">Le jeu démarrera une fois les sauvegardes synchronisées</string>
 </resources>

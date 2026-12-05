@@ -433,4 +433,6 @@
     <string name="cheats_exported">金手指已导出</string>
     <string name="cheats_export_failed">无法导出金手指</string>
     <string name="cheats_no_browser">找不到可打开页面的浏览器</string>
+    <string name="settings_start_screen_last_game">上次玩的游戏</string>
+    <string name="game_launcher_waiting_saves">存档同步完成后将启动游戏</string>
 </resources>

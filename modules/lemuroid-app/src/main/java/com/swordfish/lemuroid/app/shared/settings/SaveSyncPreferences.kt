@@ -9,7 +9,7 @@ import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreference
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
-import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 
 class SaveSyncPreferences(private val saveSyncManager: SaveSyncManager) {
@@ -98,10 +98,10 @@ class SaveSyncPreferences(private val saveSyncManager: SaveSyncManager) {
             dependency = keySyncEnabled(context)
             isEnabled = saveSyncManager.isConfigured() && !syncInProgress
             entries =
-                CoreID.values()
+                GameSystem.visibleCores()
                     .map { saveSyncManager.getDisplayNameForCore(context, it) }
                     .toTypedArray()
-            entryValues = CoreID.values().map { it.coreName }.toTypedArray()
+            entryValues = GameSystem.visibleCores().map { it.coreName }.toTypedArray()
             isIconSpaceReserved = false
         }
     }

@@ -109,7 +109,8 @@ class CoreUpdaterImpl(
         }
 
         val url = CoresRelease.coreUrl(Build.SUPPORTED_ABIS.first(), libFileName)
-        val tempFile = File(coresDirectory, "$libFileName.download")
+        // Lemuroid-S: its own temporary name, as a game start and the core update may download it at once.
+        val tempFile = File(coresDirectory, "$libFileName.${System.nanoTime()}.download")
         try {
             downloadZippedLibrary(url, tempFile)
             if (!tempFile.renameTo(destFile)) throw IllegalStateException("Could not save $libFileName")

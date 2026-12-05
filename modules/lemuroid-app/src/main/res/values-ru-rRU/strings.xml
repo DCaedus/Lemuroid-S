@@ -433,4 +433,6 @@
     <string name="cheats_exported">Читы экспортированы</string>
     <string name="cheats_export_failed">Не удалось экспортировать читы</string>
     <string name="cheats_no_browser">Не найден браузер, чтобы открыть страницу</string>
+    <string name="settings_start_screen_last_game">Последняя игра</string>
+    <string name="game_launcher_waiting_saves">Игра запустится после синхронизации сохранений</string>
 </resources>

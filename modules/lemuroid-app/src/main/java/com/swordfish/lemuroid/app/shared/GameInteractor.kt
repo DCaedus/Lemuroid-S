@@ -25,9 +25,6 @@ class GameInteractor(
     private val customCoverManager: CustomCoverManager,
 ) {
     fun onGamePlay(game: Game) {
-        if (!ensureNotBusy()) {
-            return
-        }
         if (!ensureNotificationsPermissionAvailable()) {
             return
         }
@@ -35,9 +32,6 @@ class GameInteractor(
     }
 
     fun onGameRestart(game: Game) {
-        if (!ensureNotBusy()) {
-            return
-        }
         if (!ensureNotificationsPermissionAvailable()) {
             return
         }
@@ -123,11 +117,4 @@ class GameInteractor(
         return false
     }
 
-    private fun ensureNotBusy(): Boolean {
-        if (activity.isBusy()) {
-            activity.activity().displayToast(R.string.game_interactory_busy)
-            return false
-        }
-        return true
-    }
 }

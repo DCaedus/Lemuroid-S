@@ -1464,10 +1464,21 @@ data class GameSystem(
                 ),
             )
 
+        /**
+         * Lemuroid-S: systems kept in the code but hidden from the app until they work well enough:
+         * they aren't scanned, listed or offered anywhere. 3DS: Azahar renders badly through
+         * LibretroDroid's OpenGL ES for now.
+         */
+        val HIDDEN_SYSTEMS: Set<SystemID> = setOf(SystemID.NINTENDO_3DS)
+
+        private val VISIBLE_SYSTEMS by lazy { SYSTEMS.filter { it.id !in HIDDEN_SYSTEMS } }
+
+        fun isHidden(systemId: String): Boolean = HIDDEN_SYSTEMS.any { it.dbname == systemId }
+
         private val byIdCache by lazy { mapOf(*SYSTEMS.map { it.id.dbname to it }.toTypedArray()) }
         private val byExtensionCache by lazy {
             val mutableMap = mutableMapOf<String, GameSystem>()
-            for (system in SYSTEMS) {
+            for (system in VISIBLE_SYSTEMS) {
                 for (extension in system.uniqueExtensions) {
                     mutableMap[extension.lowercase(Locale.US)] = system
                 }
@@ -1477,11 +1488,14 @@ data class GameSystem(
 
         fun findById(id: String): GameSystem = byIdCache.getValue(id)
 
-        fun all() = SYSTEMS
+        fun all() = VISIBLE_SYSTEMS
 
         fun getSupportedExtensions(): List<String> {
-            return SYSTEMS.flatMap { it.supportedExtensions }
+            return VISIBLE_SYSTEMS.flatMap { it.supportedExtensions }
         }
+
+        /** Lemuroid-S: cores of the systems shown in the app. */
+        fun visibleCores(): List<CoreID> = CoreID.values().filter { findSystemForCore(it).isNotEmpty() }
 
         fun findSystemForCore(coreID: CoreID): List<GameSystem> {
             return all().filter { system -> system.systemCoreConfigs.any { it.coreID == coreID } }

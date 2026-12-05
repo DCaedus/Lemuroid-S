@@ -139,7 +139,7 @@ class TVSetupActivity : ComponentActivity() {
             val roms = DirectoriesManager(context.applicationContext).createInternalRomsDirectory()
             // Folders from earlier versions in other capitals (e.g. "gba") are kept: no "GBA" next to them.
             val existing = roms.list()?.map { it.lowercase() }?.toSet() ?: emptySet()
-            MainFolder.ROM_FOLDERS.values.filter { it.lowercase() !in existing }.forEach { File(roms, it).mkdirs() }
+            MainFolder.visibleRomFolders().filter { it.lowercase() !in existing }.forEach { File(roms, it).mkdirs() }
             return roms
         }
     }

@@ -432,4 +432,6 @@
     <string name="cheats_exported">Cheaty exportovány</string>
     <string name="cheats_export_failed">Cheaty se nepodařilo exportovat</string>
     <string name="cheats_no_browser">Nebyl nalezen prohlížeč pro otevření stránky</string>
+    <string name="settings_start_screen_last_game">Naposledy hraná hra</string>
+    <string name="game_launcher_waiting_saves">Hra se spustí po synchronizaci uložených pozic</string>
 </resources>

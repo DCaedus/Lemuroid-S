@@ -181,11 +181,13 @@
         <item>home</item>
         <item>favorites</item>
         <item>systems</item>
+        <item>last_game</item>
     </string-array>
     <string-array translatable="false" name="pref_key_start_screen_display_names">
         <item>@string/title_home</item>
         <item>@string/favorites</item>
         <item>@string/title_systems</item>
+        <item>@string/settings_start_screen_last_game</item>
     </string-array>
     <string-array translatable="false" name="pref_key_fast_forward_button_system_values">
         <item>default</item>

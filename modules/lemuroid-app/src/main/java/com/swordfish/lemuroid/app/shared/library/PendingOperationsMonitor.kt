@@ -39,6 +39,18 @@ class PendingOperationsMonitor(private val appContext: Context) {
         )
     }
 
+    /**
+     * Lemuroid-S: work a game has to wait for, as it writes the save files a game loads. Core updates
+     * and library scans don't hold games back: a missing core is asked for when the game starts.
+     */
+    fun gameLaunchBlocked(): Flow<Boolean> {
+        return operationsInProgress(
+            Operation.SAVES_IMPORT,
+            Operation.SAVES_SYNC_ONE_SHOT,
+            Operation.SAVES_SYNC_PERIODIC,
+        )
+    }
+
     fun isCoversImportInProgress(): Flow<Boolean> {
         return operationsInProgress(Operation.COVERS_IMPORT)
     }

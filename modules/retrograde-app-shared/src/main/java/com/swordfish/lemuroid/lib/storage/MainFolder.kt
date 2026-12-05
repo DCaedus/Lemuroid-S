@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import com.swordfish.lemuroid.lib.R
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
@@ -307,6 +308,10 @@ class MainFolder(private val appContext: Context) {
             return systemId?.let { SYSTEM_FOLDERS[it] } ?: systemDbName
         }
 
+        /** Lemuroid-S: ROM folders of the systems shown in the app (hidden ones get no folder). */
+        fun visibleRomFolders(): List<String> =
+            ROM_FOLDERS.filterKeys { it !in GameSystem.HIDDEN_SYSTEMS }.values.toList()
+
         /**
          * Creates the system subfolders that are missing in [romsFolder] (never touches existing files),
          * so systems added in new versions get their folder too. With [onlyIfOrganized], a folder that
@@ -321,7 +326,7 @@ class MainFolder(private val appContext: Context) {
             val existingNames = existing.values.filter { it.isDirectory }.map { it.name.lowercase() }.toSet()
             val hasSystemFolders = ROM_FOLDERS.values.any { it.lowercase() in existingNames }
             if (onlyIfOrganized && existing.isNotEmpty() && !hasSystemFolders) return
-            ROM_FOLDERS.values
+            visibleRomFolders()
                 .filter { it.lowercase() !in existingNames }
                 .sorted()
                 .forEach { runCatching { romsFolder.subFolder(it) } }

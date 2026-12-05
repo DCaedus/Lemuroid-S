@@ -26,7 +26,7 @@ object deps {
         const val activity        = "1.13.0"
         const val libretrodroid   = "0.14.0"
         const val composeBom      = "2026.06.01"
-        const val padkit          = "1.0.0-beta1"
+        const val padkit          = "1.0.0"
         const val coroutines      = "1.10.2"
 
         // Make sure this is compatible with current bom versions:

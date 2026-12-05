@@ -1,5 +1,7 @@
-- Cheats in the game menu: one switch per cheat, downloaded automatically, add your own or import RetroArch/mGBA files. Games always start with cheats off
-- Metal Slug: down jumps, left shoots, right and up throw bombs. RetroArch button remap files (.rmp) supported
+- Cheats in the game menu: one switch per cheat, downloaded automatically, add your own or import RetroArch/mGBA files
+- Metal Slug button remaps. RetroArch remap files (.rmp) supported
 - Download resources: cores, covers and cheats
+- Games open right away when the app starts. New start screen: Last played game
 - New default views and ROM folders in capitals (ROMS, GBA, SNES…)
 - Images in the Lemuroid-S folder no longer show up in Gallery
+- 3DS hidden until its graphics are fixed

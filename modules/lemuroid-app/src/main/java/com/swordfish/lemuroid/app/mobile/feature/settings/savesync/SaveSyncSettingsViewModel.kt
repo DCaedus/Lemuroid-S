@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
-import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -66,12 +66,12 @@ class SaveSyncSettingsViewModel(
     }
 
     private fun computeCoreNames(): List<String> {
-        return CoreID.values().map { it.coreName }
+        return GameSystem.visibleCores().map { it.coreName }
     }
 
     private fun computeCoreVisibleNames(): List<String> {
         val context = getContext()
-        return CoreID.values().map { saveSyncManager.getDisplayNameForCore(context, it) }
+        return GameSystem.visibleCores().map { saveSyncManager.getDisplayNameForCore(context, it) }
     }
 
     private fun getContext(): Context {

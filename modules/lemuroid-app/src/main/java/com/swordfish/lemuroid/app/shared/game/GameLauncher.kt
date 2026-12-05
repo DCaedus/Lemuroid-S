@@ -13,6 +13,7 @@ import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import android.app.Activity
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
 import com.swordfish.lemuroid.common.displayToast
 import com.swordfish.lemuroid.lib.core.CoresSelection
@@ -21,6 +22,7 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
@@ -53,6 +55,10 @@ class GameLauncher(
                 withContext(Dispatchers.Main) { activity.displayToast(R.string.game_process_another_game_running) }
                 return@launch
             }
+            if (!waitForSavesWork(activity)) {
+                withContext(Dispatchers.Main) { activity.displayToast(R.string.game_interactory_busy) }
+                return@launch
+            }
             val system = GameSystem.findById(game.systemId)
             val coreConfig = coresSelection.getCoreConfigForSystem(system)
             if (!ensureCoreDownloaded(activity, system, coreConfig.coreID)) return@launch
@@ -61,6 +67,18 @@ class GameLauncher(
         }
 
         return true
+    }
+
+    /**
+     * Lemuroid-S: a Drive sync or saves import may be writing save files (e.g. the sync that runs when
+     * the app opens). Instead of refusing the game, it starts as soon as that work is done. Returns
+     * false if it takes too long.
+     */
+    private suspend fun waitForSavesWork(activity: Activity): Boolean {
+        val blocked = PendingOperationsMonitor(activity.applicationContext).gameLaunchBlocked()
+        if (!blocked.first()) return true
+        withContext(Dispatchers.Main) { activity.displayToast(R.string.game_launcher_waiting_saves) }
+        return withTimeoutOrNull(SAVES_WORK_TIMEOUT_MS) { blocked.first { !it } } != null
     }
 
     /**
@@ -166,6 +184,7 @@ class GameLauncher(
 
     companion object {
         private const val PREVIOUS_GAME_TIMEOUT_MS = 20_000L
+        private const val SAVES_WORK_TIMEOUT_MS = 120_000L
         private const val POLL_MS = 250L
     }
 }

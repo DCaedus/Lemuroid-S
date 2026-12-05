@@ -9,7 +9,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.ImmersiveActivity
-import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
 import com.swordfish.lemuroid.app.tv.channel.ChannelUpdateWork
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
@@ -22,11 +21,8 @@ import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.filter
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -80,7 +76,6 @@ class ExternalGameLauncherActivity : ImmersiveActivity(), GameLaunchHost {
     }
 
     private suspend fun loadGame(gameId: Int) {
-        waitPendingOperations()
 
         val game =
             retrogradeDatabase.gameDao().selectById(gameId)
@@ -101,18 +96,8 @@ class ExternalGameLauncherActivity : ImmersiveActivity(), GameLaunchHost {
         }
     }
 
-    private suspend fun waitPendingOperations() {
-        getLoadingLiveData()
-            .filter { !it }
-            .first()
-    }
-
     private fun displayErrorMessage() {
         displayErrorDialog(R.string.game_loader_error_load_game, R.string.ok) { finish() }
-    }
-
-    private fun getLoadingLiveData(): Flow<Boolean> {
-        return PendingOperationsMonitor(applicationContext).anyOperationInProgress()
     }
 
     // Lemuroid-S: the game screen's result through the activity result API (was onActivityResult).

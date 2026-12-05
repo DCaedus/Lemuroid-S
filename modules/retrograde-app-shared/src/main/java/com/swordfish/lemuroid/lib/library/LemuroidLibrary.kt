@@ -220,7 +220,8 @@ class LemuroidLibrary(
         storageFile: GroupedStorageFiles,
         game: Game?,
     ): ScanEntry {
-        return if (game != null) {
+        // Lemuroid-S: games of hidden systems are dropped from the library on the next scan.
+        return if (game != null && !GameSystem.isHidden(game.systemId)) {
             ScanEntry.GameFile(storageFile, game)
         } else {
             ScanEntry.File(storageFile)
@@ -387,7 +388,7 @@ class LemuroidLibrary(
         gameMetadata: GameMetadata?,
         lastIndexedAt: Long,
     ): Game? {
-        if (gameMetadata == null) {
+        if (gameMetadata == null || GameSystem.isHidden(gameMetadata.system!!)) {
             return null
         }
 

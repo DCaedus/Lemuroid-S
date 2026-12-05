@@ -42,6 +42,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -87,8 +88,8 @@ import com.swordfish.lemuroid.ext.feature.review.ReviewManager
 import com.swordfish.lemuroid.lib.android.RetrogradeComponentActivity
 import com.swordfish.lemuroid.lib.bios.BiosManager
 import com.swordfish.lemuroid.lib.injection.PerActivity
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.MetaSystemID
-import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -98,7 +99,10 @@ import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import dagger.Provides
 import de.charlex.compose.material3.HtmlText
 import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @OptIn(DelicateCoroutinesApi::class)
@@ -152,6 +156,8 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
             reviewManager.initialize(applicationContext)
         }
 
+        if (savedInstanceState == null) openLastGameIfAsked()
+
         setContent {
             val navController = rememberNavController()
             val coreDownloads = remember { CoreDownloads(applicationContext, retrogradeDb, coreUpdater) }
@@ -168,6 +174,23 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * Lemuroid-S: with "Last played game" as start screen, opening the app from the launcher starts
+     * that game straight away (Home is behind it). Not after the game closes, nor from shortcuts.
+     */
+    private fun openLastGameIfAsked() {
+        if (intent?.action != Intent.ACTION_MAIN) return
+        if (!FirstLaunchSetup.isDone(applicationContext)) return
+        val value =
+            SharedPreferencesHelper.getSharedPreferences(applicationContext)
+                .getString(getString(R.string.pref_key_start_screen), START_SCREEN_HOME)
+        if (value != START_SCREEN_LAST_GAME) return
+        lifecycleScope.launch {
+            val game = withContext(Dispatchers.IO) { retrogradeDb.gameDao().asyncSelectFirstRecents(1).firstOrNull() }
+            if (game != null) gameInteractor.onGamePlay(game)
         }
     }
 
@@ -441,8 +464,8 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                 val message =
                     remember {
                         val systemFolders =
-                            SystemID.values()
-                                .joinToString(", ") { "<i>${it.dbname}</i>" }
+                            GameSystem.all()
+                                .joinToString(", ") { "<i>${it.id.dbname}</i>" }
 
                         getString(R.string.lemuroid_help_content)
                             .replace("\$SYSTEMS", systemFolders)
@@ -511,6 +534,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
 
 private const val START_SCREEN_HOME = "home"
 private const val START_SCREEN_FAVORITES = "favorites"
+private const val START_SCREEN_LAST_GAME = "last_game"
 private const val START_SCREEN_SYSTEMS = "systems"
 
 /**

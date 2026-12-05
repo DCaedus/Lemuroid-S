@@ -11,16 +11,25 @@ import com.swordfish.lemuroid.app.shared.covers.CoverUtils
 import com.swordfish.lemuroid.app.shared.startup.GameProcessInitializer
 import com.swordfish.lemuroid.app.shared.startup.MainProcessInitializer
 import com.swordfish.lemuroid.app.utils.android.isMainProcess
+import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.ext.feature.context.ContextHandler
 import com.swordfish.lemuroid.lib.injection.HasWorkerInjector
+import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import dagger.android.AndroidInjector
 import dagger.android.DispatchingAndroidInjector
 import dagger.android.support.DaggerApplication
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import javax.inject.Inject
 
 class LemuroidApplication : DaggerApplication(), HasWorkerInjector, ImageLoaderFactory {
     @Inject
     lateinit var workerInjector: DispatchingAndroidInjector<ListenableWorker>
+
+    @Inject
+    lateinit var retrogradeDb: dagger.Lazy<RetrogradeDatabase>
 
     @SuppressLint("CheckResult")
     override fun onCreate() {
@@ -35,7 +44,17 @@ class LemuroidApplication : DaggerApplication(), HasWorkerInjector, ImageLoaderF
 
         AppInitializer.getInstance(this).initializeComponent(initializeComponent)
 
+        if (isMainProcess()) removeHiddenSystemsGames()
+
         DynamicColors.applyToActivitiesIfAvailable(this)
+    }
+
+    /** Lemuroid-S: games of systems hidden in this version leave the library (once shown again, a rescan brings them back). */
+    @OptIn(DelicateCoroutinesApi::class)
+    private fun removeHiddenSystemsGames() {
+        GlobalScope.safeLaunch(Dispatchers.IO) {
+            retrogradeDb.get().gameDao().deleteBySystems(GameSystem.HIDDEN_SYSTEMS.map { it.dbname })
+        }
     }
 
     override fun attachBaseContext(base: Context) {
