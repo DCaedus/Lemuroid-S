@@ -28,7 +28,7 @@ fun PadKitScope.GBLeft(
         modifier = modifier,
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
-            SecondaryButtonSelect()
+            SecondaryButtonSelect(position = 2)
             SecondaryButtonMenuPlaceholder(settings)
         },
     )
@@ -58,7 +58,7 @@ fun PadKitScope.GBRight(
             )
         },
         secondaryDials = {
-            SecondaryButtonStart()
+            SecondaryButtonStart(position = 2)
             SecondaryButtonMenu(settings)
         },
     )

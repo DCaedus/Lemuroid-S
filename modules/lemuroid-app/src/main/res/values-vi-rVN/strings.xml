@@ -400,7 +400,7 @@
     <string name="settings_gamepad_forget">Quên tay cầm này</string>
     <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Mã gian lận</string>
-    <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu. Hãy lưu trạng thái trước khi bật mã. Mọi mã gian lận sẽ tắt khi bạn đóng trò chơi.</string>
+    <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu. Hãy lưu trạng thái trước khi bật mã.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>
     <string name="cheats_download_failed">Không thể tải mã gian lận cho trò chơi này. Hãy kiểm tra kết nối và thử lại.</string>
@@ -445,4 +445,17 @@
     <string name="cheats_delete_confirm_database">Xóa \"%1$s\"? Bạn có thể lấy lại bằng \"Khôi phục mã của RetroArch\".</string>
     <string name="cheats_edit">Sửa</string>
     <string name="cheats_edit_title">Sửa mã</string>
+    <string name="cheats_select">Chọn</string>
+    <string name="cheats_select_all">Chọn tất cả</string>
+    <string name="cheats_selected">Đã chọn %1$d</string>
+    <string name="cheats_delete_confirm_many">Xóa %1$d mã đã chọn? Mã bạn tự thêm hoặc nhập không thể khôi phục; mã của RetroArch sẽ quay lại bằng Khôi phục mã của RetroArch.</string>
+    <string name="storage_full_title">Không đủ bộ nhớ</string>
+    <string name="storage_full_core">Không đủ dung lượng trống để tải lõi %1$s. Hãy giải phóng dung lượng rồi thử lại.</string>
+    <string name="storage_full_cores">Không thể tải một số lõi: không đủ dung lượng trống. Hãy giải phóng dung lượng rồi thử lại.</string>
+    <string name="storage_full_covers">Không thể tải một số ảnh bìa: không đủ dung lượng trống. Hãy giải phóng dung lượng rồi thử lại.</string>
+    <string name="storage_full_cheats">Không thể tải mã gian lận: không đủ dung lượng trống. Hãy giải phóng dung lượng rồi thử lại.</string>
+    <string name="touch_edit_size">Kích thước</string>
+    <string name="touch_edit_margin_x">Khoảng cách với hai bên</string>
+    <string name="touch_edit_margin_y">Khoảng cách với cạnh dưới</string>
+    <string name="touch_edit_rotation">Xoay</string>
 </resources>

@@ -383,7 +383,7 @@
     <string name="settings_gamepad_forget">Kontroller elfelejtése</string>
     <string name="about_credits_icons">Rendszerikonok: a RetroArch Retrosystem (libretro), CC BY 4.0 témája · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Csalások</string>
-    <string name="cheats_warning">A csalások tönkretehetik a mentéseidet. Bekapcsolás előtt készíts állapotmentést. A játék bezárásakor minden csalás kikapcsol.</string>
+    <string name="cheats_warning">A csalások tönkretehetik a mentéseidet. Bekapcsolás előtt készíts állapotmentést.</string>
     <string name="cheats_loading">Csalások keresése…</string>
     <string name="cheats_none">Ehhez a játékhoz nem található csalás. Hozzáadhatod a sajátjaidat.</string>
     <string name="cheats_download_failed">Nem sikerült letölteni a játék csalásait. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
@@ -428,4 +428,17 @@
     <string name="cheats_delete_confirm_database">Törlöd: „%1$s”? A(z) „RetroArch csalások visszaállítása” gombbal visszahozhatod.</string>
     <string name="cheats_edit">Szerkesztés</string>
     <string name="cheats_edit_title">Csalás szerkesztése</string>
+    <string name="cheats_select">Kijelölés</string>
+    <string name="cheats_select_all">Összes kijelölése</string>
+    <string name="cheats_selected">%1$d kijelölve</string>
+    <string name="cheats_delete_confirm_many">Törlöd a kijelölt csalásokat (%1$d)? Az általad hozzáadottak vagy importáltak nem állíthatók vissza; a RetroArch csalásai a RetroArch csalások visszaállításával visszajönnek.</string>
+    <string name="storage_full_title">Nincs elég tárhely</string>
+    <string name="storage_full_core">Nincs elég szabad tárhely a(z) %1$s mag letöltéséhez. Szabadíts fel helyet, és próbáld újra.</string>
+    <string name="storage_full_cores">Néhány magot nem sikerült letölteni: nincs elég szabad tárhely. Szabadíts fel helyet, és próbáld újra.</string>
+    <string name="storage_full_covers">Néhány borítót nem sikerült letölteni: nincs elég szabad tárhely. Szabadíts fel helyet, és próbáld újra.</string>
+    <string name="storage_full_cheats">Nem sikerült letölteni a csalásokat: nincs elég szabad tárhely. Szabadíts fel helyet, és próbáld újra.</string>
+    <string name="touch_edit_size">Méret</string>
+    <string name="touch_edit_margin_x">Távolság az oldalaktól</string>
+    <string name="touch_edit_margin_y">Távolság az aljától</string>
+    <string name="touch_edit_rotation">Forgatás</string>
 </resources>

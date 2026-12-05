@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Забыть этот контроллер</string>
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 из RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Читы</string>
-    <string name="cheats_warning">Читы могут повредить ваши сохранения. Перед включением чита сделайте сохранение состояния. Все читы отключаются при закрытии игры.</string>
+    <string name="cheats_warning">Читы могут повредить ваши сохранения. Перед включением чита сделайте сохранение состояния.</string>
     <string name="cheats_loading">Поиск читов…</string>
     <string name="cheats_none">Для этой игры читы не найдены. Вы можете добавить свои.</string>
     <string name="cheats_download_failed">Не удалось скачать читы для этой игры. Проверьте подключение и попробуйте ещё раз.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Удалить «%1$s»? Его можно вернуть кнопкой «Восстановить читы RetroArch».</string>
     <string name="cheats_edit">Изменить</string>
     <string name="cheats_edit_title">Изменить чит</string>
+    <string name="cheats_select">Выбрать</string>
+    <string name="cheats_select_all">Выбрать все</string>
+    <string name="cheats_selected">Выбрано: %1$d</string>
+    <string name="cheats_delete_confirm_many">Удалить выбранные читы (%1$d)? Добавленные или импортированные вами читы восстановить нельзя; читы RetroArch вернутся через «Восстановить читы RetroArch».</string>
+    <string name="storage_full_title">Недостаточно памяти</string>
+    <string name="storage_full_core">Недостаточно свободного места для загрузки ядра %1$s. Освободите место и повторите попытку.</string>
+    <string name="storage_full_cores">Не удалось загрузить некоторые ядра: недостаточно свободного места. Освободите место и повторите попытку.</string>
+    <string name="storage_full_covers">Не удалось загрузить некоторые обложки: недостаточно свободного места. Освободите место и повторите попытку.</string>
+    <string name="storage_full_cheats">Не удалось загрузить читы: недостаточно свободного места. Освободите место и повторите попытку.</string>
+    <string name="touch_edit_size">Размер</string>
+    <string name="touch_edit_margin_x">Отступ от краёв</string>
+    <string name="touch_edit_margin_y">Отступ снизу</string>
+    <string name="touch_edit_rotation">Поворот</string>
 </resources>

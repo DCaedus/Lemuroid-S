@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Διαγραφή αυτού του χειριστηρίου</string>
     <string name="about_credits_icons">Εικονίδια συστημάτων: Retrosystem (libretro), CC BY 4.0 του RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Κωδικοί</string>
-    <string name="cheats_warning">Οι κωδικοί μπορεί να καταστρέψουν τις αποθηκεύσεις σας. Κάντε αποθήκευση κατάστασης πριν ενεργοποιήσετε κάποιον. Όλοι οι κωδικοί απενεργοποιούνται όταν κλείνετε το παιχνίδι.</string>
+    <string name="cheats_warning">Οι κωδικοί μπορεί να καταστρέψουν τις αποθηκεύσεις σας. Κάντε αποθήκευση κατάστασης πριν ενεργοποιήσετε κάποιον.</string>
     <string name="cheats_loading">Αναζήτηση κωδικών…</string>
     <string name="cheats_none">Δεν βρέθηκαν κωδικοί για αυτό το παιχνίδι. Μπορείτε να προσθέσετε δικούς σας.</string>
     <string name="cheats_download_failed">Δεν ήταν δυνατή η λήψη των κωδικών για αυτό το παιχνίδι. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Διαγραφή «%1$s»; Μπορείς να το επαναφέρεις με «Επαναφορά cheats RetroArch».</string>
     <string name="cheats_edit">Επεξεργασία</string>
     <string name="cheats_edit_title">Επεξεργασία cheat</string>
+    <string name="cheats_select">Επιλογή</string>
+    <string name="cheats_select_all">Επιλογή όλων</string>
+    <string name="cheats_selected">Επιλέχθηκαν: %1$d</string>
+    <string name="cheats_delete_confirm_many">Διαγραφή των %1$d επιλεγμένων cheats; Όσα προσθέσατε ή εισαγάγατε δεν επανέρχονται· όσα είναι από το RetroArch επανέρχονται με την Επαναφορά cheats RetroArch.</string>
+    <string name="storage_full_title">Ανεπαρκής χώρος αποθήκευσης</string>
+    <string name="storage_full_core">Δεν υπάρχει αρκετός ελεύθερος χώρος για τη λήψη του πυρήνα %1$s. Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
+    <string name="storage_full_cores">Ορισμένοι πυρήνες δεν ήταν δυνατό να ληφθούν: δεν υπάρχει αρκετός ελεύθερος χώρος. Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
+    <string name="storage_full_covers">Ορισμένα εξώφυλλα δεν ήταν δυνατό να ληφθούν: δεν υπάρχει αρκετός ελεύθερος χώρος. Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
+    <string name="storage_full_cheats">Δεν ήταν δυνατή η λήψη των cheats: δεν υπάρχει αρκετός ελεύθερος χώρος. Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
+    <string name="touch_edit_size">Μέγεθος</string>
+    <string name="touch_edit_margin_x">Απόσταση από τα πλάγια</string>
+    <string name="touch_edit_margin_y">Απόσταση από το κάτω μέρος</string>
+    <string name="touch_edit_rotation">Περιστροφή</string>
 </resources>

@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">이 컨트롤러 삭제</string>
     <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">치트</string>
-    <string name="cheats_warning">치트는 저장 데이터를 손상시킬 수 있습니다. 치트를 켜기 전에 상태를 저장하세요. 게임을 닫으면 모든 치트가 꺼집니다.</string>
+    <string name="cheats_warning">치트는 저장 데이터를 손상시킬 수 있습니다. 치트를 켜기 전에 상태를 저장하세요.</string>
     <string name="cheats_loading">치트 찾는 중…</string>
     <string name="cheats_none">이 게임의 치트를 찾지 못했습니다. 직접 추가할 수 있습니다.</string>
     <string name="cheats_download_failed">이 게임의 치트를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">\"%1$s\"을(를) 삭제할까요? \"RetroArch 치트 복원\"(으)로 되돌릴 수 있습니다.</string>
     <string name="cheats_edit">편집</string>
     <string name="cheats_edit_title">치트 편집</string>
+    <string name="cheats_select">선택</string>
+    <string name="cheats_select_all">모두 선택</string>
+    <string name="cheats_selected">%1$d개 선택됨</string>
+    <string name="cheats_delete_confirm_many">선택한 치트 %1$d개를 삭제할까요? 직접 추가하거나 가져온 치트는 복원할 수 없으며, RetroArch 치트는 RetroArch 치트 복원으로 되돌릴 수 있습니다.</string>
+    <string name="storage_full_title">저장 공간 부족</string>
+    <string name="storage_full_core">%1$s 코어를 다운로드할 여유 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>
+    <string name="storage_full_cores">일부 코어를 다운로드하지 못했습니다: 여유 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>
+    <string name="storage_full_covers">일부 커버를 다운로드하지 못했습니다: 여유 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>
+    <string name="storage_full_cheats">치트를 다운로드하지 못했습니다: 여유 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>
+    <string name="touch_edit_size">크기</string>
+    <string name="touch_edit_margin_x">양옆 가장자리와의 거리</string>
+    <string name="touch_edit_margin_y">아래쪽 가장자리와의 거리</string>
+    <string name="touch_edit_rotation">회전</string>
 </resources>

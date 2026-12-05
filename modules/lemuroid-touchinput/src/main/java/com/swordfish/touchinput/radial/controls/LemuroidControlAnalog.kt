@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
@@ -12,6 +14,8 @@ import com.swordfish.touchinput.radial.ui.LemuroidControlBackground
 import gg.padkit.PadKitScope
 import gg.padkit.controls.ControlAnalog
 import gg.padkit.ids.Id
+
+private val NOT_PRESSED: State<Boolean> = mutableStateOf(false)
 
 @Composable
 fun PadKitScope.LemuroidControlAnalog(
@@ -33,7 +37,8 @@ fun PadKitScope.LemuroidControlAnalog(
                     contentAlignment = Alignment.Center,
                 ) { LemuroidControlBackground(Modifier.fillMaxSize(0.8f)) }
             },
-            foreground = { LemuroidButtonForeground(pressed = it) },
+            // Lemuroid-S: the stick keeps its colour while held, so it stays easy to see where it is.
+            foreground = { LemuroidButtonForeground(pressed = NOT_PRESSED) },
         )
     }
 }

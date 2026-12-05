@@ -17,6 +17,7 @@ import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
+import com.swordfish.lemuroid.lib.storage.LowStorage
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -43,12 +44,21 @@ class CheatsDownloadWork(context: Context, workerParams: WorkerParameters) :
 
         val store = CheatStore(applicationContext)
         var downloaded = 0
+        var noStorage = false
         runCatching {
             for (game in retrogradeDatabase.gameDao().selectAll()) {
                 if (isStopped) break
+                // Lemuroid-S: stop once the storage is full, and say so.
+                if (LowStorage.isLow(applicationContext)) {
+                    noStorage = true
+                    break
+                }
                 if (store.downloadIfMissing(game)) downloaded++
             }
-        }.onFailure { Timber.e(it, "Cheats download failed") }
+        }.onFailure {
+            noStorage = noStorage || LowStorage.isCause(it)
+            Timber.e(it, "Cheats download failed")
+        }
 
         // Stopped (e.g. Wi-Fi lost with Data saver on): carry on later, without a result yet.
         if (isStopped) return Result.retry()
@@ -56,7 +66,8 @@ class CheatsDownloadWork(context: Context, workerParams: WorkerParameters) :
         notifications.showResult(
             NotificationsManager.CHEATS_DOWNLOAD_RESULT_NOTIFICATION_ID,
             applicationContext.getString(R.string.cheats_download_result_title),
-            applicationContext.getString(R.string.cheats_download_result, downloaded),
+            applicationContext.getString(R.string.cheats_download_result, downloaded) +
+                if (noStorage) "\n" + applicationContext.getString(R.string.storage_full_cheats) else "",
         )
         return Result.success()
     }

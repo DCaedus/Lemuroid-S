@@ -332,7 +332,7 @@ private fun MenuEditTouchControls(
                         .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                MenuEditTouchControlRow(Icons.Default.OpenInFull, "Scale", 0f) {
+                MenuEditTouchControlRow(Icons.Default.OpenInFull, stringResource(com.swordfish.lemuroid.R.string.touch_edit_size), 0f) {
                     Slider(
                         value = touchControllerSettings.scale,
                         onValueChange = {
@@ -342,7 +342,7 @@ private fun MenuEditTouchControls(
                         },
                     )
                 }
-                MenuEditTouchControlRow(Icons.Default.Height, "Horizontal Margin", 90f) {
+                MenuEditTouchControlRow(Icons.Default.Height, stringResource(com.swordfish.lemuroid.R.string.touch_edit_margin_x), 90f) {
                     Slider(
                         value = touchControllerSettings.marginX,
                         onValueChange = {
@@ -352,7 +352,7 @@ private fun MenuEditTouchControls(
                         },
                     )
                 }
-                MenuEditTouchControlRow(Icons.Default.Height, "Vertical Margin", 0f) {
+                MenuEditTouchControlRow(Icons.Default.Height, stringResource(com.swordfish.lemuroid.R.string.touch_edit_margin_y), 0f) {
                     Slider(
                         value = touchControllerSettings.marginY,
                         onValueChange = {
@@ -363,7 +363,7 @@ private fun MenuEditTouchControls(
                     )
                 }
                 if (controllerConfig.allowTouchRotation) {
-                    MenuEditTouchControlRow(Icons.Default.RotateLeft, "Rotate", 0f) {
+                    MenuEditTouchControlRow(Icons.Default.RotateLeft, stringResource(com.swordfish.lemuroid.R.string.touch_edit_rotation), 0f) {
                         Slider(
                             value = touchControllerSettings.rotation,
                             onValueChange = {
@@ -411,9 +411,13 @@ private fun MenuEditTouchControlRow(
         Icon(
             modifier = Modifier.rotate(rotation),
             imageVector = icon,
-            contentDescription = label,
+            contentDescription = null,
         )
-        slider()
+        // Lemuroid-S: each slider says what it changes.
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = label, style = MaterialTheme.typography.labelLarge)
+            slider()
+        }
     }
 }
 

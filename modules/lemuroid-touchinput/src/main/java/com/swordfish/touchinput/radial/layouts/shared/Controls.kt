@@ -97,9 +97,12 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(position: Int = 0) {
 
 context(padKit: PadKitScope)
 @Composable
-fun LayoutRadialSecondaryDialsScope.SecondaryButtonMenu(settings: TouchControllerSettingsManager.Settings) {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonMenu(
+    settings: TouchControllerSettingsManager.Settings,
+    position: Float = MENU_POSITION,
+) {
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(-60f + 2f * settings.rotation * TouchControllerSettingsManager.MAX_ROTATION),
+        modifier = Modifier.radialPosition(position + 2f * settings.rotation * TouchControllerSettingsManager.MAX_ROTATION),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_MODE),
         icon = R.drawable.button_menu,
     )
@@ -110,10 +113,11 @@ context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonMenuPlaceholder(
     settings: TouchControllerSettingsManager.Settings,
     turboPosition: Float = TURBO_POSITION_FREE,
+    fastForwardPosition: Float = FAST_FORWARD_POSITION,
 ) {
     val position =
         Modifier.radialPosition(
-            -120f - 2f * settings.rotation * TouchControllerSettingsManager.MAX_ROTATION,
+            fastForwardPosition - 2f * settings.rotation * TouchControllerSettingsManager.MAX_ROTATION,
         )
 
     // Lemuroid-S: the empty spot mirroring the menu button holds the fast-forward button.
@@ -131,26 +135,36 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonMenuPlaceholder(
 }
 
 /**
- * Lemuroid-S: below the d-pad, next to the fast-forward button (at -120°) so the two read as a
- * group: 35° apart, a little more than neighbouring buttons elsewhere (30°), so each is easy to hit.
+ * Lemuroid-S: the bottom row. Fast-forward and turbo sit under the d-pad, 35° apart (a little more
+ * than neighbouring buttons elsewhere, 30°, so each is easy to hit), at the same height; the menu
+ * button sits under the face buttons at that height too, so the three are in a straight line when
+ * both sides are aligned.
  */
-const val TURBO_POSITION_FREE = -85f
+const val FAST_FORWARD_POSITION = -107.5f
 
-/** Outside the d-pad, for layouts with an analog stick or other buttons below-right of it. */
-const val TURBO_POSITION_OUTER = -150f
+const val TURBO_POSITION_FREE = -72.5f
+
+const val MENU_POSITION = -72.5f
 
 /**
- * Above the d-pad, between L and Select: for layouts with an analog stick below the d-pad, where
- * the outer spot would make the left side wider and so every dial smaller.
+ * Layouts with an analog stick (or C buttons) under a dial: the bottom row moves outwards to make
+ * room for it. Turbo and the menu button still share a line.
  */
-const val TURBO_POSITION_TOP = 90f
+const val STICK_FAST_FORWARD_POSITION = -150f
+
+const val STICK_TURBO_POSITION = -120f
+
+const val STICK_MENU_POSITION = -60f
+
+/** The mirror of [FAST_FORWARD_POSITION] on the other side, to keep both sides the same height. */
+const val FAST_FORWARD_MIRROR_POSITION = -180f - FAST_FORWARD_POSITION
 
 /** Lemuroid-S: hold it and press a button to turn turbo on or off for that button. */
 context(padKit: PadKitScope)
 @Composable
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonTurbo(
     settings: TouchControllerSettingsManager.Settings,
-    position: Float = TURBO_POSITION_OUTER,
+    position: Float = TURBO_POSITION_FREE,
 ) {
     if (!LocalTurboButtonEnabled.current) return
     LemuroidControlButton(
@@ -197,9 +211,9 @@ fun LayoutRadialSecondaryDialsScope.SecondaryAnalogRight() {
 
 context(padKit: PadKitScope)
 @Composable
-fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin(position: Int = 0) {
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(120f),
+        modifier = Modifier.radialPosition(120f - 30f * position),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
         icon = R.drawable.button_coin,
     )

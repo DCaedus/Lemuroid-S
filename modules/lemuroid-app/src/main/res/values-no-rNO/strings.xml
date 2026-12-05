@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Glem denne kontrolleren</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Juksekoder</string>
-    <string name="cheats_warning">Juksekoder kan ødelegge lagrede spill. Lag en hurtiglagring før du slår på en. Alle juksekoder slås av når du lukker spillet.</string>
+    <string name="cheats_warning">Juksekoder kan ødelegge lagrede spill. Lag en hurtiglagring før du slår på en.</string>
     <string name="cheats_loading">Ser etter juksekoder…</string>
     <string name="cheats_none">Fant ingen juksekoder for dette spillet. Du kan legge til dine egne.</string>
     <string name="cheats_download_failed">Kunne ikke laste ned juksekodene for dette spillet. Sjekk tilkoblingen og prøv igjen.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Slette «%1$s»? Du kan hente den tilbake med «Gjenopprett RetroArch-juksekoder».</string>
     <string name="cheats_edit">Rediger</string>
     <string name="cheats_edit_title">Rediger juksekode</string>
+    <string name="cheats_select">Velg</string>
+    <string name="cheats_select_all">Velg alle</string>
+    <string name="cheats_selected">%1$d valgt</string>
+    <string name="cheats_delete_confirm_many">Slette de %1$d valgte juksekodene? De du har lagt til eller importert, kan ikke gjenopprettes; RetroArchs kommer tilbake med Gjenopprett RetroArch-juksekoder.</string>
+    <string name="storage_full_title">Ikke nok lagringsplass</string>
+    <string name="storage_full_core">Det er ikke nok ledig plass til å laste ned kjernen %1$s. Frigjør plass og prøv igjen.</string>
+    <string name="storage_full_cores">Noen kjerner kunne ikke lastes ned: det er ikke nok ledig plass. Frigjør plass og prøv igjen.</string>
+    <string name="storage_full_covers">Noen omslag kunne ikke lastes ned: det er ikke nok ledig plass. Frigjør plass og prøv igjen.</string>
+    <string name="storage_full_cheats">Kunne ikke laste ned juksekodene: det er ikke nok ledig plass. Frigjør plass og prøv igjen.</string>
+    <string name="touch_edit_size">Størrelse</string>
+    <string name="touch_edit_margin_x">Avstand fra sidene</string>
+    <string name="touch_edit_margin_y">Avstand fra bunnen</string>
+    <string name="touch_edit_rotation">Rotasjon</string>
 </resources>

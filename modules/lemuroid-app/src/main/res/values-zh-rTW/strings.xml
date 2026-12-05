@@ -399,7 +399,7 @@
     <string name="settings_gamepad_forget">忘記這個控制器</string>
     <string name="about_credits_icons">系統圖示：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
-    <string name="cheats_warning">金手指可能損壞你的存檔。開啟前請先儲存即時存檔。關閉遊戲時所有金手指都會關閉。</string>
+    <string name="cheats_warning">金手指可能損壞你的存檔。開啟前請先儲存即時存檔。</string>
     <string name="cheats_loading">正在尋找金手指…</string>
     <string name="cheats_none">找不到此遊戲的金手指。你可以自行新增。</string>
     <string name="cheats_download_failed">無法下載此遊戲的金手指。請檢查網路連線後再試一次。</string>
@@ -444,4 +444,17 @@
     <string name="cheats_delete_confirm_database">刪除「%1$s」？可透過「復原 RetroArch 金手指」找回。</string>
     <string name="cheats_edit">編輯</string>
     <string name="cheats_edit_title">編輯金手指</string>
+    <string name="cheats_select">選取</string>
+    <string name="cheats_select_all">全選</string>
+    <string name="cheats_selected">已選取 %1$d 項</string>
+    <string name="cheats_delete_confirm_many">刪除所選的 %1$d 個金手指？你新增或匯入的金手指無法復原；RetroArch 的可透過「復原 RetroArch 金手指」找回。</string>
+    <string name="storage_full_title">儲存空間不足</string>
+    <string name="storage_full_core">沒有足夠的可用空間來下載 %1$s 核心。請釋出一些空間後再試一次。</string>
+    <string name="storage_full_cores">部分核心無法下載：可用空間不足。請釋出一些空間後再試一次。</string>
+    <string name="storage_full_covers">部分封面無法下載：可用空間不足。請釋出一些空間後再試一次。</string>
+    <string name="storage_full_cheats">無法下載金手指：可用空間不足。請釋出一些空間後再試一次。</string>
+    <string name="touch_edit_size">大小</string>
+    <string name="touch_edit_margin_x">與兩側的距離</string>
+    <string name="touch_edit_margin_y">與底部的距離</string>
+    <string name="touch_edit_rotation">旋轉</string>
 </resources>

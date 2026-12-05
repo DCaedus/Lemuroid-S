@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Zapomnij ten kontroler</string>
     <string name="about_credits_icons">Ikony systemów: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kody</string>
-    <string name="cheats_warning">Kody mogą uszkodzić twoje zapisy gry. Zrób zapis stanu przed włączeniem kodu. Wszystkie kody wyłączają się po zamknięciu gry.</string>
+    <string name="cheats_warning">Kody mogą uszkodzić twoje zapisy gry. Zrób zapis stanu przed włączeniem kodu.</string>
     <string name="cheats_loading">Szukanie kodów…</string>
     <string name="cheats_none">Nie znaleziono kodów do tej gry. Możesz dodać własne.</string>
     <string name="cheats_download_failed">Nie udało się pobrać kodów do tej gry. Sprawdź połączenie i spróbuj ponownie.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Usunąć „%1$s”? Możesz go przywrócić opcją „Przywróć kody RetroArch”.</string>
     <string name="cheats_edit">Edytuj</string>
     <string name="cheats_edit_title">Edytuj kod</string>
+    <string name="cheats_select">Zaznacz</string>
+    <string name="cheats_select_all">Zaznacz wszystko</string>
+    <string name="cheats_selected">Zaznaczono: %1$d</string>
+    <string name="cheats_delete_confirm_many">Usunąć zaznaczone kody (%1$d)? Kodów dodanych lub zaimportowanych przez ciebie nie da się przywrócić; kody RetroArch wrócą po użyciu Przywróć kody RetroArch.</string>
+    <string name="storage_full_title">Za mało miejsca</string>
+    <string name="storage_full_core">Za mało wolnego miejsca, aby pobrać rdzeń %1$s. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="storage_full_cores">Nie udało się pobrać niektórych rdzeni: za mało wolnego miejsca. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="storage_full_covers">Nie udało się pobrać niektórych okładek: za mało wolnego miejsca. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="storage_full_cheats">Nie udało się pobrać kodów: za mało wolnego miejsca. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="touch_edit_size">Rozmiar</string>
+    <string name="touch_edit_margin_x">Odległość od boków</string>
+    <string name="touch_edit_margin_y">Odległość od dołu</string>
+    <string name="touch_edit_rotation">Obrót</string>
 </resources>

@@ -101,16 +101,17 @@ class CheatStore(private val appContext: Context) {
     fun exportFileName(game: Game): String = fileName(game)
 
     /**
-     * Removes a cheat. One from the database comes back with [restoreDatabase]; one the user added or
+     * Removes cheats. One from the database comes back with [restoreDatabase]; one the user added or
      * imported is gone for good. Returns the new list.
      */
     fun remove(
         game: Game,
-        cheat: Cheat,
+        cheats: Collection<Cheat>,
         current: List<Cheat>,
     ): List<Cheat> {
         val system = systemOf(game) ?: return current
-        val updated = current.filterNot { it.key == cheat.key && it.custom == cheat.custom }
+        val ids = cheats.map { it.key to it.custom }.toSet()
+        val updated = current.filterNot { (it.key to it.custom) in ids }
         writeLocal(system, game, updated)
         return updated
     }
@@ -128,15 +129,16 @@ class CheatStore(private val appContext: Context) {
         return updated
     }
 
-    /** Pins [cheat] to the top of its section, or unpins it. Returns the new list. */
+    /** Pins [cheats] to the top of their section, or unpins them. Returns the new list. */
     fun setPinned(
         game: Game,
-        cheat: Cheat,
+        cheats: Collection<Cheat>,
         pinned: Boolean,
         current: List<Cheat>,
     ): List<Cheat> {
         val system = systemOf(game) ?: return current
-        val updated = current.map { if (it.key == cheat.key && it.custom == cheat.custom) it.copy(pinned = pinned) else it }
+        val ids = cheats.map { it.key to it.custom }.toSet()
+        val updated = current.map { if ((it.key to it.custom) in ids) it.copy(pinned = pinned) else it }
         writeLocal(system, game, updated)
         return updated
     }

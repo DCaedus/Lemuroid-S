@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Glöm den här handkontrollen</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Fusk</string>
-    <string name="cheats_warning">Fusk kan förstöra dina sparfiler. Gör en snabbsparning innan du slår på ett. Allt fusk stängs av när du stänger spelet.</string>
+    <string name="cheats_warning">Fusk kan förstöra dina sparfiler. Gör en snabbsparning innan du slår på ett.</string>
     <string name="cheats_loading">Letar efter fusk…</string>
     <string name="cheats_none">Inget fusk hittades för det här spelet. Du kan lägga till egna.</string>
     <string name="cheats_download_failed">Det gick inte att ladda ner fusket för det här spelet. Kontrollera anslutningen och försök igen.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Radera \"%1$s\"? Du kan få tillbaka det med \"Återställ RetroArch-fusk\".</string>
     <string name="cheats_edit">Redigera</string>
     <string name="cheats_edit_title">Redigera fusk</string>
+    <string name="cheats_select">Välj</string>
+    <string name="cheats_select_all">Välj alla</string>
+    <string name="cheats_selected">%1$d valda</string>
+    <string name="cheats_delete_confirm_many">Ta bort de %1$d valda fusken? Fusk du har lagt till eller importerat kan inte återställas; RetroArchs kommer tillbaka med Återställ RetroArch-fusk.</string>
+    <string name="storage_full_title">Inte tillräckligt med lagringsutrymme</string>
+    <string name="storage_full_core">Det finns inte tillräckligt med ledigt utrymme för att ladda ned kärnan %1$s. Frigör utrymme och försök igen.</string>
+    <string name="storage_full_cores">Vissa kärnor kunde inte laddas ned: det finns inte tillräckligt med ledigt utrymme. Frigör utrymme och försök igen.</string>
+    <string name="storage_full_covers">Vissa omslag kunde inte laddas ned: det finns inte tillräckligt med ledigt utrymme. Frigör utrymme och försök igen.</string>
+    <string name="storage_full_cheats">Det gick inte att ladda ned fusken: det finns inte tillräckligt med ledigt utrymme. Frigör utrymme och försök igen.</string>
+    <string name="touch_edit_size">Storlek</string>
+    <string name="touch_edit_margin_x">Avstånd från sidorna</string>
+    <string name="touch_edit_margin_y">Avstånd från nederkanten</string>
+    <string name="touch_edit_rotation">Rotation</string>
 </resources>

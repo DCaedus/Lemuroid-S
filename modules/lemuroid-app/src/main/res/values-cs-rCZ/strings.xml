@@ -401,7 +401,7 @@
     <string name="settings_gamepad_forget">Zapomenout tento ovladač</string>
     <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheaty</string>
-    <string name="cheats_warning">Cheaty mohou poškodit tvé uložené hry. Před zapnutím cheatu si ulož stav hry. Po zavření hry se všechny cheaty vypnou.</string>
+    <string name="cheats_warning">Cheaty mohou poškodit tvé uložené hry. Před zapnutím cheatu si ulož stav hry.</string>
     <string name="cheats_loading">Hledám cheaty…</string>
     <string name="cheats_none">Pro tuto hru nebyly nalezeny žádné cheaty. Můžeš přidat vlastní.</string>
     <string name="cheats_download_failed">Cheaty pro tuto hru se nepodařilo stáhnout. Zkontroluj připojení a zkus to znovu.</string>
@@ -446,4 +446,17 @@
     <string name="cheats_delete_confirm_database">Smazat „%1$s“? Obnovíte ho pomocí „Obnovit cheaty RetroArch“.</string>
     <string name="cheats_edit">Upravit</string>
     <string name="cheats_edit_title">Upravit cheat</string>
+    <string name="cheats_select">Vybrat</string>
+    <string name="cheats_select_all">Vybrat vše</string>
+    <string name="cheats_selected">Vybráno: %1$d</string>
+    <string name="cheats_delete_confirm_many">Smazat vybrané cheaty (%1$d)? Ty, které jste přidali nebo importovali, nelze obnovit; cheaty RetroArch se vrátí přes Obnovit cheaty RetroArch.</string>
+    <string name="storage_full_title">Nedostatek místa</string>
+    <string name="storage_full_core">Na stažení jádra %1$s není dost volného místa. Uvolněte místo a zkuste to znovu.</string>
+    <string name="storage_full_cores">Některá jádra se nepodařilo stáhnout: není dost volného místa. Uvolněte místo a zkuste to znovu.</string>
+    <string name="storage_full_covers">Některé obaly se nepodařilo stáhnout: není dost volného místa. Uvolněte místo a zkuste to znovu.</string>
+    <string name="storage_full_cheats">Cheaty se nepodařilo stáhnout: není dost volného místa. Uvolněte místo a zkuste to znovu.</string>
+    <string name="touch_edit_size">Velikost</string>
+    <string name="touch_edit_margin_x">Vzdálenost od stran</string>
+    <string name="touch_edit_margin_y">Vzdálenost od spodního okraje</string>
+    <string name="touch_edit_rotation">Otočení</string>
 </resources>

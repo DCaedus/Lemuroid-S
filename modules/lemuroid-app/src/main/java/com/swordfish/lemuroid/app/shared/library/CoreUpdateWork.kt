@@ -4,7 +4,9 @@ import com.swordfish.lemuroid.lib.library.CoreID
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
+import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
@@ -47,12 +49,14 @@ class CoreUpdateWork(context: Context, workerParams: WorkerParameters) :
 
         setForegroundAsync(foregroundInfo)
 
+        var cores: List<CoreID> = emptyList()
+        var error: Throwable? = null
         try {
             // Lemuroid-S: "Download cores and covers" asks for specific cores.
             val requested =
                 inputData.getStringArray(KEY_CORES)
                     ?.mapNotNull { name -> runCatching { CoreID.valueOf(name) }.getOrNull() }
-            val cores =
+            cores =
                 requested ?: retrogradeDatabase.gameDao().selectSystems()
                     .asFlow()
                     .map { GameSystem.findById(it) }
@@ -62,7 +66,20 @@ class CoreUpdateWork(context: Context, workerParams: WorkerParameters) :
 
             coreUpdater.downloadCores(applicationContext, cores)
         } catch (e: Throwable) {
+            error = e
             Timber.e(e, "Core update work failed with exception: ${e.message}")
+        }
+
+        // Lemuroid-S: cores left out for lack of storage get a notification saying so.
+        val missing =
+            runCatching { coreUpdater.coreStatus(applicationContext, cores).values.count { !it.installed } }
+                .getOrDefault(0)
+        if (missing > 0 && LowStorage.explains(applicationContext, error)) {
+            notificationsManager.showResult(
+                NotificationsManager.CORE_INSTALL_RESULT_NOTIFICATION_ID,
+                applicationContext.getString(R.string.storage_full_title),
+                applicationContext.getString(R.string.storage_full_cores),
+            )
         }
 
         return Result.success()

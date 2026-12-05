@@ -9,6 +9,7 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlButton
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
+import com.swordfish.touchinput.radial.layouts.shared.STICK_MENU_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogLeft
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogRight
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL1
@@ -82,7 +83,7 @@ fun PadKitScope.DOSRight(
             SecondaryButtonR2()
             SecondaryButtonStart(position = 2)
             SecondaryAnalogRight()
-            SecondaryButtonMenu(settings)
+            SecondaryButtonMenu(settings, STICK_MENU_POSITION)
         },
     )
 }

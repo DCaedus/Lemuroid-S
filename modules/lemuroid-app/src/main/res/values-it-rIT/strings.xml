@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Dimentica questo controller</string>
     <string name="about_credits_icons">Icone dei sistemi: Retrosystem (libretro), CC BY 4.0 di RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucchi</string>
-    <string name="cheats_warning">I trucchi possono danneggiare i tuoi salvataggi. Crea uno stato di salvataggio prima di attivarne uno. Tutti i trucchi si disattivano alla chiusura del gioco.</string>
+    <string name="cheats_warning">I trucchi possono danneggiare i tuoi salvataggi. Crea uno stato di salvataggio prima di attivarne uno.</string>
     <string name="cheats_loading">Ricerca dei trucchi…</string>
     <string name="cheats_none">Nessun trucco trovato per questo gioco. Puoi aggiungerne di tuoi.</string>
     <string name="cheats_download_failed">Impossibile scaricare i trucchi di questo gioco. Controlla la connessione e riprova.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Eliminare \"%1$s\"? Puoi recuperarlo con \"Ripristina trucchi di RetroArch\".</string>
     <string name="cheats_edit">Modifica</string>
     <string name="cheats_edit_title">Modifica trucco</string>
+    <string name="cheats_select">Seleziona</string>
+    <string name="cheats_select_all">Seleziona tutto</string>
+    <string name="cheats_selected">%1$d selezionati</string>
+    <string name="cheats_delete_confirm_many">Eliminare i %1$d trucchi selezionati? Quelli aggiunti o importati da te non si possono recuperare; quelli di RetroArch tornano con Ripristina trucchi di RetroArch.</string>
+    <string name="storage_full_title">Spazio insufficiente</string>
+    <string name="storage_full_core">Spazio libero insufficiente per scaricare il core %1$s. Libera spazio e riprova.</string>
+    <string name="storage_full_cores">Non è stato possibile scaricare alcuni core: spazio libero insufficiente. Libera spazio e riprova.</string>
+    <string name="storage_full_covers">Non è stato possibile scaricare alcune copertine: spazio libero insufficiente. Libera spazio e riprova.</string>
+    <string name="storage_full_cheats">Impossibile scaricare i trucchi: spazio libero insufficiente. Libera spazio e riprova.</string>
+    <string name="touch_edit_size">Dimensione</string>
+    <string name="touch_edit_margin_x">Distanza dai lati</string>
+    <string name="touch_edit_margin_y">Distanza dal basso</string>
+    <string name="touch_edit_rotation">Rotazione</string>
 </resources>

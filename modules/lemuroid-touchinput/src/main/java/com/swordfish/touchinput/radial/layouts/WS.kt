@@ -61,7 +61,7 @@ fun PadKitScope.WSPortraitRight(
             )
         },
         secondaryDials = {
-            SecondaryButtonStart()
+            SecondaryButtonStart(position = 2)
             SecondaryButtonMenu(settings)
         },
     )
@@ -107,7 +107,7 @@ fun PadKitScope.WSLandscapeRight(
             )
         },
         secondaryDials = {
-            SecondaryButtonStart()
+            SecondaryButtonStart(position = 2)
             SecondaryButtonMenu(settings)
         },
     )

@@ -1,7 +1,8 @@
-- Cheats in the game menu: downloaded automatically, add your own or import RetroArch/mGBA files, pin and restore
-- Metal Slug button remaps. RetroArch remap files (.rmp) supported
-- Download resources: cores, covers and cheats
-- Games open right away when the app starts. New setting: Load last played ROM on app start
-- New default views and ROM folders in capitals (ROMS, GBA, SNES…)
-- Images in the Lemuroid-S folder no longer show up in Gallery
+- Cheats in the game menu: auto download, add, import, pin, select several, restore
+- Touch controls: classic round buttons, aligned, same size; turbo and fast-forward bottom left, menu bottom right
+- Metal Slug remaps, RetroArch .rmp files
+- Download cores, covers and cheats, with a message when storage is full
+- Games open right away. New: Load last played ROM on app start
+- ROM folders in capitals (ROMS, GBA, SNES…)
+- Images hidden from Gallery
 - 3DS hidden until its graphics are fixed

@@ -10,6 +10,7 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlButton
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
+import com.swordfish.touchinput.radial.layouts.shared.FAST_FORWARD_MIRROR_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
@@ -74,7 +75,7 @@ fun PadKitScope.Atari2600Right(
                 label = "SELECT",
             )
             SecondaryButtonMenu(settings)
-            Box(modifier = Modifier.fillMaxSize().radialPosition(-120f))
+            Box(modifier = Modifier.fillMaxSize().radialPosition(FAST_FORWARD_MIRROR_POSITION))
         },
     )
 }

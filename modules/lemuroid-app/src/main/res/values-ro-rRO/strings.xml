@@ -390,7 +390,7 @@
     <string name="settings_gamepad_forget">Uită acest controller</string>
     <string name="about_credits_icons">Pictogramele sistemelor: Retrosystem (libretro), CC BY 4.0 din RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucuri</string>
-    <string name="cheats_warning">Trucurile pot corupe salvările. Fă o salvare de stare înainte să activezi unul. Toate trucurile se dezactivează când închizi jocul.</string>
+    <string name="cheats_warning">Trucurile pot corupe salvările. Fă o salvare de stare înainte să activezi unul.</string>
     <string name="cheats_loading">Se caută trucuri…</string>
     <string name="cheats_none">Nu s-au găsit trucuri pentru acest joc. Poți adăuga propriile trucuri.</string>
     <string name="cheats_download_failed">Trucurile pentru acest joc nu au putut fi descărcate. Verifică conexiunea și încearcă din nou.</string>
@@ -435,4 +435,17 @@
     <string name="cheats_delete_confirm_database">Ștergi „%1$s”? Îl poți recupera cu „Restaurează codurile RetroArch”.</string>
     <string name="cheats_edit">Editează</string>
     <string name="cheats_edit_title">Editează codul</string>
+    <string name="cheats_select">Selectează</string>
+    <string name="cheats_select_all">Selectează tot</string>
+    <string name="cheats_selected">%1$d selectate</string>
+    <string name="cheats_delete_confirm_many">Ștergi cele %1$d coduri selectate? Cele adăugate sau importate de tine nu pot fi recuperate; cele din RetroArch revin cu Restaurează codurile RetroArch.</string>
+    <string name="storage_full_title">Spațiu de stocare insuficient</string>
+    <string name="storage_full_core">Nu există suficient spațiu liber pentru a descărca nucleul %1$s. Eliberează spațiu și încearcă din nou.</string>
+    <string name="storage_full_cores">Unele nuclee nu au putut fi descărcate: nu există suficient spațiu liber. Eliberează spațiu și încearcă din nou.</string>
+    <string name="storage_full_covers">Unele coperți nu au putut fi descărcate: nu există suficient spațiu liber. Eliberează spațiu și încearcă din nou.</string>
+    <string name="storage_full_cheats">Codurile nu au putut fi descărcate: nu există suficient spațiu liber. Eliberează spațiu și încearcă din nou.</string>
+    <string name="touch_edit_size">Dimensiune</string>
+    <string name="touch_edit_margin_x">Distanța față de margini</string>
+    <string name="touch_edit_margin_y">Distanța față de partea de jos</string>
+    <string name="touch_edit_rotation">Rotire</string>
 </resources>

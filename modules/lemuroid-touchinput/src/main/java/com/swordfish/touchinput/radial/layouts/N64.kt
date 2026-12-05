@@ -12,7 +12,9 @@ import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogLeft
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
-import com.swordfish.touchinput.radial.layouts.shared.TURBO_POSITION_TOP
+import com.swordfish.touchinput.radial.layouts.shared.STICK_FAST_FORWARD_POSITION
+import com.swordfish.touchinput.radial.layouts.shared.STICK_MENU_POSITION
+import com.swordfish.touchinput.radial.layouts.shared.STICK_TURBO_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
@@ -40,7 +42,7 @@ fun PadKitScope.N64Left(
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
                 label = "Z",
             )
-            SecondaryButtonMenuPlaceholder(settings, TURBO_POSITION_TOP)
+            SecondaryButtonMenuPlaceholder(settings, STICK_TURBO_POSITION, STICK_FAST_FORWARD_POSITION)
         },
     )
 }
@@ -82,7 +84,7 @@ fun PadKitScope.N64Right(
                 allowDiagonals = false,
                 foreground = { LemuroidCrossForegroundAlternate(it) },
             )
-            SecondaryButtonMenu(settings)
+            SecondaryButtonMenu(settings, STICK_MENU_POSITION)
         },
     )
 }

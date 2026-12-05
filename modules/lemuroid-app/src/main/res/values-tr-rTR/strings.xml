@@ -403,7 +403,7 @@ $SYSTEMS.
     <string name="settings_gamepad_forget">Bu kumandayı unut</string>
     <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
-    <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın. Oyunu kapattığınızda tüm hileler kapanır.</string>
+    <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>
     <string name="cheats_download_failed">Bu oyunun hileleri indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
@@ -448,4 +448,17 @@ $SYSTEMS.
     <string name="cheats_delete_confirm_database">\"%1$s\" silinsin mi? \"RetroArch hilelerini geri yükle\" ile geri getirebilirsin.</string>
     <string name="cheats_edit">Düzenle</string>
     <string name="cheats_edit_title">Hileyi düzenle</string>
+    <string name="cheats_select">Seç</string>
+    <string name="cheats_select_all">Tümünü seç</string>
+    <string name="cheats_selected">%1$d seçildi</string>
+    <string name="cheats_delete_confirm_many">Seçili %1$d hile silinsin mi? Eklediğiniz veya içe aktardığınız hileler geri getirilemez; RetroArch hileleri RetroArch hilelerini geri yükle ile geri gelir.</string>
+    <string name="storage_full_title">Yeterli depolama alanı yok</string>
+    <string name="storage_full_core">%1$s çekirdeğini indirmek için yeterli boş alan yok. Biraz yer açıp tekrar deneyin.</string>
+    <string name="storage_full_cores">Bazı çekirdekler indirilemedi: yeterli boş alan yok. Biraz yer açıp tekrar deneyin.</string>
+    <string name="storage_full_covers">Bazı kapaklar indirilemedi: yeterli boş alan yok. Biraz yer açıp tekrar deneyin.</string>
+    <string name="storage_full_cheats">Hileler indirilemedi: yeterli boş alan yok. Biraz yer açıp tekrar deneyin.</string>
+    <string name="touch_edit_size">Boyut</string>
+    <string name="touch_edit_margin_x">Kenarlara uzaklık</string>
+    <string name="touch_edit_margin_y">Alta uzaklık</string>
+    <string name="touch_edit_rotation">Döndürme</string>
 </resources>

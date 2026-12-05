@@ -401,7 +401,7 @@
     <string name="settings_gamepad_forget">Забути цей контролер</string>
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 з RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Чити</string>
-    <string name="cheats_warning">Чити можуть пошкодити ваші збереження. Перед увімкненням чита зробіть збереження стану. Усі чити вимикаються, коли ви закриваєте гру.</string>
+    <string name="cheats_warning">Чити можуть пошкодити ваші збереження. Перед увімкненням чита зробіть збереження стану.</string>
     <string name="cheats_loading">Пошук читів…</string>
     <string name="cheats_none">Для цієї гри читів не знайдено. Ви можете додати власні.</string>
     <string name="cheats_download_failed">Не вдалося завантажити чити для цієї гри. Перевірте з\'єднання та спробуйте ще раз.</string>
@@ -446,4 +446,17 @@
     <string name="cheats_delete_confirm_database">Видалити «%1$s»? Його можна повернути кнопкою «Відновити чити RetroArch».</string>
     <string name="cheats_edit">Змінити</string>
     <string name="cheats_edit_title">Змінити чит</string>
+    <string name="cheats_select">Вибрати</string>
+    <string name="cheats_select_all">Вибрати все</string>
+    <string name="cheats_selected">Вибрано: %1$d</string>
+    <string name="cheats_delete_confirm_many">Видалити вибрані чити (%1$d)? Додані чи імпортовані вами чити відновити не можна; чити RetroArch повернуться через «Відновити чити RetroArch».</string>
+    <string name="storage_full_title">Недостатньо пам\'яті</string>
+    <string name="storage_full_core">Недостатньо вільного місця, щоб завантажити ядро %1$s. Звільніть місце та спробуйте ще раз.</string>
+    <string name="storage_full_cores">Не вдалося завантажити деякі ядра: недостатньо вільного місця. Звільніть місце та спробуйте ще раз.</string>
+    <string name="storage_full_covers">Не вдалося завантажити деякі обкладинки: недостатньо вільного місця. Звільніть місце та спробуйте ще раз.</string>
+    <string name="storage_full_cheats">Не вдалося завантажити чити: недостатньо вільного місця. Звільніть місце та спробуйте ще раз.</string>
+    <string name="touch_edit_size">Розмір</string>
+    <string name="touch_edit_margin_x">Відступ від країв</string>
+    <string name="touch_edit_margin_y">Відступ знизу</string>
+    <string name="touch_edit_rotation">Поворот</string>
 </resources>

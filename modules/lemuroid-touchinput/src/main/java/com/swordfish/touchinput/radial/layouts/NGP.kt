@@ -58,7 +58,7 @@ fun PadKitScope.NGPRight(
             )
         },
         secondaryDials = {
-            SecondaryButtonStart()
+            SecondaryButtonStart(position = 2)
             SecondaryButtonMenu(settings)
         },
     )

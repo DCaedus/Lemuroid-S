@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Deze controller vergeten</string>
     <string name="about_credits_icons">Systeempictogrammen: Retrosystem (libretro), CC BY 4.0 van RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
-    <string name="cheats_warning">Cheats kunnen je opgeslagen spellen beschadigen. Maak een savestate voordat je er een aanzet. Alle cheats gaan uit als je het spel sluit.</string>
+    <string name="cheats_warning">Cheats kunnen je opgeslagen spellen beschadigen. Maak een savestate voordat je er een aanzet.</string>
     <string name="cheats_loading">Cheats zoeken…</string>
     <string name="cheats_none">Geen cheats gevonden voor dit spel. Je kunt je eigen cheats toevoegen.</string>
     <string name="cheats_download_failed">De cheats voor dit spel konden niet worden gedownload. Controleer je verbinding en probeer het opnieuw.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">\"%1$s\" verwijderen? Je kunt hem terughalen met \"RetroArch-cheats herstellen\".</string>
     <string name="cheats_edit">Bewerken</string>
     <string name="cheats_edit_title">Cheat bewerken</string>
+    <string name="cheats_select">Selecteren</string>
+    <string name="cheats_select_all">Alles selecteren</string>
+    <string name="cheats_selected">%1$d geselecteerd</string>
+    <string name="cheats_delete_confirm_many">De %1$d geselecteerde cheats verwijderen? Cheats die je zelf hebt toegevoegd of geïmporteerd kunnen niet worden hersteld; die van RetroArch komen terug met RetroArch-cheats herstellen.</string>
+    <string name="storage_full_title">Niet genoeg opslag</string>
+    <string name="storage_full_core">Niet genoeg vrije opslag om de core %1$s te downloaden. Maak ruimte vrij en probeer het opnieuw.</string>
+    <string name="storage_full_cores">Sommige cores konden niet worden gedownload: niet genoeg vrije opslag. Maak ruimte vrij en probeer het opnieuw.</string>
+    <string name="storage_full_covers">Sommige covers konden niet worden gedownload: niet genoeg vrije opslag. Maak ruimte vrij en probeer het opnieuw.</string>
+    <string name="storage_full_cheats">Kan de cheats niet downloaden: niet genoeg vrije opslag. Maak ruimte vrij en probeer het opnieuw.</string>
+    <string name="touch_edit_size">Grootte</string>
+    <string name="touch_edit_margin_x">Afstand tot de zijkanten</string>
+    <string name="touch_edit_margin_y">Afstand tot de onderkant</string>
+    <string name="touch_edit_rotation">Draaiing</string>
 </resources>

@@ -236,5 +236,6 @@ class NotificationsManager(private val applicationContext: Context) {
         const val COVERS_DOWNLOAD_RESULT_NOTIFICATION_ID = 11
         const val CHEATS_DOWNLOAD_NOTIFICATION_ID = 12
         const val CHEATS_DOWNLOAD_RESULT_NOTIFICATION_ID = 13
+        const val CORE_INSTALL_RESULT_NOTIFICATION_ID = 14
     }
 }

@@ -1,6 +1,12 @@
 package com.swordfish.touchinput.radial.layouts
 
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.Layout
 import androidx.compose.runtime.remember
@@ -88,6 +94,29 @@ class DialSizeGroup {
     /** The size both sides use, once both have reported. */
     val sharedPx: Int?
         get() = if (fits.size == Side.entries.size) fits.values.min() else null
+
+    /** How far below each side's dial center its layout goes, in dial sizes. */
+    private val below = mutableStateMapOf<Side, Float>()
+
+    fun reportBelow(
+        side: Side,
+        ratio: Float,
+    ) {
+        if (below[side]?.let { abs(it - ratio) < 0.001f } != true) below[side] = ratio
+    }
+
+    /**
+     * Lemuroid-S: space to leave under [side] so both dials' centers line up (both sides sit on the
+     * bottom of the screen): the side reaching less far below its dial is raised by the difference.
+     */
+    fun extraBelowPx(
+        side: Side,
+        dialPx: Int,
+    ): Int {
+        if (below.size != Side.entries.size) return 0
+        val mine = below[side] ?: return 0
+        return ((below.values.max() - mine) * dialPx).roundToInt().coerceAtLeast(0)
+    }
 }
 
 /** Provided by the game screen around both sides; without it each side keeps its own size. */
@@ -108,19 +137,29 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     val maxSize = if (shared != null) minOf(primaryDialMaxSize, shared) else primaryDialMaxSize
     // Size padkit gave the main dial in the last measure.
     val primarySize = remember { intArrayOf(0) }
+    val radialCoordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
 
     Layout(
         modifier = modifier,
         content = {
             LayoutRadial(
+                modifier = Modifier.onPlaced { radialCoordinates[0] = it },
                 primaryDial = {
                     Box(
                         modifier =
-                            Modifier.layout { measurable, constraints ->
-                                primarySize[0] = constraints.maxWidth
-                                val placeable = measurable.measure(constraints)
-                                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-                            },
+                            Modifier
+                                .layout { measurable, constraints ->
+                                    primarySize[0] = constraints.maxWidth
+                                    val placeable = measurable.measure(constraints)
+                                    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+                                }
+                                .onGloballyPositioned { dial ->
+                                    val radial = radialCoordinates[0] ?: return@onGloballyPositioned
+                                    if (group == null || !radial.isAttached || dial.size.height <= 0) return@onGloballyPositioned
+                                    val top = radial.localPositionOf(dial, Offset.Zero).y
+                                    val belowCenter = radial.size.height - (top + dial.size.height / 2f)
+                                    group.reportBelow(side, belowCenter / dial.size.height)
+                                },
                     ) { primaryDial() }
                 },
                 secondaryDials = secondaryDials,
@@ -129,18 +168,33 @@ private fun PadKitScope.SharedSizeLayoutRadial(
             )
         },
     ) { measurables, constraints ->
-        val placeable = measurables.first().measure(constraints)
+        val dialBefore = primarySize[0]
+        val extra = group?.extraBelowPx(side, dialBefore) ?: 0
+        val placeable =
+            measurables.first().measure(
+                if (constraints.hasBoundedHeight) {
+                    constraints.copy(
+                        minHeight = (constraints.minHeight - extra).coerceAtLeast(0),
+                        maxHeight = (constraints.maxHeight - extra).coerceAtLeast(0),
+                    )
+                } else {
+                    constraints
+                },
+            )
         val dial = primarySize[0]
         if (group != null && dial > 0 && constraints.hasBoundedWidth && constraints.hasBoundedHeight) {
-            // The layout is the dial times a fixed ratio, so the biggest dial that fits follows from it.
+            // The layout is the dial times a fixed ratio (and the space under it too), so the biggest
+            // dial that fits follows from it.
+            val extraForDial = group.extraBelowPx(side, dial)
             val fit =
                 minOf(
                     constraints.maxWidth * dial / placeable.width.coerceAtLeast(1),
-                    constraints.maxHeight * dial / placeable.height.coerceAtLeast(1),
+                    constraints.maxHeight * dial / (placeable.height + extraForDial).coerceAtLeast(1),
                 )
             group.report(side, fit)
         }
-        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+        // The space that lines the dials up goes under the controls.
+        layout(placeable.width, placeable.height + extra) { placeable.place(0, 0) }
     }
 }
 

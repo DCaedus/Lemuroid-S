@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Oublier cette manette</string>
     <string name="about_credits_icons">Icônes des systèmes : Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Codes de triche</string>
-    <string name="cheats_warning">Les codes de triche peuvent corrompre vos sauvegardes. Faites une sauvegarde d\'état avant d\'en activer un. Tous les codes sont désactivés à la fermeture du jeu.</string>
+    <string name="cheats_warning">Les codes de triche peuvent corrompre vos sauvegardes. Faites une sauvegarde d\'état avant d\'en activer un.</string>
     <string name="cheats_loading">Recherche de codes de triche…</string>
     <string name="cheats_none">Aucun code de triche trouvé pour ce jeu. Vous pouvez ajouter les vôtres.</string>
     <string name="cheats_download_failed">Impossible de télécharger les codes de triche de ce jeu. Vérifiez votre connexion et réessayez.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Supprimer « %1$s » ? Vous pourrez le récupérer avec « Restaurer les codes RetroArch ».</string>
     <string name="cheats_edit">Modifier</string>
     <string name="cheats_edit_title">Modifier le code</string>
+    <string name="cheats_select">Sélectionner</string>
+    <string name="cheats_select_all">Tout sélectionner</string>
+    <string name="cheats_selected">%1$d sélectionné(s)</string>
+    <string name="cheats_delete_confirm_many">Supprimer les %1$d codes sélectionnés ? Ceux que vous avez ajoutés ou importés ne peuvent pas être récupérés ; ceux de RetroArch reviennent avec Restaurer les codes RetroArch.</string>
+    <string name="storage_full_title">Stockage insuffisant</string>
+    <string name="storage_full_core">Pas assez d\'espace libre pour télécharger le cœur %1$s. Libérez de l\'espace et réessayez.</string>
+    <string name="storage_full_cores">Certains cœurs n\'ont pas pu être téléchargés : pas assez d\'espace libre. Libérez de l\'espace et réessayez.</string>
+    <string name="storage_full_covers">Certaines jaquettes n\'ont pas pu être téléchargées : pas assez d\'espace libre. Libérez de l\'espace et réessayez.</string>
+    <string name="storage_full_cheats">Impossible de télécharger les codes : pas assez d\'espace libre. Libérez de l\'espace et réessayez.</string>
+    <string name="touch_edit_size">Taille</string>
+    <string name="touch_edit_margin_x">Distance des côtés</string>
+    <string name="touch_edit_margin_y">Distance du bas</string>
+    <string name="touch_edit_rotation">Rotation</string>
 </resources>

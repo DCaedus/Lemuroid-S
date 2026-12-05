@@ -37,6 +37,7 @@ import kotlinx.coroutines.withContext
 import retrofit2.Retrofit
 import timber.log.Timber
 import java.io.File
+import java.io.IOException
 
 class CoreUpdaterImpl(
     private val directoriesManager: DirectoriesManager,
@@ -108,7 +109,15 @@ class CoreUpdaterImpl(
             deleteOutdatedCores(mainCoresDirectory, coresVersion)
         }
 
-        val url = CoresRelease.coreUrl(Build.SUPPORTED_ABIS.first(), libFileName)
+        val abi = Build.SUPPORTED_ABIS.first()
+        // Lemuroid-S: a core is about twice its download once unzipped. Without room for it, fail
+        // right away as out of storage, instead of filling the storage up and failing then.
+        val downloadSize = CoresRelease.downloadSize(abi, libFileName)
+        if (downloadSize != null && coresDirectory.usableSpace < downloadSize * 2 + MIN_FREE_BYTES) {
+            throw IOException("No space left on device for $libFileName")
+        }
+
+        val url = CoresRelease.coreUrl(abi, libFileName)
         // Lemuroid-S: its own temporary name, as a game start and the core update may download it at once.
         val tempFile = File(coresDirectory, "$libFileName.${System.nanoTime()}.download")
         try {
@@ -154,6 +163,10 @@ class CoreUpdaterImpl(
         withContext(Dispatchers.IO) {
             NativeLibraries.find(context, coreID.libretroFileName)
         }
+
+    private companion object {
+        const val MIN_FREE_BYTES = 20L * 1024 * 1024
+    }
 
     private fun deleteOutdatedCores(
         mainCoresDirectory: File,

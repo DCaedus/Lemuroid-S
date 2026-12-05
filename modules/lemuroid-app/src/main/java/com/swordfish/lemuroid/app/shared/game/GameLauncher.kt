@@ -19,6 +19,7 @@ import com.swordfish.lemuroid.common.displayToast
 import com.swordfish.lemuroid.lib.core.CoresSelection
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
@@ -99,19 +100,43 @@ class GameLauncher(
         if (!confirmed) return false
 
         val progress = withContext(Dispatchers.Main) { showCoreDownloadProgress(activity, coreID) }
+        var error: Throwable? = null
         try {
             runCatching { coreUpdater.downloadCores(context, listOf(coreID)) }
-                .onFailure { Timber.e(it, "Could not download core $coreID") }
+                .onFailure {
+                    error = it
+                    Timber.e(it, "Could not download core $coreID")
+                }
         } finally {
             withContext(Dispatchers.Main) { runCatching { progress?.dismiss() } }
         }
 
         val installed = runCatching { coreUpdater.coreStatus(context, listOf(coreID))[coreID]?.installed }.getOrNull()
         if (installed == false) {
-            withContext(Dispatchers.Main) { activity.displayToast(R.string.core_download_failed) }
+            // Lemuroid-S: out of storage gets its own message, so the user knows what to do.
+            val noStorage = LowStorage.explains(context, error, (status.sizeBytes ?: 0L) * 2)
+            withContext(Dispatchers.Main) {
+                if (noStorage) {
+                    showNoStorage(activity, activity.getString(R.string.storage_full_core, coreID.coreDisplayName))
+                } else {
+                    activity.displayToast(R.string.core_download_failed)
+                }
+            }
             return false
         }
         return true
+    }
+
+    private fun showNoStorage(
+        activity: Activity,
+        message: String,
+    ) {
+        if (activity.isFinishing || activity.isDestroyed) return
+        AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.storage_full_title)
+            .setMessage(message)
+            .setPositiveButton(R.string.ok, null)
+            .show()
     }
 
     private suspend fun askToDownloadCore(

@@ -383,7 +383,7 @@
     <string name="settings_gamepad_forget">Vergeet hierdie beheerder</string>
     <string name="about_credits_icons">Stelselikone: RetroArch se Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kullerkodes</string>
-    <string name="cheats_warning">Kullerkodes kan jou gestoorde speletjies beskadig. Maak \'n toestandstoring voordat jy een aanskakel. Alle kullerkodes skakel af wanneer jy die speletjie toemaak.</string>
+    <string name="cheats_warning">Kullerkodes kan jou gestoorde speletjies beskadig. Maak \'n toestandstoring voordat jy een aanskakel.</string>
     <string name="cheats_loading">Soek na kullerkodes…</string>
     <string name="cheats_none">Geen kullerkodes vir hierdie speletjie gevind nie. Jy kan jou eie byvoeg.</string>
     <string name="cheats_download_failed">Kon nie die kullerkodes vir hierdie speletjie aflaai nie. Gaan jou verbinding na en probeer weer.</string>
@@ -428,4 +428,17 @@
     <string name="cheats_delete_confirm_database">Vee \"%1$s\" uit? Jy kan dit terugkry met \"Herstel RetroArch-kodes\".</string>
     <string name="cheats_edit">Wysig</string>
     <string name="cheats_edit_title">Wysig kode</string>
+    <string name="cheats_select">Kies</string>
+    <string name="cheats_select_all">Kies alles</string>
+    <string name="cheats_selected">%1$d gekies</string>
+    <string name="cheats_delete_confirm_many">Skrap die %1$d gekose kullerkodes? Dié wat jy bygevoeg of ingevoer het, kan nie herstel word nie; RetroArch s\'n kom terug met Herstel RetroArch-kodes.</string>
+    <string name="storage_full_title">Nie genoeg berging nie</string>
+    <string name="storage_full_core">Daar is nie genoeg vrye berging om die %1$s-kern af te laai nie. Maak plek en probeer weer.</string>
+    <string name="storage_full_cores">Sommige kerne kon nie afgelaai word nie: daar is nie genoeg vrye berging nie. Maak plek en probeer weer.</string>
+    <string name="storage_full_covers">Sommige omslae kon nie afgelaai word nie: daar is nie genoeg vrye berging nie. Maak plek en probeer weer.</string>
+    <string name="storage_full_cheats">Kon nie die kullerkodes aflaai nie: daar is nie genoeg vrye berging nie. Maak plek en probeer weer.</string>
+    <string name="touch_edit_size">Grootte</string>
+    <string name="touch_edit_margin_x">Afstand van die kante</string>
+    <string name="touch_edit_margin_y">Afstand van die onderkant</string>
+    <string name="touch_edit_rotation">Rotasie</string>
 </resources>

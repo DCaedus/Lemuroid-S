@@ -398,7 +398,7 @@
     <string name="settings_gamepad_forget">Unohda tämä ohjain</string>
     <string name="about_credits_icons">Järjestelmäkuvakkeet: RetroArchin Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Huijauskoodit</string>
-    <string name="cheats_warning">Huijauskoodit voivat vioittaa tallennuksiasi. Tee tilan tallennus ennen kuin otat koodin käyttöön. Kaikki koodit poistuvat käytöstä, kun suljet pelin.</string>
+    <string name="cheats_warning">Huijauskoodit voivat vioittaa tallennuksiasi. Tee tilan tallennus ennen kuin otat koodin käyttöön.</string>
     <string name="cheats_loading">Etsitään huijauskoodeja…</string>
     <string name="cheats_none">Tälle pelille ei löytynyt huijauskoodeja. Voit lisätä omia.</string>
     <string name="cheats_download_failed">Tämän pelin huijauskoodeja ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
@@ -443,4 +443,17 @@
     <string name="cheats_delete_confirm_database">Poistetaanko \"%1$s\"? Saat sen takaisin valinnalla \"Palauta RetroArch-koodit\".</string>
     <string name="cheats_edit">Muokkaa</string>
     <string name="cheats_edit_title">Muokkaa koodia</string>
+    <string name="cheats_select">Valitse</string>
+    <string name="cheats_select_all">Valitse kaikki</string>
+    <string name="cheats_selected">%1$d valittu</string>
+    <string name="cheats_delete_confirm_many">Poistetaanko valitut koodit (%1$d)? Itse lisäämiäsi tai tuomiasi koodeja ei voi palauttaa; RetroArchin koodit palaavat toiminnolla Palauta RetroArch-koodit.</string>
+    <string name="storage_full_title">Tallennustila ei riitä</string>
+    <string name="storage_full_core">Vapaa tila ei riitä ytimen %1$s lataamiseen. Vapauta tilaa ja yritä uudelleen.</string>
+    <string name="storage_full_cores">Joitakin ytimiä ei voitu ladata: vapaa tila ei riitä. Vapauta tilaa ja yritä uudelleen.</string>
+    <string name="storage_full_covers">Joitakin kansikuvia ei voitu ladata: vapaa tila ei riitä. Vapauta tilaa ja yritä uudelleen.</string>
+    <string name="storage_full_cheats">Koodeja ei voitu ladata: vapaa tila ei riitä. Vapauta tilaa ja yritä uudelleen.</string>
+    <string name="touch_edit_size">Koko</string>
+    <string name="touch_edit_margin_x">Etäisyys reunoista</string>
+    <string name="touch_edit_margin_y">Etäisyys alareunasta</string>
+    <string name="touch_edit_rotation">Kierto</string>
 </resources>

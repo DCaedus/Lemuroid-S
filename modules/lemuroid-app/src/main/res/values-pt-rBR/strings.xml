@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Esquecer este controle</string>
     <string name="about_credits_icons">Ícones dos sistemas: Retrosystem (libretro), CC BY 4.0 do RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trapaças</string>
-    <string name="cheats_warning">Trapaças podem corromper seus saves. Crie um save state antes de ativar uma. Todas as trapaças são desativadas ao fechar o jogo.</string>
+    <string name="cheats_warning">Trapaças podem corromper seus saves. Crie um save state antes de ativar uma.</string>
     <string name="cheats_loading">Procurando trapaças…</string>
     <string name="cheats_none">Nenhuma trapaça encontrada para este jogo. Você pode adicionar as suas.</string>
     <string name="cheats_download_failed">Não foi possível baixar as trapaças deste jogo. Verifique sua conexão e tente novamente.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">Excluir \"%1$s\"? Você pode recuperá-lo com \"Restaurar cheats do RetroArch\".</string>
     <string name="cheats_edit">Editar</string>
     <string name="cheats_edit_title">Editar cheat</string>
+    <string name="cheats_select">Selecionar</string>
+    <string name="cheats_select_all">Selecionar tudo</string>
+    <string name="cheats_selected">%1$d selecionados</string>
+    <string name="cheats_delete_confirm_many">Excluir os %1$d cheats selecionados? Os que você adicionou ou importou não podem ser recuperados; os do RetroArch voltam com Restaurar cheats do RetroArch.</string>
+    <string name="storage_full_title">Armazenamento insuficiente</string>
+    <string name="storage_full_core">Não há espaço livre suficiente para baixar o núcleo %1$s. Libere espaço e tente novamente.</string>
+    <string name="storage_full_cores">Alguns núcleos não puderam ser baixados: não há espaço livre suficiente. Libere espaço e tente novamente.</string>
+    <string name="storage_full_covers">Algumas capas não puderam ser baixadas: não há espaço livre suficiente. Libere espaço e tente novamente.</string>
+    <string name="storage_full_cheats">Não foi possível baixar os cheats: não há espaço livre suficiente. Libere espaço e tente novamente.</string>
+    <string name="touch_edit_size">Tamanho</string>
+    <string name="touch_edit_margin_x">Distância das laterais</string>
+    <string name="touch_edit_margin_y">Distância da parte inferior</string>
+    <string name="touch_edit_rotation">Rotação</string>
 </resources>

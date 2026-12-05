@@ -1,8 +1,6 @@
 package com.swordfish.touchinput.radial.layouts
 
 import android.view.KeyEvent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
@@ -14,7 +12,7 @@ import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
-import com.swordfish.touchinput.radial.layouts.shared.TURBO_POSITION_TOP
+import com.swordfish.touchinput.radial.layouts.shared.MENU_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
@@ -37,18 +35,7 @@ fun PadKitScope.MelonDSLeft(
         secondaryDials = {
             SecondaryButtonL()
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings, TURBO_POSITION_TOP)
-            LemuroidControlButton(
-                // Lemuroid-S: -120 holds the fast-forward button, -150 the turbo button.
-                modifier = Modifier.radialPosition(-90f),
-                id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
-                icon = R.drawable.button_mic,
-            )
-            LemuroidControlButton(
-                modifier = Modifier.radialPosition(-60f),
-                id = Id.Key(KeyEvent.KEYCODE_BUTTON_THUMBL),
-                icon = R.drawable.button_close_screen,
-            )
+            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -83,7 +70,18 @@ fun PadKitScope.MelonDSRight(
             SecondaryButtonR()
             SecondaryButtonStart(position = 2)
             SecondaryButtonMenu(settings)
-            Box(modifier = Modifier.fillMaxSize().radialPosition(-120f))
+            // Lemuroid-S: the microphone and the screens button on both sides of the menu button: further
+            // right would make this side wider, and so both dials smaller.
+            LemuroidControlButton(
+                modifier = Modifier.radialPosition(MENU_POSITION + 30f),
+                id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
+                icon = R.drawable.button_mic,
+            )
+            LemuroidControlButton(
+                modifier = Modifier.radialPosition(MENU_POSITION - 30f),
+                id = Id.Key(KeyEvent.KEYCODE_BUTTON_THUMBL),
+                icon = R.drawable.button_close_screen,
+            )
         },
     )
 }

@@ -383,7 +383,7 @@
     <string name="settings_gamepad_forget">Oblida aquest comandament</string>
     <string name="about_credits_icons">Icones dels sistemes: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucs</string>
-    <string name="cheats_warning">Els trucs poden malmetre les teves partides desades. Crea un desament ràpid abans d\'activar-ne un. Tots els trucs es desactiven en tancar el joc.</string>
+    <string name="cheats_warning">Els trucs poden malmetre les teves partides desades. Crea un desament ràpid abans d\'activar-ne un.</string>
     <string name="cheats_loading">Cercant trucs…</string>
     <string name="cheats_none">No s\'han trobat trucs per a aquest joc. Pots afegir-ne de teus.</string>
     <string name="cheats_download_failed">No s\'han pogut baixar els trucs d\'aquest joc. Comprova la connexió i torna-ho a provar.</string>
@@ -428,4 +428,17 @@
     <string name="cheats_delete_confirm_database">Vols suprimir «%1$s»? El pots recuperar amb «Restaura els trucs de RetroArch».</string>
     <string name="cheats_edit">Edita</string>
     <string name="cheats_edit_title">Edita el truc</string>
+    <string name="cheats_select">Selecciona</string>
+    <string name="cheats_select_all">Selecciona-ho tot</string>
+    <string name="cheats_selected">%1$d seleccionats</string>
+    <string name="cheats_delete_confirm_many">Vols suprimir els %1$d trucs seleccionats? Els que has afegit o importat no es poden recuperar; els de RetroArch tornen amb Restaura els trucs de RetroArch.</string>
+    <string name="storage_full_title">No hi ha prou espai</string>
+    <string name="storage_full_core">No hi ha prou espai lliure per baixar el nucli %1$s. Allibera espai i torna-ho a provar.</string>
+    <string name="storage_full_cores">No s\'han pogut baixar alguns nuclis: no hi ha prou espai lliure. Allibera espai i torna-ho a provar.</string>
+    <string name="storage_full_covers">No s\'han pogut baixar algunes portades: no hi ha prou espai lliure. Allibera espai i torna-ho a provar.</string>
+    <string name="storage_full_cheats">No s\'han pogut baixar els trucs: no hi ha prou espai lliure. Allibera espai i torna-ho a provar.</string>
+    <string name="touch_edit_size">Mida</string>
+    <string name="touch_edit_margin_x">Distància als costats</string>
+    <string name="touch_edit_margin_y">Distància a la part inferior</string>
+    <string name="touch_edit_rotation">Rotació</string>
 </resources>

@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Diesen Controller vergessen</string>
     <string name="about_credits_icons">Systemsymbole: Retrosystem (libretro), CC BY 4.0 von RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
-    <string name="cheats_warning">Cheats können deine Spielstände beschädigen. Erstelle einen Speicherstand, bevor du einen aktivierst. Alle Cheats werden beim Schließen des Spiels deaktiviert.</string>
+    <string name="cheats_warning">Cheats können deine Spielstände beschädigen. Erstelle einen Speicherstand, bevor du einen aktivierst.</string>
     <string name="cheats_loading">Cheats werden gesucht…</string>
     <string name="cheats_none">Keine Cheats für dieses Spiel gefunden. Du kannst eigene hinzufügen.</string>
     <string name="cheats_download_failed">Die Cheats für dieses Spiel konnten nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
@@ -447,4 +447,17 @@
     <string name="cheats_delete_confirm_database">„%1$s“ löschen? Mit „RetroArch-Cheats wiederherstellen“ kannst du ihn zurückholen.</string>
     <string name="cheats_edit">Bearbeiten</string>
     <string name="cheats_edit_title">Cheat bearbeiten</string>
+    <string name="cheats_select">Auswählen</string>
+    <string name="cheats_select_all">Alle auswählen</string>
+    <string name="cheats_selected">%1$d ausgewählt</string>
+    <string name="cheats_delete_confirm_many">Die %1$d ausgewählten Cheats löschen? Selbst hinzugefügte oder importierte lassen sich nicht wiederherstellen; die von RetroArch kommen mit „RetroArch-Cheats wiederherstellen“ zurück.</string>
+    <string name="storage_full_title">Nicht genug Speicher</string>
+    <string name="storage_full_core">Nicht genug freier Speicher, um den Core %1$s herunterzuladen. Gib etwas Speicher frei und versuche es erneut.</string>
+    <string name="storage_full_cores">Einige Cores konnten nicht heruntergeladen werden: nicht genug freier Speicher. Gib etwas Speicher frei und versuche es erneut.</string>
+    <string name="storage_full_covers">Einige Cover konnten nicht heruntergeladen werden: nicht genug freier Speicher. Gib etwas Speicher frei und versuche es erneut.</string>
+    <string name="storage_full_cheats">Die Cheats konnten nicht heruntergeladen werden: nicht genug freier Speicher. Gib etwas Speicher frei und versuche es erneut.</string>
+    <string name="touch_edit_size">Größe</string>
+    <string name="touch_edit_margin_x">Abstand zu den Seiten</string>
+    <string name="touch_edit_margin_y">Abstand zum unteren Rand</string>
+    <string name="touch_edit_rotation">Drehung</string>
 </resources>

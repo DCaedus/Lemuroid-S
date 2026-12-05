@@ -17,6 +17,7 @@ import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
+import com.swordfish.lemuroid.lib.storage.LowStorage
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -43,9 +44,15 @@ class CoversDownloadWork(context: Context, workerParams: WorkerParameters) :
 
         val coverStore = CoverStore.get(applicationContext)
         var downloaded = 0
+        var noStorage = false
         runCatching {
             for (game in retrogradeDatabase.gameDao().selectAll()) {
                 if (isStopped) break
+                // Lemuroid-S: stop once the storage is full, and say so.
+                if (LowStorage.isLow(applicationContext)) {
+                    noStorage = true
+                    break
+                }
                 if (game.customCoverUri != null) continue
                 val target = CoverUrls.target(applicationContext, game) ?: continue
                 // Every artwork type, so switching between them later needs no download.
@@ -55,7 +62,10 @@ class CoversDownloadWork(context: Context, workerParams: WorkerParameters) :
                     if (resolved?.downloaded == true) downloaded++
                 }
             }
-        }.onFailure { Timber.e(it, "Covers download failed") }
+        }.onFailure {
+            noStorage = noStorage || LowStorage.isCause(it)
+            Timber.e(it, "Covers download failed")
+        }
 
         // Stopped (e.g. Wi-Fi lost with Data saver on): carry on later, without a result yet.
         if (isStopped) return Result.retry()
@@ -65,7 +75,8 @@ class CoversDownloadWork(context: Context, workerParams: WorkerParameters) :
         notifications.showResult(
             NotificationsManager.COVERS_DOWNLOAD_RESULT_NOTIFICATION_ID,
             applicationContext.getString(R.string.covers_download_result_title),
-            applicationContext.getString(R.string.covers_download_result, downloaded),
+            applicationContext.getString(R.string.covers_download_result, downloaded) +
+                if (noStorage) "\n" + applicationContext.getString(R.string.storage_full_covers) else "",
         )
         return Result.success()
     }

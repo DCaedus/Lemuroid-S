@@ -458,7 +458,7 @@
     <string name="settings_gamepad_forget">Forget this controller</string>
     <string name="about_credits_icons">System icons: RetroArch\'s Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
-    <string name="cheats_warning">Cheats can corrupt your saves. Make a save state before turning one on. All cheats turn off when you close the game.</string>
+    <string name="cheats_warning">Cheats can corrupt your saves. Make a save state before turning one on.</string>
     <string name="cheats_loading">Looking for cheats…</string>
     <string name="cheats_none">No cheats found for this game. You can add your own.</string>
     <string name="cheats_download_failed">Couldn\'t download the cheats for this game. Check your connection and try again.</string>
@@ -500,4 +500,17 @@
     <string name="cheats_restore">Restore RetroArch cheats</string>
     <string name="cheats_restored">Restored %1$d cheats</string>
     <string name="cheats_restore_none">All of RetroArch\'s cheats are already here</string>
+    <string name="cheats_select">Select</string>
+    <string name="cheats_select_all">Select all</string>
+    <string name="cheats_selected">%1$d selected</string>
+    <string name="cheats_delete_confirm_many">Delete the %1$d selected cheats? Cheats you added or imported can\'t be restored; RetroArch\'s come back with Restore RetroArch cheats.</string>
+    <string name="storage_full_title">Not enough storage</string>
+    <string name="storage_full_core">There isn\'t enough free storage to download the %1$s core. Free up some space and try again.</string>
+    <string name="storage_full_cores">Some cores couldn\'t be downloaded: there isn\'t enough free storage. Free up some space and try again.</string>
+    <string name="storage_full_covers">Some covers couldn\'t be downloaded: there isn\'t enough free storage. Free up some space and try again.</string>
+    <string name="storage_full_cheats">Couldn\'t download the cheats: there isn\'t enough free storage. Free up some space and try again.</string>
+    <string name="touch_edit_size">Size</string>
+    <string name="touch_edit_margin_x">Distance from the sides</string>
+    <string name="touch_edit_margin_y">Distance from the bottom</string>
+    <string name="touch_edit_rotation">Rotation</string>
 </resources>

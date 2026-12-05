@@ -14,7 +14,9 @@ import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL1
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL2
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
-import com.swordfish.touchinput.radial.layouts.shared.TURBO_POSITION_OUTER
+import com.swordfish.touchinput.radial.layouts.shared.STICK_FAST_FORWARD_POSITION
+import com.swordfish.touchinput.radial.layouts.shared.STICK_MENU_POSITION
+import com.swordfish.touchinput.radial.layouts.shared.STICK_TURBO_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR1
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR2
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
@@ -39,7 +41,7 @@ fun PadKitScope.PSXDualShockLeft(
             SecondaryButtonL1()
             SecondaryButtonL2()
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings, TURBO_POSITION_OUTER)
+            SecondaryButtonMenuPlaceholder(settings, STICK_TURBO_POSITION, STICK_FAST_FORWARD_POSITION)
             SecondaryAnalogLeft()
         },
     )
@@ -96,7 +98,7 @@ fun PadKitScope.PSXDualShockRight(
             SecondaryButtonR2()
             SecondaryButtonStart(position = 2)
             SecondaryAnalogRight()
-            SecondaryButtonMenu(settings)
+            SecondaryButtonMenu(settings, STICK_MENU_POSITION)
         },
     )
 }
