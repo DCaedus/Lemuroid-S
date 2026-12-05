@@ -1,12 +1,11 @@
 # Lemuroid-S
 
 Multi-system retro game emulator for Android. Free and open-source.<br>
-Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).<br>
-Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on [libretro](https://www.libretro.com/).
+Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).
 
 Works on phones, tablets and Android TV, with touch controls or a gamepad.<br>
 No ads, no tracking, no in-app purchases.<br>
-Website: https://dcxzero.github.io/Lemuroid-S
+Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on [libretro](https://www.libretro.com/).
 
 ## Download
 
