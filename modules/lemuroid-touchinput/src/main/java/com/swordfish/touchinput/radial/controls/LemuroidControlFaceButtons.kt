@@ -35,9 +35,8 @@ import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
 
-context(PadKitScope)
 @Composable
-fun LemuroidControlFaceButtons(
+fun PadKitScope.LemuroidControlFaceButtons(
     modifier: Modifier = Modifier,
     rotationInDegrees: Float = 0f,
     ids: PersistentList<Id.Key>,
@@ -88,9 +87,8 @@ fun LemuroidControlFaceButtons(
     )
 }
 
-context(PadKitScope)
 @Composable
-fun LemuroidControlFaceButtons(
+fun PadKitScope.LemuroidControlFaceButtons(
     modifier: Modifier = Modifier,
     primaryAnchors: PersistentList<Anchor<Id.Key>>,
     background: @Composable () -> Unit = { LemuroidControlBackground() },

@@ -22,9 +22,8 @@ import gg.padkit.PadKitScope
 import gg.padkit.layouts.radial.LayoutRadial
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
 
-context(PadKitScope)
 @Composable
-fun BaseLayoutLeft(
+fun PadKitScope.BaseLayoutLeft(
     modifier: Modifier = Modifier,
     settings: TouchControllerSettingsManager.Settings,
     primaryDial: @Composable () -> Unit,
@@ -46,9 +45,8 @@ fun BaseLayoutLeft(
     )
 }
 
-context(PadKitScope)
 @Composable
-fun BaseLayoutRight(
+fun PadKitScope.BaseLayoutRight(
     modifier: Modifier = Modifier,
     settings: TouchControllerSettingsManager.Settings,
     primaryDial: @Composable () -> Unit,
@@ -95,9 +93,8 @@ class DialSizeGroup {
 /** Provided by the game screen around both sides; without it each side keeps its own size. */
 val LocalDialSizeGroup = compositionLocalOf<DialSizeGroup?> { null }
 
-context(PadKitScope)
 @Composable
-private fun SharedSizeLayoutRadial(
+private fun PadKitScope.SharedSizeLayoutRadial(
     side: DialSizeGroup.Side,
     modifier: Modifier,
     primaryDial: @Composable () -> Unit,

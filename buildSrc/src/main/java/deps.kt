@@ -10,8 +10,8 @@ object deps {
     object versions {
         const val dagger          = "2.60.1"
         const val gms             = "21.6.0"
-        const val kotlin          = "2.2.21"
-        const val ksp             = "2.2.21-2.0.5"
+        const val kotlin          = "2.4.21"
+        const val ksp             = "2.3.15"
         const val okHttp          = "4.12.0"
         const val retrofit        = "3.0.0"
         const val work            = "2.10.5"
@@ -171,7 +171,7 @@ object deps {
     }
 
     object plugins {
-        const val android = "com.android.tools.build:gradle:8.10.1"
+        const val android = "com.android.tools.build:gradle:8.13.2"
         const val navigationSafeArgs = "androidx.navigation:navigation-safe-args-gradle-plugin:${versions.navigation}"
         const val kotlinGradlePlugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${versions.kotlin}"
     }

@@ -15,9 +15,9 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonSelect(position: Int = 0) {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonSelect(position: Int = 0) {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f - 30f * position),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
@@ -25,9 +25,9 @@ fun SecondaryButtonSelect(position: Int = 0) {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonL1() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonL1() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(90f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_L1),
@@ -35,9 +35,9 @@ fun SecondaryButtonL1() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonL2() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonL2() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
@@ -45,9 +45,9 @@ fun SecondaryButtonL2() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonR1() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonR1() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(90f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_R1),
@@ -55,9 +55,9 @@ fun SecondaryButtonR1() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonR2() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonR2() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(60f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_R2),
@@ -65,9 +65,9 @@ fun SecondaryButtonR2() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonL() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonL() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_L1),
@@ -75,9 +75,9 @@ fun SecondaryButtonL() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonR() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonR() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(60f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_R1),
@@ -85,9 +85,9 @@ fun SecondaryButtonR() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonStart(position: Int = 0) {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(position: Int = 0) {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(60f + 30f * position),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_START),
@@ -95,9 +95,9 @@ fun SecondaryButtonStart(position: Int = 0) {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonMenu(settings: TouchControllerSettingsManager.Settings) {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonMenu(settings: TouchControllerSettingsManager.Settings) {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(-60f + 2f * settings.rotation * TouchControllerSettingsManager.MAX_ROTATION),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_MODE),
@@ -105,9 +105,9 @@ fun SecondaryButtonMenu(settings: TouchControllerSettingsManager.Settings) {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonMenuPlaceholder(
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonMenuPlaceholder(
     settings: TouchControllerSettingsManager.Settings,
     turboPosition: Float = TURBO_POSITION_FREE,
 ) {
@@ -146,9 +146,9 @@ const val TURBO_POSITION_OUTER = -150f
 const val TURBO_POSITION_TOP = 90f
 
 /** Lemuroid-S: hold it and press a button to turn turbo on or off for that button. */
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonTurbo(
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonTurbo(
     settings: TouchControllerSettingsManager.Settings,
     position: Float = TURBO_POSITION_OUTER,
 ) {
@@ -169,10 +169,10 @@ fun SecondaryButtonTurbo(
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryAnalogLeft() {
-    LemuroidControlAnalog(
+fun LayoutRadialSecondaryDialsScope.SecondaryAnalogLeft() {
+    padKit.LemuroidControlAnalog(
         modifier =
             Modifier
                 .radialPosition(-80f)
@@ -182,10 +182,10 @@ fun SecondaryAnalogLeft() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryAnalogRight() {
-    LemuroidControlAnalog(
+fun LayoutRadialSecondaryDialsScope.SecondaryAnalogRight() {
+    padKit.LemuroidControlAnalog(
         modifier =
             Modifier
                 .radialPosition(+80f - 180f)
@@ -195,9 +195,9 @@ fun SecondaryAnalogRight() {
     )
 }
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun SecondaryButtonCoin() {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),

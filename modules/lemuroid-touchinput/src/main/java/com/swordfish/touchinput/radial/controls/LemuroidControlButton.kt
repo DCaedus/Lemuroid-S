@@ -14,9 +14,9 @@ import gg.padkit.controls.ControlButton
 import gg.padkit.ids.Id
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
 
-context(PadKitScope, LayoutRadialSecondaryDialsScope)
+context(padKit: PadKitScope)
 @Composable
-fun LemuroidControlButton(
+fun LayoutRadialSecondaryDialsScope.LemuroidControlButton(
     modifier: Modifier = Modifier,
     id: Id.Key,
     label: String? = null,
@@ -24,7 +24,7 @@ fun LemuroidControlButton(
     active: Boolean = false,
 ) {
     val theme = LocalLemuroidPadTheme.current
-    ControlButton(
+    padKit.ControlButton(
         modifier = modifier.padding(theme.padding),
         id = id,
         foreground = { pressed ->

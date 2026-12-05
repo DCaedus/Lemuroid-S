@@ -34,9 +34,8 @@ data class SixButton(val keyCode: Int, val label: String? = null)
  * [bottom], left to right), rising slightly to the right, each row on its own capsule background.
  * The buttons are as big as the four face buttons of other pads.
  */
-context(PadKitScope)
 @Composable
-fun LemuroidSixButtons(
+fun PadKitScope.LemuroidSixButtons(
     top: List<SixButton>,
     bottom: List<SixButton>,
     rotationInDegrees: Float,

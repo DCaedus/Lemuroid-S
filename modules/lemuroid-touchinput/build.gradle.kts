@@ -42,5 +42,5 @@ dependencies {
 
 // Lemuroid-S: padkit's layouts use Kotlin context receivers.
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    compilerOptions.freeCompilerArgs.add("-Xcontext-receivers")
+    compilerOptions.freeCompilerArgs.add("-Xcontext-parameters")
 }
