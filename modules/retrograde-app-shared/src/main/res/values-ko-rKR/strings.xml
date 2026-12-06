@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">기본 (240p)</string>
     <string name="value_resolution_native_272p">기본 (272p)</string>
     <string name="value_resolution_native_480p">기본 (480p)</string>
+    <string name="setting_citra_shader_cache">셰이더 캐시</string>
+    <string name="setting_neocd_loadskip">CD 로딩 건너뛰기</string>
 </resources>

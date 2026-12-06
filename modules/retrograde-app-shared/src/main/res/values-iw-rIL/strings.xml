@@ -149,4 +149,6 @@
     <string name="value_resolution_native_240p">מקורית (240p)</string>
     <string name="value_resolution_native_272p">מקורית (272p)</string>
     <string name="value_resolution_native_480p">מקורית (480p)</string>
+    <string name="setting_citra_shader_cache">מטמון הצללות</string>
+    <string name="setting_neocd_loadskip">דילוג על טעינת התקליטור</string>
 </resources>

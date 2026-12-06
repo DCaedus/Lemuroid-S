@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">Nativă (240p)</string>
     <string name="value_resolution_native_272p">Nativă (272p)</string>
     <string name="value_resolution_native_480p">Nativă (480p)</string>
+    <string name="setting_citra_shader_cache">Cache shadere</string>
+    <string name="setting_neocd_loadskip">Sari peste încărcarea CD-ului</string>
 </resources>

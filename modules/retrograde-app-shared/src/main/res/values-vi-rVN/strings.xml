@@ -146,4 +146,6 @@
     <string name="value_resolution_native_240p">Gốc (240p)</string>
     <string name="value_resolution_native_272p">Gốc (272p)</string>
     <string name="value_resolution_native_480p">Gốc (480p)</string>
+    <string name="setting_citra_shader_cache">Bộ nhớ đệm shader</string>
+    <string name="setting_neocd_loadskip">Bỏ qua tải CD</string>
 </resources>

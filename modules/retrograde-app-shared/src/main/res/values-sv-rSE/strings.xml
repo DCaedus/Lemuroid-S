@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">Ursprunglig (240p)</string>
     <string name="value_resolution_native_272p">Ursprunglig (272p)</string>
     <string name="value_resolution_native_480p">Ursprunglig (480p)</string>
+    <string name="setting_citra_shader_cache">Shadercache</string>
+    <string name="setting_neocd_loadskip">Hoppa över CD-laddning</string>
 </resources>

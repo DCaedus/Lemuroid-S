@@ -1513,6 +1513,19 @@ data class GameSystem(
                                     0 to arrayListOf(ControllerConfigs.FB_NEO_4),
                                     1 to arrayListOf(ControllerConfigs.FB_NEO_4),
                                 ),
+                            exposedSettings =
+                                listOf(
+                                    ExposedSetting(
+                                        "neocd_loadskip",
+                                        R.string.setting_neocd_loadskip,
+                                        arrayListOf(
+                                            ExposedSetting.Value("Off", R.string.value_disabled),
+                                            ExposedSetting.Value("On", R.string.value_enabled),
+                                        ),
+                                    ),
+                                ),
+                            // Lemuroid-S: the CD loading screens are skipped (the core's default).
+                            defaultSettings = listOf(CoreVariable("neocd_loadskip", "On")),
                             supportsLibretroVFS = true,
                         ),
                     ),
@@ -1674,7 +1687,8 @@ data class GameSystem(
                                     CoreVariable("citra_shaders_accurate_mul", "disabled"),
                                     CoreVariable("citra_enable_touch_touchscreen", "enabled"),
                                     CoreVariable("citra_enable_mouse_touchscreen", "disabled"),
-                                    CoreVariable("citra_use_disk_shader_cache", "disabled"),
+                                    // Lemuroid-S: compiled shaders are kept, so games stutter less next time.
+                                    CoreVariable("citra_use_disk_shader_cache", "enabled"),
                                 ),
                             exposedSettings =
                                 listOf(
@@ -1695,6 +1709,21 @@ data class GameSystem(
                                     ExposedSetting(
                                         "citra_shaders_accurate_mul",
                                         R.string.setting_citra_use_acc_mul,
+                                    ),
+                                    ExposedSetting(
+                                        "citra_use_disk_shader_cache",
+                                        R.string.setting_citra_shader_cache,
+                                    ),
+                                    ExposedSetting(
+                                        "citra_resolution_factor",
+                                        R.string.setting_ppsspp_internal_resolution,
+                                        descriptionId = R.string.setting_description_internal_resolution,
+                                        values =
+                                            arrayListOf(
+                                                ExposedSetting.Value("1", R.string.value_resolution_native_240p),
+                                                ExposedSetting.Value("2", R.string.value_scale_2x_480p),
+                                            ),
+                                        raisesResolution = true,
                                     ),
                                 ),
                             statesSupported = true,

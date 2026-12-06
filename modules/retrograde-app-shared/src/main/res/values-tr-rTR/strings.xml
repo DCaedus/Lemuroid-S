@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">Yerel (240p)</string>
     <string name="value_resolution_native_272p">Yerel (272p)</string>
     <string name="value_resolution_native_480p">Yerel (480p)</string>
+    <string name="setting_citra_shader_cache">Gölgelendirici önbelleği</string>
+    <string name="setting_neocd_loadskip">CD yüklemesini atla</string>
 </resources>

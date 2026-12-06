@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">Opprinnelig (240p)</string>
     <string name="value_resolution_native_272p">Opprinnelig (272p)</string>
     <string name="value_resolution_native_480p">Opprinnelig (480p)</string>
+    <string name="setting_citra_shader_cache">Shader-hurtigbuffer</string>
+    <string name="setting_neocd_loadskip">Hopp over CD-lasting</string>
 </resources>

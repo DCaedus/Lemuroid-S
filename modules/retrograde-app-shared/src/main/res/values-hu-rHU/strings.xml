@@ -146,4 +146,6 @@
     <string name="value_resolution_native_240p">Natív (240p)</string>
     <string name="value_resolution_native_272p">Natív (272p)</string>
     <string name="value_resolution_native_480p">Natív (480p)</string>
+    <string name="setting_citra_shader_cache">Shader-gyorsítótár</string>
+    <string name="setting_neocd_loadskip">CD-betöltés kihagyása</string>
 </resources>

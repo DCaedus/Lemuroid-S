@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">Nativní (240p)</string>
     <string name="value_resolution_native_272p">Nativní (272p)</string>
     <string name="value_resolution_native_480p">Nativní (480p)</string>
+    <string name="setting_citra_shader_cache">Mezipaměť shaderů</string>
+    <string name="setting_neocd_loadskip">Přeskočit načítání CD</string>
 </resources>

@@ -146,4 +146,6 @@
     <string name="value_resolution_native_240p">Oorspronklik (240p)</string>
     <string name="value_resolution_native_272p">Oorspronklik (272p)</string>
     <string name="value_resolution_native_480p">Oorspronklik (480p)</string>
+    <string name="setting_citra_shader_cache">Shader-kas</string>
+    <string name="setting_neocd_loadskip">Slaan CD-laai oor</string>
 </resources>

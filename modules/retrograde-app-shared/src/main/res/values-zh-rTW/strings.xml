@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">原生 (240p)</string>
     <string name="value_resolution_native_272p">原生 (272p)</string>
     <string name="value_resolution_native_480p">原生 (480p)</string>
+    <string name="setting_citra_shader_cache">著色器快取</string>
+    <string name="setting_neocd_loadskip">跳過 CD 載入</string>
 </resources>

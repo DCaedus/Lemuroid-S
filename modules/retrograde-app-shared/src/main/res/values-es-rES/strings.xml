@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">Nativa (240p)</string>
     <string name="value_resolution_native_272p">Nativa (272p)</string>
     <string name="value_resolution_native_480p">Nativa (480p)</string>
+    <string name="setting_citra_shader_cache">Caché de shaders</string>
+    <string name="setting_neocd_loadskip">Omitir carga del CD</string>
 </resources>

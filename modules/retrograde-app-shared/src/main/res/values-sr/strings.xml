@@ -163,4 +163,6 @@
     <string name="value_resolution_native_240p">Изворна (240p)</string>
     <string name="value_resolution_native_272p">Изворна (272p)</string>
     <string name="value_resolution_native_480p">Изворна (480p)</string>
+    <string name="setting_citra_shader_cache">Кеш шејдера</string>
+    <string name="setting_neocd_loadskip">Прескочи учитавање CD-а</string>
 </resources>
