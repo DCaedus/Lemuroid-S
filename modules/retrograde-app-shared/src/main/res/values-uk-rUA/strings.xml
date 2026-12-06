@@ -156,6 +156,11 @@
     <string name="setting_ppsspp_button_preference">Кнопка підтвердження</string>
     <string name="value_psp_button_cross">✕ Хрестик</string>
     <string name="value_psp_button_circle">○ Коло</string>
-    <string name="value_resolution_native">Рідна (1x)</string>
-    <string name="setting_description_internal_resolution">Вимогливо! Потрібен потужний пристрій!\nІгри можуть гальмувати або смикатися. Витрачає більше заряду й може перегрівати пристрій.\nНа невеликих екранах різниця може бути менш помітною.</string>
+    <string name="setting_description_internal_resolution">Вимогливо! Потрібен потужний пристрій!\nІгри можуть гальмувати або смикатися, витрачати більше заряду й перегрівати пристрій.\nНа невеликих екранах різниця може бути менш помітною.</string>
+    <string name="setting_description_internal_resolution_reopen">Вимогливо! Потрібен потужний пристрій!\nІгри можуть гальмувати або смикатися, витрачати більше заряду й перегрівати пристрій.\nНа невеликих екранах різниця може бути менш помітною.\nЗастосовується після закриття й повторного відкриття гри.</string>
+    <string name="setting_description_demanding">Вимогливо! Потрібен потужний пристрій!</string>
+    <string name="setting_description_demanding_reopen">Вимогливо! Потрібен потужний пристрій!\nЗастосовується після закриття й повторного відкриття гри.</string>
+    <string name="value_resolution_native_240p">Рідна (240p)</string>
+    <string name="value_resolution_native_272p">Рідна (272p)</string>
+    <string name="value_resolution_native_480p">Рідна (480p)</string>
 </resources>

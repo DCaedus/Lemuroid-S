@@ -16,8 +16,11 @@ data class ExposedSetting(
     val section: Int = 0,
     /** Lemuroid-S: shown with the choices (e.g. a warning). */
     val descriptionId: Int? = null,
-    /** Lemuroid-S: for percentages (overclocks), the highest offered. */
-    val maxPercent: Int? = null,
+    /**
+     * Lemuroid-S: the values offered, instead of all the core's (e.g. 50% to 200% in steps of
+     * 10%). The core must accept them, even those it doesn't list.
+     */
+    val offeredValues: ArrayList<String>? = null,
 ) : Serializable {
     data class Value(val key: String, val titleId: Int) : Serializable
 

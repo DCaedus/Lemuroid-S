@@ -156,6 +156,11 @@
     <string name="setting_ppsspp_button_preference">Onay düğmesi</string>
     <string name="value_psp_button_cross">✕ Çarpı</string>
     <string name="value_psp_button_circle">○ Daire</string>
-    <string name="value_resolution_native">Yerel (1x)</string>
-    <string name="setting_description_internal_resolution">Zorlu! Güçlü bir cihaz gerektirir!\nOyunlar yavaşlayabilir veya takılabilir. Daha fazla pil harcar ve cihazı aşırı ısıtabilir.\nKüçük ekranlarda fark daha az belirgin olabilir.</string>
+    <string name="setting_description_internal_resolution">Zorlu! Güçlü bir cihaz gerektirir!\nOyunlar yavaşlayabilir veya takılabilir, daha fazla pil harcayabilir ve cihazı aşırı ısıtabilir.\nKüçük ekranlarda fark daha az belirgin olabilir.</string>
+    <string name="setting_description_internal_resolution_reopen">Zorlu! Güçlü bir cihaz gerektirir!\nOyunlar yavaşlayabilir veya takılabilir, daha fazla pil harcayabilir ve cihazı aşırı ısıtabilir.\nKüçük ekranlarda fark daha az belirgin olabilir.\nOyun kapatılıp yeniden açıldıktan sonra uygulanır.</string>
+    <string name="setting_description_demanding">Zorlu! Güçlü bir cihaz gerektirir!</string>
+    <string name="setting_description_demanding_reopen">Zorlu! Güçlü bir cihaz gerektirir!\nOyun kapatılıp yeniden açıldıktan sonra uygulanır.</string>
+    <string name="value_resolution_native_240p">Yerel (240p)</string>
+    <string name="value_resolution_native_272p">Yerel (272p)</string>
+    <string name="value_resolution_native_480p">Yerel (480p)</string>
 </resources>

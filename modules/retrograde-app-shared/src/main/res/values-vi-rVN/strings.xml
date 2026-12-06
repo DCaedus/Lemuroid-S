@@ -139,6 +139,11 @@
     <string name="setting_ppsspp_button_preference">Nút xác nhận</string>
     <string name="value_psp_button_cross">✕ Chéo</string>
     <string name="value_psp_button_circle">○ Tròn</string>
-    <string name="value_resolution_native">Gốc (1x)</string>
-    <string name="setting_description_internal_resolution">Nặng! Cần thiết bị mạnh!\nTrò chơi có thể chậm lại hoặc giật. Tốn pin hơn và có thể làm thiết bị quá nóng.\nTrên màn hình nhỏ, sự khác biệt có thể khó nhận ra hơn.</string>
+    <string name="setting_description_internal_resolution">Nặng! Cần thiết bị mạnh!\nTrò chơi có thể chậm lại hoặc giật, tốn pin hơn và làm thiết bị quá nóng.\nTrên màn hình nhỏ, sự khác biệt có thể khó nhận ra hơn.</string>
+    <string name="setting_description_internal_resolution_reopen">Nặng! Cần thiết bị mạnh!\nTrò chơi có thể chậm lại hoặc giật, tốn pin hơn và làm thiết bị quá nóng.\nTrên màn hình nhỏ, sự khác biệt có thể khó nhận ra hơn.\nÁp dụng sau khi đóng và mở lại trò chơi.</string>
+    <string name="setting_description_demanding">Nặng! Cần thiết bị mạnh!</string>
+    <string name="setting_description_demanding_reopen">Nặng! Cần thiết bị mạnh!\nÁp dụng sau khi đóng và mở lại trò chơi.</string>
+    <string name="value_resolution_native_240p">Gốc (240p)</string>
+    <string name="value_resolution_native_272p">Gốc (272p)</string>
+    <string name="value_resolution_native_480p">Gốc (480p)</string>
 </resources>

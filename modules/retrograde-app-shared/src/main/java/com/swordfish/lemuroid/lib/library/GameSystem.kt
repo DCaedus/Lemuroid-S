@@ -170,8 +170,8 @@ data class GameSystem(
                                     ExposedSetting(
                                         "snes9x_overclock_superfx",
                                         R.string.setting_snes9x_overclock_superfx,
-                                        maxPercent = 200,
                                         section = 1,
+                                        offeredValues = arrayListOf("50%", "60%", "70%", "80%", "90%", "100%", "110%", "120%", "130%", "140%", "150%", "160%", "170%", "180%", "190%", "200%"),
                                     ),
                                 ),
                             defaultSettings =
@@ -238,6 +238,7 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
+                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -304,6 +305,7 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
+                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -389,6 +391,7 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
+                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -466,6 +469,7 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
+                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -544,6 +548,7 @@ data class GameSystem(
                                         "gambatte_dark_filter_level",
                                         R.string.setting_gambatte_dark_filter_level,
                                         section = 1,
+                                        offeredValues = arrayListOf("0", "10", "20", "30", "40", "50"),
                                     ),
                                     ExposedSetting(
                                         "gambatte_gb_bootloader",
@@ -609,6 +614,7 @@ data class GameSystem(
                                         "gambatte_dark_filter_level",
                                         R.string.setting_gambatte_dark_filter_level,
                                         section = 1,
+                                        offeredValues = arrayListOf("0", "10", "20", "30", "40", "50"),
                                     ),
                                     ExposedSetting(
                                         "gambatte_gb_bootloader",
@@ -675,11 +681,13 @@ data class GameSystem(
                                         "mgba_audio_low_pass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 2,
+                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
                                     ),
                                     ExposedSetting(
                                         "mgba_solar_sensor_level",
                                         R.string.setting_mgba_solar_sensor_level,
                                         section = 3,
+                                        offeredValues = arrayListOf("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"),
                                     ),
                                 ),
                             rumbleSupported = true,
@@ -732,12 +740,12 @@ data class GameSystem(
                                     ExposedSetting(
                                         "mupen64plus-43screensize",
                                         R.string.setting_ppsspp_internal_resolution,
-                                        descriptionId = R.string.setting_description_internal_resolution,
+                                        descriptionId = R.string.setting_description_internal_resolution_reopen,
                                         values =
                                             arrayListOf(
-                                                ExposedSetting.Value("320x240", R.string.value_resolution_native),
-                                                ExposedSetting.Value("640x480", R.string.value_scale_2x),
-                                                ExposedSetting.Value("960x720", R.string.value_scale_3x),
+                                                ExposedSetting.Value("320x240", R.string.value_resolution_native_240p),
+                                                ExposedSetting.Value("640x480", R.string.value_scale_2x_480p),
+                                                ExposedSetting.Value("960x720", R.string.value_scale_3x_720p),
                                             ),
                                     ),
                                     ExposedSetting(
@@ -748,6 +756,7 @@ data class GameSystem(
                                             ExposedSetting.Value("2", R.string.value_scale_2x),
                                             ExposedSetting.Value("4", R.string.value_scale_4x),
                                         ),
+                                        descriptionId = R.string.setting_description_demanding_reopen,
                                     ),
                                     ExposedSetting(
                                         "mupen64plus-pak1",
@@ -858,8 +867,8 @@ data class GameSystem(
                                         descriptionId = R.string.setting_description_internal_resolution,
                                         values =
                                             arrayListOf(
-                                                ExposedSetting.Value("disabled", R.string.value_resolution_native),
-                                                ExposedSetting.Value("enabled", R.string.value_scale_2x),
+                                                ExposedSetting.Value("disabled", R.string.value_resolution_native_240p),
+                                                ExposedSetting.Value("enabled", R.string.value_scale_2x_480p),
                                             ),
                                     ),
                                     ExposedSetting(
@@ -918,8 +927,8 @@ data class GameSystem(
                                         descriptionId = R.string.setting_description_internal_resolution,
                                         values =
                                             arrayListOf(
-                                                ExposedSetting.Value("480x272", R.string.value_resolution_native),
-                                                ExposedSetting.Value("960x544", R.string.value_scale_2x),
+                                                ExposedSetting.Value("480x272", R.string.value_resolution_native_272p),
+                                                ExposedSetting.Value("960x544", R.string.value_scale_2x_544p),
                                             ),
                                     ),
                                     ExposedSetting(
@@ -937,6 +946,12 @@ data class GameSystem(
                                     ExposedSetting(
                                         "ppsspp_texture_scaling_level",
                                         R.string.setting_ppsspp_texture_scaling_level,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_disabled),
+                                            ExposedSetting.Value("2x", R.string.value_scale_2x),
+                                            ExposedSetting.Value("3x", R.string.value_scale_3x),
+                                        ),
+                                        descriptionId = R.string.setting_description_demanding,
                                     ),
                                 ),
                             controllerConfigs =
@@ -968,7 +983,7 @@ data class GameSystem(
                                     ExposedSetting(
                                         "fbneo-cpu-speed-adjust",
                                         R.string.setting_fbneo_cpu_speed_adjust,
-                                        maxPercent = 200,
+                                        offeredValues = arrayListOf("50%", "60%", "70%", "80%", "90%", "100%", "110%", "120%", "130%", "140%", "150%", "160%", "170%", "180%", "190%", "200%"),
                                     ),
                                     // Neo Geo games' DIP switches: FBNeo names them after the game.
                                     ExposedSetting(
@@ -1080,9 +1095,7 @@ data class GameSystem(
                                         R.string.setting_melonds_favorite_color,
                                         arrayListOf(
                                             ExposedSetting.Value("0", R.string.value_ds_color_0),
-                                            ExposedSetting.Value("1", R.string.value_ds_color_1),
                                             ExposedSetting.Value("2", R.string.value_ds_color_2),
-                                            ExposedSetting.Value("3", R.string.value_ds_color_3),
                                             ExposedSetting.Value("4", R.string.value_ds_color_4),
                                             ExposedSetting.Value("5", R.string.value_ds_color_5),
                                             ExposedSetting.Value("6", R.string.value_ds_color_6),
@@ -1094,7 +1107,9 @@ data class GameSystem(
                                             ExposedSetting.Value("12", R.string.value_ds_color_12),
                                             ExposedSetting.Value("13", R.string.value_ds_color_13),
                                             ExposedSetting.Value("14", R.string.value_ds_color_14),
+                                            ExposedSetting.Value("3", R.string.value_ds_color_3),
                                             ExposedSetting.Value("15", R.string.value_ds_color_15),
+                                            ExposedSetting.Value("1", R.string.value_ds_color_1),
                                         ),
                                         section = 1,
                                     ),
@@ -1455,9 +1470,9 @@ data class GameSystem(
                                         descriptionId = R.string.setting_description_internal_resolution,
                                         values =
                                             arrayListOf(
-                                                ExposedSetting.Value("640x480", R.string.value_resolution_native),
-                                                ExposedSetting.Value("960x720", R.string.value_scale_1_5x),
-                                                ExposedSetting.Value("1280x960", R.string.value_scale_2x),
+                                                ExposedSetting.Value("640x480", R.string.value_resolution_native_480p),
+                                                ExposedSetting.Value("960x720", R.string.value_scale_1_5x_720p),
+                                                ExposedSetting.Value("1280x960", R.string.value_scale_2x_960p),
                                             ),
                                     ),
                                 ),
@@ -1540,17 +1555,17 @@ data class GameSystem(
                                             ExposedSetting.Value("Default", R.string.value_pokemini_palette_default),
                                             ExposedSetting.Value("Old", R.string.value_pokemini_palette_old),
                                             ExposedSetting.Value("Monochrome", R.string.value_pokemini_palette_monochrome),
+                                            ExposedSetting.Value("Monochrome Vector", R.string.value_pokemini_palette_monochrome_inverted),
                                             ExposedSetting.Value("Green", R.string.value_pokemini_palette_green),
                                             ExposedSetting.Value("Green Vector", R.string.value_pokemini_palette_green_inverted),
                                             ExposedSetting.Value("Red", R.string.value_pokemini_palette_red),
                                             ExposedSetting.Value("Red Vector", R.string.value_pokemini_palette_red_inverted),
-                                            ExposedSetting.Value("Blue LCD", R.string.value_pokemini_palette_blue_lcd),
-                                            ExposedSetting.Value("LEDBacklight", R.string.value_pokemini_palette_led),
-                                            ExposedSetting.Value("Girl Power", R.string.value_pokemini_palette_girl_power),
                                             ExposedSetting.Value("Blue", R.string.value_pokemini_palette_blue),
                                             ExposedSetting.Value("Blue Vector", R.string.value_pokemini_palette_blue_inverted),
+                                            ExposedSetting.Value("Blue LCD", R.string.value_pokemini_palette_blue_lcd),
+                                            ExposedSetting.Value("LEDBacklight", R.string.value_pokemini_palette_led),
                                             ExposedSetting.Value("Sepia", R.string.value_pokemini_palette_sepia),
-                                            ExposedSetting.Value("Monochrome Vector", R.string.value_pokemini_palette_monochrome_inverted),
+                                            ExposedSetting.Value("Girl Power", R.string.value_pokemini_palette_girl_power),
                                         ),
                                     ),
                                 ),

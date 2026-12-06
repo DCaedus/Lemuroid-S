@@ -36,13 +36,8 @@ data class LemuroidCoreOption(
         return coreOption.variable.value
     }
 
-    /** Lemuroid-S: the core's values, without percentages above [ExposedSetting.maxPercent]. */
-    private fun offeredCoreValues(): List<String> {
-        val max = exposedSetting.maxPercent ?: return coreOption.optionValues
-        return coreOption.optionValues.filter { value ->
-            value.removeSuffix("%").trim().toIntOrNull()?.let { it <= max } ?: true
-        }
-    }
+    /** Lemuroid-S: the values offered: [ExposedSetting.offeredValues], else the core's. */
+    private fun offeredCoreValues(): List<String> = exposedSetting.offeredValues ?: coreOption.optionValues
 
     /** Lemuroid-S: shown with the choices (e.g. a warning), if any. */
     fun getDescription(context: Context): String? = exposedSetting.descriptionId?.let { context.getString(it) }
