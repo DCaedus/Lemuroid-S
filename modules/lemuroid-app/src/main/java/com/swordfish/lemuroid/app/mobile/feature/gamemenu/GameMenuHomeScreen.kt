@@ -65,7 +65,7 @@ fun GameMenuHomeScreen(
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), play (sound, speed), the
+        // Lemuroid-S: grouped as the game (save, load, disk, cheats, restart, quit), play (sound, speed), the
         // picture, controls, then the core's own settings.
         if (gameMenuRequest.coreConfig.statesSupported) {
             LemuroidSettingsMenuLink(
@@ -106,6 +106,21 @@ fun GameMenuHomeScreen(
                 onItemSelected = { index, _ ->
                     onResult { putExtra(GameMenuContract.RESULT_CHANGE_DISK, index) }
                 },
+            )
+        }
+
+        // Lemuroid-S: cheats, for cores that apply them: with the game itself (they change it, like
+        // loading a state), before Restart and Quit.
+        if (CheatStore.supports(gameMenuRequest.coreConfig.coreID)) {
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Code,
+                        contentDescription = stringResource(id = R.string.game_menu_cheats),
+                    )
+                },
+                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
             )
         }
 
@@ -204,20 +219,6 @@ fun GameMenuHomeScreen(
                         .apply()
                     onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, true) }
                 },
-            )
-        }
-
-        // Lemuroid-S: cheats, for cores that apply them.
-        if (CheatStore.supports(gameMenuRequest.coreConfig.coreID)) {
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Filled.Code,
-                        contentDescription = stringResource(id = R.string.game_menu_cheats),
-                    )
-                },
-                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
             )
         }
 

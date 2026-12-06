@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">Damit wird diese Einstellung für jedes System auf Standard zurückgesetzt.</string>
     <string name="reset_all_systems_action">Zurücksetzen</string>
     <string name="settings_title_downloads_wifi_only">Datensparmodus</string>
-    <string name="settings_description_downloads_wifi_only">Cover, Cheats und Emulator-Cores nur über WLAN herunterladen</string>
+    <string name="settings_description_downloads_wifi_only">Cover und Emulator-Cores nur über WLAN herunterladen</string>
     <string name="core_download_title">Core herunterladen?</string>
     <string name="core_download_message">%1$s-Spiele brauchen den Core %2$s (%3$s). Jetzt herunterladen?</string>
     <string name="core_download_message_no_size">%1$s-Spiele brauchen den Core %2$s. Jetzt herunterladen?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">Die Cheats konnten nicht exportiert werden</string>
     <string name="cheats_no_browser">Kein Browser zum Öffnen der Seite gefunden</string>
     <string name="game_launcher_waiting_saves">Das Spiel startet, sobald die Spielstände synchronisiert sind</string>
-    <string name="settings_title_open_last_game">Zuletzt gespielte ROM beim App-Start laden</string>
-    <string name="settings_description_open_last_game">Beim Schließen des Spiels erscheint der Startbildschirm</string>
+    <string name="settings_title_open_last_game">Letztes Spiel beim Start öffnen</string>
+    <string name="settings_description_open_last_game">Startet beim Öffnen der App das zuletzt gespielte Spiel</string>
     <string name="cheats_section_yours">Deine Cheats</string>
     <string name="cheats_section_database">RetroArch-Datenbank</string>
     <string name="cheats_pin">Oben anheften</string>

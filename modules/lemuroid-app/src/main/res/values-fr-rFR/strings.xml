@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">Ce réglage sera remis sur Par défaut pour tous les systèmes.</string>
     <string name="reset_all_systems_action">Réinitialiser</string>
     <string name="settings_title_downloads_wifi_only">Économiseur de données</string>
-    <string name="settings_description_downloads_wifi_only">Télécharger les jaquettes, codes de triche et cœurs d\'émulation uniquement en Wi-Fi</string>
+    <string name="settings_description_downloads_wifi_only">Télécharger les jaquettes et cœurs d\'émulation uniquement en Wi-Fi</string>
     <string name="core_download_title">Télécharger le cœur ?</string>
     <string name="core_download_message">Les jeux %1$s ont besoin du cœur %2$s (%3$s). Le télécharger maintenant ?</string>
     <string name="core_download_message_no_size">Les jeux %1$s ont besoin du cœur %2$s. Le télécharger maintenant ?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">Impossible d\'exporter les codes</string>
     <string name="cheats_no_browser">Aucun navigateur pour ouvrir la page</string>
     <string name="game_launcher_waiting_saves">Le jeu démarrera une fois les sauvegardes synchronisées</string>
-    <string name="settings_title_open_last_game">Charger la dernière ROM jouée au lancement</string>
-    <string name="settings_description_open_last_game">Fermer le jeu affiche l\'écran de démarrage</string>
+    <string name="settings_title_open_last_game">Ouvrir le dernier jeu au lancement</string>
+    <string name="settings_description_open_last_game">Lance le dernier jeu joué à l\'ouverture de l\'application</string>
     <string name="cheats_section_yours">Vos codes</string>
     <string name="cheats_section_database">Base de données RetroArch</string>
     <string name="cheats_pin">Épingler en haut</string>

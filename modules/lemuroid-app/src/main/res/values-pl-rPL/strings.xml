@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">To przywróci to ustawienie do Domyślnego dla każdego systemu.</string>
     <string name="reset_all_systems_action">Resetuj</string>
     <string name="settings_title_downloads_wifi_only">Oszczędzanie danych</string>
-    <string name="settings_description_downloads_wifi_only">Pobieraj okładki, kody i rdzenie emulatorów tylko przez Wi-Fi</string>
+    <string name="settings_description_downloads_wifi_only">Pobieraj okładki i rdzenie emulatorów tylko przez Wi-Fi</string>
     <string name="core_download_title">Pobrać rdzeń?</string>
     <string name="core_download_message">Gry na %1$s wymagają rdzenia %2$s (%3$s). Pobrać go teraz?</string>
     <string name="core_download_message_no_size">Gry na %1$s wymagają rdzenia %2$s. Pobrać go teraz?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">Nie udało się wyeksportować kodów</string>
     <string name="cheats_no_browser">Brak przeglądarki do otwarcia strony</string>
     <string name="game_launcher_waiting_saves">Gra uruchomi się po synchronizacji zapisów</string>
-    <string name="settings_title_open_last_game">Wczytaj ostatnio graną ROM przy starcie aplikacji</string>
-    <string name="settings_description_open_last_game">Po zamknięciu gry pojawi się ekran startowy</string>
+    <string name="settings_title_open_last_game">Otwieraj ostatnią grę przy starcie</string>
+    <string name="settings_description_open_last_game">Uruchamia ostatnio graną grę po otwarciu aplikacji</string>
     <string name="cheats_section_yours">Twoje kody</string>
     <string name="cheats_section_database">Baza danych RetroArch</string>
     <string name="cheats_pin">Przypnij na górze</string>

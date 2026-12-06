@@ -337,7 +337,7 @@
     <string name="reset_all_systems_message">Tämä palauttaa asetuksen oletukseksi kaikille järjestelmille.</string>
     <string name="reset_all_systems_action">Palauta</string>
     <string name="settings_title_downloads_wifi_only">Datansäästö</string>
-    <string name="settings_description_downloads_wifi_only">Lataa kansikuvat, huijauskoodit ja emulaattoriytimet vain Wi-Fin kautta</string>
+    <string name="settings_description_downloads_wifi_only">Lataa kansikuvat ja emulaattoriytimet vain Wi-Fin kautta</string>
     <string name="core_download_title">Ladataanko ydin?</string>
     <string name="core_download_message">%1$s-pelit tarvitsevat ytimen %2$s (%3$s). Ladataanko se nyt?</string>
     <string name="core_download_message_no_size">%1$s-pelit tarvitsevat ytimen %2$s. Ladataanko se nyt?</string>
@@ -430,8 +430,8 @@
     <string name="cheats_export_failed">Huijauskoodien vienti epäonnistui</string>
     <string name="cheats_no_browser">Sivun avaamiseen ei löytynyt selainta</string>
     <string name="game_launcher_waiting_saves">Peli käynnistyy, kun tallennukset on synkronoitu</string>
-    <string name="settings_title_open_last_game">Lataa viimeksi pelattu ROM sovellusta avattaessa</string>
-    <string name="settings_description_open_last_game">Pelin sulkeminen näyttää aloitusnäkymän</string>
+    <string name="settings_title_open_last_game">Avaa viimeisin peli käynnistyksessä</string>
+    <string name="settings_description_open_last_game">Käynnistää viimeksi pelaamasi pelin, kun sovellus avataan</string>
     <string name="cheats_section_yours">Omat huijauskoodit</string>
     <string name="cheats_section_database">RetroArch-tietokanta</string>
     <string name="cheats_pin">Kiinnitä ylös</string>

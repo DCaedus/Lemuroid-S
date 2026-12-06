@@ -35,8 +35,8 @@
     <string name="settings_title_turbo_button">Turbo button</string>
     <string name="settings_description_turbo_button">Hold it and press a button to turn turbo on or off for that button</string>
     <string name="settings_title_start_screen">Start screen</string>
-    <string name="settings_title_open_last_game">Load last played ROM on app start</string>
-    <string name="settings_description_open_last_game">Closing the game shows the start screen</string>
+    <string name="settings_title_open_last_game">Open last game on launch</string>
+    <string name="settings_description_open_last_game">Starts the game you played last when the app opens</string>
     <string name="settings_title_update_frequency">Check for updates</string>
     <string name="update_frequency_never">Never</string>
     <string name="update_frequency_daily">Daily</string>
@@ -399,7 +399,7 @@
     <string name="reset_all_systems_message">This sets this setting back to Default for every system.</string>
     <string name="reset_all_systems_action">Reset</string>
     <string name="settings_title_downloads_wifi_only">Data saver</string>
-    <string name="settings_description_downloads_wifi_only">Download game covers, cheats and emulator cores over Wi-Fi only</string>
+    <string name="settings_description_downloads_wifi_only">Download game covers and emulator cores over Wi-Fi only</string>
     <string name="core_download_title">Download core?</string>
     <string name="core_download_message">%1$s games need the %2$s core (%3$s). Download it now?</string>
     <string name="core_download_message_no_size">%1$s games need the %2$s core. Download it now?</string>

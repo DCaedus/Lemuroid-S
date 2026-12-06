@@ -340,7 +340,7 @@
     <string name="reset_all_systems_message">سيؤدي هذا إلى إرجاع هذا الإعداد إلى الافتراضي لكل نظام.</string>
     <string name="reset_all_systems_action">إعادة تعيين</string>
     <string name="settings_title_downloads_wifi_only">توفير البيانات</string>
-    <string name="settings_description_downloads_wifi_only">تنزيل الأغلفة وأكواد الغش وأنوية المحاكاة عبر Wi-Fi فقط</string>
+    <string name="settings_description_downloads_wifi_only">تنزيل الأغلفة وأنوية المحاكاة عبر Wi-Fi فقط</string>
     <string name="core_download_title">تنزيل النواة؟</string>
     <string name="core_download_message">تحتاج ألعاب %1$s إلى نواة %2$s (%3$s). هل تريد تنزيلها الآن؟</string>
     <string name="core_download_message_no_size">تحتاج ألعاب %1$s إلى نواة %2$s. هل تريد تنزيلها الآن؟</string>
@@ -433,8 +433,8 @@
     <string name="cheats_export_failed">تعذّر تصدير أكواد الغش</string>
     <string name="cheats_no_browser">لا يوجد متصفح لفتح الصفحة</string>
     <string name="game_launcher_waiting_saves">ستبدأ اللعبة بعد مزامنة الحفظ</string>
-    <string name="settings_title_open_last_game">تحميل آخر ROM تم لعبها عند فتح التطبيق</string>
-    <string name="settings_description_open_last_game">عند إغلاق اللعبة تظهر شاشة البدء</string>
+    <string name="settings_title_open_last_game">فتح آخر لعبة عند التشغيل</string>
+    <string name="settings_description_open_last_game">يبدأ آخر لعبة لعبتها عند فتح التطبيق</string>
     <string name="cheats_section_yours">غشّاتك</string>
     <string name="cheats_section_database">قاعدة بيانات RetroArch</string>
     <string name="cheats_pin">تثبيت في الأعلى</string>

@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">Ово враћа ово подешавање на Подразумевано за сваки систем.</string>
     <string name="reset_all_systems_action">Ресетуј</string>
     <string name="settings_title_downloads_wifi_only">Уштеда података</string>
-    <string name="settings_description_downloads_wifi_only">Преузимај омоте, варалице и језгра емулатора само преко Wi-Fi мреже</string>
+    <string name="settings_description_downloads_wifi_only">Преузимај омоте и језгра емулатора само преко Wi-Fi мреже</string>
     <string name="core_download_title">Преузети језгро?</string>
     <string name="core_download_message">Игре за %1$s захтевају језгро %2$s (%3$s). Преузети га сада?</string>
     <string name="core_download_message_no_size">Игре за %1$s захтевају језгро %2$s. Преузети га сада?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">Варалице нису могле да се извезу</string>
     <string name="cheats_no_browser">Није пронађен прегледач за отварање странице</string>
     <string name="game_launcher_waiting_saves">Игра ће почети када се сачувани подаци синхронизују</string>
-    <string name="settings_title_open_last_game">Учитај последњи играни ROM при покретању</string>
-    <string name="settings_description_open_last_game">Затварањем игре приказује се почетни екран</string>
+    <string name="settings_title_open_last_game">Отвори последњу игру при покретању</string>
+    <string name="settings_description_open_last_game">Покреће игру коју сте последњу играли када се апликација отвори</string>
     <string name="cheats_section_yours">Твоји читови</string>
     <string name="cheats_section_database">RetroArch база података</string>
     <string name="cheats_pin">Закачи на врх</string>

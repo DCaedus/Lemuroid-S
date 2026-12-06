@@ -45,6 +45,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
@@ -228,43 +233,49 @@ fun GameMenuCheatsScreen(
             )
         }
         Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
-            val scrollState = rememberScrollState()
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(scrollState),
+            // Lemuroid-S: a lazy list, so only the rows on screen are drawn: games with thousands of
+            // cheats (PlayStation) scrolled choppily when every row was built.
+            val listState = rememberLazyListState()
+            val loaded = cheats
+            val sections =
+                remember(loaded) {
+                    // The user's own (added or imported) cheats, then RetroArch's database ones; pinned
+                    // cheats first in each.
+                    listOf(
+                        R.string.cheats_section_yours to loaded.orEmpty().filter { it.custom },
+                        R.string.cheats_section_database to loaded.orEmpty().filter { !it.custom },
+                    ).map { (title, list) -> title to list.sortedByDescending { it.pinned } }
+                }
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+                state = listState,
             ) {
-                CheatsWarning()
+                item(key = "warning") { CheatsWarning() }
 
-                val loaded = cheats
                 when {
-                    loaded == null ->
+                    loaded == null -> item(key = "state") {
                         Box(modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp), contentAlignment = Alignment.Center) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                                 Text(stringResource(R.string.cheats_loading), style = MaterialTheme.typography.bodyMedium)
                             }
                         }
-                    failed -> {
-                        Message(stringResource(if (noStorage) R.string.storage_full_cheats else R.string.cheats_download_failed))
-                        TextButton(modifier = Modifier.padding(horizontal = 8.dp), onClick = { attempt++ }) {
-                            Text(stringResource(R.string.cheats_retry))
+                    }
+                    failed -> item(key = "state") {
+                        Column {
+                            Message(stringResource(if (noStorage) R.string.storage_full_cheats else R.string.cheats_download_failed))
+                            TextButton(modifier = Modifier.padding(horizontal = 8.dp), onClick = { attempt++ }) {
+                                Text(stringResource(R.string.cheats_retry))
+                            }
                         }
                     }
-                    loaded.isEmpty() -> Message(stringResource(R.string.cheats_none))
+                    loaded.isEmpty() -> item(key = "state") { Message(stringResource(R.string.cheats_none)) }
                     else -> {
-                        // Lemuroid-S: the user's own (added or imported) cheats, then RetroArch's database ones;
-                        // pinned cheats first in each.
-                        val sections =
-                            listOf(
-                                R.string.cheats_section_yours to loaded.filter { it.custom },
-                                R.string.cheats_section_database to loaded.filter { !it.custom },
-                            )
                         sections.forEach { (title, list) ->
                             if (list.isEmpty()) return@forEach
-                            SectionHeader(stringResource(title))
-                            list.sortedByDescending { it.pinned }.forEach { cheat ->
+                            item(key = "header$title") { SectionHeader(stringResource(title)) }
+                            // Index in the key too: two cheats can share a name and code.
+                            itemsIndexed(list, key = { index, cheat -> "$title-$index-${cheat.key}" }) { _, cheat ->
                                 val selected = selection?.let { cheat.id in it }
                                 CheatRow(
                                     cheat = cheat,
@@ -295,6 +306,7 @@ fun GameMenuCheatsScreen(
                     }
                 }
 
+                item(key = "footer") { Column {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                 // Lemuroid-S: two rows of buttons: files, then adding and restoring cheats.
                 Column(
@@ -374,8 +386,9 @@ fun GameMenuCheatsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                } }
             }
-            VerticalScrollbar(scrollState)
+            VerticalScrollbar(listState)
         }
     }
 
@@ -653,8 +666,38 @@ private fun RowScope.GridButton(
 
 /** A scrollbar for [state]: shows where the list is and can be dragged. */
 @Composable
-private fun BoxScope.VerticalScrollbar(state: ScrollState) {
-    if (state.maxValue <= 0 || state.maxValue == Int.MAX_VALUE) return
+private fun BoxScope.VerticalScrollbar(listState: LazyListState) {
+    // Lemuroid-S: a lazy list only knows the rows on screen; the rest are taken to be as tall as
+    // those on average.
+    val info = listState.layoutInfo
+    val visible = info.visibleItemsInfo
+    if (visible.isEmpty()) return
+    val average = visible.sumOf { it.size }.toFloat() / visible.size
+    val viewportHeight = (info.viewportEndOffset - info.viewportStartOffset).toFloat()
+    val contentHeight = average * info.totalItemsCount
+    val maxValue = (contentHeight - viewportHeight).roundToInt()
+    if (maxValue <= 0) return
+    val value =
+        (listState.firstVisibleItemIndex * average + listState.firstVisibleItemScrollOffset)
+            .roundToInt()
+            .coerceIn(0, maxValue)
+    val state = ScrollbarPosition(value, maxValue, viewportHeight.roundToInt(), listState)
+    VerticalScrollbar(state)
+}
+
+private class ScrollbarPosition(
+    val value: Int,
+    val maxValue: Int,
+    val viewportSize: Int,
+    val list: LazyListState,
+) {
+    suspend fun scrollBy(pixels: Float) {
+        list.scrollBy(pixels)
+    }
+}
+
+@Composable
+private fun BoxScope.VerticalScrollbar(state: ScrollbarPosition) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     var dragging by remember { mutableStateOf(false) }
@@ -672,7 +715,7 @@ private fun BoxScope.VerticalScrollbar(state: ScrollState) {
                     .offset { IntOffset(0, offset.roundToInt()) }
                     .fillMaxWidth()
                     .height(with(density) { thumb.toDp() })
-                    .pointerInput(state) {
+                    .pointerInput(state.list) {
                         detectVerticalDragGestures(
                             onDragStart = { dragging = true },
                             onDragEnd = { dragging = false },

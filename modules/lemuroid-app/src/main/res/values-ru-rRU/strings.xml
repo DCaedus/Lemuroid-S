@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">Этот параметр будет возвращён к значению по умолчанию для всех систем.</string>
     <string name="reset_all_systems_action">Сбросить</string>
     <string name="settings_title_downloads_wifi_only">Экономия трафика</string>
-    <string name="settings_description_downloads_wifi_only">Скачивать обложки, читы и ядра эмуляторов только по Wi-Fi</string>
+    <string name="settings_description_downloads_wifi_only">Скачивать обложки и ядра эмуляторов только по Wi-Fi</string>
     <string name="core_download_title">Загрузить ядро?</string>
     <string name="core_download_message">Для игр %1$s нужно ядро %2$s (%3$s). Загрузить его сейчас?</string>
     <string name="core_download_message_no_size">Для игр %1$s нужно ядро %2$s. Загрузить его сейчас?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">Не удалось экспортировать читы</string>
     <string name="cheats_no_browser">Не найден браузер, чтобы открыть страницу</string>
     <string name="game_launcher_waiting_saves">Игра запустится после синхронизации сохранений</string>
-    <string name="settings_title_open_last_game">Загружать последнюю ROM при запуске</string>
-    <string name="settings_description_open_last_game">После закрытия игры откроется начальный экран</string>
+    <string name="settings_title_open_last_game">Открывать последнюю игру при запуске</string>
+    <string name="settings_description_open_last_game">При открытии приложения запускает игру, в которую вы играли последней</string>
     <string name="cheats_section_yours">Ваши читы</string>
     <string name="cheats_section_database">База данных RetroArch</string>
     <string name="cheats_pin">Закрепить вверху</string>

@@ -339,7 +339,7 @@
     <string name="reset_all_systems_message">Thao tác này đưa cài đặt này về Mặc định cho mọi hệ máy.</string>
     <string name="reset_all_systems_action">Đặt lại</string>
     <string name="settings_title_downloads_wifi_only">Tiết kiệm dữ liệu</string>
-    <string name="settings_description_downloads_wifi_only">Chỉ tải ảnh bìa, mã gian lận và lõi giả lập qua Wi-Fi</string>
+    <string name="settings_description_downloads_wifi_only">Chỉ tải ảnh bìa và lõi giả lập qua Wi-Fi</string>
     <string name="core_download_title">Tải lõi?</string>
     <string name="core_download_message">Trò chơi %1$s cần lõi %2$s (%3$s). Tải ngay bây giờ?</string>
     <string name="core_download_message_no_size">Trò chơi %1$s cần lõi %2$s. Tải ngay bây giờ?</string>
@@ -432,8 +432,8 @@
     <string name="cheats_export_failed">Không thể xuất mã gian lận</string>
     <string name="cheats_no_browser">Không tìm thấy trình duyệt để mở trang</string>
     <string name="game_launcher_waiting_saves">Trò chơi sẽ bắt đầu khi đồng bộ xong bản lưu</string>
-    <string name="settings_title_open_last_game">Tải ROM chơi gần nhất khi mở ứng dụng</string>
-    <string name="settings_description_open_last_game">Khi đóng trò chơi sẽ hiện màn hình khởi động</string>
+    <string name="settings_title_open_last_game">Mở trò chơi gần nhất khi khởi động</string>
+    <string name="settings_description_open_last_game">Mở trò chơi bạn chơi gần nhất khi ứng dụng khởi động</string>
     <string name="cheats_section_yours">Mã gian lận của bạn</string>
     <string name="cheats_section_database">Cơ sở dữ liệu RetroArch</string>
     <string name="cheats_pin">Ghim lên đầu</string>

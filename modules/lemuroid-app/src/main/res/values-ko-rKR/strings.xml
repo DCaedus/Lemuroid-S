@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">모든 시스템에서 이 설정을 기본값으로 되돌립니다.</string>
     <string name="reset_all_systems_action">초기화</string>
     <string name="settings_title_downloads_wifi_only">데이터 절약</string>
-    <string name="settings_description_downloads_wifi_only">커버, 치트, 에뮬레이터 코어를 Wi-Fi로만 다운로드</string>
+    <string name="settings_description_downloads_wifi_only">커버와 에뮬레이터 코어를 Wi-Fi로만 다운로드</string>
     <string name="core_download_title">코어를 다운로드할까요?</string>
     <string name="core_download_message">%1$s 게임에는 %2$s 코어(%3$s)가 필요합니다. 지금 다운로드할까요?</string>
     <string name="core_download_message_no_size">%1$s 게임에는 %2$s 코어가 필요합니다. 지금 다운로드할까요?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">치트를 내보내지 못했습니다</string>
     <string name="cheats_no_browser">페이지를 열 브라우저가 없습니다</string>
     <string name="game_launcher_waiting_saves">저장 데이터 동기화가 끝나면 게임이 시작됩니다</string>
-    <string name="settings_title_open_last_game">앱 시작 시 마지막으로 플레이한 ROM 불러오기</string>
-    <string name="settings_description_open_last_game">게임을 닫으면 시작 화면이 표시됩니다</string>
+    <string name="settings_title_open_last_game">시작 시 마지막 게임 열기</string>
+    <string name="settings_description_open_last_game">앱을 열 때 마지막으로 플레이한 게임을 시작합니다</string>
     <string name="cheats_section_yours">내 치트</string>
     <string name="cheats_section_database">RetroArch 데이터베이스</string>
     <string name="cheats_pin">맨 위에 고정</string>

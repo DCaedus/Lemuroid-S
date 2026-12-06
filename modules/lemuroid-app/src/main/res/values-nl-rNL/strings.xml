@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">Hiermee wordt deze instelling voor elk systeem teruggezet op Standaard.</string>
     <string name="reset_all_systems_action">Resetten</string>
     <string name="settings_title_downloads_wifi_only">Databesparing</string>
-    <string name="settings_description_downloads_wifi_only">Covers, cheats en emulatorcores alleen via wifi downloaden</string>
+    <string name="settings_description_downloads_wifi_only">Covers en emulatorcores alleen via wifi downloaden</string>
     <string name="core_download_title">Core downloaden?</string>
     <string name="core_download_message">%1$s-games hebben de core %2$s nodig (%3$s). Nu downloaden?</string>
     <string name="core_download_message_no_size">%1$s-games hebben de core %2$s nodig. Nu downloaden?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">De cheats konden niet worden geëxporteerd</string>
     <string name="cheats_no_browser">Geen browser gevonden om de pagina te openen</string>
     <string name="game_launcher_waiting_saves">De game start zodra de saves gesynchroniseerd zijn</string>
-    <string name="settings_title_open_last_game">Laatst gespeelde ROM laden bij opstarten</string>
-    <string name="settings_description_open_last_game">Na het sluiten van de game zie je het startscherm</string>
+    <string name="settings_title_open_last_game">Laatste game openen bij starten</string>
+    <string name="settings_description_open_last_game">Start de laatst gespeelde game wanneer de app opent</string>
     <string name="cheats_section_yours">Jouw cheats</string>
     <string name="cheats_section_database">RetroArch-database</string>
     <string name="cheats_pin">Bovenaan vastzetten</string>

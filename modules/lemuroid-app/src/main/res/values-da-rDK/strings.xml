@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">Dette sætter denne indstilling tilbage til Standard for alle systemer.</string>
     <string name="reset_all_systems_action">Nulstil</string>
     <string name="settings_title_downloads_wifi_only">Datasparer</string>
-    <string name="settings_description_downloads_wifi_only">Download kun covers, snydekoder og emulatorkerner via Wi-Fi</string>
+    <string name="settings_description_downloads_wifi_only">Download kun covers og emulatorkerner via Wi-Fi</string>
     <string name="core_download_title">Download kerne?</string>
     <string name="core_download_message">%1$s-spil kræver kernen %2$s (%3$s). Vil du downloade den nu?</string>
     <string name="core_download_message_no_size">%1$s-spil kræver kernen %2$s. Vil du downloade den nu?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">Snydekoderne kunne ikke eksporteres</string>
     <string name="cheats_no_browser">Der blev ikke fundet en browser til at åbne siden</string>
     <string name="game_launcher_waiting_saves">Spillet starter, når gemte spil er synkroniseret</string>
-    <string name="settings_title_open_last_game">Indlæs senest spillede ROM ved appstart</string>
-    <string name="settings_description_open_last_game">Når spillet lukkes, vises startskærmen</string>
+    <string name="settings_title_open_last_game">Åbn sidste spil ved start</string>
+    <string name="settings_description_open_last_game">Starter det spil, du sidst spillede, når appen åbnes</string>
     <string name="cheats_section_yours">Dine snydekoder</string>
     <string name="cheats_section_database">RetroArch-database</string>
     <string name="cheats_pin">Fastgør øverst</string>

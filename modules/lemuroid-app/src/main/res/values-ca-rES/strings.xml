@@ -320,7 +320,7 @@
     <string name="reset_all_systems_message">Això torna aquesta opció a Predeterminat per a cada sistema.</string>
     <string name="reset_all_systems_action">Restableix</string>
     <string name="settings_title_downloads_wifi_only">Estalvi de dades</string>
-    <string name="settings_description_downloads_wifi_only">Baixa caràtules, trucs i nuclis d\'emulació només per Wi-Fi</string>
+    <string name="settings_description_downloads_wifi_only">Baixa caràtules i nuclis d\'emulació només per Wi-Fi</string>
     <string name="core_download_title">Vols baixar el nucli?</string>
     <string name="core_download_message">Els jocs de %1$s necessiten el nucli %2$s (%3$s). Vols baixar-lo ara?</string>
     <string name="core_download_message_no_size">Els jocs de %1$s necessiten el nucli %2$s. Vols baixar-lo ara?</string>
@@ -415,8 +415,8 @@
     <string name="cheats_export_failed">No s\'han pogut exportar els trucs</string>
     <string name="cheats_no_browser">No hi ha cap navegador per obrir la pàgina</string>
     <string name="game_launcher_waiting_saves">El joc començarà quan es sincronitzin les partides</string>
-    <string name="settings_title_open_last_game">Carrega l\'última ROM jugada en obrir l\'app</string>
-    <string name="settings_description_open_last_game">En tancar el joc es mostra la pantalla d\'inici</string>
+    <string name="settings_title_open_last_game">Obre l\'últim joc en iniciar</string>
+    <string name="settings_description_open_last_game">Inicia l\'últim joc que has jugat quan s\'obre l\'aplicació</string>
     <string name="cheats_section_yours">Els teus trucs</string>
     <string name="cheats_section_database">Base de dades de RetroArch</string>
     <string name="cheats_pin">Fixa a dalt</string>

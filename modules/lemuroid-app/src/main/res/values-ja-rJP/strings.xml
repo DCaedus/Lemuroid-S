@@ -344,7 +344,7 @@
     <string name="reset_all_systems_message">この設定をすべてのシステムでデフォルトに戻します。</string>
     <string name="reset_all_systems_action">リセット</string>
     <string name="settings_title_downloads_wifi_only">データセーバー</string>
-    <string name="settings_description_downloads_wifi_only">カバー、チート、エミュレーターコアを Wi-Fi でのみダウンロード</string>
+    <string name="settings_description_downloads_wifi_only">カバーとエミュレーターコアを Wi-Fi でのみダウンロード</string>
     <string name="core_download_title">コアをダウンロードしますか？</string>
     <string name="core_download_message">%1$s のゲームには %2$s コア（%3$s）が必要です。今すぐダウンロードしますか？</string>
     <string name="core_download_message_no_size">%1$s のゲームには %2$s コアが必要です。今すぐダウンロードしますか？</string>
@@ -437,8 +437,8 @@
     <string name="cheats_export_failed">チートをエクスポートできませんでした</string>
     <string name="cheats_no_browser">ページを開くブラウザが見つかりません</string>
     <string name="game_launcher_waiting_saves">セーブの同期が終わるとゲームが始まります</string>
-    <string name="settings_title_open_last_game">アプリ起動時に最後に遊んだROMを読み込む</string>
-    <string name="settings_description_open_last_game">ゲームを閉じるとスタート画面が表示されます</string>
+    <string name="settings_title_open_last_game">起動時に最後のゲームを開く</string>
+    <string name="settings_description_open_last_game">アプリを開いたときに最後に遊んだゲームを起動します</string>
     <string name="cheats_section_yours">自分のチート</string>
     <string name="cheats_section_database">RetroArchのデータベース</string>
     <string name="cheats_pin">上に固定</string>

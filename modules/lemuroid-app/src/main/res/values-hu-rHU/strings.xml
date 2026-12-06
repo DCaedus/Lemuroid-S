@@ -320,7 +320,7 @@
     <string name="reset_all_systems_message">Ez a beállítást minden rendszernél Alapértelmezettre állítja vissza.</string>
     <string name="reset_all_systems_action">Visszaállítás</string>
     <string name="settings_title_downloads_wifi_only">Adatforgalom-csökkentő</string>
-    <string name="settings_description_downloads_wifi_only">Borítók, csalások és emulátormagok letöltése csak Wi-Fin</string>
+    <string name="settings_description_downloads_wifi_only">Borítók és emulátormagok letöltése csak Wi-Fin</string>
     <string name="core_download_title">Letöltöd a magot?</string>
     <string name="core_download_message">A(z) %1$s játékokhoz a(z) %2$s mag kell (%3$s). Letöltöd most?</string>
     <string name="core_download_message_no_size">A(z) %1$s játékokhoz a(z) %2$s mag kell. Letöltöd most?</string>
@@ -415,8 +415,8 @@
     <string name="cheats_export_failed">Nem sikerült exportálni a csalásokat</string>
     <string name="cheats_no_browser">Nincs böngésző az oldal megnyitásához</string>
     <string name="game_launcher_waiting_saves">A játék a mentések szinkronizálása után indul</string>
-    <string name="settings_title_open_last_game">Utoljára játszott ROM betöltése az alkalmazás indításakor</string>
-    <string name="settings_description_open_last_game">A játék bezárása után a kezdőképernyő jelenik meg</string>
+    <string name="settings_title_open_last_game">Utolsó játék megnyitása indításkor</string>
+    <string name="settings_description_open_last_game">Az alkalmazás megnyitásakor elindítja a legutóbb játszott játékot</string>
     <string name="cheats_section_yours">Saját csalások</string>
     <string name="cheats_section_database">RetroArch adatbázis</string>
     <string name="cheats_pin">Kitűzés felülre</string>

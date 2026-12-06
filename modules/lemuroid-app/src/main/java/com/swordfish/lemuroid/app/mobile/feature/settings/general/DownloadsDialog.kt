@@ -132,7 +132,9 @@ class CoreDownloads(
     ) {
         if (cores.isNotEmpty()) LibraryIndexScheduler.scheduleCoreDownload(appContext, cores, wifiOnly)
         if (covers) CoversDownloadWork.start(appContext, wifiOnly)
-        if (cheats) CheatsDownloadWork.start(appContext, wifiOnly)
+        // Lemuroid-S: cheat files are tiny (most under 10 KB; a whole library is a few MB), so they
+        // don't wait for Wi-Fi.
+        if (cheats) CheatsDownloadWork.start(appContext, wifiOnly = false)
     }
 }
 

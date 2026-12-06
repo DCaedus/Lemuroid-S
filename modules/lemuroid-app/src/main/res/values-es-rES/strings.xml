@@ -341,7 +341,7 @@
     <string name="reset_all_systems_message">Esto vuelve a poner este ajuste en Predeterminado para todos los sistemas.</string>
     <string name="reset_all_systems_action">Restablecer</string>
     <string name="settings_title_downloads_wifi_only">Ahorro de datos</string>
-    <string name="settings_description_downloads_wifi_only">Descarga portadas, trucos y núcleos de emulación solo por Wi-Fi</string>
+    <string name="settings_description_downloads_wifi_only">Descarga portadas y núcleos de emulación solo por Wi-Fi</string>
     <string name="core_download_title">¿Descargar el núcleo?</string>
     <string name="core_download_message">Los juegos de %1$s necesitan el núcleo %2$s (%3$s). ¿Descargarlo ahora?</string>
     <string name="core_download_message_no_size">Los juegos de %1$s necesitan el núcleo %2$s. ¿Descargarlo ahora?</string>
@@ -434,8 +434,8 @@
     <string name="cheats_export_failed">No se pudieron exportar los trucos</string>
     <string name="cheats_no_browser">No hay ningún navegador para abrir la página</string>
     <string name="game_launcher_waiting_saves">El juego empezará cuando se sincronicen las partidas</string>
-    <string name="settings_title_open_last_game">Cargar la última ROM jugada al abrir la app</string>
-    <string name="settings_description_open_last_game">Al cerrar el juego se muestra la pantalla de inicio</string>
+    <string name="settings_title_open_last_game">Abrir el último juego al iniciar</string>
+    <string name="settings_description_open_last_game">Inicia el último juego que jugaste al abrir la aplicación</string>
     <string name="cheats_section_yours">Tus trucos</string>
     <string name="cheats_section_database">Base de datos de RetroArch</string>
     <string name="cheats_pin">Fijar arriba</string>

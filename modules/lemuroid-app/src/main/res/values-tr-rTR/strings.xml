@@ -342,7 +342,7 @@ $SYSTEMS.
     <string name="reset_all_systems_message">Bu, bu ayarı her sistem için Varsayılan\'a döndürür.</string>
     <string name="reset_all_systems_action">Sıfırla</string>
     <string name="settings_title_downloads_wifi_only">Veri tasarrufu</string>
-    <string name="settings_description_downloads_wifi_only">Kapakları, hileleri ve emülatör çekirdeklerini yalnızca Wi-Fi ile indir</string>
+    <string name="settings_description_downloads_wifi_only">Kapakları ve emülatör çekirdeklerini yalnızca Wi-Fi ile indir</string>
     <string name="core_download_title">Çekirdek indirilsin mi?</string>
     <string name="core_download_message">%1$s oyunları %2$s çekirdeğine ihtiyaç duyar (%3$s). Şimdi indirilsin mi?</string>
     <string name="core_download_message_no_size">%1$s oyunları %2$s çekirdeğine ihtiyaç duyar. Şimdi indirilsin mi?</string>
@@ -435,8 +435,8 @@ $SYSTEMS.
     <string name="cheats_export_failed">Hileler dışa aktarılamadı</string>
     <string name="cheats_no_browser">Sayfayı açacak tarayıcı bulunamadı</string>
     <string name="game_launcher_waiting_saves">Oyun, kayıtlar eşitlendiğinde başlayacak</string>
-    <string name="settings_title_open_last_game">Uygulama açılırken son oynanan ROM\'u yükle</string>
-    <string name="settings_description_open_last_game">Oyunu kapatınca başlangıç ekranı açılır</string>
+    <string name="settings_title_open_last_game">Açılışta son oyunu aç</string>
+    <string name="settings_description_open_last_game">Uygulama açıldığında en son oynadığınız oyunu başlatır</string>
     <string name="cheats_section_yours">Hilelerin</string>
     <string name="cheats_section_database">RetroArch veritabanı</string>
     <string name="cheats_pin">Üste sabitle</string>
