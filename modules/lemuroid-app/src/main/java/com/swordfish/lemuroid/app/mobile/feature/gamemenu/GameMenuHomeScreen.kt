@@ -65,8 +65,8 @@ fun GameMenuHomeScreen(
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        // Lemuroid-S: grouped as the game (save, load, disk, cheats, restart, quit), play (sound, speed), the
-        // picture, controls, then the core's own settings.
+        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), play (sound, speed), the
+        // picture, controls, then cheats and the core's own settings.
         if (gameMenuRequest.coreConfig.statesSupported) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_save)) },
@@ -106,21 +106,6 @@ fun GameMenuHomeScreen(
                 onItemSelected = { index, _ ->
                     onResult { putExtra(GameMenuContract.RESULT_CHANGE_DISK, index) }
                 },
-            )
-        }
-
-        // Lemuroid-S: cheats, for cores that apply them: with the game itself (they change it, like
-        // loading a state), before Restart and Quit.
-        if (CheatStore.supports(gameMenuRequest.coreConfig.coreID)) {
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Filled.Code,
-                        contentDescription = stringResource(id = R.string.game_menu_cheats),
-                    )
-                },
-                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
             )
         }
 
@@ -421,8 +406,23 @@ fun GameMenuHomeScreen(
             )
         }
 
-        if (gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()) {
-            MenuGroupDivider()
+        // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
+        val showCheats = CheatStore.supports(gameMenuRequest.coreConfig.coreID)
+        val showCoreSettings = gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
+        if (showCheats || showCoreSettings) MenuGroupDivider()
+        if (showCheats) {
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Code,
+                        contentDescription = stringResource(id = R.string.game_menu_cheats),
+                    )
+                },
+                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
+            )
+        }
+        if (showCoreSettings) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_title_core_settings)) },
                 icon = {

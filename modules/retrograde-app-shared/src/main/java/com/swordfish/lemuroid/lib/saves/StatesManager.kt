@@ -287,7 +287,8 @@ class StatesManager(
     ) = "${romName(game)}.state${index + 1}"
 
     companion object {
-        const val MAX_STATES = 4
+        // Lemuroid-S: 8 slots (4 before): with the autosave, they fit on a phone screen without scrolling.
+        const val MAX_STATES = 8
         private const val FILE_ACCESS_RETRIES = 3
     }
 }
