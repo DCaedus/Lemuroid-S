@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Удаљеност од ивица</string>
     <string name="touch_edit_margin_y">Удаљеност од дна</string>
     <string name="touch_edit_rotation">Ротација</string>
+    <string name="core_settings_reset_all">Врати на подразумевано</string>
+    <string name="core_settings_reset_all_message">Вратити сва подешавања за %1$s на подразумеване вредности?</string>
+    <string name="core_settings_reset_one_message">Вратити ово подешавање на подразумевану вредност?</string>
+    <string name="core_settings_reset">Врати</string>
+    <string name="core_settings_ds_username">DS корисничко име</string>
+    <string name="core_settings_ds_username_none">Није подешено</string>
+    <string name="core_settings_ds_username_description">До 10 знакова. Примењује се при следећем покретању игре.</string>
 </resources>

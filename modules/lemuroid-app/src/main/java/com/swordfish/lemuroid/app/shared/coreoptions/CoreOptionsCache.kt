@@ -32,7 +32,7 @@ object CoreOptionsCache {
         val coreOptions = variables.mapNotNull { runCatching { CoreOption.fromLibretroDroidVariable(it) }.getOrNull() }
         val options =
             (config.exposedSettings + config.exposedAdvancedSettings).mapNotNull { setting ->
-                coreOptions.firstOrNull { it.variable.key == setting.key }?.let { LemuroidCoreOption(setting, it) }
+                coreOptions.firstOrNull { setting.matches(it.variable.key) }?.let { LemuroidCoreOption(setting, it) }
             }
         if (options.isEmpty()) return
 
@@ -75,8 +75,24 @@ object CoreOptionsCache {
                 val array = option.getJSONArray("values")
                 val values = (0 until array.length()).map { array.getString(it) }
                 val default = overrides[setting.key]?.takeIf { it in values } ?: option.getString("default")
-                LemuroidCoreOption(setting, CoreOption(CoreVariable(setting.key, default), setting.key, values))
+                LemuroidCoreOption(setting, CoreOption(CoreVariable(setting.key, default), setting.key, values, option.getString("default")))
             }
+    }
+
+    /**
+     * Lemuroid-S: the values Lemuroid-S sets for [coreID]'s options (over the core's own defaults);
+     * [preferred]'s first, then those of the other consoles using the core.
+     */
+    fun lemuroidDefaults(
+        coreID: CoreID,
+        preferred: SystemCoreConfig? = null,
+    ): Map<String, String> {
+        val others =
+            GameSystem.all()
+                .flatMap { it.systemCoreConfigs }
+                .filter { it.coreID == coreID }
+                .flatMap { it.defaultSettings }
+        return (others + preferred?.defaultSettings.orEmpty()).associate { it.key to it.value }
     }
 
     @Suppress("UNCHECKED_CAST")

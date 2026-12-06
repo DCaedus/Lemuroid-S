@@ -17,7 +17,9 @@ import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
 import com.swordfish.lemuroid.common.coroutines.MutableStateProperty
 import com.swordfish.lemuroid.common.coroutines.launchOnState
 import com.swordfish.lemuroid.common.view.disableTouchEvents
+import android.content.res.Configuration
 import com.swordfish.lemuroid.lib.core.CoreVariable
+import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.game.GameLoader
 import com.swordfish.lemuroid.lib.game.GameLoaderError
@@ -28,6 +30,8 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.RomFiles
 import com.swordfish.libretrodroid.GLRetroView
 import com.swordfish.libretrodroid.GLRetroViewData
+import com.swordfish.libretrodroid.LibretroDroid
+import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.libretrodroid.ImmersiveMode
 import com.swordfish.libretrodroid.Variable
 import com.swordfish.libretrodroid.ViewportAlignment
@@ -61,6 +65,37 @@ class GameViewModelRetroGameView(
     private val rumbleManager: RumbleManager,
     private val scope: CoroutineScope,
 ) : DefaultLifecycleObserver {
+    /** Lemuroid-S: the running game's file name, for per-game core option names. */
+    private var loadedGameFileName: String? = null
+
+    /** Lemuroid-S: the screen's orientation, as last told by the game screen. */
+    private var landscape: Boolean? = null
+
+    private fun isLandscape(): Boolean =
+        landscape ?: (appContext.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
+
+    /**
+     * Lemuroid-S: the DS's screens are top-bottom in portrait and left-right in landscape. melonDS DS
+     * shows its first layout; the other one stays second, for its "next layout" button.
+     */
+    private fun withScreenLayout(
+        variables: List<CoreVariable>,
+        landscape: Boolean,
+    ): List<CoreVariable> {
+        if (systemCoreConfig.coreID != CoreID.MELONDS) return variables
+        val (first, second) = if (landscape) "left-right" to "top-bottom" else "top-bottom" to "left-right"
+        return variables.filter { it.key != "melonds_screen_layout1" && it.key != "melonds_screen_layout2" } +
+            listOf(CoreVariable("melonds_screen_layout1", first), CoreVariable("melonds_screen_layout2", second))
+    }
+
+    /** Lemuroid-S: called when the screen turns; switches the DS's screens layout. */
+    fun onScreenOrientationChanged(isLandscape: Boolean) {
+        if (landscape == isLandscape) return
+        landscape = isLandscape
+        if (systemCoreConfig.coreID != CoreID.MELONDS) return
+        updateCoreVariables(withScreenLayout(emptyList(), isLandscape))
+    }
+
     sealed interface GameState {
         data object Uninitialized : GameState
 
@@ -176,6 +211,9 @@ class GameViewModelRetroGameView(
         val currentState = gameState.value
         if (currentState !is GameState.Loaded) throw IllegalStateException("Game is not loaded.")
 
+        // Lemuroid-S: the DS username, told to the core when it asks (before the game starts).
+        LibretroDroid.setUsername(if (systemCoreConfig.coreID == CoreID.MELONDS) DSUsername.get(appContext) else "")
+
         val result =
             GLRetroView(context, currentState.retroViewData)
                 .apply {
@@ -190,11 +228,9 @@ class GameViewModelRetroGameView(
 
         lifecycle.lifecycle.addObserver(result)
 
-        if (BuildConfig.DEBUG) {
-            runCatching {
-                printRetroVariables(result)
-            }
-        }
+        loadedGameFileName = currentState.gameData.game.fileName
+        // Lemuroid-S: always, so Settings > Core settings learns the core's settings (not only in debug).
+        runCatching { saveRetroVariables(result) }
 
         retroGameViewFlow.value = result
         gameState.value = GameState.Ready
@@ -247,7 +283,10 @@ class GameViewModelRetroGameView(
 
             systemDirectory = gameData.systemDirectory.absolutePath
             savesDirectory = gameData.savesDirectory.absolutePath
-            variables = gameData.coreVariables.map { Variable(it.key, it.value) }.toTypedArray()
+            variables =
+                withScreenLayout(gameData.coreVariables.toList(), isLandscape())
+                    .map { Variable(it.key, it.value) }
+                    .toTypedArray()
             saveRAMState = gameData.saveRAMData
             shader =
                 ShaderChooser.getShaderForSystem(
@@ -294,13 +333,13 @@ class GameViewModelRetroGameView(
         }
     }
 
-    private fun printRetroVariables(retroGameView: GLRetroView) {
+    private fun saveRetroVariables(retroGameView: GLRetroView) {
         scope.launch {
             // Some cores do not immediately call SET_VARIABLES so we might need to wait a little bit
             delay(1.seconds)
             val variables = retroGameView.getVariables()
-            variables.forEach {
-                Timber.i("Libretro variable: $it")
+            if (BuildConfig.DEBUG) {
+                variables.forEach { Timber.i("Libretro variable: $it") }
             }
             CoreOptionsCache.save(appContext, systemCoreConfig, variables)
         }
@@ -325,8 +364,8 @@ class GameViewModelRetroGameView(
     private suspend fun initializeCoreVariablesFlow() {
         try {
             waitRetroGameViewInitialized()
-            val options = coreVariablesManager.getOptionsForCore(system.id, systemCoreConfig)
-            updateCoreVariables(options)
+            val options = coreVariablesManager.getOptionsForCore(system.id, systemCoreConfig, loadedGameFileName)
+            updateCoreVariables(withScreenLayout(options, landscape ?: isLandscape()))
         } catch (e: Exception) {
             Timber.e(e)
         }

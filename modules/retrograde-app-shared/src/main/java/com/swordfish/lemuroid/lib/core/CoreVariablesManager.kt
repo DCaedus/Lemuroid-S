@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.lib.core
 
 import android.content.SharedPreferences
+import com.swordfish.lemuroid.lib.library.ExposedSetting
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.SystemID
 import dagger.Lazy
@@ -12,11 +13,16 @@ class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences
     suspend fun getOptionsForCore(
         systemID: SystemID,
         systemCoreConfig: SystemCoreConfig,
+        gameFileName: String? = null,
     ): List<CoreVariable> {
         val defaultMap = convertCoreVariablesToMap(systemCoreConfig.defaultSettings)
         val coreVariables = retrieveCustomCoreVariables(systemID, systemCoreConfig)
         val coreVariablesMap = defaultMap + convertCoreVariablesToMap(coreVariables)
+        // Lemuroid-S: per-game option names (FBNeo's DIP switches) get the game's name; without a
+        // game they can't be told to the core.
         return convertMapToCoreVariables(coreVariablesMap)
+            .map { CoreVariable(ExposedSetting.resolveKey(it.key, gameFileName), it.value) }
+            .filter { ExposedSetting.GAME !in it.key }
     }
 
     private fun convertMapToCoreVariables(variablesMap: Map<String, String>): List<CoreVariable> {

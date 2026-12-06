@@ -2,10 +2,43 @@ package com.swordfish.lemuroid.lib.library
 
 import java.io.Serializable
 
+/**
+ * A core setting shown to the user.
+ *
+ * Lemuroid-S: [section] groups settings in the menus (a divider between sections). A [key] may
+ * contain [GAME], replaced by the game's file name without extension, for options a core names
+ * after the game (FBNeo's DIP switches): one setting then applies to every game that has it.
+ */
 data class ExposedSetting(
     val key: String,
     val titleId: Int,
     val values: ArrayList<Value> = arrayListOf(),
+    val section: Int = 0,
 ) : Serializable {
     data class Value(val key: String, val titleId: Int) : Serializable
+
+    val isPerGame: Boolean get() = GAME in key
+
+    /** Whether the core option [coreKey] is this setting. */
+    fun matches(coreKey: String): Boolean {
+        if (!isPerGame) return coreKey == key
+        val (prefix, suffix) = key.split(GAME, limit = 2)
+        return coreKey.length > prefix.length + suffix.length &&
+            coreKey.startsWith(prefix) &&
+            coreKey.endsWith(suffix)
+    }
+
+    companion object {
+        const val GAME = "{game}"
+
+        /** [key] for the game whose file is [gameFileName]. */
+        fun resolveKey(
+            key: String,
+            gameFileName: String?,
+        ): String {
+            if (GAME !in key) return key
+            val romset = gameFileName?.substringBeforeLast('.') ?: return key
+            return key.replace(GAME, romset)
+        }
+    }
 }

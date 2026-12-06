@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Απόσταση από τα πλάγια</string>
     <string name="touch_edit_margin_y">Απόσταση από το κάτω μέρος</string>
     <string name="touch_edit_rotation">Περιστροφή</string>
+    <string name="core_settings_reset_all">Επαναφορά προεπιλογών</string>
+    <string name="core_settings_reset_all_message">Επαναφορά όλων των ρυθμίσεων του %1$s στις προεπιλεγμένες τιμές;</string>
+    <string name="core_settings_reset_one_message">Επαναφορά αυτής της ρύθμισης στην προεπιλεγμένη τιμή;</string>
+    <string name="core_settings_reset">Επαναφορά</string>
+    <string name="core_settings_ds_username">Όνομα χρήστη DS</string>
+    <string name="core_settings_ds_username_none">Δεν έχει οριστεί</string>
+    <string name="core_settings_ds_username_description">Έως 10 χαρακτήρες. Ισχύει την επόμενη φορά που ξεκινά ένα παιχνίδι.</string>
 </resources>

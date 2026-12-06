@@ -459,4 +459,11 @@
     <string name="touch_edit_margin_x">المسافة من الجانبين</string>
     <string name="touch_edit_margin_y">المسافة من الأسفل</string>
     <string name="touch_edit_rotation">التدوير</string>
+    <string name="core_settings_reset_all">إعادة التعيين إلى الافتراضي</string>
+    <string name="core_settings_reset_all_message">هل تريد إعادة تعيين جميع إعدادات %1$s إلى قيمها الافتراضية؟</string>
+    <string name="core_settings_reset_one_message">هل تريد إعادة تعيين هذا الإعداد إلى قيمته الافتراضية؟</string>
+    <string name="core_settings_reset">إعادة تعيين</string>
+    <string name="core_settings_ds_username">اسم مستخدم DS</string>
+    <string name="core_settings_ds_username_none">غير معيّن</string>
+    <string name="core_settings_ds_username_description">حتى 10 أحرف. يُطبَّق عند بدء اللعبة التالية.</string>
 </resources>

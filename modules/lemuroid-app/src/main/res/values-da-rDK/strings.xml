@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Afstand fra siderne</string>
     <string name="touch_edit_margin_y">Afstand fra bunden</string>
     <string name="touch_edit_rotation">Rotation</string>
+    <string name="core_settings_reset_all">Nulstil til standard</string>
+    <string name="core_settings_reset_all_message">Nulstil alle %1$s-indstillinger til standardværdierne?</string>
+    <string name="core_settings_reset_one_message">Nulstil denne indstilling til standardværdien?</string>
+    <string name="core_settings_reset">Nulstil</string>
+    <string name="core_settings_ds_username">DS-brugernavn</string>
+    <string name="core_settings_ds_username_none">Ikke angivet</string>
+    <string name="core_settings_ds_username_description">Op til 10 tegn. Gælder næste gang et spil starter.</string>
 </resources>

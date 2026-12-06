@@ -459,4 +459,11 @@
     <string name="touch_edit_margin_x">Vzdálenost od stran</string>
     <string name="touch_edit_margin_y">Vzdálenost od spodního okraje</string>
     <string name="touch_edit_rotation">Otočení</string>
+    <string name="core_settings_reset_all">Obnovit výchozí</string>
+    <string name="core_settings_reset_all_message">Obnovit všechna nastavení %1$s na výchozí hodnoty?</string>
+    <string name="core_settings_reset_one_message">Obnovit toto nastavení na výchozí hodnotu?</string>
+    <string name="core_settings_reset">Obnovit</string>
+    <string name="core_settings_ds_username">Uživatelské jméno DS</string>
+    <string name="core_settings_ds_username_none">Nenastaveno</string>
+    <string name="core_settings_ds_username_description">Až 10 znaků. Projeví se při příštím spuštění hry.</string>
 </resources>

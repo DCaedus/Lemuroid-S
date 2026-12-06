@@ -441,4 +441,11 @@
     <string name="touch_edit_margin_x">Afstand van die kante</string>
     <string name="touch_edit_margin_y">Afstand van die onderkant</string>
     <string name="touch_edit_rotation">Rotasie</string>
+    <string name="core_settings_reset_all">Stel terug na verstek</string>
+    <string name="core_settings_reset_all_message">Stel alle %1$s-instellings terug na hul verstekwaardes?</string>
+    <string name="core_settings_reset_one_message">Stel hierdie instelling terug na sy verstekwaarde?</string>
+    <string name="core_settings_reset">Stel terug</string>
+    <string name="core_settings_ds_username">DS-gebruikersnaam</string>
+    <string name="core_settings_ds_username_none">Nie gestel nie</string>
+    <string name="core_settings_ds_username_description">Tot 10 karakters. Geld die volgende keer dat \'n speletjie begin.</string>
 </resources>

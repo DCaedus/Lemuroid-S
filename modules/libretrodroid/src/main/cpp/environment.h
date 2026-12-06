@@ -73,6 +73,9 @@ public:
 
     void setLanguage(const std::string &androidLanguage);
 
+    /** Lemuroid-S: the username told to cores (RETRO_ENVIRONMENT_GET_USERNAME); empty: none. */
+    void setUsername(const std::string &value);
+
     float retrieveGameSpecificAspectRatio();
 
     bool handle_callback_set_rumble_state(
@@ -127,6 +130,7 @@ private:
     std::string systemDirectory;
     retro_hw_get_current_framebuffer_t callback_get_current_framebuffer = nullptr;
     unsigned language = RETRO_LANGUAGE_ENGLISH;
+    std::string username;
     bool useVirtualFileSystem = false;
     bool enableMicrophone = false;
     bool videoEnabled = true;

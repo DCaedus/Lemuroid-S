@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Abstand zu den Seiten</string>
     <string name="touch_edit_margin_y">Abstand zum unteren Rand</string>
     <string name="touch_edit_rotation">Drehung</string>
+    <string name="core_settings_reset_all">Auf Standard zurücksetzen</string>
+    <string name="core_settings_reset_all_message">Alle Einstellungen von %1$s auf die Standardwerte zurücksetzen?</string>
+    <string name="core_settings_reset_one_message">Diese Einstellung auf den Standardwert zurücksetzen?</string>
+    <string name="core_settings_reset">Zurücksetzen</string>
+    <string name="core_settings_ds_username">DS-Benutzername</string>
+    <string name="core_settings_ds_username_none">Nicht festgelegt</string>
+    <string name="core_settings_ds_username_description">Bis zu 10 Zeichen. Gilt ab dem nächsten Spielstart.</string>
 </resources>

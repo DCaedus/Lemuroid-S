@@ -456,4 +456,11 @@
     <string name="touch_edit_margin_x">Etäisyys reunoista</string>
     <string name="touch_edit_margin_y">Etäisyys alareunasta</string>
     <string name="touch_edit_rotation">Kierto</string>
+    <string name="core_settings_reset_all">Palauta oletukset</string>
+    <string name="core_settings_reset_all_message">Palautetaanko kaikki %1$s-asetukset oletusarvoihin?</string>
+    <string name="core_settings_reset_one_message">Palautetaanko tämä asetus oletusarvoon?</string>
+    <string name="core_settings_reset">Palauta</string>
+    <string name="core_settings_ds_username">DS-käyttäjänimi</string>
+    <string name="core_settings_ds_username_none">Ei asetettu</string>
+    <string name="core_settings_ds_username_description">Enintään 10 merkkiä. Tulee voimaan, kun peli seuraavan kerran käynnistyy.</string>
 </resources>

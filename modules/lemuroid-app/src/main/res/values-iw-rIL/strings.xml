@@ -452,4 +452,11 @@
     <string name="touch_edit_margin_x">מרחק מהצדדים</string>
     <string name="touch_edit_margin_y">מרחק מהתחתית</string>
     <string name="touch_edit_rotation">סיבוב</string>
+    <string name="core_settings_reset_all">איפוס לברירות המחדל</string>
+    <string name="core_settings_reset_all_message">לאפס את כל ההגדרות של %1$s לערכי ברירת המחדל?</string>
+    <string name="core_settings_reset_one_message">לאפס הגדרה זו לערך ברירת המחדל?</string>
+    <string name="core_settings_reset">איפוס</string>
+    <string name="core_settings_ds_username">שם משתמש ב-DS</string>
+    <string name="core_settings_ds_username_none">לא הוגדר</string>
+    <string name="core_settings_ds_username_description">עד 10 תווים. ייכנס לתוקף בהפעלת המשחק הבאה.</string>
 </resources>

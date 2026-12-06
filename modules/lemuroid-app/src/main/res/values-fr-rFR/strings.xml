@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Distance des côtés</string>
     <string name="touch_edit_margin_y">Distance du bas</string>
     <string name="touch_edit_rotation">Rotation</string>
+    <string name="core_settings_reset_all">Rétablir les valeurs par défaut</string>
+    <string name="core_settings_reset_all_message">Rétablir tous les réglages de %1$s à leurs valeurs par défaut ?</string>
+    <string name="core_settings_reset_one_message">Rétablir ce réglage à sa valeur par défaut ?</string>
+    <string name="core_settings_reset">Rétablir</string>
+    <string name="core_settings_ds_username">Nom d\'utilisateur DS</string>
+    <string name="core_settings_ds_username_none">Non défini</string>
+    <string name="core_settings_ds_username_description">Jusqu\'à 10 caractères. S\'applique au prochain lancement d\'un jeu.</string>
 </resources>

@@ -441,4 +441,11 @@
     <string name="touch_edit_margin_x">Távolság az oldalaktól</string>
     <string name="touch_edit_margin_y">Távolság az aljától</string>
     <string name="touch_edit_rotation">Forgatás</string>
+    <string name="core_settings_reset_all">Alapértelmezések visszaállítása</string>
+    <string name="core_settings_reset_all_message">Visszaállítod a(z) %1$s összes beállítását az alapértelmezett értékekre?</string>
+    <string name="core_settings_reset_one_message">Visszaállítod ezt a beállítást az alapértelmezett értékre?</string>
+    <string name="core_settings_reset">Visszaállítás</string>
+    <string name="core_settings_ds_username">DS felhasználónév</string>
+    <string name="core_settings_ds_username_none">Nincs megadva</string>
+    <string name="core_settings_ds_username_description">Legfeljebb 10 karakter. A következő játékindításkor lép életbe.</string>
 </resources>

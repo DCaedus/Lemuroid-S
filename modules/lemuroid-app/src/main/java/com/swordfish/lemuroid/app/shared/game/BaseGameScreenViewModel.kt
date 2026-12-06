@@ -231,6 +231,7 @@ class BaseGameScreenViewModel(
 
     fun onScreenOrientationChanged(orientation: TouchControllerSettingsManager.Orientation) {
         touchControls.updateScreenOrientation(orientation)
+        retroGameView.onScreenOrientationChanged(orientation == TouchControllerSettingsManager.Orientation.LANDSCAPE)
     }
 
     fun isTouchControllerVisible(): Flow<Boolean> {

@@ -12,15 +12,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsCache
-import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsPreferenceHelper
-import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
-import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
-import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
-import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 
@@ -54,7 +47,8 @@ fun CoreSettingsScreen(modifier: Modifier = Modifier) {
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 } else {
-                    options.forEach { CoreOptionSetting(coreID, it) }
+                    val lemuroidDefaults = remember(coreID) { CoreOptionsCache.lemuroidDefaults(coreID) }
+                    CoreOptionsList(coreID, options, lemuroidDefaults)
                 }
             }
         }
@@ -71,25 +65,4 @@ private fun coreTitle(
             .map { context.getString(it.shortTitleResId) }
             .sorted()
     return "${systems.joinToString(", ")} (${coreID.coreDisplayName})"
-}
-
-@Composable
-private fun CoreOptionSetting(
-    coreID: CoreID,
-    option: LemuroidCoreOption,
-) {
-    val context = LocalContext.current
-    val key = CoreVariablesManager.computeSharedPreferenceKey(option.getKey(), coreID.coreName)
-    if (option.getEntriesValues().toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(key, option.getCurrentValue() == "enabled"),
-            title = { Text(text = option.getDisplayName(context)) },
-        )
-    } else {
-        LemuroidSettingsList(
-            title = { Text(text = option.getDisplayName(context)) },
-            items = option.getEntries(context),
-            state = indexPreferenceState(key, option.getCurrentValue(), option.getEntriesValues()),
-        )
-    }
 }

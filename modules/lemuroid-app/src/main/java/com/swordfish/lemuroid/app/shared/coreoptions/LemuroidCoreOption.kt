@@ -36,6 +36,23 @@ data class LemuroidCoreOption(
         return coreOption.variable.value
     }
 
+    /** Lemuroid-S: groups settings in the menus. */
+    fun getSection(): Int = exposedSetting.section
+
+    /** Lemuroid-S: a per-game option (named after the game by the core), see [ExposedSetting.GAME]. */
+    fun isPerGame(): Boolean = exposedSetting.isPerGame
+
+    /**
+     * Lemuroid-S: the value a reset goes back to: the one Lemuroid-S sets ([lemuroidDefaults]),
+     * otherwise the core's own default.
+     */
+    fun getDefaultValue(lemuroidDefaults: Map<String, String>): String {
+        val values = getEntriesValues()
+        return lemuroidDefaults[getKey()]?.takeIf { it in values }
+            ?: coreOption.coreDefault?.takeIf { it in values }
+            ?: values.first()
+    }
+
     fun getCurrentIndex(): Int {
         return maxOf(getEntriesValues().indexOf(getCurrentValue()), 0)
     }

@@ -80,6 +80,9 @@ public class LibretroDroid {
     public static final int ERROR_CHEAT = 4;
     public static final int ERROR_GENERIC = -1;
 
+    /** Lemuroid-S: the username told to cores (empty: none). Set before the game starts. */
+    public static native void setUsername(String username);
+
     public static native void create(
         int GLESVersion,
         String coreFilePath,

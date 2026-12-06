@@ -86,6 +86,15 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_updateVari
     Environment::getInstance().updateVariable(v.key, v.value);
 }
 
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setUsername(
+    JNIEnv* env,
+    jclass obj,
+    jstring username
+) {
+    auto value = JniString(env, username);
+    Environment::getInstance().setUsername(value.stdString());
+}
+
 JNIEXPORT jobjectArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getVariables(
     JNIEnv* env,
     jclass obj

@@ -332,6 +332,12 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             *((unsigned*) data) = language;
             return true;
 
+        case RETRO_ENVIRONMENT_GET_USERNAME:
+            LOGD("Called RETRO_ENVIRONMENT_GET_USERNAME");
+            if (username.empty() || data == nullptr) return false;
+            *static_cast<const char**>(data) = username.c_str();
+            return true;
+
         case RETRO_ENVIRONMENT_GET_VFS_INTERFACE:
             LOGD("Called RETRO_ENVIRONMENT_GET_VFS_INTERFACE");
             return environment_handle_get_vfs_interface(static_cast<struct retro_vfs_interface_info*>(data));
@@ -344,6 +350,10 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             LOGD("callback environment has been called: %u", cmd);
             return false;
     }
+}
+
+void Environment::setUsername(const std::string& value) {
+    username = value;
 }
 
 void Environment::setLanguage(const std::string& androidLanguage) {

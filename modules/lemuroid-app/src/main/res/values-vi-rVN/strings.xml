@@ -458,4 +458,11 @@
     <string name="touch_edit_margin_x">Khoảng cách với hai bên</string>
     <string name="touch_edit_margin_y">Khoảng cách với cạnh dưới</string>
     <string name="touch_edit_rotation">Xoay</string>
+    <string name="core_settings_reset_all">Khôi phục mặc định</string>
+    <string name="core_settings_reset_all_message">Khôi phục mọi cài đặt của %1$s về giá trị mặc định?</string>
+    <string name="core_settings_reset_one_message">Khôi phục cài đặt này về giá trị mặc định?</string>
+    <string name="core_settings_reset">Khôi phục</string>
+    <string name="core_settings_ds_username">Tên người dùng DS</string>
+    <string name="core_settings_ds_username_none">Chưa đặt</string>
+    <string name="core_settings_ds_username_description">Tối đa 10 ký tự. Áp dụng ở lần khởi động trò chơi tiếp theo.</string>
 </resources>

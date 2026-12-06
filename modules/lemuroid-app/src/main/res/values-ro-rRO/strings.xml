@@ -448,4 +448,11 @@
     <string name="touch_edit_margin_x">Distanța față de margini</string>
     <string name="touch_edit_margin_y">Distanța față de partea de jos</string>
     <string name="touch_edit_rotation">Rotire</string>
+    <string name="core_settings_reset_all">Resetează la valorile implicite</string>
+    <string name="core_settings_reset_all_message">Resetezi toate setările %1$s la valorile implicite?</string>
+    <string name="core_settings_reset_one_message">Resetezi această setare la valoarea implicită?</string>
+    <string name="core_settings_reset">Resetează</string>
+    <string name="core_settings_ds_username">Nume de utilizator DS</string>
+    <string name="core_settings_ds_username_none">Nesetat</string>
+    <string name="core_settings_ds_username_description">Până la 10 caractere. Se aplică la următoarea pornire a unui joc.</string>
 </resources>

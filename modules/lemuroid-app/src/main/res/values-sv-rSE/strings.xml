@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Avstånd från sidorna</string>
     <string name="touch_edit_margin_y">Avstånd från nederkanten</string>
     <string name="touch_edit_rotation">Rotation</string>
+    <string name="core_settings_reset_all">Återställ standard</string>
+    <string name="core_settings_reset_all_message">Återställa alla inställningar för %1$s till standardvärdena?</string>
+    <string name="core_settings_reset_one_message">Återställa den här inställningen till standardvärdet?</string>
+    <string name="core_settings_reset">Återställ</string>
+    <string name="core_settings_ds_username">DS-användarnamn</string>
+    <string name="core_settings_ds_username_none">Inte angivet</string>
+    <string name="core_settings_ds_username_description">Upp till 10 tecken. Gäller nästa gång ett spel startar.</string>
 </resources>

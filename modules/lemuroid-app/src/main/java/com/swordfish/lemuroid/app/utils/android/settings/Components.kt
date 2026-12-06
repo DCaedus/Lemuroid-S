@@ -10,7 +10,12 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.material3.Slider
 import androidx.compose.material3.ListItem
 import androidx.compose.foundation.layout.width
@@ -69,6 +74,19 @@ val LocalCompactSettingsRowHeight = compositionLocalOf<Dp?> { null }
 private fun compactRowModifier(): Modifier =
     LocalCompactSettingsRowHeight.current?.let { Modifier.height(it) } ?: Modifier
 
+/**
+ * Lemuroid-S: on a game controller, Start on a focused row does what holding it does (e.g. offer
+ * to reset a core setting).
+ */
+private fun Modifier.startButtonClick(onLongClick: (() -> Unit)?): Modifier {
+    if (onLongClick == null) return this
+    return onKeyEvent { event ->
+        if (event.key != Key.ButtonStart) return@onKeyEvent false
+        if (event.type == KeyEventType.KeyUp) onLongClick()
+        true
+    }
+}
+
 @Composable
 fun LemuroidSettingsSwitch(
     enabled: Boolean = true,
@@ -76,6 +94,7 @@ fun LemuroidSettingsSwitch(
     icon: @Composable (() -> Unit)? = null,
     title: @Composable () -> Unit,
     subtitle: @Composable (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     onCheckedChange: (Boolean) -> Unit = {},
 ) {
     val toggle = {
@@ -90,6 +109,7 @@ fun LemuroidSettingsSwitch(
         subtitle = if (LocalCompactSettingsRowHeight.current != null) null else subtitle,
         trailing = { Switch(checked = state.value, onCheckedChange = null, enabled = enabled) },
         onClick = toggle,
+        onLongClick = onLongClick,
     )
 }
 
@@ -100,6 +120,7 @@ fun LemuroidSettingsMenuLink(
     title: @Composable () -> Unit,
     subtitle: (@Composable () -> Unit)? = null,
     action: (@Composable () -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
     val compactHeight = LocalCompactSettingsRowHeight.current
@@ -107,7 +128,11 @@ fun LemuroidSettingsMenuLink(
         // One line: the value (subtitle) goes on the right, smaller, instead of under the title.
         val trailing = subtitle ?: action
         ListItem(
-            modifier = Modifier.height(compactHeight).clickable(enabled = enabled, onClick = onClick),
+            modifier =
+                Modifier
+                    .height(compactHeight)
+                    .startButtonClick(onLongClick)
+                    .combinedClickable(enabled = enabled, onLongClick = onLongClick, onClick = onClick),
             colors = lemuroidSettingsColor(enabled),
             leadingContent = icon,
             headlineContent = title,
@@ -129,6 +154,7 @@ fun LemuroidSettingsMenuLink(
         subtitle = subtitle,
         trailing = action,
         onClick = onClick,
+        onLongClick = onLongClick,
     )
 }
 
@@ -146,6 +172,7 @@ private fun SettingsRow(
     subtitle: (@Composable () -> Unit)?,
     trailing: (@Composable () -> Unit)?,
     onClick: (() -> Unit)?,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val colors = lemuroidSettingsColor(enabled)
     Row(
@@ -153,7 +180,15 @@ private fun SettingsRow(
             modifier
                 .fillMaxWidth()
                 .heightIn(min = ROW_MIN_HEIGHT)
-                .then(if (onClick != null) Modifier.clickable(enabled = enabled, onClick = onClick) else Modifier)
+                .then(
+                    if (onClick != null) {
+                        Modifier
+                            .startButtonClick(onLongClick)
+                            .combinedClickable(enabled = enabled, onLongClick = onLongClick, onClick = onClick)
+                    } else {
+                        Modifier
+                    },
+                )
                 .padding(horizontal = 16.dp, vertical = ROW_VERTICAL_PADDING),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),

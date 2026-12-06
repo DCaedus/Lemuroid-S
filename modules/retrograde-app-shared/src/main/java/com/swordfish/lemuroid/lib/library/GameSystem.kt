@@ -109,12 +109,28 @@ data class GameSystem(
                                             ExposedSetting.Value("wii-vc", R.string.value_fceumm_palette_wii_vc),
                                         ),
                                     ),
+                                    ExposedSetting(
+                                        "fceumm_sndquality",
+                                        R.string.setting_fceumm_sndquality,
+                                        arrayListOf(
+                                            ExposedSetting.Value("Low", R.string.value_quality_low),
+                                            ExposedSetting.Value("High", R.string.value_quality_high),
+                                            ExposedSetting.Value("Very High", R.string.value_quality_very_high),
+                                        ),
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "fceumm_sndlowpass",
+                                        R.string.setting_fceumm_sndlowpass,
+                                        section = 1,
+                                    ),
                                 ),
                             exposedAdvancedSettings =
                                 listOf(
                                     ExposedSetting(
                                         "fceumm_nospritelimit",
                                         R.string.setting_fceumm_nospritelimit,
+                                        section = 2,
                                     ),
                                 ),
                             defaultSettings =
@@ -431,6 +447,15 @@ data class GameSystem(
                                         R.string.setting_gambatte_gb_internal_palette,
                                     ),
                                     ExposedSetting(
+                                        "gambatte_gbc_color_correction",
+                                        R.string.setting_gambatte_gbc_color_correction,
+                                        arrayListOf(
+                                            ExposedSetting.Value("GBC only", R.string.value_gambatte_gbc_color_correction_gbc_only),
+                                            ExposedSetting.Value("always", R.string.value_gambatte_gbc_color_correction_always),
+                                            ExposedSetting.Value("disabled", R.string.value_gambatte_gbc_color_correction_disabled),
+                                        ),
+                                    ),
+                                    ExposedSetting(
                                         "gambatte_mix_frames",
                                         R.string.setting_gambatte_mix_frames,
                                         arrayListOf(
@@ -451,16 +476,22 @@ data class GameSystem(
                                                 R.string.value_gambatte_mix_frames_lcd_ghosting_fast,
                                             ),
                                         ),
+                                        section = 1,
                                     ),
                                     ExposedSetting(
                                         "gambatte_dark_filter_level",
                                         R.string.setting_gambatte_dark_filter_level,
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "gambatte_gb_bootloader",
+                                        R.string.setting_gambatte_gb_bootloader,
+                                        section = 2,
                                     ),
                                 ),
                             defaultSettings =
                                 listOf(
-                                    CoreVariable("gambatte_gb_colorization", "internal"),
-                                    CoreVariable("gambatte_gb_internal_palette", "GB - Pocket"),
+                                    CoreVariable("gambatte_gb_colorization", "auto"),
                                 ),
                             controllerConfigs =
                                 hashMapOf(
@@ -481,6 +512,15 @@ data class GameSystem(
                             exposedSettings =
                                 listOf(
                                     ExposedSetting(
+                                        "gambatte_gbc_color_correction",
+                                        R.string.setting_gambatte_gbc_color_correction,
+                                        arrayListOf(
+                                            ExposedSetting.Value("GBC only", R.string.value_gambatte_gbc_color_correction_gbc_only),
+                                            ExposedSetting.Value("always", R.string.value_gambatte_gbc_color_correction_always),
+                                            ExposedSetting.Value("disabled", R.string.value_gambatte_gbc_color_correction_disabled),
+                                        ),
+                                    ),
+                                    ExposedSetting(
                                         "gambatte_mix_frames",
                                         R.string.setting_gambatte_mix_frames,
                                         arrayListOf(
@@ -501,31 +541,20 @@ data class GameSystem(
                                                 R.string.value_gambatte_mix_frames_lcd_ghosting_fast,
                                             ),
                                         ),
-                                    ),
-                                    ExposedSetting(
-                                        "gambatte_gbc_color_correction",
-                                        R.string.setting_gambatte_gbc_color_correction,
-                                        arrayListOf(
-                                            ExposedSetting.Value(
-                                                "disabled",
-                                                R.string.value_gambatte_gbc_color_correction_disabled,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "always",
-                                                R.string.value_gambatte_gbc_color_correction_always,
-                                            ),
-                                        ),
+                                        section = 1,
                                     ),
                                     ExposedSetting(
                                         "gambatte_dark_filter_level",
                                         R.string.setting_gambatte_dark_filter_level,
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "gambatte_gb_bootloader",
+                                        R.string.setting_gambatte_gb_bootloader,
+                                        section = 2,
                                     ),
                                 ),
                             rumbleSupported = true,
-                            defaultSettings =
-                                listOf(
-                                    CoreVariable("gambatte_gbc_color_correction", "disabled"),
-                                ),
                             controllerConfigs =
                                 hashMapOf(
                                     0 to arrayListOf(ControllerConfigs.GB),
@@ -545,50 +574,58 @@ data class GameSystem(
                             exposedSettings =
                                 listOf(
                                     ExposedSetting(
-                                        "mgba_solar_sensor_level",
-                                        R.string.setting_mgba_solar_sensor_level,
-                                    ),
-                                    ExposedSetting(
-                                        "mgba_interframe_blending",
-                                        R.string.setting_mgba_interframe_blending,
+                                        "mgba_skip_bios",
+                                        R.string.setting_mgba_skip_bios,
                                         arrayListOf(
-                                            ExposedSetting.Value(
-                                                "OFF",
-                                                R.string.value_mgba_interframe_blending_off,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "mix",
-                                                R.string.value_mgba_interframe_blending_mix,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "lcd_ghosting",
-                                                R.string.value_mgba_interframe_blending_lcd_ghosting,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "lcd_ghosting_fast",
-                                                R.string.value_mgba_interframe_blending_lcd_ghosting_fast,
-                                            ),
+                                            ExposedSetting.Value("OFF", R.string.value_disabled),
+                                            ExposedSetting.Value("ON", R.string.value_enabled),
                                         ),
                                     ),
                                     ExposedSetting(
                                         "mgba_color_correction",
                                         R.string.setting_mgba_color_correction,
                                         arrayListOf(
-                                            ExposedSetting.Value(
-                                                "OFF",
-                                                R.string.value_mgba_color_correction_off,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "GBA",
-                                                R.string.value_mgba_color_correction_gba,
-                                            ),
+                                            ExposedSetting.Value("OFF", R.string.value_mgba_color_correction_off),
+                                            ExposedSetting.Value("GBA", R.string.value_mgba_color_correction_gba),
+                                            ExposedSetting.Value("GBC", R.string.value_mgba_color_correction_gbc),
+                                            ExposedSetting.Value("Auto", R.string.value_mgba_color_correction_auto),
                                         ),
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "mgba_interframe_blending",
+                                        R.string.setting_mgba_interframe_blending,
+                                        arrayListOf(
+                                            ExposedSetting.Value("OFF", R.string.value_mgba_interframe_blending_off),
+                                            ExposedSetting.Value("mix", R.string.value_mgba_interframe_blending_mix),
+                                            ExposedSetting.Value("mix_smart", R.string.value_mgba_interframe_blending_mix_smart),
+                                            ExposedSetting.Value("lcd_ghosting", R.string.value_mgba_interframe_blending_lcd_ghosting),
+                                            ExposedSetting.Value("lcd_ghosting_fast", R.string.value_mgba_interframe_blending_lcd_ghosting_fast),
+                                        ),
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "mgba_audio_low_pass_filter",
+                                        R.string.setting_mgba_audio_low_pass_filter,
+                                        section = 2,
+                                    ),
+                                    ExposedSetting(
+                                        "mgba_audio_low_pass_range",
+                                        R.string.setting_mgba_audio_low_pass_range,
+                                        section = 2,
+                                    ),
+                                    ExposedSetting(
+                                        "mgba_solar_sensor_level",
+                                        R.string.setting_mgba_solar_sensor_level,
+                                        section = 3,
                                     ),
                                 ),
                             rumbleSupported = true,
                             defaultSettings =
                                 listOf(
                                     CoreVariable("mgba_frameskip", "disabled"),
+                                    CoreVariable("mgba_skip_bios", "ON"),
+                                    CoreVariable("mgba_audio_low_pass_filter", "enabled"),
                                 ),
                             controllerConfigs =
                                 hashMapOf(
@@ -631,6 +668,15 @@ data class GameSystem(
                                         ),
                                     ),
                                     ExposedSetting(
+                                        "mupen64plus-MultiSampling",
+                                        R.string.setting_mupen64plus_msaa,
+                                        arrayListOf(
+                                            ExposedSetting.Value("0", R.string.value_disabled),
+                                            ExposedSetting.Value("2", R.string.value_msaa_2x),
+                                            ExposedSetting.Value("4", R.string.value_msaa_4x),
+                                        ),
+                                    ),
+                                    ExposedSetting(
                                         "mupen64plus-pak1",
                                         R.string.setting_mupen64plus_pak1,
                                         arrayListOf(
@@ -647,6 +693,7 @@ data class GameSystem(
                                                 R.string.value_mupen64plus_mupen64plus_pak1_none,
                                             ),
                                         ),
+                                        section = 1,
                                     ),
                                     ExposedSetting(
                                         "mupen64plus-pak2",
@@ -661,6 +708,7 @@ data class GameSystem(
                                                 R.string.value_mupen64plus_mupen64plus_pak2_rumble,
                                             ),
                                         ),
+                                        section = 1,
                                     ),
                                 ),
                             defaultSettings =
@@ -722,6 +770,23 @@ data class GameSystem(
                                             ExposedSetting.Value("disabled", R.string.value_disabled),
                                             ExposedSetting.Value("enabled", R.string.value_enabled),
                                         ),
+                                    ),
+                                    ExposedSetting(
+                                        "pcsx_rearmed_neon_enhancement_enable",
+                                        R.string.setting_pcsx_rearmed_neon_enhancement_enable,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_disabled),
+                                            ExposedSetting.Value("enabled", R.string.value_enabled),
+                                        ),
+                                    ),
+                                    ExposedSetting(
+                                        "pcsx_rearmed_show_bios_bootlogo",
+                                        R.string.setting_pcsx_rearmed_show_bios_bootlogo,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_disabled),
+                                            ExposedSetting.Value("enabled", R.string.value_enabled),
+                                        ),
+                                        section = 1,
                                     ),
                                 ),
                             // Lemuroid-S: the fast CPU mode (dynamic recompiler) on, frame skipping off.
@@ -799,10 +864,25 @@ data class GameSystem(
                                         "fbneo-cpu-speed-adjust",
                                         R.string.setting_fbneo_cpu_speed_adjust,
                                     ),
+                                    // Neo Geo games' DIP switches: FBNeo names them after the game.
+                                    ExposedSetting(
+                                        "fbneo-dipswitch-{game}-BIOS",
+                                        R.string.setting_fbneo_neogeo_bios,
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "fbneo-dipswitch-{game}-Unibios_mode",
+                                        R.string.setting_fbneo_unibios_mode,
+                                        section = 1,
+                                    ),
                                 ),
                             defaultSettings =
                                 listOf(
                                     CoreVariable("fbneo-frameskip-type", "disabled"),
+                                    // Lemuroid-S: no service menu from holding Start; a memory card per game.
+                                    CoreVariable("fbneo-diagnostic-input", "None"),
+                                    CoreVariable("fbneo-memcard-mode", "per-game"),
+                                    CoreVariable("fbneo-dipswitch-{game}-Unibios_mode", "MVS"),
                                 ),
                             controllerConfigs =
                                 hashMapOf(
@@ -861,35 +941,51 @@ data class GameSystem(
                             CoreID.MELONDS,
                             // melonDS DS has no 32-bit x86 build.
                             supportedOnlyArchitectures = setOf("arm64-v8a", "armeabi-v7a", "x86_64"),
+                            // Lemuroid-S: the screens are top-bottom in portrait and left-right in
+                            // landscape, switched by the app (see GameViewModelRetroGameView).
                             exposedSettings =
                                 listOf(
-                                    ExposedSetting(
-                                        "melonds_screen_layout1",
-                                        R.string.setting_melonds_screen_layout,
-                                        arrayListOf(
-                                            ExposedSetting.Value(
-                                                "top-bottom",
-                                                R.string.value_melonds_screen_layout_topbottom,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "left-right",
-                                                R.string.value_melonds_screen_layout_leftright,
-                                            ),
-                                        ),
-                                    ),
                                     ExposedSetting(
                                         "melonds_mic_input",
                                         R.string.setting_melonds_mic_input,
                                         arrayListOf(
-                                            ExposedSetting.Value(
-                                                "microphone",
-                                                R.string.value_melonds_mic_input_microphone,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "blow",
-                                                R.string.value_melonds_mic_input_blow,
-                                            ),
+                                            ExposedSetting.Value("microphone", R.string.value_melonds_mic_input_microphone),
+                                            ExposedSetting.Value("blow", R.string.value_melonds_mic_input_blow),
+                                            ExposedSetting.Value("noise", R.string.value_melonds_mic_input_noise),
+                                            ExposedSetting.Value("silence", R.string.value_melonds_mic_input_silence),
                                         ),
+                                    ),
+                                    ExposedSetting(
+                                        "melonds_mic_input_active",
+                                        R.string.setting_melonds_mic_input_active,
+                                        arrayListOf(
+                                            ExposedSetting.Value("hold", R.string.value_melonds_mic_button_hold),
+                                            ExposedSetting.Value("toggle", R.string.value_melonds_mic_button_toggle),
+                                            ExposedSetting.Value("always", R.string.value_melonds_mic_button_always),
+                                        ),
+                                    ),
+                                    ExposedSetting(
+                                        "melonds_firmware_favorite_color",
+                                        R.string.setting_melonds_favorite_color,
+                                        arrayListOf(
+                                            ExposedSetting.Value("0", R.string.value_ds_color_0),
+                                            ExposedSetting.Value("1", R.string.value_ds_color_1),
+                                            ExposedSetting.Value("2", R.string.value_ds_color_2),
+                                            ExposedSetting.Value("3", R.string.value_ds_color_3),
+                                            ExposedSetting.Value("4", R.string.value_ds_color_4),
+                                            ExposedSetting.Value("5", R.string.value_ds_color_5),
+                                            ExposedSetting.Value("6", R.string.value_ds_color_6),
+                                            ExposedSetting.Value("7", R.string.value_ds_color_7),
+                                            ExposedSetting.Value("8", R.string.value_ds_color_8),
+                                            ExposedSetting.Value("9", R.string.value_ds_color_9),
+                                            ExposedSetting.Value("10", R.string.value_ds_color_10),
+                                            ExposedSetting.Value("11", R.string.value_ds_color_11),
+                                            ExposedSetting.Value("12", R.string.value_ds_color_12),
+                                            ExposedSetting.Value("13", R.string.value_ds_color_13),
+                                            ExposedSetting.Value("14", R.string.value_ds_color_14),
+                                            ExposedSetting.Value("15", R.string.value_ds_color_15),
+                                        ),
+                                        section = 1,
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -897,11 +993,17 @@ data class GameSystem(
                                     ExposedSetting(
                                         "melonds_threaded_renderer",
                                         R.string.setting_melonds_threaded_renderer,
+                                        section = 2,
                                     ),
                                 ),
                             defaultSettings =
                                 listOf(
-                                    CoreVariable("melonds_number_of_screen_layouts", "1"),
+                                    CoreVariable("melonds_number_of_screen_layouts", "2"),
+                                    CoreVariable("melonds_screen_layout1", "top-bottom"),
+                                    CoreVariable("melonds_screen_layout2", "left-right"),
+                                    CoreVariable("melonds_battery_update_interval", "60"),
+                                    // The DS username set in Lemuroid-S (Core settings), else "melonDS DS".
+                                    CoreVariable("melonds_firmware_username", "guess_username"),
                                     CoreVariable("melonds_touch_mode", "touch"),
                                     CoreVariable("melonds_threaded_renderer", "enabled"),
                                     // Lemuroid-S: always the fastest CPU emulation (no longer a setting).

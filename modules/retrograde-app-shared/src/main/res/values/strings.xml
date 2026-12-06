@@ -55,7 +55,7 @@
     <string name="value_gambatte_mix_frames_mix">Simple</string>
     <string name="value_gambatte_mix_frames_lcd_ghosting">LCD Ghosting (Accurate)</string>
     <string name="value_gambatte_mix_frames_lcd_ghosting_fast">LCD Ghosting (Fast)</string>
-    <string name="value_gambatte_gbc_color_correction_always">Enabled</string>
+    <string name="value_gambatte_gbc_color_correction_always">Always</string>
     <string name="value_gambatte_gbc_color_correction_disabled">Disabled</string>
 
     <string name="value_mgba_interframe_blending_off">Disabled</string>
@@ -65,7 +65,7 @@
 
 
     <string name="value_mgba_color_correction_off">Disabled</string>
-    <string name="value_mgba_color_correction_gba">Enabled</string>
+    <string name="value_mgba_color_correction_gba">Game Boy Advance</string>
 
     <string name="value_stella_filter_disabled">Disabled</string>
     <string name="value_stella_filter_composite">Composite</string>
@@ -162,4 +162,47 @@
     <string name="value_gambatte_colorization_gbc">Game Boy Color</string>
     <string name="value_gambatte_colorization_sgb">Super Game Boy</string>
     <string name="value_gambatte_colorization_internal">Built-in palette</string>
+    <string name="setting_fceumm_sndquality">Sound quality</string>
+    <string name="value_quality_low">Low</string>
+    <string name="value_quality_high">High</string>
+    <string name="value_quality_very_high">Very high</string>
+    <string name="setting_fceumm_sndlowpass">Audio RF filter</string>
+    <string name="value_gambatte_gbc_color_correction_gbc_only">Game Boy Color games only</string>
+    <string name="setting_gambatte_gb_bootloader">Use official boot ROM</string>
+    <string name="setting_mgba_skip_bios">Skip BIOS intro</string>
+    <string name="value_mgba_color_correction_gbc">Game Boy Color</string>
+    <string name="value_mgba_color_correction_auto">Auto</string>
+    <string name="value_mgba_interframe_blending_mix_smart">Smart</string>
+    <string name="setting_mgba_audio_low_pass_filter">Audio low-pass filter</string>
+    <string name="setting_mgba_audio_low_pass_range">Filter level (%)</string>
+    <string name="setting_mupen64plus_msaa">Anti-aliasing (MSAA)</string>
+    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Enhanced resolution</string>
+    <string name="setting_pcsx_rearmed_show_bios_bootlogo">Show BIOS boot logo</string>
+    <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
+    <string name="setting_fbneo_unibios_mode">Unibios mode</string>
+    <string name="value_melonds_mic_input_noise">Simulate noise</string>
+    <string name="value_melonds_mic_input_silence">Silence</string>
+    <string name="setting_melonds_mic_input_active">Microphone button</string>
+    <string name="value_melonds_mic_button_hold">Hold to talk</string>
+    <string name="value_melonds_mic_button_toggle">Press to turn on or off</string>
+    <string name="value_melonds_mic_button_always">Always on</string>
+    <string name="setting_melonds_favorite_color">Favorite color</string>
+    <string name="value_ds_color_0">Gray</string>
+    <string name="value_ds_color_1">Brown</string>
+    <string name="value_ds_color_2">Red</string>
+    <string name="value_ds_color_3">Light pink</string>
+    <string name="value_ds_color_4">Orange</string>
+    <string name="value_ds_color_5">Yellow</string>
+    <string name="value_ds_color_6">Lime</string>
+    <string name="value_ds_color_7">Light green</string>
+    <string name="value_ds_color_8">Dark green</string>
+    <string name="value_ds_color_9">Turquoise</string>
+    <string name="value_ds_color_10">Light blue</string>
+    <string name="value_ds_color_11">Blue</string>
+    <string name="value_ds_color_12">Dark blue</string>
+    <string name="value_ds_color_13">Dark purple</string>
+    <string name="value_ds_color_14">Light purple</string>
+    <string name="value_ds_color_15">Dark pink</string>
+    <string name="value_msaa_2x" translatable="false">2x</string>
+    <string name="value_msaa_4x" translatable="false">4x</string>
 </resources>

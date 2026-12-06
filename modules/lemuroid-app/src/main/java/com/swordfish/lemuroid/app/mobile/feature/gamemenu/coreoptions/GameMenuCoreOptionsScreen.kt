@@ -14,15 +14,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.GameMenuActivity
-import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsPreferenceHelper
-import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
+import com.swordfish.lemuroid.app.mobile.feature.settings.cores.CoreOptionsList
+import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsCache
 import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
-import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
-import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 
 @Composable
 fun GameMenuCoreOptionsScreen(
@@ -39,43 +36,12 @@ fun GameMenuCoreOptionsScreen(
         }
 
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        CoreOptions(gameMenuRequest.coreConfig.coreID.coreName, allOptions, context)
-        ControllersOptions(gameMenuRequest, maxOf(1, connectedGamePads), context)
-    }
-}
-
-@Composable
-private fun CoreOptions(
-    coreName: String,
-    coreOptions: List<LemuroidCoreOption>,
-    context: Context,
-) {
-    if (coreOptions.isEmpty()) {
-        return
-    }
-
-    for (coreOption in coreOptions) {
-        if (coreOption.getEntriesValues().toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
-            LemuroidSettingsSwitch(
-                state =
-                    booleanPreferenceState(
-                        CoreVariablesManager.computeSharedPreferenceKey(coreOption.getKey(), coreName),
-                        coreOption.getCurrentValue() == "enabled",
-                    ),
-                title = { Text(text = coreOption.getDisplayName(context)) },
-            )
-        } else {
-            LemuroidSettingsList(
-                title = { Text(text = coreOption.getDisplayName(context)) },
-                items = coreOption.getEntries(context),
-                state =
-                    indexPreferenceState(
-                        CoreVariablesManager.computeSharedPreferenceKey(coreOption.getKey(), coreName),
-                        coreOption.getEntriesValues().first(),
-                        coreOption.getEntriesValues(),
-                    ),
-            )
+        val coreConfig = gameMenuRequest.coreConfig
+        val lemuroidDefaults = remember(coreConfig) { CoreOptionsCache.lemuroidDefaults(coreConfig.coreID, coreConfig) }
+        if (allOptions.isNotEmpty()) {
+            CoreOptionsList(coreConfig.coreID, allOptions, lemuroidDefaults)
         }
+        ControllersOptions(gameMenuRequest, maxOf(1, connectedGamePads), context)
     }
 }
 

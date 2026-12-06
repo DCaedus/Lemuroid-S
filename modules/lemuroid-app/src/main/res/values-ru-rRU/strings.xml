@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Отступ от краёв</string>
     <string name="touch_edit_margin_y">Отступ снизу</string>
     <string name="touch_edit_rotation">Поворот</string>
+    <string name="core_settings_reset_all">Сбросить по умолчанию</string>
+    <string name="core_settings_reset_all_message">Сбросить все настройки %1$s к значениям по умолчанию?</string>
+    <string name="core_settings_reset_one_message">Сбросить эту настройку к значению по умолчанию?</string>
+    <string name="core_settings_reset">Сбросить</string>
+    <string name="core_settings_ds_username">Имя пользователя DS</string>
+    <string name="core_settings_ds_username_none">Не задано</string>
+    <string name="core_settings_ds_username_description">До 10 символов. Применяется при следующем запуске игры.</string>
 </resources>

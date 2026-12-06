@@ -441,4 +441,11 @@
     <string name="touch_edit_margin_x">Distància als costats</string>
     <string name="touch_edit_margin_y">Distància a la part inferior</string>
     <string name="touch_edit_rotation">Rotació</string>
+    <string name="core_settings_reset_all">Restableix els valors per defecte</string>
+    <string name="core_settings_reset_all_message">Vols restablir tots els paràmetres de %1$s als valors per defecte?</string>
+    <string name="core_settings_reset_one_message">Vols restablir aquest paràmetre al valor per defecte?</string>
+    <string name="core_settings_reset">Restableix</string>
+    <string name="core_settings_ds_username">Nom d\'usuari de la DS</string>
+    <string name="core_settings_ds_username_none">No definit</string>
+    <string name="core_settings_ds_username_description">Fins a 10 caràcters. S\'aplica la propera vegada que s\'iniciï un joc.</string>
 </resources>

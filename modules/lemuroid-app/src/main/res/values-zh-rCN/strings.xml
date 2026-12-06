@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">与两侧的距离</string>
     <string name="touch_edit_margin_y">与底部的距离</string>
     <string name="touch_edit_rotation">旋转</string>
+    <string name="core_settings_reset_all">恢复默认设置</string>
+    <string name="core_settings_reset_all_message">要将 %1$s 的所有设置恢复为默认值吗？</string>
+    <string name="core_settings_reset_one_message">要将此设置恢复为默认值吗？</string>
+    <string name="core_settings_reset">恢复</string>
+    <string name="core_settings_ds_username">DS 用户名</string>
+    <string name="core_settings_ds_username_none">未设置</string>
+    <string name="core_settings_ds_username_description">最多 10 个字符。下次启动游戏时生效。</string>
 </resources>

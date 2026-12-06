@@ -97,6 +97,7 @@ fun LemuroidSettingsList(
     subtitle: (@Composable () -> Unit)? = null,
     closeDialogDelay: Long = 200,
     action: (@Composable () -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     onItemSelected: ((Int, String) -> Unit)? = null,
 ) {
     if (state.value >= items.size) {
@@ -119,6 +120,7 @@ fun LemuroidSettingsList(
         title = title,
         subtitle = safeSubtitle,
         action = action,
+        onLongClick = onLongClick,
         onClick = {
             if (choicePage != null) {
                 choicePage(

@@ -212,7 +212,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         coreOptions: List<CoreOption>,
     ): LemuroidCoreOption? {
         return coreOptions
-            .firstOrNull { it.variable.key == exposedSetting.key }
+            .firstOrNull { exposedSetting.matches(it.variable.key) }
             ?.let { LemuroidCoreOption(exposedSetting, it) }
     }
 

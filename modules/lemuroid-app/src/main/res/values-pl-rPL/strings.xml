@@ -460,4 +460,11 @@
     <string name="touch_edit_margin_x">Odległość od boków</string>
     <string name="touch_edit_margin_y">Odległość od dołu</string>
     <string name="touch_edit_rotation">Obrót</string>
+    <string name="core_settings_reset_all">Przywróć domyślne</string>
+    <string name="core_settings_reset_all_message">Przywrócić wszystkie ustawienia %1$s do wartości domyślnych?</string>
+    <string name="core_settings_reset_one_message">Przywrócić to ustawienie do wartości domyślnej?</string>
+    <string name="core_settings_reset">Przywróć</string>
+    <string name="core_settings_ds_username">Nazwa użytkownika DS</string>
+    <string name="core_settings_ds_username_none">Nie ustawiono</string>
+    <string name="core_settings_ds_username_description">Do 10 znaków. Zostanie zastosowana przy następnym uruchomieniu gry.</string>
 </resources>
