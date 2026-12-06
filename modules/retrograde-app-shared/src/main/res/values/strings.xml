@@ -205,11 +205,12 @@
     <string name="value_ds_color_15">Dark pink</string>
     <string name="value_scale_1_5x" translatable="false">1.5x</string>
     <string name="value_scale_2x" translatable="false">2x</string>
+    <string name="value_scale_3x" translatable="false">3x</string>
     <string name="value_scale_4x" translatable="false">4x</string>
     <string name="setting_snes9x_overclock_superfx">SuperFX overclock</string>
     <string name="setting_ppsspp_button_preference">Confirm button</string>
     <string name="value_psp_button_cross">✕ Cross</string>
     <string name="value_psp_button_circle">○ Circle</string>
     <string name="value_resolution_native">Native (1x)</string>
-    <string name="setting_description_internal_resolution">Demanding: higher resolutions use more GPU power and battery and need a fast device, or games may run slow or stutter. The device may also overheat. On small phone screens the difference may not be noticeable.</string>
+    <string name="setting_description_internal_resolution">Sharper image, but demanding. Needs a powerful device, otherwise games may run slow or stutter. Uses more battery and can make the device overheat. On small screens the difference may be hard to notice.</string>
 </resources>

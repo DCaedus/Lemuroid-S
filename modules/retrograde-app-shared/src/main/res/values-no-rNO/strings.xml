@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Kryss</string>
     <string name="value_psp_button_circle">○ Sirkel</string>
     <string name="value_resolution_native">Opprinnelig (1x)</string>
-    <string name="setting_description_internal_resolution">Krevende: høyere oppløsninger bruker mer GPU-kraft og batteri og krever en rask enhet, ellers kan spill gå tregt eller hakke. Enheten kan også bli overopphetet. På små telefonskjermer er forskjellen kanskje ikke merkbar.</string>
+    <string name="setting_description_internal_resolution">Skarpere bilde, men krevende. Krever en kraftig enhet, ellers kan spill gå tregt eller hakke. Bruker mer batteri og kan gjøre at enheten blir overopphetet. På små skjermer kan forskjellen være vanskelig å se.</string>
 </resources>

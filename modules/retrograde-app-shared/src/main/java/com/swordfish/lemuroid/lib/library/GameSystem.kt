@@ -735,9 +735,10 @@ data class GameSystem(
                                         descriptionId = R.string.setting_description_internal_resolution,
                                         values =
                                             arrayListOf(
-                                            ExposedSetting.Value("320x240", R.string.value_resolution_native),
-                                            ExposedSetting.Value("640x480", R.string.value_scale_2x),
-                                        ),
+                                                ExposedSetting.Value("320x240", R.string.value_resolution_native),
+                                                ExposedSetting.Value("640x480", R.string.value_scale_2x),
+                                                ExposedSetting.Value("960x720", R.string.value_scale_3x),
+                                            ),
                                     ),
                                     ExposedSetting(
                                         "mupen64plus-MultiSampling",
@@ -797,6 +798,8 @@ data class GameSystem(
                                 mapOf(
                                     CoreVariable("mupen64plus-43screensize", "640x480") to
                                         listOf(CoreVariable("mupen64plus-169screensize", "960x540")),
+                                    CoreVariable("mupen64plus-43screensize", "960x720") to
+                                        listOf(CoreVariable("mupen64plus-169screensize", "1280x720")),
                                 ),
                             controllerConfigs =
                                 hashMapOf(
@@ -855,9 +858,9 @@ data class GameSystem(
                                         descriptionId = R.string.setting_description_internal_resolution,
                                         values =
                                             arrayListOf(
-                                            ExposedSetting.Value("disabled", R.string.value_resolution_native),
-                                            ExposedSetting.Value("enabled", R.string.value_scale_2x),
-                                        ),
+                                                ExposedSetting.Value("disabled", R.string.value_resolution_native),
+                                                ExposedSetting.Value("enabled", R.string.value_scale_2x),
+                                            ),
                                     ),
                                     ExposedSetting(
                                         "pcsx_rearmed_show_bios_bootlogo",
@@ -915,9 +918,9 @@ data class GameSystem(
                                         descriptionId = R.string.setting_description_internal_resolution,
                                         values =
                                             arrayListOf(
-                                            ExposedSetting.Value("480x272", R.string.value_resolution_native),
-                                            ExposedSetting.Value("960x544", R.string.value_scale_2x),
-                                        ),
+                                                ExposedSetting.Value("480x272", R.string.value_resolution_native),
+                                                ExposedSetting.Value("960x544", R.string.value_scale_2x),
+                                            ),
                                     ),
                                     ExposedSetting(
                                         "ppsspp_button_preference",
@@ -1452,10 +1455,10 @@ data class GameSystem(
                                         descriptionId = R.string.setting_description_internal_resolution,
                                         values =
                                             arrayListOf(
-                                            ExposedSetting.Value("640x480", R.string.value_resolution_native),
-                                            ExposedSetting.Value("960x720", R.string.value_scale_1_5x),
-                                            ExposedSetting.Value("1280x960", R.string.value_scale_2x),
-                                        ),
+                                                ExposedSetting.Value("640x480", R.string.value_resolution_native),
+                                                ExposedSetting.Value("960x720", R.string.value_scale_1_5x),
+                                                ExposedSetting.Value("1280x960", R.string.value_scale_2x),
+                                            ),
                                     ),
                                 ),
                             defaultSettings =

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ إكس</string>
     <string name="value_psp_button_circle">○ دائرة</string>
     <string name="value_resolution_native">الأصلية (1x)</string>
-    <string name="setting_description_internal_resolution">متطلّب: الدقة الأعلى تستهلك طاقة أكبر من المعالج الرسومي والبطارية وتحتاج إلى جهاز سريع، وإلا فقد تعمل الألعاب ببطء أو تتقطع. وقد ترتفع حرارة الجهاز أيضًا بشكل مفرط. على شاشات الهواتف الصغيرة قد لا يكون الفرق ملحوظًا.</string>
+    <string name="setting_description_internal_resolution">صورة أوضح، لكنها متطلّبة. تحتاج إلى جهاز قوي، وإلا فقد تعمل الألعاب ببطء أو تتقطع. تستهلك بطارية أكثر وقد تسبب ارتفاع حرارة الجهاز. على الشاشات الصغيرة قد يصعب ملاحظة الفرق.</string>
 </resources>

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Křížek</string>
     <string name="value_psp_button_circle">○ Kolečko</string>
     <string name="value_resolution_native">Nativní (1x)</string>
-    <string name="setting_description_internal_resolution">Náročné: vyšší rozlišení více zatěžuje GPU a baterii a vyžaduje rychlé zařízení, jinak mohou hry běžet pomalu nebo se trhat. Zařízení se také může přehřívat. Na malých displejích telefonů nemusí být rozdíl znatelný.</string>
+    <string name="setting_description_internal_resolution">Ostřejší obraz, ale náročné. Vyžaduje výkonné zařízení, jinak mohou hry běžet pomalu nebo se trhat. Více vybíjí baterii a zařízení se může přehřívat. Na malých displejích může být rozdíl těžko znatelný.</string>
 </resources>

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ 叉</string>
     <string name="value_psp_button_circle">○ 圈</string>
     <string name="value_resolution_native">原生 (1x)</string>
-    <string name="setting_description_internal_resolution">高負載：較高的解析度會消耗更多 GPU 效能和電量，需要效能強的裝置，否則遊戲可能執行緩慢或卡頓。裝置也可能過熱。在手機小螢幕上，差別可能不明顯。</string>
+    <string name="setting_description_internal_resolution">畫面更清晰，但負載高。需要效能強的裝置，否則遊戲可能執行緩慢或卡頓。更耗電，並可能導致裝置過熱。在小螢幕上可能很難看出差別。</string>
 </resources>

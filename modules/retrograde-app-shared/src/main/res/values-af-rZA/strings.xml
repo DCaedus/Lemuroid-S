@@ -140,5 +140,5 @@
     <string name="value_psp_button_cross">✕ Kruis</string>
     <string name="value_psp_button_circle">○ Sirkel</string>
     <string name="value_resolution_native">Oorspronklik (1x)</string>
-    <string name="setting_description_internal_resolution">Veeleisend: hoër resolusies gebruik meer GPU-krag en battery en het \'n vinnige toestel nodig, anders kan speletjies stadig loop of hakkel. Die toestel kan ook oorverhit. Op klein foonskerms is die verskil dalk nie merkbaar nie.</string>
+    <string name="setting_description_internal_resolution">Skerper beeld, maar veeleisend. Het \'n kragtige toestel nodig, anders kan speletjies stadig loop of hakkel. Gebruik meer battery en kan die toestel laat oorverhit. Op klein skerms is die verskil dalk moeilik om raak te sien.</string>
 </resources>
