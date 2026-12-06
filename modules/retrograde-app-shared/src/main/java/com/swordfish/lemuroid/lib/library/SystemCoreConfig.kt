@@ -10,6 +10,8 @@ data class SystemCoreConfig(
     val exposedSettings: List<ExposedSetting> = listOf(),
     val exposedAdvancedSettings: List<ExposedSetting> = listOf(),
     val defaultSettings: List<CoreVariable> = listOf(),
+    /** Lemuroid-S: when a setting has this value, these other core options are set too. */
+    val linkedSettings: Map<CoreVariable, List<CoreVariable>> = mapOf(),
     val statesSupported: Boolean = true,
     val rumbleSupported: Boolean = false,
     val requiredBIOSFiles: List<String> = listOf(),

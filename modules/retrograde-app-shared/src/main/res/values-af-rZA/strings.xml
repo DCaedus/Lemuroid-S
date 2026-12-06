@@ -135,4 +135,9 @@
     <string name="value_ds_color_13">Donkerpers</string>
     <string name="value_ds_color_14">Ligpers</string>
     <string name="value_ds_color_15">Donkerpienk</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX-oorklok</string>
+    <string name="setting_ppsspp_button_preference">Bevestigknoppie</string>
+    <string name="value_psp_button_cross">✕ Kruis</string>
+    <string name="value_psp_button_circle">○ Sirkel</string>
+    <string name="value_resolution_native">Oorspronklik (1x)</string>
 </resources>

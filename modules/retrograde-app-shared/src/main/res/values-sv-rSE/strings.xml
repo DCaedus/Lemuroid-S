@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Mörklila</string>
     <string name="value_ds_color_14">Ljuslila</string>
     <string name="value_ds_color_15">Mörkrosa</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX-överklockning</string>
+    <string name="setting_ppsspp_button_preference">Bekräftelseknapp</string>
+    <string name="value_psp_button_cross">✕ Kryss</string>
+    <string name="value_psp_button_circle">○ Cirkel</string>
+    <string name="value_resolution_native">Ursprunglig (1x)</string>
 </resources>

@@ -135,4 +135,9 @@
     <string name="value_ds_color_13">Tím đậm</string>
     <string name="value_ds_color_14">Tím nhạt</string>
     <string name="value_ds_color_15">Hồng đậm</string>
+    <string name="setting_snes9x_overclock_superfx">Ép xung SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Nút xác nhận</string>
+    <string name="value_psp_button_cross">✕ Chéo</string>
+    <string name="value_psp_button_circle">○ Tròn</string>
+    <string name="value_resolution_native">Gốc (1x)</string>
 </resources>

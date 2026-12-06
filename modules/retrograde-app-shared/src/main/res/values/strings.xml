@@ -203,6 +203,12 @@
     <string name="value_ds_color_13">Dark purple</string>
     <string name="value_ds_color_14">Light purple</string>
     <string name="value_ds_color_15">Dark pink</string>
-    <string name="value_msaa_2x" translatable="false">2x</string>
-    <string name="value_msaa_4x" translatable="false">4x</string>
+    <string name="value_scale_1_5x" translatable="false">1.5x</string>
+    <string name="value_scale_2x" translatable="false">2x</string>
+    <string name="value_scale_4x" translatable="false">4x</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX overclock</string>
+    <string name="setting_ppsspp_button_preference">Confirm button</string>
+    <string name="value_psp_button_cross">✕ Cross</string>
+    <string name="value_psp_button_circle">○ Circle</string>
+    <string name="value_resolution_native">Native (1x)</string>
 </resources>

@@ -138,4 +138,9 @@
     <string name="value_ds_color_13">סגול כהה</string>
     <string name="value_ds_color_14">סגול בהיר</string>
     <string name="value_ds_color_15">ורוד כהה</string>
+    <string name="setting_snes9x_overclock_superfx">האצת SuperFX</string>
+    <string name="setting_ppsspp_button_preference">כפתור אישור</string>
+    <string name="value_psp_button_cross">✕ איקס</string>
+    <string name="value_psp_button_circle">○ עיגול</string>
+    <string name="value_resolution_native">מקורית (1x)</string>
 </resources>

@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Тамнољубичаста</string>
     <string name="value_ds_color_14">Светлољубичаста</string>
     <string name="value_ds_color_15">Тамноружичаста</string>
+    <string name="setting_snes9x_overclock_superfx">Оверклок SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Дугме за потврду</string>
+    <string name="value_psp_button_cross">✕ Крстић</string>
+    <string name="value_psp_button_circle">○ Кружић</string>
+    <string name="value_resolution_native">Изворна (1x)</string>
 </resources>

@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Violet foncé</string>
     <string name="value_ds_color_14">Violet clair</string>
     <string name="value_ds_color_15">Rose foncé</string>
+    <string name="setting_snes9x_overclock_superfx">Overclocking du SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Bouton de validation</string>
+    <string name="value_psp_button_cross">✕ Croix</string>
+    <string name="value_psp_button_circle">○ Rond</string>
+    <string name="value_resolution_native">Native (1x)</string>
 </resources>

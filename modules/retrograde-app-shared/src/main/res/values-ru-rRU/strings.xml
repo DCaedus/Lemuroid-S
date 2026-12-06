@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Тёмно-фиолетовый</string>
     <string name="value_ds_color_14">Светло-фиолетовый</string>
     <string name="value_ds_color_15">Тёмно-розовый</string>
+    <string name="setting_snes9x_overclock_superfx">Разгон SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Кнопка подтверждения</string>
+    <string name="value_psp_button_cross">✕ Крест</string>
+    <string name="value_psp_button_circle">○ Круг</string>
+    <string name="value_resolution_native">Родное (1x)</string>
 </resources>

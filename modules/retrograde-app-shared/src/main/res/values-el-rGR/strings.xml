@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Σκούρο μωβ</string>
     <string name="value_ds_color_14">Ανοιχτό μωβ</string>
     <string name="value_ds_color_15">Σκούρο ροζ</string>
+    <string name="setting_snes9x_overclock_superfx">Υπερχρονισμός SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Κουμπί επιβεβαίωσης</string>
+    <string name="value_psp_button_cross">✕ Σταυρός</string>
+    <string name="value_psp_button_circle">○ Κύκλος</string>
+    <string name="value_resolution_native">Εγγενής (1x)</string>
 </resources>

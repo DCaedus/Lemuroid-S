@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Tummanvioletti</string>
     <string name="value_ds_color_14">Vaaleanvioletti</string>
     <string name="value_ds_color_15">Tummanpinkki</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX-ylikellotus</string>
+    <string name="setting_ppsspp_button_preference">Vahvistuspainike</string>
+    <string name="value_psp_button_cross">✕ Risti</string>
+    <string name="value_psp_button_circle">○ Ympyrä</string>
+    <string name="value_resolution_native">Alkuperäinen (1x)</string>
 </resources>

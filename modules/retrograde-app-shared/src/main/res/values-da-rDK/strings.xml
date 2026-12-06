@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Mørkelilla</string>
     <string name="value_ds_color_14">Lyselilla</string>
     <string name="value_ds_color_15">Mørkerosa</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX-overclocking</string>
+    <string name="setting_ppsspp_button_preference">Bekræftelsesknap</string>
+    <string name="value_psp_button_cross">✕ Kryds</string>
+    <string name="value_psp_button_circle">○ Cirkel</string>
+    <string name="value_resolution_native">Original (1x)</string>
 </resources>

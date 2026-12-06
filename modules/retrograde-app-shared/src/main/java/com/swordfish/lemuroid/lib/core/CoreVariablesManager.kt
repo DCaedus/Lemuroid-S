@@ -17,7 +17,12 @@ class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences
     ): List<CoreVariable> {
         val defaultMap = convertCoreVariablesToMap(systemCoreConfig.defaultSettings)
         val coreVariables = retrieveCustomCoreVariables(systemID, systemCoreConfig)
-        val coreVariablesMap = defaultMap + convertCoreVariablesToMap(coreVariables)
+        val chosenMap = defaultMap + convertCoreVariablesToMap(coreVariables)
+        val linked =
+            systemCoreConfig.linkedSettings
+                .filter { (setting, _) -> chosenMap[setting.key] == setting.value }
+                .flatMap { it.value }
+        val coreVariablesMap = chosenMap + convertCoreVariablesToMap(linked)
         // Lemuroid-S: per-game option names (FBNeo's DIP switches) get the game's name; without a
         // game they can't be told to the core.
         return convertMapToCoreVariables(coreVariablesMap)

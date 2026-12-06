@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Mov închis</string>
     <string name="value_ds_color_14">Mov deschis</string>
     <string name="value_ds_color_15">Roz închis</string>
+    <string name="setting_snes9x_overclock_superfx">Overclock SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Butonul de confirmare</string>
+    <string name="value_psp_button_cross">✕ Cruce</string>
+    <string name="value_psp_button_circle">○ Cerc</string>
+    <string name="value_resolution_native">Nativă (1x)</string>
 </resources>

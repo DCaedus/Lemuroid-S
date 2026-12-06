@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Dunkelviolett</string>
     <string name="value_ds_color_14">Hellviolett</string>
     <string name="value_ds_color_15">Dunkelrosa</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX-Übertaktung</string>
+    <string name="setting_ppsspp_button_preference">Bestätigungstaste</string>
+    <string name="value_psp_button_cross">✕ Kreuz</string>
+    <string name="value_psp_button_circle">○ Kreis</string>
+    <string name="value_resolution_native">Nativ (1x)</string>
 </resources>

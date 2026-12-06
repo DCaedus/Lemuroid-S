@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Ciemnofioletowy</string>
     <string name="value_ds_color_14">Jasnofioletowy</string>
     <string name="value_ds_color_15">Ciemnoróżowy</string>
+    <string name="setting_snes9x_overclock_superfx">Podkręcanie SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Przycisk potwierdzenia</string>
+    <string name="value_psp_button_cross">✕ Krzyżyk</string>
+    <string name="value_psp_button_circle">○ Kółko</string>
+    <string name="value_resolution_native">Natywna (1x)</string>
 </resources>

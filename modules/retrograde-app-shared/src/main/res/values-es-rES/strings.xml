@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Morado oscuro</string>
     <string name="value_ds_color_14">Morado claro</string>
     <string name="value_ds_color_15">Rosa oscuro</string>
+    <string name="setting_snes9x_overclock_superfx">Overclock del SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Botón de confirmar</string>
+    <string name="value_psp_button_cross">✕ Equis</string>
+    <string name="value_psp_button_circle">○ Círculo</string>
+    <string name="value_resolution_native">Nativa (1x)</string>
 </resources>

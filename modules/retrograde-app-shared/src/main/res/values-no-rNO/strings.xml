@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Mørk lilla</string>
     <string name="value_ds_color_14">Lys lilla</string>
     <string name="value_ds_color_15">Mørk rosa</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX-overklokking</string>
+    <string name="setting_ppsspp_button_preference">Bekreftelsesknapp</string>
+    <string name="value_psp_button_cross">✕ Kryss</string>
+    <string name="value_psp_button_circle">○ Sirkel</string>
+    <string name="value_resolution_native">Opprinnelig (1x)</string>
 </resources>

@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Tmavě fialová</string>
     <string name="value_ds_color_14">Světle fialová</string>
     <string name="value_ds_color_15">Tmavě růžová</string>
+    <string name="setting_snes9x_overclock_superfx">Přetaktování SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Potvrzovací tlačítko</string>
+    <string name="value_psp_button_cross">✕ Křížek</string>
+    <string name="value_psp_button_circle">○ Kolečko</string>
+    <string name="value_resolution_native">Nativní (1x)</string>
 </resources>

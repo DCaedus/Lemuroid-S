@@ -135,4 +135,9 @@
     <string name="value_ds_color_13">Sötétlila</string>
     <string name="value_ds_color_14">Világoslila</string>
     <string name="value_ds_color_15">Sötét rózsaszín</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX túlhajtás</string>
+    <string name="setting_ppsspp_button_preference">Megerősítő gomb</string>
+    <string name="value_psp_button_cross">✕ Kereszt</string>
+    <string name="value_psp_button_circle">○ Kör</string>
+    <string name="value_resolution_native">Natív (1x)</string>
 </resources>

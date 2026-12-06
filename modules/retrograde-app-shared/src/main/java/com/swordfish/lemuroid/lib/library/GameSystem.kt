@@ -167,6 +167,11 @@ data class GameSystem(
                                             ExposedSetting.Value("rgb", R.string.value_genesis_plus_gx_blargg_ntsc_filter_rgb),
                                         ),
                                     ),
+                                    ExposedSetting(
+                                        "snes9x_overclock_superfx",
+                                        R.string.setting_snes9x_overclock_superfx,
+                                        section = 1,
+                                    ),
                                 ),
                             defaultSettings =
                                 listOf(
@@ -219,6 +224,20 @@ data class GameSystem(
                                             ),
                                         ),
                                     ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_audio_filter",
+                                        R.string.setting_mgba_audio_low_pass_filter,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_disabled),
+                                            ExposedSetting.Value("low-pass", R.string.value_enabled),
+                                        ),
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_lowpass_range",
+                                        R.string.setting_mgba_audio_low_pass_range,
+                                        section = 1,
+                                    ),
                                 ),
                             exposedAdvancedSettings =
                                 listOf(
@@ -270,6 +289,20 @@ data class GameSystem(
                                                 R.string.value_genesis_plus_gx_blargg_ntsc_filter_rgb,
                                             ),
                                         ),
+                                    ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_audio_filter",
+                                        R.string.setting_mgba_audio_low_pass_filter,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_disabled),
+                                            ExposedSetting.Value("low-pass", R.string.value_enabled),
+                                        ),
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_lowpass_range",
+                                        R.string.setting_mgba_audio_low_pass_range,
+                                        section = 1,
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -342,6 +375,20 @@ data class GameSystem(
                                             ),
                                         ),
                                     ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_audio_filter",
+                                        R.string.setting_mgba_audio_low_pass_filter,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_disabled),
+                                            ExposedSetting.Value("low-pass", R.string.value_enabled),
+                                        ),
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_lowpass_range",
+                                        R.string.setting_mgba_audio_low_pass_range,
+                                        section = 1,
+                                    ),
                                 ),
                             exposedAdvancedSettings =
                                 listOf(
@@ -404,6 +451,20 @@ data class GameSystem(
                                     ExposedSetting(
                                         "genesis_plus_gx_lcd_filter",
                                         R.string.setting_genesis_plus_gx_lcd_filter,
+                                    ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_audio_filter",
+                                        R.string.setting_mgba_audio_low_pass_filter,
+                                        arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_disabled),
+                                            ExposedSetting.Value("low-pass", R.string.value_enabled),
+                                        ),
+                                        section = 1,
+                                    ),
+                                    ExposedSetting(
+                                        "genesis_plus_gx_lowpass_range",
+                                        R.string.setting_mgba_audio_low_pass_range,
+                                        section = 1,
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -668,12 +729,20 @@ data class GameSystem(
                                         ),
                                     ),
                                     ExposedSetting(
+                                        "mupen64plus-43screensize",
+                                        R.string.setting_ppsspp_internal_resolution,
+                                        arrayListOf(
+                                            ExposedSetting.Value("320x240", R.string.value_resolution_native),
+                                            ExposedSetting.Value("640x480", R.string.value_scale_2x),
+                                        ),
+                                    ),
+                                    ExposedSetting(
                                         "mupen64plus-MultiSampling",
                                         R.string.setting_mupen64plus_msaa,
                                         arrayListOf(
                                             ExposedSetting.Value("0", R.string.value_disabled),
-                                            ExposedSetting.Value("2", R.string.value_msaa_2x),
-                                            ExposedSetting.Value("4", R.string.value_msaa_4x),
+                                            ExposedSetting.Value("2", R.string.value_scale_2x),
+                                            ExposedSetting.Value("4", R.string.value_scale_4x),
                                         ),
                                     ),
                                     ExposedSetting(
@@ -719,6 +788,12 @@ data class GameSystem(
                                     // Widescreen uses its own resolution: the lowest, like 4:3.
                                     CoreVariable("mupen64plus-169screensize", "640x360"),
                                     CoreVariable("mupen64plus-FrameDuping", "True"),
+                                ),
+                            // Lemuroid-S: widescreen follows the resolution chosen (for 4:3).
+                            linkedSettings =
+                                mapOf(
+                                    CoreVariable("mupen64plus-43screensize", "640x480") to
+                                        listOf(CoreVariable("mupen64plus-169screensize", "960x540")),
                                 ),
                             controllerConfigs =
                                 hashMapOf(
@@ -826,6 +901,26 @@ data class GameSystem(
                                     // Lemuroid-S: fastest CPU emulation and the PSP's own resolution.
                                     CoreVariable("ppsspp_cpu_core", "JIT"),
                                     CoreVariable("ppsspp_internal_resolution", "480x272"),
+                                ),
+                            exposedSettings =
+                                listOf(
+                                    ExposedSetting(
+                                        "ppsspp_internal_resolution",
+                                        R.string.setting_ppsspp_internal_resolution,
+                                        arrayListOf(
+                                            ExposedSetting.Value("480x272", R.string.value_resolution_native),
+                                            ExposedSetting.Value("960x544", R.string.value_scale_2x),
+                                        ),
+                                    ),
+                                    ExposedSetting(
+                                        "ppsspp_button_preference",
+                                        R.string.setting_ppsspp_button_preference,
+                                        arrayListOf(
+                                            ExposedSetting.Value("Cross", R.string.value_psp_button_cross),
+                                            ExposedSetting.Value("Circle", R.string.value_psp_button_circle),
+                                        ),
+                                        section = 1,
+                                    ),
                                 ),
                             exposedAdvancedSettings =
                                 listOf(
@@ -1342,6 +1437,15 @@ data class GameSystem(
                                     ExposedSetting(
                                         "reicast_widescreen_cheats",
                                         R.string.setting_reicast_widescreen_cheats,
+                                    ),
+                                    ExposedSetting(
+                                        "reicast_internal_resolution",
+                                        R.string.setting_ppsspp_internal_resolution,
+                                        arrayListOf(
+                                            ExposedSetting.Value("640x480", R.string.value_resolution_native),
+                                            ExposedSetting.Value("960x720", R.string.value_scale_1_5x),
+                                            ExposedSetting.Value("1280x960", R.string.value_scale_2x),
+                                        ),
                                     ),
                                 ),
                             defaultSettings =

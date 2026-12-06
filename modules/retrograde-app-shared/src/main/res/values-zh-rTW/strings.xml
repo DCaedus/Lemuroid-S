@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">深紫色</string>
     <string name="value_ds_color_14">淺紫色</string>
     <string name="value_ds_color_15">深粉紅色</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX 超頻</string>
+    <string name="setting_ppsspp_button_preference">確認按鈕</string>
+    <string name="value_psp_button_cross">✕ 叉</string>
+    <string name="value_psp_button_circle">○ 圈</string>
+    <string name="value_resolution_native">原生 (1x)</string>
 </resources>

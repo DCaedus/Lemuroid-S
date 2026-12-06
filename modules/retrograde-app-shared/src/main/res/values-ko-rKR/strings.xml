@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">진보라색</string>
     <string name="value_ds_color_14">연보라색</string>
     <string name="value_ds_color_15">진분홍색</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX 오버클럭</string>
+    <string name="setting_ppsspp_button_preference">확인 버튼</string>
+    <string name="value_psp_button_cross">✕ 엑스</string>
+    <string name="value_psp_button_circle">○ 동그라미</string>
+    <string name="value_resolution_native">기본 (1x)</string>
 </resources>

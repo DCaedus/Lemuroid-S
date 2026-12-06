@@ -152,4 +152,9 @@
     <string name="value_ds_color_13">Donkerpaars</string>
     <string name="value_ds_color_14">Lichtpaars</string>
     <string name="value_ds_color_15">Donkerroze</string>
+    <string name="setting_snes9x_overclock_superfx">SuperFX-overklokken</string>
+    <string name="setting_ppsspp_button_preference">Bevestigingsknop</string>
+    <string name="value_psp_button_cross">✕ Kruis</string>
+    <string name="value_psp_button_circle">○ Cirkel</string>
+    <string name="value_resolution_native">Native (1x)</string>
 </resources>

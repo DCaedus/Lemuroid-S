@@ -140,4 +140,9 @@
     <string name="value_ds_color_13">Lila fosc</string>
     <string name="value_ds_color_14">Lila clar</string>
     <string name="value_ds_color_15">Rosa fosc</string>
+    <string name="setting_snes9x_overclock_superfx">Overclock del SuperFX</string>
+    <string name="setting_ppsspp_button_preference">Botó de confirmació</string>
+    <string name="value_psp_button_cross">✕ Creu</string>
+    <string name="value_psp_button_circle">○ Cercle</string>
+    <string name="value_resolution_native">Nativa (1x)</string>
 </resources>
