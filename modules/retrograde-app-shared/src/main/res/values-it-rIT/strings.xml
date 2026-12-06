@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Croce</string>
     <string name="value_psp_button_circle">○ Cerchio</string>
     <string name="value_resolution_native">Nativa (1x)</string>
-    <string name="setting_description_internal_resolution">Immagine più nitida, ma impegnativo. Richiede un dispositivo potente, altrimenti i giochi possono rallentare o scattare. Consuma più batteria e può far surriscaldare il dispositivo. Sugli schermi piccoli la differenza può essere difficile da notare.</string>
+    <string name="setting_description_internal_resolution">Impegnativo! Serve un dispositivo potente!\nI giochi possono rallentare o scattare. Consuma più batteria e può surriscaldare il dispositivo.\nSugli schermi piccoli la differenza può essere meno evidente.</string>
 </resources>

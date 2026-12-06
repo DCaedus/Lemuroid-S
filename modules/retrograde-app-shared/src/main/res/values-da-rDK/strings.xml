@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Kryds</string>
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="value_resolution_native">Original (1x)</string>
-    <string name="setting_description_internal_resolution">Skarpere billede, men krævende. Kræver en kraftig enhed, ellers kan spil køre langsomt eller hakke. Bruger mere batteri og kan få enheden til at blive overophedet. På små skærme kan forskellen være svær at se.</string>
+    <string name="setting_description_internal_resolution">Krævende! Kræver en kraftig enhed!\nSpil kan blive langsomme eller hakke. Bruger mere batteri og kan overophede enheden.\nPå små skærme kan forskellen være mindre tydelig.</string>
 </resources>

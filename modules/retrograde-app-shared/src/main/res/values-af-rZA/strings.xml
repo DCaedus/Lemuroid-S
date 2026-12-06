@@ -140,5 +140,5 @@
     <string name="value_psp_button_cross">✕ Kruis</string>
     <string name="value_psp_button_circle">○ Sirkel</string>
     <string name="value_resolution_native">Oorspronklik (1x)</string>
-    <string name="setting_description_internal_resolution">Skerper beeld, maar veeleisend. Het \'n kragtige toestel nodig, anders kan speletjies stadig loop of hakkel. Gebruik meer battery en kan die toestel laat oorverhit. Op klein skerms is die verskil dalk moeilik om raak te sien.</string>
+    <string name="setting_description_internal_resolution">Veeleisend! Het \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop of hakkel. Gebruik meer battery en kan die toestel laat oorverhit.\nOp klein skerms is die verskil dalk minder merkbaar.</string>
 </resources>

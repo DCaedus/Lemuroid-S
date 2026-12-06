@@ -212,5 +212,5 @@
     <string name="value_psp_button_cross">✕ Cross</string>
     <string name="value_psp_button_circle">○ Circle</string>
     <string name="value_resolution_native">Native (1x)</string>
-    <string name="setting_description_internal_resolution">Sharper image, but demanding. Needs a powerful device, otherwise games may run slow or stutter. Uses more battery and can make the device overheat. On small screens the difference may be hard to notice.</string>
+    <string name="setting_description_internal_resolution">Demanding! Needs a powerful device!\nGames may slow down or stutter. Uses more battery and may overheat the device.\nOn small screens the difference may be less noticeable.</string>
 </resources>

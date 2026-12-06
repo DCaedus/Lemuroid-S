@@ -145,5 +145,5 @@
     <string name="value_psp_button_cross">✕ Creu</string>
     <string name="value_psp_button_circle">○ Cercle</string>
     <string name="value_resolution_native">Nativa (1x)</string>
-    <string name="setting_description_internal_resolution">Imatge més nítida, però exigent. Cal un dispositiu potent; si no, els jocs poden anar lents o a batzegades. Gasta més bateria i pot fer que el dispositiu se sobreescalfi. En pantalles petites, potser costa notar la diferència.</string>
+    <string name="setting_description_internal_resolution">Exigent! Cal un dispositiu potent!\nEls jocs poden anar lents o a batzegades. Gasta més bateria i pot sobreescalfar el dispositiu.\nEn pantalles petites, la diferència pot ser menys visible.</string>
 </resources>

@@ -140,5 +140,5 @@
     <string name="value_psp_button_cross">✕ Kereszt</string>
     <string name="value_psp_button_circle">○ Kör</string>
     <string name="value_resolution_native">Natív (1x)</string>
-    <string name="setting_description_internal_resolution">Élesebb kép, de erőforrásigényes. Erős eszközt igényel, különben a játékok lassan vagy akadozva futhatnak. Jobban meríti az akkumulátort, és az eszköz túlmelegedhet. Kis képernyőn a különbség nehezen észrevehető.</string>
+    <string name="setting_description_internal_resolution">Erőforrásigényes! Erős eszköz kell hozzá!\nA játékok lelassulhatnak vagy akadozhatnak. Jobban meríti az akkumulátort, és az eszköz túlmelegedhet.\nKis képernyőn a különbség kevésbé észrevehető.</string>
 </resources>

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Equis</string>
     <string name="value_psp_button_circle">○ Círculo</string>
     <string name="value_resolution_native">Nativa (1x)</string>
-    <string name="setting_description_internal_resolution">Imagen más nítida, pero exigente. Necesita un dispositivo potente; si no, los juegos pueden ir lentos o a tirones. Gasta más batería y puede sobrecalentar el dispositivo. En pantallas pequeñas puede costar notar la diferencia.</string>
+    <string name="setting_description_internal_resolution">¡Exigente! ¡Necesita un dispositivo potente!\nLos juegos pueden ir lentos o a tirones. Gasta más batería y puede sobrecalentar el dispositivo.\nEn pantallas pequeñas la diferencia puede notarse menos.</string>
 </resources>

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Kreuz</string>
     <string name="value_psp_button_circle">○ Kreis</string>
     <string name="value_resolution_native">Nativ (1x)</string>
-    <string name="setting_description_internal_resolution">Schärferes Bild, aber anspruchsvoll. Braucht ein leistungsstarkes Gerät, sonst laufen Spiele langsam oder ruckeln. Verbraucht mehr Akku und kann das Gerät überhitzen lassen. Auf kleinen Bildschirmen ist der Unterschied oft kaum zu sehen.</string>
+    <string name="setting_description_internal_resolution">Anspruchsvoll! Braucht ein leistungsstarkes Gerät!\nSpiele können langsamer laufen oder ruckeln. Verbraucht mehr Akku und kann das Gerät überhitzen.\nAuf kleinen Bildschirmen fällt der Unterschied weniger auf.</string>
 </resources>

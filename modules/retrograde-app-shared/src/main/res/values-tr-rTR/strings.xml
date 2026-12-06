@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Çarpı</string>
     <string name="value_psp_button_circle">○ Daire</string>
     <string name="value_resolution_native">Yerel (1x)</string>
-    <string name="setting_description_internal_resolution">Daha net görüntü, ancak zorlu. Güçlü bir cihaz gerektirir; aksi halde oyunlar yavaş çalışabilir veya takılabilir. Daha fazla pil harcar ve cihazın aşırı ısınmasına yol açabilir. Küçük ekranlarda farkı görmek zor olabilir.</string>
+    <string name="setting_description_internal_resolution">Zorlu! Güçlü bir cihaz gerektirir!\nOyunlar yavaşlayabilir veya takılabilir. Daha fazla pil harcar ve cihazı aşırı ısıtabilir.\nKüçük ekranlarda fark daha az belirgin olabilir.</string>
 </resources>

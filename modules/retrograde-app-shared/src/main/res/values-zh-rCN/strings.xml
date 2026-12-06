@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ 叉</string>
     <string name="value_psp_button_circle">○ 圈</string>
     <string name="value_resolution_native">原生 (1x)</string>
-    <string name="setting_description_internal_resolution">画面更清晰，但负载高。需要性能强的设备，否则游戏可能运行缓慢或卡顿。更耗电，并可能导致设备过热。在小屏幕上可能很难看出差别。</string>
+    <string name="setting_description_internal_resolution">高负载！需要性能强的设备！\n游戏可能变慢或卡顿。更耗电，并可能导致设备过热。\n在小屏幕上，差别可能不太明显。</string>
 </resources>

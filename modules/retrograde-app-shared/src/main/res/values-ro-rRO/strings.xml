@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Cruce</string>
     <string name="value_psp_button_circle">○ Cerc</string>
     <string name="value_resolution_native">Nativă (1x)</string>
-    <string name="setting_description_internal_resolution">Imagine mai clară, dar solicitant. Necesită un dispozitiv puternic, altfel jocurile pot merge încet sau sacadat. Consumă mai multă baterie și poate supraîncălzi dispozitivul. Pe ecrane mici, diferența poate fi greu de observat.</string>
+    <string name="setting_description_internal_resolution">Solicitant! Necesită un dispozitiv puternic!\nJocurile pot încetini sau merge sacadat. Consumă mai multă baterie și poate supraîncălzi dispozitivul.\nPe ecrane mici, diferența poate fi mai puțin vizibilă.</string>
 </resources>

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Croix</string>
     <string name="value_psp_button_circle">○ Rond</string>
     <string name="value_resolution_native">Native (1x)</string>
-    <string name="setting_description_internal_resolution">Image plus nette, mais exigeant. Nécessite un appareil puissant, sinon les jeux peuvent ralentir ou saccader. Consomme plus de batterie et peut faire surchauffer l\'appareil. Sur un petit écran, la différence peut être difficile à voir.</string>
+    <string name="setting_description_internal_resolution">Exigeant ! Nécessite un appareil puissant !\nLes jeux peuvent ralentir ou saccader. Consomme plus de batterie et peut faire surchauffer l\'appareil.\nSur les petits écrans, la différence peut être moins visible.</string>
 </resources>

@@ -143,5 +143,5 @@
     <string name="value_psp_button_cross">✕ איקס</string>
     <string name="value_psp_button_circle">○ עיגול</string>
     <string name="value_resolution_native">מקורית (1x)</string>
-    <string name="setting_description_internal_resolution">תמונה חדה יותר, אך תובעני. דורש מכשיר חזק, אחרת משחקים עלולים לרוץ לאט או לגמגם. צורך יותר סוללה ועלול לגרום למכשיר להתחמם יתר על המידה. במסכים קטנים קשה לפעמים להבחין בהבדל.</string>
+    <string name="setting_description_internal_resolution">תובעני! דורש מכשיר חזק!\nמשחקים עלולים להאט או לגמגם. צורך יותר סוללה ועלול לחמם את המכשיר יתר על המידה.\nבמסכים קטנים ההבדל עשוי להיות פחות מורגש.</string>
 </resources>

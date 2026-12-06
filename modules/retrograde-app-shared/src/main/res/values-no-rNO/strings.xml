@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Kryss</string>
     <string name="value_psp_button_circle">○ Sirkel</string>
     <string name="value_resolution_native">Opprinnelig (1x)</string>
-    <string name="setting_description_internal_resolution">Skarpere bilde, men krevende. Krever en kraftig enhet, ellers kan spill gå tregt eller hakke. Bruker mer batteri og kan gjøre at enheten blir overopphetet. På små skjermer kan forskjellen være vanskelig å se.</string>
+    <string name="setting_description_internal_resolution">Krevende! Krever en kraftig enhet!\nSpill kan gå tregere eller hakke. Bruker mer batteri og kan overopphete enheten.\nPå små skjermer kan forskjellen være mindre merkbar.</string>
 </resources>

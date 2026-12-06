@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Хрестик</string>
     <string name="value_psp_button_circle">○ Коло</string>
     <string name="value_resolution_native">Рідна (1x)</string>
-    <string name="setting_description_internal_resolution">Чіткіше зображення, але вимогливо. Потрібен потужний пристрій, інакше ігри можуть гальмувати або смикатися. Витрачає більше заряду й може перегрівати пристрій. На невеликих екранах різницю буває важко помітити.</string>
+    <string name="setting_description_internal_resolution">Вимогливо! Потрібен потужний пристрій!\nІгри можуть гальмувати або смикатися. Витрачає більше заряду й може перегрівати пристрій.\nНа невеликих екранах різниця може бути менш помітною.</string>
 </resources>

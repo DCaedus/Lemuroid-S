@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Risti</string>
     <string name="value_psp_button_circle">○ Ympyrä</string>
     <string name="value_resolution_native">Alkuperäinen (1x)</string>
-    <string name="setting_description_internal_resolution">Terävämpi kuva, mutta raskas. Vaatii tehokkaan laitteen, muuten pelit voivat hidastua tai nykiä. Kuluttaa enemmän akkua ja voi ylikuumentaa laitteen. Pienillä näytöillä eroa voi olla vaikea huomata.</string>
+    <string name="setting_description_internal_resolution">Raskas! Vaatii tehokkaan laitteen!\nPelit voivat hidastua tai nykiä. Kuluttaa enemmän akkua ja voi ylikuumentaa laitteen.\nPienillä näytöillä ero voi olla vähemmän huomattava.</string>
 </resources>

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Xis</string>
     <string name="value_psp_button_circle">○ Círculo</string>
     <string name="value_resolution_native">Nativa (1x)</string>
-    <string name="setting_description_internal_resolution">Imagem mais nítida, mas exigente. Precisa de um aparelho potente, ou os jogos podem ficar lentos ou travando. Gasta mais bateria e pode superaquecer o aparelho. Em telas pequenas, a diferença pode ser difícil de notar.</string>
+    <string name="setting_description_internal_resolution">Exigente! Precisa de um aparelho potente!\nOs jogos podem ficar lentos ou travar. Gasta mais bateria e pode superaquecer o aparelho.\nEm telas pequenas, a diferença pode ser menos perceptível.</string>
 </resources>

@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ إكس</string>
     <string name="value_psp_button_circle">○ دائرة</string>
     <string name="value_resolution_native">الأصلية (1x)</string>
-    <string name="setting_description_internal_resolution">صورة أوضح، لكنها متطلّبة. تحتاج إلى جهاز قوي، وإلا فقد تعمل الألعاب ببطء أو تتقطع. تستهلك بطارية أكثر وقد تسبب ارتفاع حرارة الجهاز. على الشاشات الصغيرة قد يصعب ملاحظة الفرق.</string>
+    <string name="setting_description_internal_resolution">متطلّب! يحتاج إلى جهاز قوي!\nقد تتباطأ الألعاب أو تتقطع. يستهلك بطارية أكثر وقد يسبب ارتفاع حرارة الجهاز.\nعلى الشاشات الصغيرة قد يكون الفرق أقل وضوحًا.</string>
 </resources>

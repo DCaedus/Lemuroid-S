@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Krzyżyk</string>
     <string name="value_psp_button_circle">○ Kółko</string>
     <string name="value_resolution_native">Natywna (1x)</string>
-    <string name="setting_description_internal_resolution">Ostrzejszy obraz, ale wymagające. Potrzebuje wydajnego urządzenia, inaczej gry mogą zwalniać lub się zacinać. Zużywa więcej baterii i może przegrzewać urządzenie. Na małych ekranach różnica może być trudna do zauważenia.</string>
+    <string name="setting_description_internal_resolution">Wymagające! Potrzebne wydajne urządzenie!\nGry mogą zwalniać lub się zacinać. Zużywa więcej baterii i może przegrzewać urządzenie.\nNa małych ekranach różnica może być mniej widoczna.</string>
 </resources>

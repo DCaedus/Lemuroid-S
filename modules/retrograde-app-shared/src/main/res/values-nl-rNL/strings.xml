@@ -157,5 +157,5 @@
     <string name="value_psp_button_cross">✕ Kruis</string>
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="value_resolution_native">Native (1x)</string>
-    <string name="setting_description_internal_resolution">Scherper beeld, maar zwaar. Vereist een krachtig apparaat, anders kunnen games traag lopen of haperen. Verbruikt meer batterij en kan het apparaat oververhit laten raken. Op kleine schermen is het verschil soms nauwelijks te zien.</string>
+    <string name="setting_description_internal_resolution">Zwaar! Vereist een krachtig apparaat!\nGames kunnen vertragen of haperen. Verbruikt meer batterij en kan het apparaat oververhitten.\nOp kleine schermen is het verschil minder goed te zien.</string>
 </resources>

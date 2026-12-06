@@ -140,5 +140,5 @@
     <string name="value_psp_button_cross">✕ Chéo</string>
     <string name="value_psp_button_circle">○ Tròn</string>
     <string name="value_resolution_native">Gốc (1x)</string>
-    <string name="setting_description_internal_resolution">Hình ảnh sắc nét hơn nhưng nặng. Cần thiết bị mạnh, nếu không trò chơi có thể chạy chậm hoặc giật. Tốn pin hơn và có thể làm thiết bị quá nóng. Trên màn hình nhỏ, khó nhận ra sự khác biệt.</string>
+    <string name="setting_description_internal_resolution">Nặng! Cần thiết bị mạnh!\nTrò chơi có thể chậm lại hoặc giật. Tốn pin hơn và có thể làm thiết bị quá nóng.\nTrên màn hình nhỏ, sự khác biệt có thể khó nhận ra hơn.</string>
 </resources>
