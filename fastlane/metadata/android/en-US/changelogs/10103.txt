@@ -1,5 +1,5 @@
 - Added cheats support in the in-game menu
 - Touch controls readjusted
-- Load last played ROM on app start setting
+- Open last game on launch setting
 - Save state slots increased from 4 to 8
 - Several enhancements and fixes
