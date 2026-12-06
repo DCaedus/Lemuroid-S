@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Çarpı</string>
     <string name="value_psp_button_circle">○ Daire</string>
     <string name="value_resolution_native">Yerel (1x)</string>
+    <string name="setting_description_internal_resolution">Zorlu: daha yüksek çözünürlükler daha fazla GPU gücü ve pil kullanır ve hızlı bir cihaz gerektirir; aksi halde oyunlar yavaş çalışabilir veya takılabilir. Cihaz ayrıca aşırı ısınabilir. Küçük telefon ekranlarında fark fark edilmeyebilir.</string>
 </resources>

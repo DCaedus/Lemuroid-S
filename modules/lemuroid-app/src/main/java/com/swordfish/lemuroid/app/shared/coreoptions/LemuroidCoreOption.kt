@@ -18,7 +18,7 @@ data class LemuroidCoreOption(
 
     fun getEntries(context: Context): List<String> {
         if (exposedSetting.values.isEmpty()) {
-            return coreOption.optionValues.map { value -> value.replaceFirstChar { it.uppercaseChar() } }
+            return offeredCoreValues().map { value -> value.replaceFirstChar { it.uppercaseChar() } }
         }
 
         return getCorrectExposedSettings().map { context.getString(it.titleId) }
@@ -26,7 +26,7 @@ data class LemuroidCoreOption(
 
     fun getEntriesValues(): List<String> {
         if (exposedSetting.values.isEmpty()) {
-            return coreOption.optionValues.map { it }
+            return offeredCoreValues()
         }
 
         return getCorrectExposedSettings().map { it.key }
@@ -35,6 +35,17 @@ data class LemuroidCoreOption(
     fun getCurrentValue(): String {
         return coreOption.variable.value
     }
+
+    /** Lemuroid-S: the core's values, without percentages above [ExposedSetting.maxPercent]. */
+    private fun offeredCoreValues(): List<String> {
+        val max = exposedSetting.maxPercent ?: return coreOption.optionValues
+        return coreOption.optionValues.filter { value ->
+            value.removeSuffix("%").trim().toIntOrNull()?.let { it <= max } ?: true
+        }
+    }
+
+    /** Lemuroid-S: shown with the choices (e.g. a warning), if any. */
+    fun getDescription(context: Context): String? = exposedSetting.descriptionId?.let { context.getString(it) }
 
     /** Lemuroid-S: groups settings in the menus. */
     fun getSection(): Int = exposedSetting.section

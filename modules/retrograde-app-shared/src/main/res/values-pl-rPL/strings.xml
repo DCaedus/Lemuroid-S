@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Krzyżyk</string>
     <string name="value_psp_button_circle">○ Kółko</string>
     <string name="value_resolution_native">Natywna (1x)</string>
+    <string name="setting_description_internal_resolution">Wymagające: wyższe rozdzielczości bardziej obciążają GPU i baterię i wymagają szybkiego urządzenia, inaczej gry mogą zwalniać lub się zacinać. Urządzenie może się też przegrzewać. Na małych ekranach telefonów różnica może być niezauważalna.</string>
 </resources>

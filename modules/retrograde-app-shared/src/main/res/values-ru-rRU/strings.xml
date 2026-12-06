@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Крест</string>
     <string name="value_psp_button_circle">○ Круг</string>
     <string name="value_resolution_native">Родное (1x)</string>
+    <string name="setting_description_internal_resolution">Ресурсоёмко: более высокое разрешение сильнее нагружает GPU и батарею и требует быстрого устройства, иначе игры могут тормозить или дёргаться. Устройство также может перегреваться. На небольших экранах телефонов разница может быть незаметна.</string>
 </resources>

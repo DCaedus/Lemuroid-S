@@ -145,4 +145,5 @@
     <string name="value_psp_button_cross">✕ Creu</string>
     <string name="value_psp_button_circle">○ Cercle</string>
     <string name="value_resolution_native">Nativa (1x)</string>
+    <string name="setting_description_internal_resolution">Exigent: les resolucions més altes fan servir més GPU i bateria i necessiten un dispositiu ràpid; si no, els jocs poden anar lents o a batzegades. El dispositiu també es pot sobreescalfar. En pantalles de mòbil petites, potser no es nota la diferència.</string>
 </resources>

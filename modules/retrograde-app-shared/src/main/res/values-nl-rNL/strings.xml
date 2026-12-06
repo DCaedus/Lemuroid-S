@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Kruis</string>
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="value_resolution_native">Native (1x)</string>
+    <string name="setting_description_internal_resolution">Zwaar: hogere resoluties vragen meer van de GPU en de batterij en hebben een snel apparaat nodig, anders kunnen games traag lopen of haperen. Het apparaat kan ook oververhit raken. Op kleine telefoonschermen is het verschil misschien niet te zien.</string>
 </resources>

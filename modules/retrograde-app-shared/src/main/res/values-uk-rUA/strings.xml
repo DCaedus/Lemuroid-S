@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Хрестик</string>
     <string name="value_psp_button_circle">○ Коло</string>
     <string name="value_resolution_native">Рідна (1x)</string>
+    <string name="setting_description_internal_resolution">Вимогливо: вища роздільність більше навантажує GPU і батарею та потребує швидкого пристрою, інакше ігри можуть гальмувати або смикатися. Пристрій також може перегріватися. На невеликих екранах телефонів різниця може бути непомітною.</string>
 </resources>

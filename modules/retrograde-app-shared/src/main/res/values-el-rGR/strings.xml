@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Σταυρός</string>
     <string name="value_psp_button_circle">○ Κύκλος</string>
     <string name="value_resolution_native">Εγγενής (1x)</string>
+    <string name="setting_description_internal_resolution">Απαιτητικό: οι υψηλότερες αναλύσεις χρησιμοποιούν περισσότερη ισχύ GPU και μπαταρία και χρειάζονται γρήγορη συσκευή, αλλιώς τα παιχνίδια μπορεί να τρέχουν αργά ή με κολλήματα. Η συσκευή μπορεί επίσης να υπερθερμανθεί. Σε μικρές οθόνες κινητών η διαφορά μπορεί να μην είναι αισθητή.</string>
 </resources>

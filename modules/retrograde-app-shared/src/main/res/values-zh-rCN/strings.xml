@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ 叉</string>
     <string name="value_psp_button_circle">○ 圈</string>
     <string name="value_resolution_native">原生 (1x)</string>
+    <string name="setting_description_internal_resolution">高负载：更高的分辨率会消耗更多 GPU 性能和电量，需要性能强的设备，否则游戏可能运行缓慢或卡顿。设备还可能过热。在手机小屏幕上，差别可能并不明显。</string>
 </resources>

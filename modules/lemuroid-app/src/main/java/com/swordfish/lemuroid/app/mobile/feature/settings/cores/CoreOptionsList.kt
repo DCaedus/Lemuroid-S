@@ -95,7 +95,9 @@ private fun CoreOptionRow(
     var confirmReset by rememberSaveable { mutableStateOf(false) }
 
     val state: SettingValueState<*>
-    if (option.getEntriesValues().toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
+    val description = remember(option) { option.getDescription(context) }
+    // A setting with a description (a warning) is a list, so it's read before choosing.
+    if (description == null && option.getEntriesValues().toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
         val booleanState = booleanPreferenceState(key, default == "enabled")
         state = booleanState
         LemuroidSettingsSwitch(
@@ -110,6 +112,7 @@ private fun CoreOptionRow(
             title = { Text(text = option.getDisplayName(context)) },
             items = option.getEntries(context),
             state = indexState,
+            subtitle = description?.let { { Text(text = it) } },
             onLongClick = { confirmReset = true },
         )
     }

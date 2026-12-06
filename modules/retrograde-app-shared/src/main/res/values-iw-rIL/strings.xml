@@ -143,4 +143,5 @@
     <string name="value_psp_button_cross">✕ איקס</string>
     <string name="value_psp_button_circle">○ עיגול</string>
     <string name="value_resolution_native">מקורית (1x)</string>
+    <string name="setting_description_internal_resolution">תובעני: רזולוציות גבוהות יותר צורכות יותר כוח GPU וסוללה ודורשות מכשיר מהיר, אחרת משחקים עלולים לרוץ לאט או לגמגם. המכשיר עלול גם להתחמם יתר על המידה. במסכי טלפון קטנים ייתכן שההבדל לא יורגש.</string>
 </resources>

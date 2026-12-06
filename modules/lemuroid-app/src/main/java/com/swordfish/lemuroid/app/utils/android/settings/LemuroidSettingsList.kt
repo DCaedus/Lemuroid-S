@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.utils.android.settings
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,6 +16,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +40,8 @@ class SettingsChoice(
     val items: List<String>,
     val selected: Int,
     val onSelect: (Int) -> Unit,
+    /** Shown above the choices (e.g. a warning). */
+    val description: (@Composable () -> Unit)? = null,
 )
 
 /** When set (the in-game menu), list settings open their choices with it instead of a dialog. */
@@ -56,6 +60,13 @@ fun SettingsChoicePage(
                 .verticalScroll(rememberScrollState())
                 .selectableGroup(),
     ) {
+        choice.description?.let { description ->
+            Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                ProvideTextStyle(
+                    MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                ) { description() }
+            }
+        }
         choice.items.forEachIndexed { index, item ->
             Row(
                 modifier =
@@ -124,10 +135,16 @@ fun LemuroidSettingsList(
         onClick = {
             if (choicePage != null) {
                 choicePage(
-                    SettingsChoice(title, items, state.value) { index ->
-                        if (index != state.value) state.value = index
-                        onItemSelected?.invoke(index, items[index])
-                    },
+                    SettingsChoice(
+                        title = title,
+                        items = items,
+                        selected = state.value,
+                        onSelect = { index ->
+                            if (index != state.value) state.value = index
+                            onItemSelected?.invoke(index, items[index])
+                        },
+                        description = subtitle,
+                    ),
                 )
             } else {
                 showDialog = true

@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Kreuz</string>
     <string name="value_psp_button_circle">○ Kreis</string>
     <string name="value_resolution_native">Nativ (1x)</string>
+    <string name="setting_description_internal_resolution">Anspruchsvoll: Höhere Auflösungen beanspruchen GPU und Akku stärker und brauchen ein schnelles Gerät, sonst laufen Spiele langsam oder ruckeln. Das Gerät kann außerdem überhitzen. Auf kleinen Handybildschirmen ist der Unterschied oft kaum sichtbar.</string>
 </resources>

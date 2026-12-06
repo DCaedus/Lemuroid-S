@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ バツ</string>
     <string name="value_psp_button_circle">○ マル</string>
     <string name="value_resolution_native">ネイティブ (1x)</string>
+    <string name="setting_description_internal_resolution">負荷が高い設定です：解像度を上げるとGPUとバッテリーの消費が増え、高性能な端末が必要です。そうでないとゲームが遅くなったりカクついたりすることがあります。端末が過熱することもあります。スマホの小さな画面では違いがわかりにくい場合があります。</string>
 </resources>

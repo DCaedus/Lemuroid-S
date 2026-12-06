@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Kryds</string>
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="value_resolution_native">Original (1x)</string>
+    <string name="setting_description_internal_resolution">Krævende: højere opløsninger bruger mere GPU-kraft og batteri og kræver en hurtig enhed, ellers kan spil køre langsomt eller hakke. Enheden kan også blive overophedet. På små telefonskærme kan forskellen være svær at se.</string>
 </resources>

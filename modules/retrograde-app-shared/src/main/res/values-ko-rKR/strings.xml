@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ 엑스</string>
     <string name="value_psp_button_circle">○ 동그라미</string>
     <string name="value_resolution_native">기본 (1x)</string>
+    <string name="setting_description_internal_resolution">부담이 큰 설정: 해상도가 높을수록 GPU와 배터리를 더 많이 쓰고 빠른 기기가 필요하며, 그렇지 않으면 게임이 느려지거나 끊길 수 있습니다. 기기가 과열될 수도 있습니다. 작은 휴대폰 화면에서는 차이가 잘 보이지 않을 수 있습니다.</string>
 </resources>

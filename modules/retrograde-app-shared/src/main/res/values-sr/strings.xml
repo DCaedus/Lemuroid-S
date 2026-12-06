@@ -157,4 +157,5 @@
     <string name="value_psp_button_cross">✕ Крстић</string>
     <string name="value_psp_button_circle">○ Кружић</string>
     <string name="value_resolution_native">Изворна (1x)</string>
+    <string name="setting_description_internal_resolution">Захтевно: веће резолуције више троше GPU и батерију и траже брз уређај, иначе игре могу радити споро или сецкати. Уређај се може и прегрејати. На малим екранима телефона разлика можда неће бити приметна.</string>
 </resources>

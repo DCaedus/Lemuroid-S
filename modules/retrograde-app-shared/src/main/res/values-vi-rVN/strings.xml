@@ -140,4 +140,5 @@
     <string name="value_psp_button_cross">✕ Chéo</string>
     <string name="value_psp_button_circle">○ Tròn</string>
     <string name="value_resolution_native">Gốc (1x)</string>
+    <string name="setting_description_internal_resolution">Nặng: độ phân giải cao hơn dùng nhiều GPU và pin hơn, cần thiết bị mạnh, nếu không trò chơi có thể chạy chậm hoặc giật. Thiết bị cũng có thể bị quá nóng. Trên màn hình điện thoại nhỏ, sự khác biệt có thể không đáng kể.</string>
 </resources>

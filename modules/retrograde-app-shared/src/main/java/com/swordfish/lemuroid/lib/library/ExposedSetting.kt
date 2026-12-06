@@ -14,6 +14,10 @@ data class ExposedSetting(
     val titleId: Int,
     val values: ArrayList<Value> = arrayListOf(),
     val section: Int = 0,
+    /** Lemuroid-S: shown with the choices (e.g. a warning). */
+    val descriptionId: Int? = null,
+    /** Lemuroid-S: for percentages (overclocks), the highest offered. */
+    val maxPercent: Int? = null,
 ) : Serializable {
     data class Value(val key: String, val titleId: Int) : Serializable
 

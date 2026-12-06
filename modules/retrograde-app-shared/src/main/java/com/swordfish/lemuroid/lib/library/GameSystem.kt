@@ -170,6 +170,7 @@ data class GameSystem(
                                     ExposedSetting(
                                         "snes9x_overclock_superfx",
                                         R.string.setting_snes9x_overclock_superfx,
+                                        maxPercent = 200,
                                         section = 1,
                                     ),
                                 ),
@@ -731,7 +732,9 @@ data class GameSystem(
                                     ExposedSetting(
                                         "mupen64plus-43screensize",
                                         R.string.setting_ppsspp_internal_resolution,
-                                        arrayListOf(
+                                        descriptionId = R.string.setting_description_internal_resolution,
+                                        values =
+                                            arrayListOf(
                                             ExposedSetting.Value("320x240", R.string.value_resolution_native),
                                             ExposedSetting.Value("640x480", R.string.value_scale_2x),
                                         ),
@@ -849,9 +852,11 @@ data class GameSystem(
                                     ExposedSetting(
                                         "pcsx_rearmed_neon_enhancement_enable",
                                         R.string.setting_pcsx_rearmed_neon_enhancement_enable,
-                                        arrayListOf(
-                                            ExposedSetting.Value("disabled", R.string.value_disabled),
-                                            ExposedSetting.Value("enabled", R.string.value_enabled),
+                                        descriptionId = R.string.setting_description_internal_resolution,
+                                        values =
+                                            arrayListOf(
+                                            ExposedSetting.Value("disabled", R.string.value_resolution_native),
+                                            ExposedSetting.Value("enabled", R.string.value_scale_2x),
                                         ),
                                     ),
                                     ExposedSetting(
@@ -907,7 +912,9 @@ data class GameSystem(
                                     ExposedSetting(
                                         "ppsspp_internal_resolution",
                                         R.string.setting_ppsspp_internal_resolution,
-                                        arrayListOf(
+                                        descriptionId = R.string.setting_description_internal_resolution,
+                                        values =
+                                            arrayListOf(
                                             ExposedSetting.Value("480x272", R.string.value_resolution_native),
                                             ExposedSetting.Value("960x544", R.string.value_scale_2x),
                                         ),
@@ -958,6 +965,7 @@ data class GameSystem(
                                     ExposedSetting(
                                         "fbneo-cpu-speed-adjust",
                                         R.string.setting_fbneo_cpu_speed_adjust,
+                                        maxPercent = 200,
                                     ),
                                     // Neo Geo games' DIP switches: FBNeo names them after the game.
                                     ExposedSetting(
@@ -1441,7 +1449,9 @@ data class GameSystem(
                                     ExposedSetting(
                                         "reicast_internal_resolution",
                                         R.string.setting_ppsspp_internal_resolution,
-                                        arrayListOf(
+                                        descriptionId = R.string.setting_description_internal_resolution,
+                                        values =
+                                            arrayListOf(
                                             ExposedSetting.Value("640x480", R.string.value_resolution_native),
                                             ExposedSetting.Value("960x720", R.string.value_scale_1_5x),
                                             ExposedSetting.Value("1280x960", R.string.value_scale_2x),
