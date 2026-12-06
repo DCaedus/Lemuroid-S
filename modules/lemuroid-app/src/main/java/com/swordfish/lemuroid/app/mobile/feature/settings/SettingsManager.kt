@@ -170,7 +170,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         const val DEFAULT_FAST_FORWARD_VOLUME_STEPS = 2
         const val DEFAULT_FAST_FORWARD_AUDIO = "lower"
         const val HD_FILTER = "hd"
-        const val DEFAULT_SHADER_FILTER = HD_FILTER
+        /** Lemuroid-S: Sharp: faithful, the lightest, and right at any resolution. */
+        const val DEFAULT_SHADER_FILTER = "sharp"
         const val DEFAULT_HD_MODE_QUALITY = 0
 
         const val DEFAULT_GAME_VOLUME_STEPS = 10

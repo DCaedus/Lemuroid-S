@@ -43,7 +43,7 @@
             app:useSimpleSummaryProvider="true"
             android:entries="@array/pref_key_shader_filter_display_names"
             app:entryValues="@array/pref_key_shader_filter_values"
-            android:defaultValue="hd"/>
+            android:defaultValue="sharp"/>
 
         <SeekBarPreference
             android:key="@string/pref_key_hd_mode_quality"

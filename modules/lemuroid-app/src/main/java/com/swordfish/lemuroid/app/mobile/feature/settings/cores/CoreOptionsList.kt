@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.cores
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
@@ -97,7 +98,7 @@ private fun CoreOptionRow(
     val default = remember(option, lemuroidDefaults) { option.getDefaultValue(lemuroidDefaults) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     // Systems whose video filter is made for the native resolution, once it's raised.
-    var filterSystems by remember { mutableStateOf<List<GameSystem>>(emptyList()) }
+    var filterSystems by remember { mutableStateOf<List<Pair<GameSystem, String>>>(emptyList()) }
 
     val state: SettingValueState<*>
     val description = remember(option) { option.getDescription(context) }
@@ -156,29 +157,46 @@ private fun CoreOptionRow(
 }
 
 /**
- * Lemuroid-S: the video filters Auto (CRT or LCD effects) and HD (a pixel-art upscaler) are made
- * for the native resolution. When it's raised, the user picks Smooth or Sharp instead.
+ * Lemuroid-S: only Smooth and Sharp look right at any resolution; the other video filters (CRT,
+ * LCD, pixel-art upscalers) are made for the native one. When it's raised, the user is asked:
+ * Smooth or Sharp, or keep the filter if they chose it themselves (not Auto or HD, the automatic
+ * ones).
  */
 private object ResolutionFilter {
-    private val NATIVE_FILTERS = setOf("auto", SettingsManager.HD_FILTER)
+    private val ANY_RESOLUTION = setOf("smooth", "sharp")
+    private val AUTOMATIC = setOf("auto", SettingsManager.HD_FILTER)
 
+    /** The systems of [coreID] whose filter isn't made for any resolution, with that filter. */
     fun systemsToAsk(
         context: Context,
         coreID: CoreID,
-    ): List<GameSystem> {
+    ): List<Pair<GameSystem, String>> {
         val preferences = SharedPreferencesHelper.getSharedPreferences(context)
         val general =
             preferences.getString(context.getString(R.string.pref_key_shader_filter), SettingsManager.DEFAULT_SHADER_FILTER)
+                ?: SettingsManager.DEFAULT_SHADER_FILTER
         return GameSystem.all()
             .filter { system -> system.systemCoreConfigs.any { it.coreID == coreID } }
-            .filter { system ->
+            .map { system ->
                 val own =
                     preferences.getString(
                         SettingsManager.screenFilterSystemKey(context, system.id.dbname),
                         SettingsManager.SYSTEM_DEFAULT,
                     )
-                (if (own == SettingsManager.SYSTEM_DEFAULT) general else own) in NATIVE_FILTERS
+                system to (if (own == SettingsManager.SYSTEM_DEFAULT || own == null) general else own)
             }
+            .filter { (_, filter) -> filter !in ANY_RESOLUTION }
+    }
+
+    fun isAutomatic(filter: String) = filter in AUTOMATIC
+
+    fun displayName(
+        context: Context,
+        filter: String,
+    ): String {
+        val values = context.resources.getStringArray(R.array.pref_key_shader_filter_values)
+        val names = context.resources.getStringArray(R.array.pref_key_shader_filter_display_names)
+        return names.getOrNull(values.indexOf(filter)) ?: filter
     }
 
     fun set(
@@ -194,27 +212,51 @@ private object ResolutionFilter {
 
 @Composable
 private fun ResolutionFilterDialog(
-    systems: List<GameSystem>,
+    systemFilters: List<Pair<GameSystem, String>>,
     onDone: () -> Unit,
 ) {
     val context = LocalContext.current
+    val systems = systemFilters.map { it.first }
     val names = systems.joinToString(", ") { context.getString(it.shortTitleResId) }
+    // A filter the user chose (CRT, LCD...) can be kept; the automatic ones are replaced.
+    val chosen = systemFilters.map { it.second }.firstOrNull { !ResolutionFilter.isAutomatic(it) }
+    val choose = { filter: String ->
+        ResolutionFilter.set(context, systems, filter)
+        onDone()
+    }
     AlertDialog(
         onDismissRequest = onDone,
         title = { Text(text = stringResource(R.string.display_filter)) },
-        text = { Text(text = stringResource(R.string.video_filter_resolution_message, names)) },
+        text = {
+            Text(
+                text =
+                    if (chosen == null) {
+                        stringResource(R.string.video_filter_resolution_message, names)
+                    } else {
+                        stringResource(
+                            R.string.video_filter_resolution_message_chosen,
+                            ResolutionFilter.displayName(context, chosen),
+                            names,
+                        )
+                    },
+            )
+        },
         confirmButton = {
-            TextButton(onClick = {
-                ResolutionFilter.set(context, systems, "smooth")
-                onDone()
-            }) { Text(text = stringResource(R.string.shader_filter_names_smooth)) }
+            Row {
+                TextButton(onClick = { choose("smooth") }) {
+                    Text(text = stringResource(R.string.shader_filter_names_smooth))
+                }
+                TextButton(onClick = { choose("sharp") }) {
+                    Text(text = stringResource(R.string.shader_filter_names_sharp))
+                }
+            }
         },
-        dismissButton = {
-            TextButton(onClick = {
-                ResolutionFilter.set(context, systems, "sharp")
-                onDone()
-            }) { Text(text = stringResource(R.string.shader_filter_names_sharp)) }
-        },
+        dismissButton =
+            chosen?.let {
+                {
+                    TextButton(onClick = onDone) { Text(text = stringResource(R.string.video_filter_keep)) }
+                }
+            },
     )
 }
 
