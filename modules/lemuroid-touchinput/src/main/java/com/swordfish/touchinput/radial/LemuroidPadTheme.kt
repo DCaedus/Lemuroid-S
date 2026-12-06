@@ -80,6 +80,12 @@ val LocalTurboButtonEnabled = compositionLocalOf { false }
 /** Key codes with turbo on: their buttons get a halo. */
 val LocalTurboKeys = compositionLocalOf { emptySet<Int>() }
 
+/**
+ * Lemuroid-S: the game's button remaps for player 1 (key code of the touch button -> key code the
+ * game gets, null: nothing), so buttons can show the label of what they really press.
+ */
+val LocalButtonRemaps = compositionLocalOf { emptyMap<Int, Int?>() }
+
 val LocalLemuroidPadTheme =
     compositionLocalOf<LemuroidPadTheme> {
         error("LemuroidPadTheme is missing")

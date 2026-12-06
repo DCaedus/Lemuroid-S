@@ -39,6 +39,7 @@ fun PadKitScope.BaseLayoutLeft(
     primaryDial: @Composable () -> Unit,
     secondaryDials: @Composable LayoutRadialSecondaryDialsScope.() -> Unit,
     functionButtons: @Composable () -> Unit = { FunctionButtonsSpeed() },
+    functionRow: FunctionRow = FunctionRow(),
 ) {
     SharedSizeLayoutRadial(
         side = DialSizeGroup.Side.LEFT,
@@ -52,6 +53,7 @@ fun PadKitScope.BaseLayoutLeft(
         primaryDial = primaryDial,
         secondaryDials = secondaryDials,
         functionButtons = functionButtons,
+        functionRow = functionRow,
         primaryDialMaxSize = primaryDialMaxSize(settings),
         secondaryDialsBaseRotationInDegrees = settings.rotation * TouchControllerSettingsManager.MAX_ROTATION,
     )
@@ -64,6 +66,7 @@ fun PadKitScope.BaseLayoutRight(
     primaryDial: @Composable () -> Unit,
     secondaryDials: @Composable LayoutRadialSecondaryDialsScope.() -> Unit,
     functionButtons: @Composable () -> Unit = { FunctionButtonMenu() },
+    functionRow: FunctionRow = FunctionRow(),
 ) {
     SharedSizeLayoutRadial(
         side = DialSizeGroup.Side.RIGHT,
@@ -77,6 +80,7 @@ fun PadKitScope.BaseLayoutRight(
         primaryDial = primaryDial,
         secondaryDials = secondaryDials,
         functionButtons = functionButtons,
+        functionRow = functionRow,
         primaryDialMaxSize = primaryDialMaxSize(settings),
         secondaryDialsBaseRotationInDegrees = -settings.rotation * TouchControllerSettingsManager.MAX_ROTATION,
     )
@@ -139,6 +143,7 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     primaryDial: @Composable () -> Unit,
     secondaryDials: @Composable LayoutRadialSecondaryDialsScope.() -> Unit,
     functionButtons: @Composable () -> Unit,
+    functionRow: FunctionRow,
     primaryDialMaxSize: Dp,
     secondaryDialsBaseRotationInDegrees: Float,
 ) {
@@ -182,7 +187,7 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     ) { measurables, constraints ->
         val dialBefore = primarySize[0]
         val extraBefore = group?.extraBelowPx(side, dialBefore) ?: 0
-        val reserved = extraBefore + functionRowHeight(dialBefore)
+        val reserved = extraBefore + functionRow.heightPx(dialBefore)
         val placeable =
             measurables.first().measure(
                 if (constraints.hasBoundedHeight) {
@@ -198,9 +203,9 @@ private fun PadKitScope.SharedSizeLayoutRadial(
         // Measuring the circles measured the main dial: its size now is this measure's.
         val dial = primarySize[0]
         val extra = group?.extraBelowPx(side, dial) ?: 0
-        val buttonSize = (dial * FUNCTION_BUTTON_SCALE).roundToInt()
+        val buttonSize = functionRow.buttonPx(dial)
         val buttons = measurables.drop(1).map { it.measure(Constraints.fixed(buttonSize, buttonSize)) }
-        val rowHeight = functionRowHeight(dial)
+        val rowHeight = functionRow.heightPx(dial)
         val gap = (buttonSize * FUNCTION_BUTTON_GAP).roundToInt()
         val rowWidth = buttons.sumOf { it.width } + gap * (buttons.size - 1).coerceAtLeast(0)
         // A row wider than the circles (three buttons) widens the side, instead of reaching out.
@@ -241,10 +246,19 @@ private val FUNCTION_BUTTON_SCALE = sin(PI.toFloat() / 12f).let { it / (1f - it)
 /** Space between two function buttons, in button sizes. */
 private const val FUNCTION_BUTTON_GAP = 0.15f
 
-/** Space between the circles and the function row, in button sizes. */
-private const val FUNCTION_ROW_SPACING = 0.1f
+/**
+ * Lemuroid-S: the function row's look. [scale]: button size, in the size of the buttons around the
+ * circles. [spacing]: space between the circles and the row, in button sizes; below 0 the row goes
+ * up beside what's lowest under the circles (N64's stick and C-buttons, in the middle).
+ */
+data class FunctionRow(
+    val scale: Float = 1f,
+    val spacing: Float = 0.1f,
+) {
+    fun buttonPx(dialPx: Int): Int = (dialPx * FUNCTION_BUTTON_SCALE * scale).roundToInt()
 
-private fun functionRowHeight(dialPx: Int): Int = (dialPx * FUNCTION_BUTTON_SCALE * (1f + FUNCTION_ROW_SPACING)).roundToInt()
+    fun heightPx(dialPx: Int): Int = (dialPx * FUNCTION_BUTTON_SCALE * scale * (1f + spacing)).roundToInt().coerceAtLeast(0)
+}
 
 /**
  * Lemuroid-S: portrait has room below the game, so the dials may grow until each side fills half

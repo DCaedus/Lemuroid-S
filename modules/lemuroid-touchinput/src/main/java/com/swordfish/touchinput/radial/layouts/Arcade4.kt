@@ -11,6 +11,7 @@ import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonCoin
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.LemuroidButtonForeground
+import com.swordfish.touchinput.radial.LocalButtonRemaps
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
@@ -37,6 +38,7 @@ fun PadKitScope.Arcade4Right(
     modifier: Modifier = Modifier,
     settings: TouchControllerSettingsManager.Settings,
 ) {
+    val labels = arcadeLabels(LocalButtonRemaps.current)
     BaseLayoutRight(
         settings = settings,
         modifier = modifier,
@@ -51,10 +53,10 @@ fun PadKitScope.Arcade4Right(
                     ),
                 idsForegrounds =
                     persistentMapOf<Id.Key, @Composable (State<Boolean>) -> Unit>(
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_A) to { LemuroidButtonForeground(pressed = it) },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { LemuroidButtonForeground(pressed = it) },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { LemuroidButtonForeground(pressed = it) },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_X) to { LemuroidButtonForeground(pressed = it) },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_A) to { LemuroidButtonForeground(pressed = it, label = labels[KeyEvent.KEYCODE_BUTTON_A]) },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { LemuroidButtonForeground(pressed = it, label = labels[KeyEvent.KEYCODE_BUTTON_B]) },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { LemuroidButtonForeground(pressed = it, label = labels[KeyEvent.KEYCODE_BUTTON_Y]) },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_X) to { LemuroidButtonForeground(pressed = it, label = labels[KeyEvent.KEYCODE_BUTTON_X]) },
                     ),
             )
         },
@@ -63,3 +65,22 @@ fun PadKitScope.Arcade4Right(
         },
     )
 }
+
+/**
+ * Lemuroid-S: arcade (Neo Geo) labels: A bottom, B right, C left, D top, as FinalBurn Neo maps them
+ * (RetroPad B, A, Y, X). A game with remapped buttons (the Metal Slug games) shows what each button
+ * really presses.
+ */
+private fun arcadeLabels(remaps: Map<Int, Int?>): Map<Int, String?> =
+    ARCADE_LABELS.keys.associateWith { key ->
+        val target = if (key in remaps) remaps[key] else key
+        target?.let { ARCADE_LABELS[it] }
+    }
+
+private val ARCADE_LABELS =
+    mapOf(
+        KeyEvent.KEYCODE_BUTTON_B to "A",
+        KeyEvent.KEYCODE_BUTTON_A to "B",
+        KeyEvent.KEYCODE_BUTTON_Y to "C",
+        KeyEvent.KEYCODE_BUTTON_X to "D",
+    )

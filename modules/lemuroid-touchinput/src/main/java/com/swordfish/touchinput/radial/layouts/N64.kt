@@ -27,6 +27,7 @@ fun PadKitScope.N64Left(
     BaseLayoutLeft(
         settings = settings,
         modifier = modifier,
+        functionRow = N64_FUNCTION_ROW,
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryAnalogLeft()
@@ -48,6 +49,7 @@ fun PadKitScope.N64Right(
     BaseLayoutRight(
         settings = settings,
         modifier = modifier,
+        functionRow = N64_FUNCTION_ROW,
         primaryDial = {
             LemuroidControlFaceButtons(
                 rotationInDegrees = 90f,
@@ -80,3 +82,6 @@ fun PadKitScope.N64Right(
         },
     )
 }
+
+/** Lemuroid-S: smaller, and close under the stick and the C-buttons. */
+private val N64_FUNCTION_ROW = FunctionRow(scale = 0.8f, spacing = -0.3f)

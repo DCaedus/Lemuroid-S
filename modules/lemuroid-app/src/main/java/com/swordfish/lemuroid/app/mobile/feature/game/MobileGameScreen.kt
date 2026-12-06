@@ -70,6 +70,7 @@ import com.swordfish.touchinput.radial.LocalFastForwardActive
 import com.swordfish.touchinput.radial.LocalFastForwardButtonEnabled
 import com.swordfish.touchinput.radial.LocalTurboButtonEnabled
 import com.swordfish.touchinput.radial.LocalTurboKeys
+import com.swordfish.touchinput.radial.LocalButtonRemaps
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
@@ -111,6 +112,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
         val fastForwardActive = viewModel.fastForwardActive.collectAsState()
         val turboButtonVisible = remember { viewModel.isTurboButtonVisible() }.collectAsState(false)
         val turboKeys = viewModel.turboKeys.collectAsState(emptySet())
+        val buttonRemaps = viewModel.retroGameView.buttonRemapsFlow.collectAsState()
 
         val touchControllerSettings = touchControllerSettingsState.value
         val currentControllerConfig = controllerConfigState.value
@@ -206,6 +208,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         LocalFastForwardActive provides fastForwardActive.value,
                         LocalTurboButtonEnabled provides turboButtonVisible.value,
                         LocalTurboKeys provides turboKeys.value,
+                        LocalButtonRemaps provides buttonRemaps.value[0].orEmpty(),
                     ) {
                         if (!isLandscape) {
                             PadContainer(

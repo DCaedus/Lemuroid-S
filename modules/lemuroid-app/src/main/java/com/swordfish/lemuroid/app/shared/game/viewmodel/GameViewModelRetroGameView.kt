@@ -78,6 +78,9 @@ class GameViewModelRetroGameView(
 
     private var buttonRemaps: Map<Int, Map<Int, Int?>> = emptyMap()
 
+    /** Lemuroid-S: the game's button remaps, for the touch controls' labels. */
+    val buttonRemapsFlow = MutableStateFlow<Map<Int, Map<Int, Int?>>>(emptyMap())
+
     private val retroGameViewFlow = MutableStateFlow<GLRetroView?>(null)
     var retroGameView: GLRetroView? by MutableStateProperty(retroGameViewFlow)
 
@@ -115,6 +118,7 @@ class GameViewModelRetroGameView(
 
         // Lemuroid-S: the game's button remaps (RetroArch .rmp files), if it has any.
         buttonRemaps = withContext(Dispatchers.IO) { ButtonRemaps.load(applicationContext, game, systemCoreConfig.coreID) }
+        buttonRemapsFlow.value = buttonRemaps
 
         val loadingStatesFlow =
             gameLoader.load(

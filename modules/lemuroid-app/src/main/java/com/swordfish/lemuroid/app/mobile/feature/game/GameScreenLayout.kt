@@ -134,6 +134,8 @@ object GameScreenLayout {
             val rightContainer = createRefFor(CONSTRAINTS_RIGHT_CONTAINER)
 
             constrain(leftPad) {
+                // Lemuroid-S: at the bottom, like the layouts over the game.
+                verticalBias = 1.0f
                 absoluteLeft.linkTo(parent.absoluteLeft)
                 top.linkTo(parent.top)
                 bottom.linkTo(parent.bottom)
@@ -151,6 +153,8 @@ object GameScreenLayout {
             }
 
             constrain(rightPad) {
+                // Lemuroid-S: at the bottom, like the layouts over the game.
+                verticalBias = 1.0f
                 absoluteRight.linkTo(parent.absoluteRight)
                 top.linkTo(parent.top)
                 bottom.linkTo(parent.bottom)
