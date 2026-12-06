@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.cores
 
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -118,7 +119,7 @@ private fun CoreOptionRow(
             title = { Text(text = option.getDisplayName(context)) },
             items = option.getEntries(context),
             state = indexState,
-            subtitle = description?.let { { Text(text = it) } },
+            subtitle = description?.let { { WarningBox(text = it) } },
             onLongClick = { confirmReset = true },
             onItemSelected = { index, _ ->
                 if (option.raisesResolution() && index > 0) {

@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -54,7 +55,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -462,17 +462,7 @@ fun GameMenuCheatsScreen(
 
 @Composable
 private fun CheatsWarning() {
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-    ) {
-        Row(modifier = Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(Icons.Filled.WarningAmber, contentDescription = null)
-            Text(text = stringResource(R.string.cheats_warning), style = MaterialTheme.typography.bodyMedium)
-        }
-    }
+    WarningBox(text = stringResource(R.string.cheats_warning), modifier = Modifier.padding(16.dp))
 }
 
 @Composable
