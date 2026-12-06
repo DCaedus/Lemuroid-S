@@ -10,8 +10,6 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL1
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL2
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR1
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR2
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
@@ -22,7 +20,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.PSXLeft(
     modifier: Modifier = Modifier,
@@ -36,7 +33,6 @@ fun PadKitScope.PSXLeft(
             SecondaryButtonL1()
             SecondaryButtonL2()
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -91,7 +87,6 @@ fun PadKitScope.PSXRight(
             SecondaryButtonR1()
             SecondaryButtonR2()
             SecondaryButtonStart(position = 2)
-            SecondaryButtonMenu(settings)
         },
     )
 }

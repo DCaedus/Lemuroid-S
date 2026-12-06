@@ -23,8 +23,20 @@ fun LayoutRadialSecondaryDialsScope.LemuroidControlButton(
     icon: Int? = null,
     active: Boolean = false,
 ) {
+    padKit.LemuroidFunctionButton(modifier, id, label, icon, active)
+}
+
+/** Lemuroid-S: a round button outside the circles' layout (e.g. in the function buttons' row). */
+@Composable
+fun PadKitScope.LemuroidFunctionButton(
+    modifier: Modifier = Modifier,
+    id: Id.Key,
+    label: String? = null,
+    icon: Int? = null,
+    active: Boolean = false,
+) {
     val theme = LocalLemuroidPadTheme.current
-    padKit.ControlButton(
+    ControlButton(
         modifier = modifier.padding(theme.padding),
         id = id,
         foreground = { pressed ->

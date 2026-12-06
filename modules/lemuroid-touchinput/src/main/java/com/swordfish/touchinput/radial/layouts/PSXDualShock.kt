@@ -12,11 +12,6 @@ import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogLeft
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogRight
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL1
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL2
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
-import com.swordfish.touchinput.radial.layouts.shared.STICK_FAST_FORWARD_POSITION
-import com.swordfish.touchinput.radial.layouts.shared.STICK_MENU_POSITION
-import com.swordfish.touchinput.radial.layouts.shared.STICK_TURBO_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR1
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR2
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
@@ -27,7 +22,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.PSXDualShockLeft(
     modifier: Modifier = Modifier,
@@ -41,7 +35,6 @@ fun PadKitScope.PSXDualShockLeft(
             SecondaryButtonL1()
             SecondaryButtonL2()
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings, STICK_TURBO_POSITION, STICK_FAST_FORWARD_POSITION)
             SecondaryAnalogLeft()
         },
     )
@@ -98,7 +91,6 @@ fun PadKitScope.PSXDualShockRight(
             SecondaryButtonR2()
             SecondaryButtonStart(position = 2)
             SecondaryAnalogRight()
-            SecondaryButtonMenu(settings, STICK_MENU_POSITION)
         },
     )
 }

@@ -8,8 +8,6 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
@@ -19,7 +17,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.SNESLeft(
     modifier: Modifier = Modifier,
@@ -32,7 +29,6 @@ fun PadKitScope.SNESLeft(
         secondaryDials = {
             SecondaryButtonL()
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -66,7 +62,6 @@ fun PadKitScope.SNESRight(
         secondaryDials = {
             SecondaryButtonR()
             SecondaryButtonStart(position = 2)
-            SecondaryButtonMenu(settings)
         },
     )
 }

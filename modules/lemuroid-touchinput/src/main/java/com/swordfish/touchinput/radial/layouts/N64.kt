@@ -10,11 +10,6 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogLeft
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
-import com.swordfish.touchinput.radial.layouts.shared.STICK_FAST_FORWARD_POSITION
-import com.swordfish.touchinput.radial.layouts.shared.STICK_MENU_POSITION
-import com.swordfish.touchinput.radial.layouts.shared.STICK_TURBO_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
@@ -24,7 +19,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.N64Left(
     modifier: Modifier = Modifier,
@@ -42,7 +36,6 @@ fun PadKitScope.N64Left(
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
                 label = "Z",
             )
-            SecondaryButtonMenuPlaceholder(settings, STICK_TURBO_POSITION, STICK_FAST_FORWARD_POSITION)
         },
     )
 }
@@ -84,7 +77,6 @@ fun PadKitScope.N64Right(
                 allowDiagonals = false,
                 foreground = { LemuroidCrossForegroundAlternate(it) },
             )
-            SecondaryButtonMenu(settings, STICK_MENU_POSITION)
         },
     )
 }

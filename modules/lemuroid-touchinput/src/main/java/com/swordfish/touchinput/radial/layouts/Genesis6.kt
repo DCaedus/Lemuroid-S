@@ -7,14 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
-
 @Composable
 fun PadKitScope.Genesis6Left(
     modifier: Modifier = Modifier,
@@ -27,7 +24,6 @@ fun PadKitScope.Genesis6Left(
         secondaryDials = {
             SecondaryButtonSelect(position = 0)
             SecondaryButtonStart(position = 1)
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -49,7 +45,6 @@ fun PadKitScope.Genesis6Right(
             )
         },
         secondaryDials = {
-            SecondaryButtonMenu(settings)
         },
     )
 }

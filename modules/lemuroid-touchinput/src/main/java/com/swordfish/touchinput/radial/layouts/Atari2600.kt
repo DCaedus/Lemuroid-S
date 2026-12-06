@@ -1,8 +1,6 @@
 package com.swordfish.touchinput.radial.layouts
 
 import android.view.KeyEvent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
@@ -10,16 +8,12 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlButton
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
-import com.swordfish.touchinput.radial.layouts.shared.FAST_FORWARD_MIRROR_POSITION
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.LemuroidButtonForeground
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.Atari2600Left(
     modifier: Modifier = Modifier,
@@ -40,7 +34,6 @@ fun PadKitScope.Atari2600Left(
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
                 label = "DIFF.B",
             )
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -74,8 +67,6 @@ fun PadKitScope.Atari2600Right(
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
                 label = "SELECT",
             )
-            SecondaryButtonMenu(settings)
-            Box(modifier = Modifier.fillMaxSize().radialPosition(FAST_FORWARD_MIRROR_POSITION))
         },
     )
 }

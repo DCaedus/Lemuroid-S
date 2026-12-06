@@ -7,8 +7,6 @@ import androidx.compose.ui.Modifier
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
@@ -17,7 +15,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.Atari7800Left(
     modifier: Modifier = Modifier,
@@ -29,7 +26,6 @@ fun PadKitScope.Atari7800Left(
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -58,7 +54,6 @@ fun PadKitScope.Atari7800Right(
         },
         secondaryDials = {
             SecondaryButtonStart(position = 2)
-            SecondaryButtonMenu(settings)
         },
     )
 }

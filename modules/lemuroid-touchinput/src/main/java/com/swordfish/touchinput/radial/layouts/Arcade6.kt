@@ -8,13 +8,10 @@ import androidx.compose.ui.Modifier
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonCoin
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
-
 @Composable
 fun PadKitScope.Arcade6Left(
     modifier: Modifier = Modifier,
@@ -29,7 +26,6 @@ fun PadKitScope.Arcade6Left(
         secondaryDials = {
             SecondaryButtonCoin()
             SecondaryButtonStart(position = 1)
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -51,7 +47,6 @@ fun PadKitScope.Arcade6Right(
             )
         },
         secondaryDials = {
-            SecondaryButtonMenu(settings)
         },
     )
 }

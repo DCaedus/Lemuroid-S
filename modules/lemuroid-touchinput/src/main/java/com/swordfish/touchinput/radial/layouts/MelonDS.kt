@@ -5,14 +5,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import com.swordfish.touchinput.controller.R
-import com.swordfish.touchinput.radial.controls.LemuroidControlButton
+import com.swordfish.touchinput.radial.controls.LemuroidFunctionButton
+import com.swordfish.touchinput.radial.layouts.shared.FunctionButtonMenu
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
-import com.swordfish.touchinput.radial.layouts.shared.MENU_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
@@ -22,7 +20,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.MelonDSLeft(
     modifier: Modifier = Modifier,
@@ -35,7 +32,6 @@ fun PadKitScope.MelonDSLeft(
         secondaryDials = {
             SecondaryButtonL()
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -69,19 +65,12 @@ fun PadKitScope.MelonDSRight(
         secondaryDials = {
             SecondaryButtonR()
             SecondaryButtonStart(position = 2)
-            SecondaryButtonMenu(settings)
-            // Lemuroid-S: the microphone and the screens button on both sides of the menu button: further
-            // right would make this side wider, and so both dials smaller.
-            LemuroidControlButton(
-                modifier = Modifier.radialPosition(MENU_POSITION + 30f),
-                id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
-                icon = R.drawable.button_mic,
-            )
-            LemuroidControlButton(
-                modifier = Modifier.radialPosition(MENU_POSITION - 30f),
-                id = Id.Key(KeyEvent.KEYCODE_BUTTON_THUMBL),
-                icon = R.drawable.button_close_screen,
-            )
+        },
+        // Lemuroid-S: the microphone and the screens button in the function row, left of the menu.
+        functionButtons = {
+            LemuroidFunctionButton(id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2), icon = R.drawable.button_mic)
+            LemuroidFunctionButton(id = Id.Key(KeyEvent.KEYCODE_BUTTON_THUMBL), icon = R.drawable.button_close_screen)
+            FunctionButtonMenu()
         },
     )
 }

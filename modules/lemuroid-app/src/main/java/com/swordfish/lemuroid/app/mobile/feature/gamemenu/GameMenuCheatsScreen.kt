@@ -296,24 +296,29 @@ fun GameMenuCheatsScreen(
                 }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                // Lemuroid-S: two columns of buttons: adding and restoring cheats on the left, files on the right.
+                // Lemuroid-S: two rows of buttons: files, then adding and restoring cheats.
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     ButtonRow {
                         GridButton(
-                            text = stringResource(R.string.cheats_add),
-                            enabled = cheats != null,
-                            onClick = { showAdd = true },
-                        )
-                        GridButton(
                             text = stringResource(R.string.cheats_import),
                             enabled = cheats != null,
                             onClick = { importLauncher.launch(arrayOf("*/*")) },
                         )
+                        GridButton(
+                            text = stringResource(R.string.cheats_export),
+                            enabled = !cheats.isNullOrEmpty(),
+                            onClick = { exportLauncher.launch(store.exportFileName(game)) },
+                        )
                     }
                     ButtonRow {
+                        GridButton(
+                            text = stringResource(R.string.cheats_add),
+                            enabled = cheats != null,
+                            onClick = { showAdd = true },
+                        )
                         GridButton(
                             text = stringResource(R.string.cheats_restore),
                             enabled = cheats != null && hasDatabase && !restoring,
@@ -345,11 +350,6 @@ fun GameMenuCheatsScreen(
                                     }
                                 }
                             },
-                        )
-                        GridButton(
-                            text = stringResource(R.string.cheats_export),
-                            enabled = !cheats.isNullOrEmpty(),
-                            onClick = { exportLauncher.launch(store.exportFileName(game)) },
                         )
                     }
                 }
@@ -486,7 +486,7 @@ private fun SectionHeader(text: String) {
 }
 
 /**
- * Tap switches the cheat; touch and hold opens Pin, Edit, Select and Delete. In select mode ([selected]
+ * Tap switches the cheat; touch and hold opens Pin, Select, Edit and Delete. In select mode ([selected]
  * not null), tap selects or unselects it.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -560,19 +560,19 @@ private fun CheatRow(
                 },
             )
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.cheats_edit)) },
-                leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
-                onClick = {
-                    menuOpen = false
-                    onEdit()
-                },
-            )
-            DropdownMenuItem(
                 text = { Text(stringResource(R.string.cheats_select)) },
                 leadingIcon = { Icon(Icons.Filled.Checklist, contentDescription = null) },
                 onClick = {
                     menuOpen = false
                     onStartSelection()
+                },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.cheats_edit)) },
+                leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
+                onClick = {
+                    menuOpen = false
+                    onEdit()
                 },
             )
             DropdownMenuItem(

@@ -8,8 +8,6 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonCoin
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.LemuroidButtonForeground
@@ -17,7 +15,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.Arcade4Left(
     modifier: Modifier = Modifier,
@@ -31,7 +28,6 @@ fun PadKitScope.Arcade4Left(
         },
         secondaryDials = {
             SecondaryButtonCoin(position = 2)
-            SecondaryButtonMenuPlaceholder(settings)
         },
     )
 }
@@ -64,7 +60,6 @@ fun PadKitScope.Arcade4Right(
         },
         secondaryDials = {
             SecondaryButtonStart(position = 2)
-            SecondaryButtonMenu(settings)
         },
     )
 }

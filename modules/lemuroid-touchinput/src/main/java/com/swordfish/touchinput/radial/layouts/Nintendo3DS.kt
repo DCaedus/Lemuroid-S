@@ -10,11 +10,6 @@ import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogLeft
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
-import com.swordfish.touchinput.radial.layouts.shared.STICK_FAST_FORWARD_POSITION
-import com.swordfish.touchinput.radial.layouts.shared.STICK_MENU_POSITION
-import com.swordfish.touchinput.radial.layouts.shared.STICK_TURBO_POSITION
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
@@ -24,7 +19,6 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-
 @Composable
 fun PadKitScope.Nintendo3DSLeft(
     modifier: Modifier = Modifier,
@@ -37,7 +31,6 @@ fun PadKitScope.Nintendo3DSLeft(
         secondaryDials = {
             SecondaryButtonL()
             SecondaryButtonSelect(position = 2)
-            SecondaryButtonMenuPlaceholder(settings, STICK_TURBO_POSITION, STICK_FAST_FORWARD_POSITION)
             SecondaryAnalogLeft()
         },
     )
@@ -78,7 +71,6 @@ fun PadKitScope.Nintendo3DSRight(
                         .radialPosition(+80f - 180f)
                         .radialScale(2.2f),
             )
-            SecondaryButtonMenu(settings, STICK_MENU_POSITION)
         },
     )
 }
