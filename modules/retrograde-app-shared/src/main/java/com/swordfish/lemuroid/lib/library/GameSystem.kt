@@ -875,6 +875,11 @@ data class GameSystem(
                                         R.string.setting_fbneo_unibios_mode,
                                         section = 1,
                                     ),
+                                    ExposedSetting(
+                                        "fbneo-lowpass-filter",
+                                        R.string.setting_mgba_audio_low_pass_filter,
+                                        section = 2,
+                                    ),
                                 ),
                             defaultSettings =
                                 listOf(

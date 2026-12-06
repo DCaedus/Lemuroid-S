@@ -2,4 +2,5 @@
 - Touch controls readjusted
 - Open last game on launch setting
 - Save state slots increased from 4 to 8
+- Added more core settings
 - Several enhancements and fixes
