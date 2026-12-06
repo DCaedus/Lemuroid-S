@@ -467,4 +467,5 @@
     <string name="core_settings_ds_username">DS корисничко име</string>
     <string name="core_settings_ds_username_none">Није подешено</string>
     <string name="core_settings_ds_username_description">До 10 знакова. Примењује се при следећем покретању игре.</string>
+    <string name="video_filter_resolution_message">Видео филтери Аутоматски (CRT, LCD) и HD су направљени за изворну резолуцију и не изгледају добро на већим. Изаберите филтер за %1$s.\nМожете га променити било када у Видео филтеру.</string>
 </resources>

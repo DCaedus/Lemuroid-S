@@ -463,4 +463,5 @@
     <string name="core_settings_ds_username">DS-käyttäjänimi</string>
     <string name="core_settings_ds_username_none">Ei asetettu</string>
     <string name="core_settings_ds_username_description">Enintään 10 merkkiä. Tulee voimaan, kun peli seuraavan kerran käynnistyy.</string>
+    <string name="video_filter_resolution_message">Videosuotimet Automaattinen (CRT, LCD) ja HD on tehty alkuperäiselle resoluutiolle, eivätkä ne näytä hyviltä korkeammilla. Valitse suodin kohteelle %1$s.\nVoit vaihtaa sen milloin tahansa kohdassa Videosuodin.</string>
 </resources>

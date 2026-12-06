@@ -467,4 +467,5 @@
     <string name="core_settings_ds_username">DS 用户名</string>
     <string name="core_settings_ds_username_none">未设置</string>
     <string name="core_settings_ds_username_description">最多 10 个字符。下次启动游戏时生效。</string>
+    <string name="video_filter_resolution_message">自动（CRT、LCD）和 HD 视频滤镜是为原始分辨率设计的，在更高分辨率下效果不佳。请为 %1$s 选择滤镜。\n你可以随时在“视频滤镜”中更改。</string>
 </resources>

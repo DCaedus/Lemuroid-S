@@ -470,4 +470,5 @@
     <string name="core_settings_ds_username">DSのユーザー名</string>
     <string name="core_settings_ds_username_none">未設定</string>
     <string name="core_settings_ds_username_description">10文字まで。次にゲームを起動したときに反映されます。</string>
+    <string name="video_filter_resolution_message">ビデオフィルターの自動 (CRT、LCD) とHDは元の解像度向けで、高解像度ではきれいに見えません。%1$s のフィルターを選んでください。\nビデオフィルターからいつでも変更できます。</string>
 </resources>

@@ -42,6 +42,9 @@ data class LemuroidCoreOption(
     /** Lemuroid-S: shown with the choices (e.g. a warning), if any. */
     fun getDescription(context: Context): String? = exposedSetting.descriptionId?.let { context.getString(it) }
 
+    /** Lemuroid-S: an internal resolution, whose first value is the native one. */
+    fun raisesResolution(): Boolean = exposedSetting.raisesResolution
+
     /** Lemuroid-S: groups settings in the menus. */
     fun getSection(): Int = exposedSetting.section
 

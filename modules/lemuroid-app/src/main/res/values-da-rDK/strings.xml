@@ -467,4 +467,5 @@
     <string name="core_settings_ds_username">DS-brugernavn</string>
     <string name="core_settings_ds_username_none">Ikke angivet</string>
     <string name="core_settings_ds_username_description">Op til 10 tegn. Gælder næste gang et spil starter.</string>
+    <string name="video_filter_resolution_message">Videofiltrene Auto (CRT, LCD) og HD er lavet til den originale opløsning og ser ikke godt ud ved højere. Vælg filteret til %1$s.\nDu kan altid ændre det under Videofilter.</string>
 </resources>

@@ -94,14 +94,14 @@
     <string name="setting_pcsx_rearmed_dithering">Dithering</string>
     <string name="setting_mupen64plus_aspect">Panoramiczny obraz</string>
     <string name="value_mupen64plus_aspect_original">Oryginalny (4:3)</string>
-    <string name="value_mupen64plus_aspect_wide">Panoramiczny (16:9)</string>
+    <string name="value_mupen64plus_aspect_wide">Panoramiczny (16:9) (Hack)</string>
     <string name="setting_ngp_language">Język</string>
     <string name="value_language_english">Angielski</string>
     <string name="value_language_japanese">Japoński</string>
     <string name="setting_dosbox_pure_cycles">Szybkość procesora</string>
     <string name="value_dosbox_cycles_auto">Automatycznie</string>
     <string name="value_dosbox_cycles_max">Maksymalnie</string>
-    <string name="setting_reicast_widescreen_cheats">Panoramiczny obraz</string>
+    <string name="setting_reicast_widescreen_cheats">Panoramiczny obraz (Hack)</string>
     <string name="setting_pokemini_palette">Paleta</string>
     <string name="value_enabled">Wł.</string>
     <string name="value_disabled">Wył.</string>

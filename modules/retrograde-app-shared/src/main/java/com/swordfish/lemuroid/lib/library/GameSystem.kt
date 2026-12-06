@@ -171,7 +171,7 @@ data class GameSystem(
                                         "snes9x_overclock_superfx",
                                         R.string.setting_snes9x_overclock_superfx,
                                         section = 1,
-                                        offeredValues = arrayListOf("50%", "60%", "70%", "80%", "90%", "100%", "110%", "120%", "130%", "140%", "150%", "160%", "170%", "180%", "190%", "200%"),
+                                        offeredValues = arrayListOf("50%", "60%", "70%", "80%", "90%", "100%", "150%", "200%"),
                                     ),
                                 ),
                             defaultSettings =
@@ -747,6 +747,7 @@ data class GameSystem(
                                                 ExposedSetting.Value("640x480", R.string.value_scale_2x_480p),
                                                 ExposedSetting.Value("960x720", R.string.value_scale_3x_720p),
                                             ),
+                                        raisesResolution = true,
                                     ),
                                     ExposedSetting(
                                         "mupen64plus-MultiSampling",
@@ -870,6 +871,7 @@ data class GameSystem(
                                                 ExposedSetting.Value("disabled", R.string.value_resolution_native_240p),
                                                 ExposedSetting.Value("enabled", R.string.value_scale_2x_480p),
                                             ),
+                                        raisesResolution = true,
                                     ),
                                     ExposedSetting(
                                         "pcsx_rearmed_show_bios_bootlogo",
@@ -930,6 +932,7 @@ data class GameSystem(
                                                 ExposedSetting.Value("480x272", R.string.value_resolution_native_272p),
                                                 ExposedSetting.Value("960x544", R.string.value_scale_2x_544p),
                                             ),
+                                        raisesResolution = true,
                                     ),
                                     ExposedSetting(
                                         "ppsspp_button_preference",
@@ -1474,6 +1477,7 @@ data class GameSystem(
                                                 ExposedSetting.Value("960x720", R.string.value_scale_1_5x_720p),
                                                 ExposedSetting.Value("1280x960", R.string.value_scale_2x_960p),
                                             ),
+                                        raisesResolution = true,
                                     ),
                                 ),
                             defaultSettings =

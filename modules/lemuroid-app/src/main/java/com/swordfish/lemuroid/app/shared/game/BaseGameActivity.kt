@@ -446,9 +446,8 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                     applyDisplayRefreshRate(halfFrameRate)
                 }
             }
-            if (data?.getBooleanExtra(GameMenuContract.RESULT_SHADER_CHANGED, false) == true) {
-                baseGameScreenViewModel.refreshShader()
-            }
+            // Lemuroid-S: always, as core settings can change the video filter too (resolution).
+            baseGameScreenViewModel.refreshShader()
             if (data?.hasExtra(GameMenuContract.RESULT_CHANGE_DISK) == true) {
                 val index = data.getIntExtra(GameMenuContract.RESULT_CHANGE_DISK, 0)
                 baseGameScreenViewModel.retroGameView.retroGameView?.changeDisk(index)

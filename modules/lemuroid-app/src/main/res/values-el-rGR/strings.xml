@@ -467,4 +467,5 @@
     <string name="core_settings_ds_username">Όνομα χρήστη DS</string>
     <string name="core_settings_ds_username_none">Δεν έχει οριστεί</string>
     <string name="core_settings_ds_username_description">Έως 10 χαρακτήρες. Ισχύει την επόμενη φορά που ξεκινά ένα παιχνίδι.</string>
+    <string name="video_filter_resolution_message">Τα φίλτρα βίντεο Αυτόματο (CRT, LCD) και HD είναι φτιαγμένα για την αρχική ανάλυση και δεν φαίνονται καλά σε υψηλότερες. Επιλέξτε το φίλτρο για %1$s.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
 </resources>

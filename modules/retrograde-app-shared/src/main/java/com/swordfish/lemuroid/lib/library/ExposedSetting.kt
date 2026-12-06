@@ -21,6 +21,11 @@ data class ExposedSetting(
      * 10%). The core must accept them, even those it doesn't list.
      */
     val offeredValues: ArrayList<String>? = null,
+    /**
+     * Lemuroid-S: an internal resolution: its first value is the native one. Raising it offers to
+     * change video filters made for the native resolution.
+     */
+    val raisesResolution: Boolean = false,
 ) : Serializable {
     data class Value(val key: String, val titleId: Int) : Serializable
 

@@ -20,7 +20,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.alorma.compose.settings.storage.base.SettingValueState
+import android.content.Context
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsPreferenceHelper
 import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
@@ -93,6 +96,8 @@ private fun CoreOptionRow(
     val key = CoreVariablesManager.computeSharedPreferenceKey(option.getKey(), coreID.coreName)
     val default = remember(option, lemuroidDefaults) { option.getDefaultValue(lemuroidDefaults) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
+    // Systems whose video filter is made for the native resolution, once it's raised.
+    var filterSystems by remember { mutableStateOf<List<GameSystem>>(emptyList()) }
 
     val state: SettingValueState<*>
     val description = remember(option) { option.getDescription(context) }
@@ -114,7 +119,16 @@ private fun CoreOptionRow(
             state = indexState,
             subtitle = description?.let { { Text(text = it) } },
             onLongClick = { confirmReset = true },
+            onItemSelected = { index, _ ->
+                if (option.raisesResolution() && index > 0) {
+                    filterSystems = ResolutionFilter.systemsToAsk(context, coreID)
+                }
+            },
         )
+    }
+
+    if (filterSystems.isNotEmpty()) {
+        ResolutionFilterDialog(filterSystems) { filterSystems = emptyList() }
     }
 
     val reset = {
@@ -139,6 +153,69 @@ private fun CoreOptionRow(
             },
         )
     }
+}
+
+/**
+ * Lemuroid-S: the video filters Auto (CRT or LCD effects) and HD (a pixel-art upscaler) are made
+ * for the native resolution. When it's raised, the user picks Smooth or Sharp instead.
+ */
+private object ResolutionFilter {
+    private val NATIVE_FILTERS = setOf("auto", SettingsManager.HD_FILTER)
+
+    fun systemsToAsk(
+        context: Context,
+        coreID: CoreID,
+    ): List<GameSystem> {
+        val preferences = SharedPreferencesHelper.getSharedPreferences(context)
+        val general =
+            preferences.getString(context.getString(R.string.pref_key_shader_filter), SettingsManager.DEFAULT_SHADER_FILTER)
+        return GameSystem.all()
+            .filter { system -> system.systemCoreConfigs.any { it.coreID == coreID } }
+            .filter { system ->
+                val own =
+                    preferences.getString(
+                        SettingsManager.screenFilterSystemKey(context, system.id.dbname),
+                        SettingsManager.SYSTEM_DEFAULT,
+                    )
+                (if (own == SettingsManager.SYSTEM_DEFAULT) general else own) in NATIVE_FILTERS
+            }
+    }
+
+    fun set(
+        context: Context,
+        systems: List<GameSystem>,
+        filter: String,
+    ) {
+        SharedPreferencesHelper.getSharedPreferences(context).edit {
+            systems.forEach { putString(SettingsManager.screenFilterSystemKey(context, it.id.dbname), filter) }
+        }
+    }
+}
+
+@Composable
+private fun ResolutionFilterDialog(
+    systems: List<GameSystem>,
+    onDone: () -> Unit,
+) {
+    val context = LocalContext.current
+    val names = systems.joinToString(", ") { context.getString(it.shortTitleResId) }
+    AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text(text = stringResource(R.string.display_filter)) },
+        text = { Text(text = stringResource(R.string.video_filter_resolution_message, names)) },
+        confirmButton = {
+            TextButton(onClick = {
+                ResolutionFilter.set(context, systems, "smooth")
+                onDone()
+            }) { Text(text = stringResource(R.string.shader_filter_names_smooth)) }
+        },
+        dismissButton = {
+            TextButton(onClick = {
+                ResolutionFilter.set(context, systems, "sharp")
+                onDone()
+            }) { Text(text = stringResource(R.string.shader_filter_names_sharp)) }
+        },
+    )
 }
 
 @Composable

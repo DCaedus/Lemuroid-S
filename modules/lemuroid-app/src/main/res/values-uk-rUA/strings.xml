@@ -466,4 +466,5 @@
     <string name="core_settings_ds_username">Ім\'я користувача DS</string>
     <string name="core_settings_ds_username_none">Не задано</string>
     <string name="core_settings_ds_username_description">До 10 символів. Застосовується під час наступного запуску гри.</string>
+    <string name="video_filter_resolution_message">Відеофільтри «Авто» (CRT, LCD) і HD розраховані на початкову роздільність і погано виглядають за вищої. Виберіть фільтр для %1$s.\nЙого можна змінити будь-коли в розділі «Відеофільтр».</string>
 </resources>

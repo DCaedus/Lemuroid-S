@@ -467,4 +467,5 @@
     <string name="core_settings_ds_username">Nome utente DS</string>
     <string name="core_settings_ds_username_none">Non impostato</string>
     <string name="core_settings_ds_username_description">Fino a 10 caratteri. Si applica al prossimo avvio di un gioco.</string>
+    <string name="video_filter_resolution_message">I filtri video Automatico (CRT, LCD) e HD sono pensati per la risoluzione originale e non rendono bene a risoluzioni più alte. Scegli il filtro per %1$s.\nPuoi cambiarlo quando vuoi in Filtro video.</string>
 </resources>
