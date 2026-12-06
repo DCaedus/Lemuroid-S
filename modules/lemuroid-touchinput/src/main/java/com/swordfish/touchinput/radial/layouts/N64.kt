@@ -87,12 +87,12 @@ fun PadKitScope.N64Right(
 
 /**
  * Lemuroid-S: close under the stick and the C-buttons. Smaller in portrait, where the circles are
- * big; in landscape the circles are small (the sides are narrow), so the buttons keep their size.
+ * big; in landscape the circles are small (the sides are narrow), so the buttons are as big as the ones above them.
  */
 @Composable
 private fun n64FunctionRow(): FunctionRow =
     if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-        FunctionRow(scale = 1.15f, spacing = -0.1f)
+        FunctionRow(scale = 1f, spacing = -0.1f)
     } else {
         FunctionRow(scale = 0.8f, spacing = -0.3f)
     }
