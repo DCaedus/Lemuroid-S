@@ -60,10 +60,14 @@ object ChtFile {
             } else {
                 trimmed
             }
-        return inner.replace("\\\"", "\"")
+        // Backslash escapes: \" is a quote, \\ a backslash.
+        return ESCAPE.replace(inner) { it.groupValues[1] }
     }
 
-    private fun quote(value: String): String = "\"" + value.replace("\"", "\\\"").replace("\n", " ") + "\""
+    private fun quote(value: String): String =
+        "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ") + "\""
+
+    private val ESCAPE = Regex("""\\([\\"])""")
 
     private const val CUSTOM_KEY = "lemuroids_custom"
     private const val PINNED_KEY = "lemuroids_pinned"

@@ -48,7 +48,8 @@ object GameCrc {
                 ZipInputStream(stream).use { zip ->
                     val entry = DocumentFileParser.findGameEntry(zip, size) ?: return null
                     if (entry.crc != -1L) return entry.crc.toStringCRC32()
-                    if (entry.size > MAX_SIZE) return null
+                    // Unknown size (-1): could be a whole disc image.
+                    if (entry.size < 0 || entry.size > MAX_SIZE) return null
                     // The zip doesn't store it before the data: read the entry.
                     val crc = CRC32()
                     val buffer = ByteArray(64 * 1024)

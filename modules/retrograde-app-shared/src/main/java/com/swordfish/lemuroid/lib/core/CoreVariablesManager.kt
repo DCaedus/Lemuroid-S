@@ -46,21 +46,29 @@ class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences
             val exposedKeys = systemCoreConfig.exposedSettings
             val exposedAdvancedKeys = systemCoreConfig.exposedAdvancedSettings
 
-            val requestedKeys =
-                (exposedKeys + exposedAdvancedKeys).map { it.key }
-                    .map { computeSharedPreferenceKey(it, systemCoreConfig.coreID.coreName) }
+            val settings =
+                (exposedKeys + exposedAdvancedKeys)
+                    .associateBy { computeSharedPreferenceKey(it.key, systemCoreConfig.coreID.coreName) }
 
-            sharedPreferences.get().all.filter { it.key in requestedKeys }
-                .map { (key, value) ->
+            sharedPreferences.get().all.filter { it.key in settings }
+                .mapNotNull { (key, value) ->
                     val result =
                         when (value!!) {
                             is Boolean -> if (value as Boolean) "enabled" else "disabled"
                             is String -> value as String
                             else -> throw InvalidParameterException("Invalid setting in SharedPreferences")
                         }
+                    // Lemuroid-S: a value no longer offered (e.g. chosen in an older version, before a
+                    // cap) is dropped, so the default applies, as the menus show.
+                    val allowed = settings[key]?.let { allowedValues(it) }
+                    if (value is String && allowed != null && result !in allowed) return@mapNotNull null
                     CoreVariable(computeOriginalKey(key, systemCoreConfig.coreID.coreName), result)
                 }
         }
+
+    /** The values [setting] offers, or null when it offers all the core's. */
+    private fun allowedValues(setting: ExposedSetting): Set<String>? =
+        setting.values.map { it.key }.takeIf { it.isNotEmpty() }?.toSet() ?: setting.offeredValues?.toSet()
 
     companion object {
         private const val RETRO_OPTION_PREFIX = "cv"

@@ -41,7 +41,12 @@ class CheatStore(private val appContext: Context) {
     /** [game]'s cheats: from its file, or downloaded first. Blocks: call it off the main thread. */
     fun load(game: Game): Result {
         val system = systemOf(game) ?: return Result.Found(emptyList())
-        readLocal(system, game)?.let { return Result.Found(ChtFile.parse(it)) }
+        when (val local = readLocal(system, game)) {
+            is Local.Found -> return Result.Found(ChtFile.parse(local.text))
+            // Lemuroid-S: the file may be there: never download over it (the user's cheats would go).
+            Local.Unreadable -> return Result.Found(emptyList())
+            Local.Missing -> Unit
+        }
         val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
         if (sources.isEmpty()) return Result.Found(emptyList())
         val cheats = download(system, sources) ?: return Result.DownloadFailed
@@ -56,7 +61,8 @@ class CheatStore(private val appContext: Context) {
     fun downloadIfMissing(game: Game): Boolean {
         val system = systemOf(game) ?: return false
         if (!supports(system)) return false
-        if (hasLocal(system, game)) return false
+        // Lemuroid-S: only when surely missing: a file that couldn't be read isn't downloaded over.
+        if (readLocal(system, game) != Local.Missing) return false
         val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
         if (sources.isEmpty()) return false
         val cheats = download(system, sources) ?: return false
@@ -226,23 +232,41 @@ class CheatStore(private val appContext: Context) {
         game: Game,
     ): File = File(File(File(appContext.getExternalFilesDir(null), MainFolder.CHEATS), system.id.dbname), fileName(game))
 
-    private fun hasLocal(
-        system: GameSystem,
-        game: Game,
-    ): Boolean {
-        if (!mainFolderIsSet()) return localFile(system, game).exists()
-        val folder = runCatching { mainFolder(system) }.getOrNull() ?: return false
-        return runCatching { fileName(game) in folder.children() }.getOrDefault(false)
+    private sealed class Local {
+        class Found(val text: String) : Local()
+
+        object Missing : Local()
+
+        /** Couldn't be read (e.g. the Lemuroid-S folder didn't answer): it may exist. */
+        object Unreadable : Local()
     }
 
     private fun readLocal(
         system: GameSystem,
         game: Game,
-    ): String? {
-        if (!mainFolderIsSet()) return localFile(system, game).takeIf { it.exists() }?.readText()
-        val folder = runCatching { mainFolder(system) }.getOrNull() ?: return null
-        return runCatching { folder.read(fileName(game))?.toString(Charsets.UTF_8) }.getOrNull()
-    }
+    ): Local =
+        runCatching {
+            if (!mainFolderIsSet()) {
+                val file = localFile(system, game)
+                return@runCatching if (file.exists()) Local.Found(file.readText()) else Local.Missing
+            }
+            // Not through mainFolder(), which hides errors: a folder that failed to list isn't missing.
+            val root = MainFolder(appContext).getRoot() ?: return@runCatching Local.Unreadable
+            val systemFolder = MainFolder.SYSTEM_FOLDERS[system.id] ?: system.id.dbname
+            // No cheats folder for the system yet: no file.
+            val folder = root.subFolder(listOf(MainFolder.CHEATS, systemFolder), create = false) ?: return@runCatching Local.Missing
+            val bytes = folder.read(fileName(game))
+            if (bytes != null) {
+                Local.Found(bytes.toString(Charsets.UTF_8))
+            } else if (fileName(game) in folder.children()) {
+                Local.Unreadable
+            } else {
+                Local.Missing
+            }
+        }.getOrElse {
+            Timber.w(it, "Could not read cheats of ${game.title}")
+            Local.Unreadable
+        }
 
     private fun writeLocal(
         system: GameSystem,

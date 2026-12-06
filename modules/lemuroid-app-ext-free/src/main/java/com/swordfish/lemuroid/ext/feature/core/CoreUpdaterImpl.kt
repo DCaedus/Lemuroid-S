@@ -108,6 +108,8 @@ class CoreUpdaterImpl(
         runCatching {
             deleteOutdatedCores(mainCoresDirectory, coresVersion)
         }
+        // Lemuroid-S: downloads cut short by the app being closed leave their temporary file behind.
+        runCatching { deleteStaleDownloads(coresDirectory) }
 
         val abi = Build.SUPPORTED_ABIS.first()
         // Lemuroid-S: a core is about twice its download once unzipped. Without room for it, fail
@@ -164,8 +166,17 @@ class CoreUpdaterImpl(
             NativeLibraries.find(context, coreID.libretroFileName)
         }
 
+    /** Temporary download files old enough that no download is still writing them. */
+    private fun deleteStaleDownloads(coresDirectory: File) {
+        val limit = System.currentTimeMillis() - STALE_DOWNLOAD_MS
+        coresDirectory.listFiles()
+            ?.filter { it.name.endsWith(".download") && it.lastModified() < limit }
+            ?.forEach { it.safeDelete() }
+    }
+
     private companion object {
         const val MIN_FREE_BYTES = 20L * 1024 * 1024
+        const val STALE_DOWNLOAD_MS = 60L * 60 * 1000
     }
 
     private fun deleteOutdatedCores(

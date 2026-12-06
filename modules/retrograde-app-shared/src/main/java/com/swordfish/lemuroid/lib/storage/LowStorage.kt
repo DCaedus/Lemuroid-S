@@ -30,10 +30,20 @@ object LowStorage {
                 e.message?.let { "ENOSPC" in it || "No space left" in it } == true
         }
 
-    /** Whether a download failed for lack of storage: by its [error], or by how little space is left. */
+    /**
+     * Whether a download failed for lack of storage: by its [error], or by how little space is left.
+     * With another error (e.g. the network), only when there's really no room left, not merely little.
+     */
     fun explains(
         context: Context,
         error: Throwable?,
         neededBytes: Long = 0,
-    ): Boolean = isCause(error) || isLow(context, neededBytes)
+    ): Boolean {
+        if (isCause(error)) return true
+        if (error == null) return isLow(context, neededBytes)
+        return freeBytes(context) < neededBytes + NO_ROOM_BYTES
+    }
+
+    /** Free space below which nothing can be saved any more. */
+    private const val NO_ROOM_BYTES = 10L * 1024 * 1024
 }
