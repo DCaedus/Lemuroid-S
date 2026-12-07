@@ -6,6 +6,10 @@ plugins {
 }
 
 android {
+    // Lemuroid-S: BuildConfig.DEBUG shows systems hidden from release builds (e.g. 3DS) in debug ones.
+    buildFeatures {
+        buildConfig = true
+    }
 }
 
 dependencies {

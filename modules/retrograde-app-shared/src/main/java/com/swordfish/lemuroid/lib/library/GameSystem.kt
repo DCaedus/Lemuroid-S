@@ -1741,7 +1741,9 @@ data class GameSystem(
          * they aren't scanned, listed or offered anywhere. 3DS: Azahar renders badly through
          * LibretroDroid's OpenGL ES for now.
          */
-        val HIDDEN_SYSTEMS: Set<SystemID> = setOf(SystemID.NINTENDO_3DS)
+        val HIDDEN_SYSTEMS: Set<SystemID> =
+            // Debug builds show them, for testing.
+            if (com.swordfish.lemuroid.lib.BuildConfig.DEBUG) emptySet() else setOf(SystemID.NINTENDO_3DS)
 
         private val VISIBLE_SYSTEMS by lazy { SYSTEMS.filter { it.id !in HIDDEN_SYSTEMS } }
 
