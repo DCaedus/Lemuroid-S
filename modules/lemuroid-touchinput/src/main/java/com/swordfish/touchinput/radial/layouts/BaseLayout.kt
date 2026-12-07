@@ -153,6 +153,9 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     val maxSize = if (shared != null) minOf(primaryDialMaxSize, shared) else primaryDialMaxSize
     // Size padkit gave the main dial in the last measure.
     val primarySize = remember { intArrayOf(0) }
+    // Lemuroid-S: the circles' height in dial sizes, from the last measure. It follows the layout's
+    // shape (rotation), not its size, so it holds while the Size slider moves.
+    val heightPerDial = remember { floatArrayOf(0f) }
     val radialCoordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
 
     Layout(
@@ -185,23 +188,30 @@ private fun PadKitScope.SharedSizeLayoutRadial(
             functionButtons()
         },
     ) { measurables, constraints ->
-        val dialBefore = primarySize[0]
-        val extraBefore = group?.extraBelowPx(side, dialBefore) ?: 0
-        val reserved = extraBefore + functionRow.heightPx(dialBefore)
+        // Lemuroid-S: the room left for the circles is worked out from these constraints alone, in
+        // dial sizes, not from the dial of the last measure. The game screen measures the controls
+        // twice per frame; when the two measures disagreed (the last dial changed in between while a
+        // slider moved), the area above the controls kept the other measure's height.
+        val perDial = heightPerDial[0]
+        val radialMaxHeight =
+            when {
+                !constraints.hasBoundedHeight -> Constraints.Infinity
+                perDial <= 0f -> constraints.maxHeight
+                else -> {
+                    val below = (group?.extraBelowPx(side, DIAL_RATIO_UNIT) ?: 0) / DIAL_RATIO_UNIT.toFloat()
+                    val row = functionRow.heightPx(DIAL_RATIO_UNIT) / DIAL_RATIO_UNIT.toFloat()
+                    val dialFit = constraints.maxHeight / (perDial + below + row)
+                    // A pixel of slack, so rounding doesn't shrink the dial from one measure to the next.
+                    ((dialFit * perDial).roundToInt() + 1).coerceAtMost(constraints.maxHeight)
+                }
+            }
         val placeable =
             measurables.first().measure(
-                if (constraints.hasBoundedHeight) {
-                    constraints.copy(
-                        minWidth = 0,
-                        minHeight = 0,
-                        maxHeight = (constraints.maxHeight - reserved).coerceAtLeast(0),
-                    )
-                } else {
-                    constraints.copy(minWidth = 0, minHeight = 0)
-                },
+                constraints.copy(minWidth = 0, minHeight = 0, maxHeight = radialMaxHeight.coerceAtLeast(0)),
             )
         // Measuring the circles measured the main dial: its size now is this measure's.
         val dial = primarySize[0]
+        if (dial > 0) heightPerDial[0] = placeable.height / dial.toFloat()
         val extra = group?.extraBelowPx(side, dial) ?: 0
         val buttonSize = functionRow.buttonPx(dial)
         val buttons = measurables.drop(1).map { it.measure(Constraints.fixed(buttonSize, buttonSize)) }
@@ -225,9 +235,12 @@ private fun PadKitScope.SharedSizeLayoutRadial(
         // The whole width given (in portrait, half the screen), so the function row reaches its
         // edge; the circles stay in the middle of it.
         val width = maxOf(contentWidth, constraints.minWidth).coerceAtMost(constraints.maxWidth)
-        val height = (placeable.height + extra + rowHeight).coerceAtMost(constraints.maxHeight)
+        val content = placeable.height + extra + rowHeight
+        // Given a taller fixed height than needed, the controls sit at its bottom, like the rest.
+        val height = maxOf(content, constraints.minHeight).coerceAtMost(constraints.maxHeight)
+        val top = (height - content).coerceAtLeast(0)
         layout(width, height) {
-            placeable.place((width - placeable.width) / 2, 0)
+            placeable.place((width - placeable.width) / 2, top)
             // The space that lines the dials up goes between the circles and the function row,
             // which sits at the bottom, in the outer corner.
             var x = if (side == DialSizeGroup.Side.LEFT) 0 else width - rowWidth
@@ -239,6 +252,9 @@ private fun PadKitScope.SharedSizeLayoutRadial(
         }
     }
 }
+
+/** A dial size for working out sizes per dial ([DialSizeGroup.extraBelowPx], [FunctionRow.heightPx]). */
+private const val DIAL_RATIO_UNIT = 10_000
 
 /** Size of a function button, in dial sizes: the same as the buttons around the circles. */
 private val FUNCTION_BUTTON_SCALE = sin(PI.toFloat() / 12f).let { it / (1f - it) }

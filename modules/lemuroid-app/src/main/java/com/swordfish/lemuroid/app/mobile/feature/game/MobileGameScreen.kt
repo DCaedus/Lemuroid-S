@@ -198,9 +198,10 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         touchControlsVisibleState.value
 
                 if (isVisible) {
-                    // Lemuroid-S: both sides' main dials get the same size (see DialSizeGroup).
-                    val dialSizeGroup =
-                        remember(currentControllerConfig, touchControllerSettings, isLandscape) { DialSizeGroup() }
+                    // Lemuroid-S: both sides' main dials get the same size (see DialSizeGroup). Not made
+                    // again when a slider moves: a new one starts empty, and until both sides reported
+                    // again they had different sizes, leaving empty space above the controls.
+                    val dialSizeGroup = remember(currentControllerConfig, isLandscape) { DialSizeGroup() }
                     CompositionLocalProvider(
                         LocalDialSizeGroup provides dialSizeGroup,
                         LocalLemuroidPadTheme provides LemuroidPadTheme(),
