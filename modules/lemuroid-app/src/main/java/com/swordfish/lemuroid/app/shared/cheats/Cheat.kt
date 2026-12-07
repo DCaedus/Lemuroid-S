@@ -12,9 +12,11 @@ data class Cheat(
     /** Shown at the top of its section. */
     val pinned: Boolean = false,
 ) {
-    /** Identifies the cheat while the game runs, even if the list around it changes. */
-    val key: String
-        get() = "$description\u0000$code"
+    /**
+     * Identifies the cheat while the game runs, even if the list around it changes. Made once: lists
+     * of thousands of cheats look it up all the time.
+     */
+    val key: String = "$description\u0000$code"
 
     companion object {
         /** A code typed by the user, one line per code line, as stored in .cht files ("line+line"). */

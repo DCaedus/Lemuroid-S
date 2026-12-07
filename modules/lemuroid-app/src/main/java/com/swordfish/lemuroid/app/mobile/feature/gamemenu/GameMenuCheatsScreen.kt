@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.derivedStateOf
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import android.content.Context
 import android.content.Intent
@@ -11,7 +14,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -48,7 +50,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.material.icons.Icons
@@ -212,7 +213,8 @@ fun GameMenuCheatsScreen(
     // the top acts on the selected cheats. Back leaves it.
     BackHandler(enabled = selection != null) { selection = null }
     val loadedCheats = cheats ?: emptyList()
-    val selectedCheats = selection?.let { ids -> loadedCheats.filter { it.id in ids } } ?: emptyList()
+    val selectedCheats =
+        remember(cheats, selection) { selection?.let { ids -> loadedCheats.filter { it.id in ids } } ?: emptyList() }
 
     Column(modifier = Modifier.fillMaxSize()) {
         if (selection != null) {
@@ -244,7 +246,10 @@ fun GameMenuCheatsScreen(
                     listOf(
                         R.string.cheats_section_yours to loaded.orEmpty().filter { it.custom },
                         R.string.cheats_section_database to loaded.orEmpty().filter { !it.custom },
-                    ).map { (title, list) -> title to list.sortedByDescending { it.pinned } }
+                    ).map { (title, list) ->
+                        // Each row's list key, made once (index too: two cheats can share a name and code).
+                        title to list.sortedByDescending { it.pinned }.mapIndexed { index, cheat -> "$title-$index-${cheat.key}" to cheat }
+                    }
                 }
             LazyColumn(
                 modifier = Modifier.fillMaxWidth(),
@@ -274,8 +279,7 @@ fun GameMenuCheatsScreen(
                         sections.forEach { (title, list) ->
                             if (list.isEmpty()) return@forEach
                             item(key = "header$title") { SectionHeader(stringResource(title)) }
-                            // Index in the key too: two cheats can share a name and code.
-                            itemsIndexed(list, key = { index, cheat -> "$title-$index-${cheat.key}" }) { _, cheat ->
+                            items(list, key = { it.first }, contentType = { "cheat" }) { (_, cheat) ->
                                 val selected = selection?.let { cheat.id in it }
                                 CheatRow(
                                     cheat = cheat,
@@ -553,7 +557,8 @@ private fun CheatRow(
             }
             Switch(checked = enabled, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
         }
-        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+        // Only composed while open: an idle menu in each of thousands of rows slows scrolling.
+        if (menuOpen) DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(if (cheat.pinned) R.string.cheats_unpin else R.string.cheats_pin)) },
                 leadingIcon = { Icon(PushPinIcon, contentDescription = null) },
@@ -654,65 +659,57 @@ private fun RowScope.GridButton(
     }
 }
 
-/** A scrollbar for [state]: shows where the list is and can be dragged. */
+/**
+ * A scrollbar for [listState]: shows where the list is and can be dragged. Lemuroid-S: a lazy list only
+ * knows the rows on screen; the rest are taken to be as tall as those on average. Where the thumb is
+ * gets read while placing it, not while composing, so scrolling doesn't rebuild the screen each frame.
+ */
 @Composable
 private fun BoxScope.VerticalScrollbar(listState: LazyListState) {
-    // Lemuroid-S: a lazy list only knows the rows on screen; the rest are taken to be as tall as
-    // those on average.
-    val info = listState.layoutInfo
-    val visible = info.visibleItemsInfo
-    if (visible.isEmpty()) return
-    val average = visible.sumOf { it.size }.toFloat() / visible.size
-    val viewportHeight = (info.viewportEndOffset - info.viewportStartOffset).toFloat()
-    val contentHeight = average * info.totalItemsCount
-    val maxValue = (contentHeight - viewportHeight).roundToInt()
-    if (maxValue <= 0) return
-    val value =
-        (listState.firstVisibleItemIndex * average + listState.firstVisibleItemScrollOffset)
-            .roundToInt()
-            .coerceIn(0, maxValue)
-    val state = ScrollbarPosition(value, maxValue, viewportHeight.roundToInt(), listState)
-    VerticalScrollbar(state)
-}
-
-private class ScrollbarPosition(
-    val value: Int,
-    val maxValue: Int,
-    val viewportSize: Int,
-    val list: LazyListState,
-) {
-    suspend fun scrollBy(pixels: Float) {
-        list.scrollBy(pixels)
-    }
-}
-
-@Composable
-private fun BoxScope.VerticalScrollbar(state: ScrollbarPosition) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     var dragging by remember { mutableStateOf(false) }
-    BoxWithConstraints(modifier = Modifier.align(Alignment.TopEnd).fillMaxHeight().width(16.dp)) {
-        val track = constraints.maxHeight.toFloat()
-        val viewport = state.viewportSize.toFloat().coerceAtLeast(1f)
-        val minThumb = with(density) { 40.dp.toPx() }
-        val thumb = (track * viewport / (viewport + state.maxValue)).coerceIn(minThumb.coerceAtMost(track), track)
-        val travel = (track - thumb).coerceAtLeast(1f)
-        val offset = travel * state.value / state.maxValue
-        val pixelsPerTravel by rememberUpdatedState(state.maxValue / travel)
+    var track by remember { mutableIntStateOf(0) }
+    val geometry by remember(listState) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            val visible = info.visibleItemsInfo
+            if (visible.isEmpty()) return@derivedStateOf null
+            // Whole pixels, so rows of slightly different heights don't change it every frame.
+            val average = (visible.sumOf { it.size }.toFloat() / visible.size).roundToInt().toFloat()
+            val viewport = (info.viewportEndOffset - info.viewportStartOffset).toFloat().coerceAtLeast(1f)
+            val maxValue = average * info.totalItemsCount - viewport
+            if (maxValue <= 0f) null else ScrollbarGeometry(average, viewport, maxValue)
+        }
+    }
+    val current = geometry ?: return
+    val minThumb = with(density) { 40.dp.toPx() }
+    val trackPx = track.toFloat()
+    val thumb = (trackPx * current.viewport / (current.viewport + current.maxValue)).coerceIn(minThumb.coerceAtMost(trackPx), trackPx)
+    val travel = (trackPx - thumb).coerceAtLeast(1f)
+    val pixelsPerTravel by rememberUpdatedState(current.maxValue / travel)
+    Box(
+        modifier = Modifier.align(Alignment.TopEnd).fillMaxHeight().width(16.dp).onSizeChanged { track = it.height },
+    ) {
         Box(
             modifier =
                 Modifier
-                    .offset { IntOffset(0, offset.roundToInt()) }
+                    .offset {
+                        val value =
+                            (listState.firstVisibleItemIndex * current.average + listState.firstVisibleItemScrollOffset)
+                                .coerceIn(0f, current.maxValue)
+                        IntOffset(0, (travel * value / current.maxValue).roundToInt())
+                    }
                     .fillMaxWidth()
                     .height(with(density) { thumb.toDp() })
-                    .pointerInput(state.list) {
+                    .pointerInput(listState) {
                         detectVerticalDragGestures(
                             onDragStart = { dragging = true },
                             onDragEnd = { dragging = false },
                             onDragCancel = { dragging = false },
                         ) { change, amount ->
                             change.consume()
-                            scope.launch { state.scrollBy(amount * pixelsPerTravel) }
+                            scope.launch { listState.scrollBy(amount * pixelsPerTravel) }
                         }
                     },
             contentAlignment = Alignment.TopEnd,
@@ -731,6 +728,9 @@ private fun BoxScope.VerticalScrollbar(state: ScrollbarPosition) {
         }
     }
 }
+
+/** Row height (average of those on screen), visible height and how far the list scrolls, in pixels. */
+private data class ScrollbarGeometry(val average: Float, val viewport: Float, val maxValue: Float)
 
 /** Material's "push pin" (not in the core icons set). */
 private val PushPinIcon: ImageVector by lazy {

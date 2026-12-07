@@ -32,8 +32,6 @@ object GameScreenLayout {
             val gameContainer = createRefFor(CONSTRAINTS_GAME_CONTAINER)
             val bottomContainer = createRefFor(CONSTRAINTS_BOTTOM_CONTAINER)
 
-            val gamePadChain = createHorizontalChain(leftPad, rightPad, chainStyle = ChainStyle.SpreadInside)
-
             // Lemuroid-S: the controls area starts at the taller of the two pads, so no button
             // sticks out of its background.
             val padsTop = createTopBarrier(leftPad, rightPad)
@@ -56,18 +54,18 @@ object GameScreenLayout {
                 bottom.linkTo(parent.bottom)
             }
 
-            constrain(gamePadChain) {
+            // Lemuroid-S: each side gets exactly half the width. With a chain the sides were also
+            // measured at other widths while the layout was worked out; the controls size themselves
+            // to the width, so the area above them sometimes kept a taller size than they ended up.
+            constrain(leftPad) {
+                width = Dimension.percent(0.5f)
                 absoluteLeft.linkTo(parent.absoluteLeft)
-                absoluteRight.linkTo(parent.absoluteRight)
-            }
-
-            constrain(rightPad) {
-                width = Dimension.fillToConstraints
                 bottom.linkTo(parent.bottom)
             }
 
-            constrain(leftPad) {
-                width = Dimension.fillToConstraints
+            constrain(rightPad) {
+                width = Dimension.percent(0.5f)
+                absoluteRight.linkTo(parent.absoluteRight)
                 bottom.linkTo(parent.bottom)
             }
 
