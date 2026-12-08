@@ -19,6 +19,7 @@
 #include <jni.h>
 
 #include <EGL/egl.h>
+#include <GLES3/gl3.h>
 
 #include <string>
 #include <utility>
@@ -630,6 +631,77 @@ void LibretroDroid::pause() {
     input = nullptr;
 }
 
+namespace {
+
+/**
+ * Lemuroid-S: saves the GL state a hardware-rendered core left bound, resets what Video::renderFrame
+ * relies on to defaults, and restores everything when it goes out of scope.
+ */
+class CoreGLStateGuard {
+public:
+    CoreGLStateGuard() {
+        glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &vertexArray);
+        glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &arrayBuffer);
+        glGetIntegerv(GL_CURRENT_PROGRAM, &program);
+        glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &drawFramebuffer);
+        glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &readFramebuffer);
+        glGetIntegerv(GL_ACTIVE_TEXTURE, &activeTexture);
+        for (GLint unit = 0; unit < UNITS; unit++) {
+            glActiveTexture(GL_TEXTURE0 + unit);
+            glGetIntegerv(GL_TEXTURE_BINDING_2D, &textures[unit]);
+            glGetIntegerv(GL_SAMPLER_BINDING, &samplers[unit]);
+            glBindSampler(unit, 0);
+        }
+        glActiveTexture(GL_TEXTURE0);
+        glGetIntegerv(GL_VIEWPORT, viewport);
+        glGetBooleanv(GL_COLOR_WRITEMASK, colorMask);
+        for (int i = 0; i < CAPS; i++) {
+            enabled[i] = glIsEnabled(CAP_LIST[i]);
+            glDisable(CAP_LIST[i]);
+        }
+
+        glBindVertexArray(0);
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    }
+
+    ~CoreGLStateGuard() {
+        for (int i = 0; i < CAPS; i++) {
+            if (enabled[i]) glEnable(CAP_LIST[i]);
+        }
+        glColorMask(colorMask[0], colorMask[1], colorMask[2], colorMask[3]);
+        glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+        for (GLint unit = 0; unit < UNITS; unit++) {
+            glActiveTexture(GL_TEXTURE0 + unit);
+            glBindTexture(GL_TEXTURE_2D, textures[unit]);
+            glBindSampler(unit, samplers[unit]);
+        }
+        glActiveTexture(activeTexture);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, drawFramebuffer);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, readFramebuffer);
+        glUseProgram(program);
+        glBindVertexArray(vertexArray);
+        glBindBuffer(GL_ARRAY_BUFFER, arrayBuffer);
+    }
+
+private:
+    static constexpr int UNITS = 2;
+    static constexpr int CAPS = 7;
+    static constexpr GLenum CAP_LIST[CAPS] = {
+        GL_BLEND, GL_SCISSOR_TEST, GL_STENCIL_TEST, GL_DEPTH_TEST, GL_CULL_FACE, GL_DITHER,
+        GL_RASTERIZER_DISCARD
+    };
+
+    GLint vertexArray = 0, arrayBuffer = 0, program = 0;
+    GLint drawFramebuffer = 0, readFramebuffer = 0, activeTexture = GL_TEXTURE0;
+    GLint textures[UNITS] = {}, samplers[UNITS] = {};
+    GLint viewport[4] = {};
+    GLboolean colorMask[4] = {GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE};
+    GLboolean enabled[CAPS] = {};
+};
+
+} // namespace
+
 void LibretroDroid::step() {
     std::lock_guard<std::mutex> lock(coreLock);
 
@@ -666,8 +738,14 @@ void LibretroDroid::step() {
     // While fast-forwarding, always put a picture on screen: if this step produced no new one,
     // draw the last one again (see Video::renderFrame).
     const bool gotNewPicture = newPictures.load() != picturesBefore;
-    if (video && (!video->rendersInVideoCallback() || !gotNewPicture)) {
+    if (video && !video->rendersInVideoCallback()) {
         video->renderFrame(fastForwarding && !gotNewPicture);
+    } else if (video && !gotNewPicture) {
+        // Hardware-rendered core, drawn outside its video callback: the GL state is the core's own
+        // (its vertex array, buffers, samplers, blending...). Draw from a clean state and give the core
+        // its state back, or the picture comes out wrong and the core's rendering breaks (3DS).
+        CoreGLStateGuard guard;
+        video->renderFrame(fastForwarding);
     }
 
     if (fpsSync) {
