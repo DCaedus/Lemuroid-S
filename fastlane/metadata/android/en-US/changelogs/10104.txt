@@ -1,4 +1,5 @@
 - Nintendo 3DS support
+- App color setting: wallpaper colors, more vivid wallpaper colors or a color of your choice
 - Cheats list is faster with many cheats
 - Fixed empty space above the touch controls while editing them
 - Fixed the picture freezing with fast-forward in some games

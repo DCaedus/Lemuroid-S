@@ -466,4 +466,18 @@
     <string name="video_filter_resolution_message">Videosuotimet Automaattinen (CRT, LCD) ja HD on tehty alkuperäiselle resoluutiolle, eivätkä ne näytä hyviltä korkeammilla. Valitse suodin kohteelle %1$s.\nVoit vaihtaa sen milloin tahansa kohdassa Videosuodin.</string>
     <string name="video_filter_resolution_message_chosen">Videosuodin %1$s on tehty alkuperäiselle resoluutiolle, eikä se välttämättä näytä hyvältä korkeammilla. Vaihda suodin kohteelle %2$s tai pidä se.\nVoit vaihtaa sen milloin tahansa kohdassa Videosuodin.</string>
     <string name="video_filter_keep">Pidä</string>
+    <string name="settings_title_app_color">Sovelluksen väri</string>
+    <string name="app_color_default">Oletus</string>
+    <string name="app_color_wallpaper">Taustakuva</string>
+    <string name="app_color_wallpaper_vivid">Taustakuva (eloisa)</string>
+    <string name="app_color_red">Punainen</string>
+    <string name="app_color_orange">Oranssi</string>
+    <string name="app_color_yellow">Keltainen</string>
+    <string name="app_color_green">Vihreä</string>
+    <string name="app_color_teal">Sinivihreä</string>
+    <string name="app_color_cyan">Syaani</string>
+    <string name="app_color_blue">Sininen</string>
+    <string name="app_color_indigo">Indigo</string>
+    <string name="app_color_purple">Violetti</string>
+    <string name="app_color_pink">Pinkki</string>
 </resources>

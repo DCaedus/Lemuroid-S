@@ -470,4 +470,18 @@
     <string name="video_filter_resolution_message">自动（CRT、LCD）和 HD 视频滤镜是为原始分辨率设计的，在更高分辨率下效果不佳。请为 %1$s 选择滤镜。\n你可以随时在“视频滤镜”中更改。</string>
     <string name="video_filter_resolution_message_chosen">%1$s 视频滤镜是为原始分辨率设计的，在更高分辨率下可能效果不佳。可以为 %2$s 更换滤镜，或保留它。\n你可以随时在“视频滤镜”中更改。</string>
     <string name="video_filter_keep">保留</string>
+    <string name="settings_title_app_color">应用颜色</string>
+    <string name="app_color_default">默认</string>
+    <string name="app_color_wallpaper">壁纸</string>
+    <string name="app_color_wallpaper_vivid">壁纸（鲜艳）</string>
+    <string name="app_color_red">红色</string>
+    <string name="app_color_orange">橙色</string>
+    <string name="app_color_yellow">黄色</string>
+    <string name="app_color_green">绿色</string>
+    <string name="app_color_teal">青绿色</string>
+    <string name="app_color_cyan">青色</string>
+    <string name="app_color_blue">蓝色</string>
+    <string name="app_color_indigo">靛蓝</string>
+    <string name="app_color_purple">紫色</string>
+    <string name="app_color_pink">粉色</string>
 </resources>

@@ -470,4 +470,18 @@
     <string name="video_filter_resolution_message">Видеофильтры «Автоматически» (CRT, LCD) и HD рассчитаны на исходное разрешение и плохо выглядят при более высоком. Выберите фильтр для %1$s.\nЕго можно изменить в любой момент в разделе «Видеофильтр».</string>
     <string name="video_filter_resolution_message_chosen">Видеофильтр «%1$s» рассчитан на исходное разрешение и может плохо выглядеть при более высоком. Смените фильтр для %2$s или оставьте его.\nЕго можно изменить в любой момент в разделе «Видеофильтр».</string>
     <string name="video_filter_keep">Оставить</string>
+    <string name="settings_title_app_color">Цвет приложения</string>
+    <string name="app_color_default">По умолчанию</string>
+    <string name="app_color_wallpaper">Обои</string>
+    <string name="app_color_wallpaper_vivid">Обои (ярче)</string>
+    <string name="app_color_red">Красный</string>
+    <string name="app_color_orange">Оранжевый</string>
+    <string name="app_color_yellow">Жёлтый</string>
+    <string name="app_color_green">Зелёный</string>
+    <string name="app_color_teal">Бирюзовый</string>
+    <string name="app_color_cyan">Голубой</string>
+    <string name="app_color_blue">Синий</string>
+    <string name="app_color_indigo">Индиго</string>
+    <string name="app_color_purple">Фиолетовый</string>
+    <string name="app_color_pink">Розовый</string>
 </resources>

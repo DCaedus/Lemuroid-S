@@ -467,4 +467,18 @@
     <string name="video_filter_resolution_message">自動（CRT、LCD）與 HD 視訊濾鏡是為原始解析度設計的，在更高解析度下效果不佳。請為 %1$s 選擇濾鏡。\n你可以隨時在「視訊濾鏡」中變更。</string>
     <string name="video_filter_resolution_message_chosen">%1$s 視訊濾鏡是為原始解析度設計的，在更高解析度下可能效果不佳。可以為 %2$s 更換濾鏡，或保留它。\n你可以隨時在「視訊濾鏡」中變更。</string>
     <string name="video_filter_keep">保留</string>
+    <string name="settings_title_app_color">應用程式顏色</string>
+    <string name="app_color_default">預設</string>
+    <string name="app_color_wallpaper">桌布</string>
+    <string name="app_color_wallpaper_vivid">桌布（鮮豔）</string>
+    <string name="app_color_red">紅色</string>
+    <string name="app_color_orange">橙色</string>
+    <string name="app_color_yellow">黃色</string>
+    <string name="app_color_green">綠色</string>
+    <string name="app_color_teal">藍綠色</string>
+    <string name="app_color_cyan">青色</string>
+    <string name="app_color_blue">藍色</string>
+    <string name="app_color_indigo">靛藍</string>
+    <string name="app_color_purple">紫色</string>
+    <string name="app_color_pink">粉紅色</string>
 </resources>

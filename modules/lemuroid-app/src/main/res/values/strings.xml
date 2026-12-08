@@ -523,4 +523,18 @@
     <string name="video_filter_resolution_message">The Auto (CRT, LCD) and HD video filters are made for the original resolution and don\'t look good at higher ones. Choose the filter for %1$s.\nYou can change it anytime in Video filter.</string>
     <string name="video_filter_resolution_message_chosen">The %1$s video filter is made for the original resolution and may not look good at higher ones. Switch the filter for %2$s, or keep it.\nYou can change it anytime in Video filter.</string>
     <string name="video_filter_keep">Keep</string>
+    <string name="settings_title_app_color">App color</string>
+    <string name="app_color_default">Default</string>
+    <string name="app_color_wallpaper">Wallpaper</string>
+    <string name="app_color_wallpaper_vivid">Wallpaper (vivid)</string>
+    <string name="app_color_red">Red</string>
+    <string name="app_color_orange">Orange</string>
+    <string name="app_color_yellow">Yellow</string>
+    <string name="app_color_green">Green</string>
+    <string name="app_color_teal">Teal</string>
+    <string name="app_color_cyan">Cyan</string>
+    <string name="app_color_blue">Blue</string>
+    <string name="app_color_indigo">Indigo</string>
+    <string name="app_color_purple">Purple</string>
+    <string name="app_color_pink">Pink</string>
 </resources>

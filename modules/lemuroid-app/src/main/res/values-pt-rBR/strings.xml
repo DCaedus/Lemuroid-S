@@ -470,4 +470,18 @@
     <string name="video_filter_resolution_message">Os filtros de vídeo Automático (CRT, LCD) e HD são feitos para a resolução original e não ficam bons em resoluções maiores. Escolha o filtro para %1$s.\nVocê pode mudar quando quiser em Filtro de vídeo.</string>
     <string name="video_filter_resolution_message_chosen">O filtro de vídeo %1$s é feito para a resolução original e pode não ficar bom em resoluções maiores. Troque o filtro para %2$s ou mantenha.\nVocê pode mudar quando quiser em Filtro de vídeo.</string>
     <string name="video_filter_keep">Manter</string>
+    <string name="settings_title_app_color">Cor do app</string>
+    <string name="app_color_default">Padrão</string>
+    <string name="app_color_wallpaper">Plano de fundo</string>
+    <string name="app_color_wallpaper_vivid">Plano de fundo (vivo)</string>
+    <string name="app_color_red">Vermelho</string>
+    <string name="app_color_orange">Laranja</string>
+    <string name="app_color_yellow">Amarelo</string>
+    <string name="app_color_green">Verde</string>
+    <string name="app_color_teal">Verde-azulado</string>
+    <string name="app_color_cyan">Ciano</string>
+    <string name="app_color_blue">Azul</string>
+    <string name="app_color_indigo">Índigo</string>
+    <string name="app_color_purple">Roxo</string>
+    <string name="app_color_pink">Rosa</string>
 </resources>

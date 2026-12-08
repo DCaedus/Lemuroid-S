@@ -451,4 +451,18 @@
     <string name="video_filter_resolution_message">Els filtres de vídeo Automàtic (CRT, LCD) i HD estan fets per a la resolució original i no es veuen bé a resolucions més altes. Tria el filtre per a %1$s.\nEl pots canviar quan vulguis a Filtre de vídeo.</string>
     <string name="video_filter_resolution_message_chosen">El filtre de vídeo %1$s està fet per a la resolució original i pot no veure\'s bé a resolucions més altes. Canvia el filtre per a %2$s o mantén-lo.\nEl pots canviar quan vulguis a Filtre de vídeo.</string>
     <string name="video_filter_keep">Mantén</string>
+    <string name="settings_title_app_color">Color de l\'aplicació</string>
+    <string name="app_color_default">Predeterminat</string>
+    <string name="app_color_wallpaper">Fons de pantalla</string>
+    <string name="app_color_wallpaper_vivid">Fons de pantalla (viu)</string>
+    <string name="app_color_red">Vermell</string>
+    <string name="app_color_orange">Taronja</string>
+    <string name="app_color_yellow">Groc</string>
+    <string name="app_color_green">Verd</string>
+    <string name="app_color_teal">Verd blavós</string>
+    <string name="app_color_cyan">Cian</string>
+    <string name="app_color_blue">Blau</string>
+    <string name="app_color_indigo">Índigo</string>
+    <string name="app_color_purple">Porpra</string>
+    <string name="app_color_pink">Rosa</string>
 </resources>

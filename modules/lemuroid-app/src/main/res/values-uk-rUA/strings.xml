@@ -469,4 +469,18 @@
     <string name="video_filter_resolution_message">Відеофільтри «Авто» (CRT, LCD) і HD розраховані на початкову роздільність і погано виглядають за вищої. Виберіть фільтр для %1$s.\nЙого можна змінити будь-коли в розділі «Відеофільтр».</string>
     <string name="video_filter_resolution_message_chosen">Відеофільтр «%1$s» розрахований на початкову роздільність і може погано виглядати за вищої. Змініть фільтр для %2$s або залиште його.\nЙого можна змінити будь-коли в розділі «Відеофільтр».</string>
     <string name="video_filter_keep">Залишити</string>
+    <string name="settings_title_app_color">Колір застосунку</string>
+    <string name="app_color_default">За замовчуванням</string>
+    <string name="app_color_wallpaper">Шпалери</string>
+    <string name="app_color_wallpaper_vivid">Шпалери (яскравіше)</string>
+    <string name="app_color_red">Червоний</string>
+    <string name="app_color_orange">Помаранчевий</string>
+    <string name="app_color_yellow">Жовтий</string>
+    <string name="app_color_green">Зелений</string>
+    <string name="app_color_teal">Бірюзовий</string>
+    <string name="app_color_cyan">Блакитний</string>
+    <string name="app_color_blue">Синій</string>
+    <string name="app_color_indigo">Індиго</string>
+    <string name="app_color_purple">Фіолетовий</string>
+    <string name="app_color_pink">Рожевий</string>
 </resources>

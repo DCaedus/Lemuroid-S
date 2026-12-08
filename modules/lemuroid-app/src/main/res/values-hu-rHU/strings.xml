@@ -451,4 +451,18 @@
     <string name="video_filter_resolution_message">Az Automatikus (CRT, LCD) és a HD videószűrő az eredeti felbontáshoz készült, nagyobb felbontáson nem néz ki jól. Válaszd ki a szűrőt ehhez: %1$s.\nBármikor módosíthatod a Videószűrőben.</string>
     <string name="video_filter_resolution_message_chosen">A(z) %1$s videószűrő az eredeti felbontáshoz készült, és nagyobb felbontáson nem biztos, hogy jól néz ki. Válts szűrőt ehhez: %2$s, vagy tartsd meg.\nBármikor módosíthatod a Videószűrőben.</string>
     <string name="video_filter_keep">Megtartás</string>
+    <string name="settings_title_app_color">Alkalmazás színe</string>
+    <string name="app_color_default">Alapértelmezett</string>
+    <string name="app_color_wallpaper">Háttérkép</string>
+    <string name="app_color_wallpaper_vivid">Háttérkép (élénk)</string>
+    <string name="app_color_red">Piros</string>
+    <string name="app_color_orange">Narancs</string>
+    <string name="app_color_yellow">Sárga</string>
+    <string name="app_color_green">Zöld</string>
+    <string name="app_color_teal">Kékeszöld</string>
+    <string name="app_color_cyan">Cián</string>
+    <string name="app_color_blue">Kék</string>
+    <string name="app_color_indigo">Indigó</string>
+    <string name="app_color_purple">Lila</string>
+    <string name="app_color_pink">Rózsaszín</string>
 </resources>

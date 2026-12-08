@@ -473,4 +473,18 @@
     <string name="video_filter_resolution_message">ビデオフィルターの自動 (CRT、LCD) とHDは元の解像度向けで、高解像度ではきれいに見えません。%1$s のフィルターを選んでください。\nビデオフィルターからいつでも変更できます。</string>
     <string name="video_filter_resolution_message_chosen">ビデオフィルター「%1$s」は元の解像度向けのため、高解像度ではきれいに見えない場合があります。%2$s のフィルターを変更するか、そのままにしてください。\nビデオフィルターからいつでも変更できます。</string>
     <string name="video_filter_keep">そのまま</string>
+    <string name="settings_title_app_color">アプリの色</string>
+    <string name="app_color_default">デフォルト</string>
+    <string name="app_color_wallpaper">壁紙</string>
+    <string name="app_color_wallpaper_vivid">壁紙（鮮やか）</string>
+    <string name="app_color_red">赤</string>
+    <string name="app_color_orange">オレンジ</string>
+    <string name="app_color_yellow">黄</string>
+    <string name="app_color_green">緑</string>
+    <string name="app_color_teal">ティール</string>
+    <string name="app_color_cyan">シアン</string>
+    <string name="app_color_blue">青</string>
+    <string name="app_color_indigo">インディゴ</string>
+    <string name="app_color_purple">紫</string>
+    <string name="app_color_pink">ピンク</string>
 </resources>

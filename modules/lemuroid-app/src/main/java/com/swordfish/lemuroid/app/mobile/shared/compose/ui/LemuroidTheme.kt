@@ -3,6 +3,7 @@ package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.luminance
+import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -106,8 +107,9 @@ private val DarkColorScheme =
     )
 
 /**
- * Lemuroid-S theme options (Settings > General): "Wallpaper colors" (Material You, Android 12+, on by
- * default like Lemuroid) and "Pure black" backgrounds for OLED screens. Changes apply right away.
+ * Lemuroid-S theme options (Settings > Interface): Theme (light/dark), App color (Lemuroid-S's own,
+ * the wallpaper's, the wallpaper's made more vivid, or a fixed colour) and "Pure black" backgrounds for
+ * OLED screens. Changes apply right away.
  */
 @Composable
 fun AppTheme(
@@ -136,17 +138,10 @@ private fun AppColors(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val wallpaperColors by rememberBooleanPreference(stringResource(R.string.pref_key_wallpaper_colors), false)
+    val appColor by rememberStringPreference(stringResource(R.string.pref_key_app_color), defaultAppColor(context))
     val pureBlack by rememberBooleanPreference(stringResource(R.string.pref_key_pure_black), false)
 
-    val dynamicColor = wallpaperColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val baseColors =
-        when {
-            dynamicColor && darkTheme -> dynamicDarkColorScheme(context)
-            dynamicColor && !darkTheme -> dynamicLightColorScheme(context)
-            darkTheme -> DarkColorScheme
-            else -> LightColorScheme
-        }
+    val baseColors = remember(appColor, darkTheme) { appColorScheme(context, appColor, darkTheme) }
     val colors =
         when {
             pureBlack && darkTheme -> baseColors.pureBlack()
@@ -154,10 +149,10 @@ private fun AppColors(
         }
 
     // Lemuroid-S: standard Material 3 colours (the main screens add soft light in two corners).
-    // Switching theme, wallpaper colors or pure black fades the colours instead of jumping.
+    // Switching theme, app color or pure black fades the colours instead of jumping.
     MaterialTheme(colorScheme = animateColorScheme(colors)) {
         CompositionLocalProvider(
-            LocalWallpaperColors provides dynamicColor,
+            LocalWallpaperColors provides (baseColors !== defaultScheme(darkTheme)),
             LocalPureBlack provides (pureBlack && darkTheme),
             LocalDarkTheme provides darkTheme,
         ) {
@@ -166,7 +161,71 @@ private fun AppColors(
     }
 }
 
-/** Lemuroid-S: true when the app's colours come from the wallpaper. */
+private fun defaultScheme(darkTheme: Boolean): ColorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+
+/** Lemuroid-S: values of the App color setting. */
+const val APP_COLOR_DEFAULT = "default"
+const val APP_COLOR_WALLPAPER = "wallpaper"
+const val APP_COLOR_WALLPAPER_VIVID = "wallpaper_vivid"
+
+/** Lemuroid-S: the App color setting's fixed colours (value to seed colour). */
+val APP_COLOR_PRESETS: List<Pair<String, Int>> =
+    listOf(
+        "red" to 0xFFE53935.toInt(),
+        "orange" to 0xFFFB8C00.toInt(),
+        "yellow" to 0xFFFDD835.toInt(),
+        "green" to 0xFF43A047.toInt(),
+        "teal" to 0xFF00897B.toInt(),
+        "cyan" to 0xFF00ACC1.toInt(),
+        "blue" to 0xFF1E88E5.toInt(),
+        "indigo" to 0xFF3949AB.toInt(),
+        "purple" to 0xFF8E24AA.toInt(),
+        "pink" to 0xFFD81B60.toInt(),
+    )
+
+/** Wallpaper colours need Android 12. */
+fun wallpaperColorsSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+/**
+ * Lemuroid-S: the App color when never chosen: the wallpaper's if the older "Wallpaper colors" switch
+ * was on, Lemuroid-S's own otherwise.
+ */
+fun defaultAppColor(context: Context): String {
+    val preferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
+    val wallpaper = preferences.getBoolean(context.getString(R.string.pref_key_wallpaper_colors), false)
+    return if (wallpaper && wallpaperColorsSupported()) APP_COLOR_WALLPAPER else APP_COLOR_DEFAULT
+}
+
+/** Lemuroid-S: the colour scheme for an App color value (see the setting). */
+fun appColorScheme(
+    context: Context,
+    appColor: String,
+    darkTheme: Boolean,
+): ColorScheme {
+    APP_COLOR_PRESETS.firstOrNull { it.first == appColor }?.let { (_, seed) ->
+        return SeededColors.scheme(SeededColors.hueOf(seed), darkTheme)
+    }
+    if (!wallpaperColorsSupported()) return defaultScheme(darkTheme)
+    return when (appColor) {
+        APP_COLOR_WALLPAPER -> if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        APP_COLOR_WALLPAPER_VIVID -> {
+            // Android's seed colour from the wallpaper (or the colour picked in the phone's wallpaper
+            // settings). Its hue is kept; the scheme is built more colourful than Android's own. An almost
+            // grey wallpaper colour has no real hue to boost: Android's own scheme is kept then.
+            val seed = context.getColor(android.R.color.system_accent1_500)
+            if (SeededColors.chromaOf(seed) < MIN_VIVID_SEED_CHROMA) {
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            } else {
+                SeededColors.scheme(SeededColors.hueOf(seed), darkTheme)
+            }
+        }
+        else -> defaultScheme(darkTheme)
+    }
+}
+
+private const val MIN_VIVID_SEED_CHROMA = 6.0
+
+/** Lemuroid-S: true when the app's colours aren't Lemuroid-S's own (wallpaper or a chosen colour). */
 val LocalWallpaperColors = staticCompositionLocalOf { false }
 
 /** Lemuroid-S: true when the app shows its dark theme (from the Theme setting or the system). */

@@ -470,4 +470,18 @@
     <string name="video_filter_resolution_message">Videofiltren Auto (CRT, LCD) och HD är gjorda för originalupplösningen och ser inte bra ut i högre upplösningar. Välj filter för %1$s.\nDu kan ändra det när som helst under Videofilter.</string>
     <string name="video_filter_resolution_message_chosen">Videofiltret %1$s är gjort för originalupplösningen och kanske inte ser bra ut i högre upplösningar. Byt filter för %2$s eller behåll det.\nDu kan ändra det när som helst under Videofilter.</string>
     <string name="video_filter_keep">Behåll</string>
+    <string name="settings_title_app_color">Appfärg</string>
+    <string name="app_color_default">Standard</string>
+    <string name="app_color_wallpaper">Bakgrund</string>
+    <string name="app_color_wallpaper_vivid">Bakgrund (livfull)</string>
+    <string name="app_color_red">Röd</string>
+    <string name="app_color_orange">Orange</string>
+    <string name="app_color_yellow">Gul</string>
+    <string name="app_color_green">Grön</string>
+    <string name="app_color_teal">Blågrön</string>
+    <string name="app_color_cyan">Cyan</string>
+    <string name="app_color_blue">Blå</string>
+    <string name="app_color_indigo">Indigo</string>
+    <string name="app_color_purple">Lila</string>
+    <string name="app_color_pink">Rosa</string>
 </resources>

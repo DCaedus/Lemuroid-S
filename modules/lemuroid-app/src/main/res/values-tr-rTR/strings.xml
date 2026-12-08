@@ -471,4 +471,18 @@ $SYSTEMS.
     <string name="video_filter_resolution_message">Otomatik (CRT, LCD) ve HD video filtreleri orijinal çözünürlük için yapılmıştır ve daha yüksek çözünürlüklerde iyi görünmez. %1$s için filtreyi seçin.\nİstediğiniz zaman Video filtresi\'nden değiştirebilirsiniz.</string>
     <string name="video_filter_resolution_message_chosen">%1$s video filtresi orijinal çözünürlük için yapılmıştır ve daha yüksek çözünürlüklerde iyi görünmeyebilir. %2$s için filtreyi değiştirin veya koruyun.\nİstediğiniz zaman Video filtresi\'nden değiştirebilirsiniz.</string>
     <string name="video_filter_keep">Koru</string>
+    <string name="settings_title_app_color">Uygulama rengi</string>
+    <string name="app_color_default">Varsayılan</string>
+    <string name="app_color_wallpaper">Duvar kağıdı</string>
+    <string name="app_color_wallpaper_vivid">Duvar kağıdı (canlı)</string>
+    <string name="app_color_red">Kırmızı</string>
+    <string name="app_color_orange">Turuncu</string>
+    <string name="app_color_yellow">Sarı</string>
+    <string name="app_color_green">Yeşil</string>
+    <string name="app_color_teal">Deniz mavisi</string>
+    <string name="app_color_cyan">Camgöbeği</string>
+    <string name="app_color_blue">Mavi</string>
+    <string name="app_color_indigo">Çivit</string>
+    <string name="app_color_purple">Mor</string>
+    <string name="app_color_pink">Pembe</string>
 </resources>

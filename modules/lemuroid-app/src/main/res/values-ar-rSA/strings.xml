@@ -469,4 +469,18 @@
     <string name="video_filter_resolution_message">مرشحا الفيديو التلقائي (CRT وLCD) وHD مصمَّمان للدقة الأصلية ولا يبدوان جيدين بدقة أعلى. اختر المرشح لـ %1$s.\nيمكنك تغييره في أي وقت من مرشح الفيديو.</string>
     <string name="video_filter_resolution_message_chosen">مرشح الفيديو %1$s مصمَّم للدقة الأصلية وقد لا يبدو جيدًا بدقة أعلى. غيّر المرشح لـ %2$s أو احتفظ به.\nيمكنك تغييره في أي وقت من مرشح الفيديو.</string>
     <string name="video_filter_keep">احتفاظ</string>
+    <string name="settings_title_app_color">لون التطبيق</string>
+    <string name="app_color_default">الافتراضي</string>
+    <string name="app_color_wallpaper">الخلفية</string>
+    <string name="app_color_wallpaper_vivid">الخلفية (زاهية)</string>
+    <string name="app_color_red">أحمر</string>
+    <string name="app_color_orange">برتقالي</string>
+    <string name="app_color_yellow">أصفر</string>
+    <string name="app_color_green">أخضر</string>
+    <string name="app_color_teal">أزرق مخضر</string>
+    <string name="app_color_cyan">سماوي</string>
+    <string name="app_color_blue">أزرق</string>
+    <string name="app_color_indigo">نيلي</string>
+    <string name="app_color_purple">بنفسجي</string>
+    <string name="app_color_pink">وردي</string>
 </resources>

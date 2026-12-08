@@ -470,4 +470,18 @@
     <string name="video_filter_resolution_message">Τα φίλτρα βίντεο Αυτόματο (CRT, LCD) και HD είναι φτιαγμένα για την αρχική ανάλυση και δεν φαίνονται καλά σε υψηλότερες. Επιλέξτε το φίλτρο για %1$s.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
     <string name="video_filter_resolution_message_chosen">Το φίλτρο βίντεο %1$s είναι φτιαγμένο για την αρχική ανάλυση και ίσως δεν φαίνεται καλά σε υψηλότερες. Αλλάξτε το φίλτρο για %2$s ή κρατήστε το.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
     <string name="video_filter_keep">Διατήρηση</string>
+    <string name="settings_title_app_color">Χρώμα εφαρμογής</string>
+    <string name="app_color_default">Προεπιλογή</string>
+    <string name="app_color_wallpaper">Ταπετσαρία</string>
+    <string name="app_color_wallpaper_vivid">Ταπετσαρία (έντονο)</string>
+    <string name="app_color_red">Κόκκινο</string>
+    <string name="app_color_orange">Πορτοκαλί</string>
+    <string name="app_color_yellow">Κίτρινο</string>
+    <string name="app_color_green">Πράσινο</string>
+    <string name="app_color_teal">Γαλαζοπράσινο</string>
+    <string name="app_color_cyan">Κυανό</string>
+    <string name="app_color_blue">Μπλε</string>
+    <string name="app_color_indigo">Λουλακί</string>
+    <string name="app_color_purple">Μωβ</string>
+    <string name="app_color_pink">Ροζ</string>
 </resources>

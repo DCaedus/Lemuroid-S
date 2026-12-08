@@ -1,5 +1,17 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.unit.dp
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_DEFAULT
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorScheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.wallpaperColorsSupported
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import android.net.Uri
@@ -430,13 +442,7 @@ private fun InterfaceSettings() {
             title = { Text(text = stringResource(id = R.string.settings_title_theme)) },
             items = stringListResource(R.array.pref_key_theme_display_names),
         )
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            LemuroidSettingsSwitch(
-                state = booleanPreferenceState(R.string.pref_key_wallpaper_colors, false),
-                title = { Text(text = stringResource(id = R.string.settings_title_wallpaper_colors)) },
-                subtitle = { Text(text = stringResource(id = R.string.settings_description_wallpaper_colors)) },
-            )
-        }
+        AppColorSetting()
         // Pure black only applies to the dark theme: greyed out while the app is light.
         LemuroidSettingsSwitch(
             enabled = LocalDarkTheme.current,
@@ -463,6 +469,35 @@ private fun InterfaceSettings() {
             )
         }
     }
+}
+
+/**
+ * Lemuroid-S: App color: Lemuroid-S's own, the wallpaper's (Android 12+), the wallpaper's more vivid,
+ * or a fixed colour. Each choice shows a dot of its colour.
+ */
+@Composable
+private fun AppColorSetting() {
+    val context = LocalContext.current
+    val dark = LocalDarkTheme.current
+    val presetNames = stringListResource(R.array.app_color_preset_names)
+    val entries =
+        buildList {
+            add(APP_COLOR_DEFAULT to stringResource(R.string.app_color_default))
+            if (wallpaperColorsSupported()) {
+                add(APP_COLOR_WALLPAPER to stringResource(R.string.app_color_wallpaper))
+                add(APP_COLOR_WALLPAPER_VIVID to stringResource(R.string.app_color_wallpaper_vivid))
+            }
+            APP_COLOR_PRESETS.forEachIndexed { i, (value, _) -> add(value to presetNames[i]) }
+        }
+    val dots = remember(dark) { entries.map { (value, _) -> appColorScheme(context, value, dark).primary } }
+    LemuroidSettingsList(
+        state = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(context), entries.map { it.first }),
+        title = { Text(text = stringResource(id = R.string.settings_title_app_color)) },
+        items = entries.map { it.second },
+        itemLeading = { index ->
+            Box(modifier = Modifier.size(20.dp).background(dots[index], CircleShape))
+        },
+    )
 }
 
 /** How games are shown: display filter (HD mode included), position on screen. */

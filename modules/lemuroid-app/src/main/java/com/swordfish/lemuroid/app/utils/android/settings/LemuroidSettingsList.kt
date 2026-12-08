@@ -110,6 +110,8 @@ fun LemuroidSettingsList(
     action: (@Composable () -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     onItemSelected: ((Int, String) -> Unit)? = null,
+    /** Lemuroid-S: drawn before an item's name in the dialog (e.g. a colour dot). */
+    itemLeading: (@Composable (Int) -> Unit)? = null,
 ) {
     if (state.value >= items.size) {
         throw IndexOutOfBoundsException("Current value for $title list setting cannot be grater than items size")
@@ -200,6 +202,10 @@ fun LemuroidSettingsList(
                             selected = isSelected,
                             onClick = null,
                         )
+                        itemLeading?.let {
+                            Spacer(modifier = Modifier.size(16.dp))
+                            it(index)
+                        }
                         Text(
                             text = item,
                             style = MaterialTheme.typography.bodyLarge,
