@@ -92,6 +92,14 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
             resValue("string", "lemuroid_name", "Lemuroid-S Debug")
+            // Lemuroid-S: -PdebugOptimized builds it with the release's code optimization (R8, not
+            // debuggable), to test how the Play build performs before releasing.
+            if (project.hasProperty("debugOptimized")) {
+                isMinifyEnabled = true
+                isShrinkResources = true
+                isDebuggable = false
+                proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
+            }
         }
     }
 
