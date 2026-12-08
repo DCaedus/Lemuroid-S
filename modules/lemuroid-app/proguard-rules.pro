@@ -1,6 +1,6 @@
 ## Options
--dontoptimize
--optimizations !code/simplification/arithmetic,!field/*,!class/merging/*,!code/allocation/variable
+# Lemuroid-S: R8 optimizes the code (inlining, removing unused code paths); upstream Lemuroid turned it
+# off. Google Play flags unoptimized apps ("DEX code optimization below threshold").
 -keepattributes Signature,RuntimeVisibleAnnotations,AnnotationDefault
 -keepattributes SourceFile,LineNumberTable,Signature,JavascriptInterface,Exceptions
 -verbose

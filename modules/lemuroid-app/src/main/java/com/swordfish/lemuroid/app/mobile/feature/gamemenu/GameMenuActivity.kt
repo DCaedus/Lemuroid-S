@@ -17,11 +17,9 @@ import com.swordfish.lemuroid.app.utils.android.settings.LocalCompactSettingsRow
 import androidx.compose.runtime.CompositionLocalProvider
 import android.content.res.Configuration
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import com.swordfish.lemuroid.app.utils.android.drawBehindSystemBars
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -113,10 +111,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enableEdgeToEdge(
-            SystemBarStyle.dark(Color.TRANSPARENT),
-            SystemBarStyle.dark(Color.TRANSPARENT),
-        )
+        drawBehindSystemBars()
         GameSystemBars.showAll(this)
         savedInstanceState?.let { state ->
             @Suppress("DEPRECATION")

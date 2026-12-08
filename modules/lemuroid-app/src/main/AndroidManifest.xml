@@ -49,6 +49,7 @@
         android:theme="@style/LemuroidMaterialTheme">
         <activity
             android:name="com.swordfish.lemuroid.app.mobile.feature.main.MainActivity"
+            android:theme="@style/LemuroidMaterialTheme.Main"
             android:configChanges="uiMode"
             android:exported="true">
             <intent-filter>

@@ -15,11 +15,9 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
 import androidx.compose.runtime.CompositionLocalProvider
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import com.swordfish.lemuroid.app.utils.android.drawBehindSystemBars
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.animation.core.tween
@@ -145,10 +143,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge(
-            SystemBarStyle.dark(Color.TRANSPARENT),
-            SystemBarStyle.dark(Color.TRANSPARENT),
-        )
+        drawBehindSystemBars()
         super.onCreate(savedInstanceState)
         menuOrientationListener = OrientationSettings.followMenuOrientation(this)
 

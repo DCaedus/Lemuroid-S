@@ -57,9 +57,22 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
 
+    <!-- Lemuroid-S: screens drawn behind the system bars (drawBehindSystemBars()): transparent bars,
+         no contrast scrim. Set here, not from code (Window.setStatusBarColor is deprecated). -->
+    <style name="LemuroidMaterialTheme.Main" parent="LemuroidMaterialTheme">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+    </style>
+
     <style name="LemuroidMaterialTheme.Menu" parent="LemuroidMaterialTheme">
-        <item name="android:statusBarColor">@android:color/black</item>
-        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <!-- Lemuroid-S: the game is dimmed by the menu itself, only beside the side panel, so it
              still shows through the see-through panel. -->
