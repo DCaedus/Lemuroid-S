@@ -55,6 +55,7 @@ fun PadKitScope.BaseLayoutLeft(
         functionButtons = functionButtons,
         functionRow = functionRow,
         primaryDialMaxSize = primaryDialMaxSize(settings),
+        functionButtonSize = functionButtonSize(settings),
         secondaryDialsBaseRotationInDegrees = settings.rotation * TouchControllerSettingsManager.MAX_ROTATION,
     )
 }
@@ -82,6 +83,7 @@ fun PadKitScope.BaseLayoutRight(
         functionButtons = functionButtons,
         functionRow = functionRow,
         primaryDialMaxSize = primaryDialMaxSize(settings),
+        functionButtonSize = functionButtonSize(settings),
         secondaryDialsBaseRotationInDegrees = -settings.rotation * TouchControllerSettingsManager.MAX_ROTATION,
     )
 }
@@ -160,12 +162,14 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     functionButtons: @Composable () -> Unit,
     functionRow: FunctionRow,
     primaryDialMaxSize: Dp,
+    functionButtonSize: Dp,
     secondaryDialsBaseRotationInDegrees: Float,
 ) {
     val group = LocalDialSizeGroup.current
     val density = LocalDensity.current
     val shared = group?.sharedPx?.let { with(density) { it.toDp() } }
     val maxDialPx = with(density) { primaryDialMaxSize.roundToPx() }
+    val functionButtonPx = with(density) { functionButtonSize.roundToPx() }
     val maxSize = if (shared != null) minOf(primaryDialMaxSize, shared) else primaryDialMaxSize
     // Size padkit gave the main dial in the last measure.
     val primarySize = remember { intArrayOf(0) }
@@ -208,10 +212,11 @@ private fun PadKitScope.SharedSizeLayoutRadial(
         // dial sizes, not from the dial of the last measure. The game screen measures the controls
         // twice per frame; when the two measures disagreed (the last dial changed in between while a
         // slider moved), the area above the controls kept the other measure's height.
-        // Lemuroid-S: the function buttons have one size in every system (see referenceFunctionButtonPx),
-        // or smaller when a row can't fit the side's width (DS: three buttons); both sides use the same.
+        // Lemuroid-S: the function buttons have one size in every system and orientation (see
+        // functionButtonSize), smaller only when there's no room for it (small screens, or a row that
+        // can't fit the side's width); both sides use the same.
         val count = measurables.size - 1
-        val target = referenceFunctionButtonPx(constraints, maxDialPx)
+        val target = minOf(functionButtonPx, referenceFunctionButtonPx(constraints, maxDialPx))
         val fitsWidth =
             if (count > 0 && constraints.hasBoundedWidth) {
                 (constraints.maxWidth / (count + FUNCTION_BUTTON_GAP * (count - 1))).toInt()
@@ -304,9 +309,8 @@ private const val REFERENCE_WIDTH_PER_DIAL = 1.025f
 private const val REFERENCE_HEIGHT_PER_DIAL = 1.35f
 
 /**
- * Lemuroid-S: the function buttons (fast-forward, turbo, menu, microphone...) are the size PlayStation's
- * L1, L2, R1, R2, Start and Select would have in the same room, in every system. Before, they followed
- * each system's dial, so systems with sticks got smaller ones.
+ * Lemuroid-S: the most room for a function button: the size PlayStation's L1, L2, R1, R2, Start and
+ * Select would have in the same room. Only small screens (or the Size setting at its top) reach it.
  */
 private fun referenceFunctionButtonPx(
     constraints: Constraints,
@@ -334,6 +338,21 @@ data class FunctionRow(
 ) {
     fun heightPx(buttonPx: Int): Int = (buttonPx * (1f + spacing)).roundToInt().coerceAtLeast(0)
 }
+
+/**
+ * Lemuroid-S: the function buttons (fast-forward, turbo, menu, microphone...) have a fixed size,
+ * following the Size setting, in every system and orientation (before, they followed each system's
+ * dial). It's the size they had on the DS in portrait on a common phone.
+ */
+private fun functionButtonSize(settings: TouchControllerSettingsManager.Settings): Dp =
+    FUNCTION_BUTTON_SIZE *
+        lerp(
+            TouchControllerSettingsManager.MIN_SCALE,
+            TouchControllerSettingsManager.MAX_SCALE,
+            settings.scale,
+        )
+
+private val FUNCTION_BUTTON_SIZE = 53.dp
 
 /**
  * Lemuroid-S: portrait has room below the game, so the dials may grow until each side fills half
