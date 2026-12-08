@@ -1,6 +1,6 @@
 package com.swordfish.lemuroid.app.shared.game.viewmodel
 
-import com.swordfish.lemuroid.app.shared.game.SixButtonDetector
+import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
 import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
 import android.content.Context
 import android.graphics.PointF
@@ -402,15 +402,22 @@ class GameViewModelInput(
             // Lemuroid-S: the "Automatic" controller type picks 4/3 or 6 buttons for the game; arcade
             // cores tell the game's buttons once it's loaded.
             var sixButtons: Boolean? = null
+            val arcade = systemCoreConfig.coreID == CoreID.FBNEO || systemCoreConfig.coreID == CoreID.MAME2003PLUS
             if (controllerConfigsManager.usesAutomatic(system.id, systemCoreConfig)) {
                 sixButtons = retroGameView.segaSixButtons
-                if (sixButtons == null) {
+                if (arcade) {
                     retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
                     val buttons = retroGameView.retroGameView?.getJoypadButtons() ?: IntArray(0)
-                    sixButtons = SixButtonDetector.arcadeSixButtons(buttons)
+                    sixButtons = AutomaticControllerDetector.arcadeSixButtons(buttons)
                 }
             }
-            val controllers = controllerConfigsManager.getControllerConfigs(system.id, systemCoreConfig, sixButtons)
+            val controllers =
+                controllerConfigsManager.getControllerConfigs(
+                    system.id,
+                    systemCoreConfig,
+                    sixButtons,
+                    retroGameView.wonderSwanVertical,
+                )
             controllerConfigsState.value = controllers
         } catch (e: Exception) {
             Timber.e(e)

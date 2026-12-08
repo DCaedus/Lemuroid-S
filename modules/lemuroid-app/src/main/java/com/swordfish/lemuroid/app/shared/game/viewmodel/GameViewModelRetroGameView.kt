@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.shared.game.viewmodel
 
-import com.swordfish.lemuroid.app.shared.game.SixButtonDetector
+import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
+import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
@@ -62,6 +63,7 @@ class GameViewModelRetroGameView(
     private val systemCoreConfig: SystemCoreConfig,
     private val settingsManager: SettingsManager,
     private val coreVariablesManager: CoreVariablesManager,
+    private val controllerConfigsManager: ControllerConfigsManager,
     private val sideEffects: GameViewModelSideEffects,
     private val rumbleManager: RumbleManager,
     private val scope: CoroutineScope,
@@ -69,8 +71,13 @@ class GameViewModelRetroGameView(
     /** Lemuroid-S: the running game's file name, for per-game core option names. */
     private var loadedGameFileName: String? = null
 
-    /** Lemuroid-S: for Sega systems, whether the game wants the 6-button controller (see SixButtonDetector). */
+    /**
+     * Lemuroid-S: with the "Automatic" controller type, what the game wants (see
+     * AutomaticControllerDetector): Sega systems, the 6-button controller; WonderSwan, portrait.
+     */
     var segaSixButtons: Boolean? = null
+        private set
+    var wonderSwanVertical: Boolean? = null
         private set
 
     /** Lemuroid-S: the screen's orientation, as last told by the game screen. */
@@ -87,10 +94,30 @@ class GameViewModelRetroGameView(
         variables: List<CoreVariable>,
         landscape: Boolean,
     ): List<CoreVariable> {
+        // Lemuroid-S: WonderSwan with the "Automatic" controller type turns the picture for vertical games.
+        val vertical = wonderSwanVertical
+        if (vertical != null) {
+            return variables.filter { it.key != "wswan_rotate_display" } +
+                CoreVariable("wswan_rotate_display", if (vertical) "portrait" else "landscape")
+        }
         if (systemCoreConfig.coreID != CoreID.MELONDS) return variables
         val (first, second) = if (landscape) "left-right" to "top-bottom" else "top-bottom" to "left-right"
         return variables.filter { it.key != "melonds_screen_layout1" && it.key != "melonds_screen_layout2" } +
             listOf(CoreVariable("melonds_screen_layout1", first), CoreVariable("melonds_screen_layout2", second))
+    }
+
+    /** Lemuroid-S: reads the game's files (still open, before it starts) for the "Automatic" controller type. */
+    private suspend fun detectAutomaticController(gameData: GameLoader.GameData) {
+        val controllers = systemCoreConfig.controllerConfigs[0] ?: return
+        if (!controllerConfigsManager.usesAutomatic(system.id, systemCoreConfig)) return
+        withContext(Dispatchers.IO) {
+            if (controllers.any { it.name == "default_6" && it.libretroDescriptor == "MD Joypad 6 Button" }) {
+                segaSixButtons = AutomaticControllerDetector.segaSixButtons(gameData.gameFiles, gameData.game.title)
+            }
+            if (controllers.any { it.name == "portrait" }) {
+                wonderSwanVertical = AutomaticControllerDetector.wonderSwanVertical(gameData.gameFiles) ?: false
+            }
+        }
     }
 
     /** Lemuroid-S: called when the screen turns; switches the DS's screens layout. */
@@ -184,6 +211,7 @@ class GameViewModelRetroGameView(
                 gameState.value =
                     if (loadingState is GameLoader.LoadingState.Ready) {
                         Timber.i("Setting state to loaded")
+                        detectAutomaticController(loadingState.gameData)
                         val retroViewData =
                             buildRetroViewData(
                                 applicationContext,
@@ -234,10 +262,6 @@ class GameViewModelRetroGameView(
         lifecycle.lifecycle.addObserver(result)
 
         loadedGameFileName = currentState.gameData.game.fileName
-        // Read before the game starts, while its files are surely open.
-        if (systemCoreConfig.controllerConfigs[0]?.any { it.libretroDescriptor == "MD Joypad 6 Button" } == true) {
-            segaSixButtons = SixButtonDetector.segaSixButtons(currentState.gameData.gameFiles, currentState.gameData.game.title)
-        }
         // Lemuroid-S: always, so Settings > Core settings learns the core's settings (not only in debug).
         runCatching { saveRetroVariables(result) }
 

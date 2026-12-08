@@ -9,16 +9,16 @@ import java.nio.channels.FileChannel
 import java.util.zip.ZipInputStream
 
 /**
- * Lemuroid-S: works out whether a game wants the 4/3-button or the 6-button controller, for the
- * "Automatic" controller type.
+ * Lemuroid-S: works out which controller layout a game wants, for the "Automatic" controller type.
  *
  * - Mega Drive / Genesis and Mega-CD: the cartridge or disc header lists the controllers the game
  *   supports ('6' for the 6-button pad, 'J' for the 3-button one), like OpenEmu does, plus OpenEmu's
  *   list of 6-button games whose header doesn't say so. When the header gives no controller, or
  *   can't be read (CHD discs), the game gets 6 buttons.
  * - Arcade (FinalBurn Neo, MAME 2003-Plus): the core tells which buttons the game uses.
+ * - WonderSwan: the cartridge footer says whether the game is played held vertically.
  */
-object SixButtonDetector {
+object AutomaticControllerDetector {
     /** Sega header: controllers the game supports (16 bytes from 0x190). */
     private const val IO_SUPPORT_OFFSET = 0x190
     private const val IO_SUPPORT_LENGTH = 16
@@ -47,6 +47,54 @@ object SixButtonDetector {
     fun arcadeSixButtons(joypadButtons: IntArray): Boolean? {
         if (joypadButtons.isEmpty()) return null
         return joypadButtons.count { it in ARCADE_BUTTONS } >= 5
+    }
+
+    /**
+     * WonderSwan: the last 10 bytes of the ROM are its footer; bit 0 of its 7th byte is set for games
+     * played vertically (the core reads the same footer, but ignores that bit). null: unreadable.
+     */
+    fun wonderSwanVertical(gameFiles: RomFiles): Boolean? =
+        runCatching {
+            val virtual = gameFiles as? RomFiles.Virtual ?: return null
+            val entry = virtual.files.firstOrNull() ?: return null
+            val channel = FileInputStream(entry.fd.fileDescriptor).channel
+            val tail =
+                if (virtual.archiveEntry != null && entry.filePath.endsWith(".zip", ignoreCase = true)) {
+                    readZipEntryTail(channel, virtual.archiveEntry!!, WS_FOOTER)
+                } else {
+                    val size = channel.size()
+                    if (size < WS_FOOTER) return null
+                    val buffer = ByteBuffer.allocate(WS_FOOTER)
+                    channel.read(buffer, size - WS_FOOTER)
+                    buffer.array().takeIf { buffer.position() == WS_FOOTER }
+                }
+            tail?.let { it[6].toInt() and 1 == 1 }
+        }.onFailure { Timber.w(it) }.getOrNull()
+
+    private const val WS_FOOTER = 10
+
+    private fun readZipEntryTail(
+        channel: FileChannel,
+        name: String,
+        length: Int,
+    ): ByteArray? {
+        ZipInputStream(PositionalInputStream(channel)).use { zip ->
+            while (true) {
+                val entry = zip.nextEntry ?: return null
+                if (entry.name != name) continue
+                val ring = ByteArray(length)
+                val chunk = ByteArray(64 * 1024)
+                var total = 0L
+                while (true) {
+                    val read = zip.read(chunk)
+                    if (read <= 0) break
+                    for (i in 0 until read) ring[((total + i) % length).toInt()] = chunk[i]
+                    total += read
+                }
+                if (total < length) return null
+                return ByteArray(length) { ring[((total + it) % length).toInt()] }
+            }
+        }
     }
 
     private fun readIoSupport(gameFiles: RomFiles): String? {

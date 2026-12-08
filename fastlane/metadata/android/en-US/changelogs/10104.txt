@@ -2,7 +2,7 @@
 - App color setting: wallpaper colors, more vivid wallpaper colors or a color of your choice
 - Bottom row touch buttons have the same size in every system
 - Bigger DS picture in landscape
-- Genesis and arcade games pick 3/4 or 6-button controls automatically
+- Genesis, arcade and WonderSwan games pick their controls automatically
 - Cheats list is faster with many cheats
 - Fixed the picture freezing with fast-forward in some games
 - Fixed graphics breaking after fast-forward in some 3D games
