@@ -15,6 +15,8 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <jni.h>
 
@@ -715,14 +717,32 @@ void LibretroDroid::step() {
         frames = std::min(requestedFrames, halfFrameRate ? 3u : 2u);
     }
 
-    // Lemuroid-S frameskip: when fast-forwarding, only the last frame of every other step gets a new
-    // picture, so the game is shown at about 30 fps whatever the speed (x2 to x8). All other frames
+    // Lemuroid-S frameskip: when fast-forwarding, only the last frame of a step gets a new picture,
+    // and only when about 1/30 of a second has passed since the last one, so the game is shown at
+    // about 30 fps whatever the speed (x2 to x8) and with or without 30 fps mode. All other frames
     // run with video disabled, which saves GPU work and battery. On steps without a new picture the
     // screen simply shows the previous one again.
-    // In 30 fps mode steps already come at 30 a second, so every step shows its picture.
     const bool fastForwarding = frameSpeed > 1;
-    const bool showNewPicture = !fastForwarding || halfFrameRate || (fastForwardStep++ % 2 == 0);
-    const size_t totalRuns = frames * frameSpeed;
+    const auto stepStart = std::chrono::steady_clock::now();
+    size_t totalRuns = frames * frameSpeed;
+    bool showNewPicture = true;
+    if (fastForwarding) {
+        // No catch-up frames: fast-forward already runs as fast as it can, and multiplying them by
+        // the speed made steps long, with few pictures far apart, on devices that can't reach it.
+        const unsigned framesPerStep = halfFrameRate ? 2u : 1u;
+        totalRuns = framesPerStep * frameSpeed;
+
+        // A step takes about one picture's time (1/30 s): a device that can't reach the speed runs
+        // fewer frames per step but still shows about 30 pictures a second. Steps running late start
+        // the next one right away, so this costs no speed (with vsync pacing, a little at most).
+        if (fastForwardRunSeconds > 0.0) {
+            const auto fit = std::lround(FAST_FORWARD_PICTURE_SECONDS / fastForwardRunSeconds);
+            totalRuns = std::clamp<size_t>(static_cast<size_t>(std::max(fit, 1L)), 1, totalRuns);
+        }
+
+        showNewPicture = stepStart - lastFastForwardPicture >= FAST_FORWARD_PICTURE_INTERVAL;
+        if (showNewPicture) lastFastForwardPicture = stepStart;
+    }
     const uint32_t picturesBefore = newPictures.load();
     keptSkippedPicture = false;
     for (size_t i = 0; i < totalRuns; i++) {
@@ -736,6 +756,12 @@ void LibretroDroid::step() {
     }
     skipVideoForCurrentRun = false;
     Environment::getInstance().setVideoEnabled(true);
+
+    if (fastForwarding) {
+        const std::chrono::duration<double> spent = std::chrono::steady_clock::now() - stepStart;
+        const double perRun = spent.count() / static_cast<double>(totalRuns);
+        fastForwardRunSeconds = fastForwardRunSeconds > 0.0 ? fastForwardRunSeconds * 0.8 + perRun * 0.2 : perRun;
+    }
 
     // While fast-forwarding, always put a picture on screen: if this step produced no new one,
     // draw the last one again (see Video::renderFrame).

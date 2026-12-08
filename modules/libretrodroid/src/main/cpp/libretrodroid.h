@@ -18,6 +18,7 @@
 #ifndef LIBRETRODROID_LIBRETRODROID_H
 #define LIBRETRODROID_LIBRETRODROID_H
 
+#include <chrono>
 #include <functional>
 #include <atomic>
 #include <jni.h>
@@ -172,7 +173,11 @@ private:
     bool audioEnabled = true;
     float audioVolume = 1.0f;
     bool skipVideoForCurrentRun = false;
-    unsigned int fastForwardStep = 0;
+    // Lemuroid-S fast-forward pacing (see step()).
+    static constexpr double FAST_FORWARD_PICTURE_SECONDS = 1.0 / 30.0;
+    static constexpr std::chrono::milliseconds FAST_FORWARD_PICTURE_INTERVAL{29};
+    std::chrono::steady_clock::time_point lastFastForwardPicture{};
+    double fastForwardRunSeconds = 0.0;
     bool keptSkippedPicture = false;
 
     // Lemuroid-S framerate counter: frames the core ran, and new pictures it produced for the screen.
