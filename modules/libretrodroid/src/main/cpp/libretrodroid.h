@@ -173,6 +173,7 @@ private:
     float audioVolume = 1.0f;
     bool skipVideoForCurrentRun = false;
     unsigned int fastForwardStep = 0;
+    bool keptSkippedPicture = false;
 
     // Lemuroid-S framerate counter: frames the core ran, and new pictures it produced for the screen.
     std::atomic<uint32_t> emulatedFrames { 0 };

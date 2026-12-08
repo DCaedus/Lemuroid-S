@@ -723,6 +723,7 @@ void LibretroDroid::step() {
     const bool showNewPicture = !fastForwarding || (fastForwardStep++ % 2 == 0);
     const size_t totalRuns = frames * frameSpeed;
     const uint32_t picturesBefore = newPictures.load();
+    keptSkippedPicture = false;
     for (size_t i = 0; i < totalRuns; i++) {
         // Lemuroid-S 30 fps mode: like fast-forward, only the last frame of each step is drawn.
         skipVideoForCurrentRun =
@@ -738,6 +739,9 @@ void LibretroDroid::step() {
     // While fast-forwarding, always put a picture on screen: if this step produced no new one,
     // draw the last one again (see Video::renderFrame).
     const bool gotNewPicture = newPictures.load() != picturesBefore;
+    if (!gotNewPicture && keptSkippedPicture) {
+        newPictures++;
+    }
     if (video && !video->rendersInVideoCallback()) {
         video->renderFrame(fastForwarding && !gotNewPicture);
     } else if (video && !gotNewPicture) {
@@ -848,6 +852,13 @@ void LibretroDroid::handleVideoRefresh(
     size_t pitch
 ) {
     if (skipVideoForCurrentRun) {
+        // Keep the core's latest picture, shown at the end of the step. Games drawing at 30 fps only
+        // send one every other frame: dropping it could leave the screen frozen while they keep
+        // landing on skipped runs (fast-forward, 30 fps mode).
+        if (data != nullptr && video) {
+            video->onNewFrame(data, width, height, pitch);
+            keptSkippedPicture = true;
+        }
         return;
     }
 
