@@ -1,3 +1,5 @@
 - Cheats list is faster with many cheats
 - Fixed empty space above the touch controls while editing them
+- Fixed the picture freezing with fast-forward in some games
+- Fixed graphics breaking after fast-forward in some 3D games
 - Several enhancements and fixes

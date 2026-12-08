@@ -253,6 +253,19 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     }
 }
 
+/**
+ * Lemuroid-S: for layouts with a stick under the circles (N64, 3DS): the row goes up close beside
+ * the stick. Smaller in portrait, where the circles are big; in landscape the circles are small (the
+ * sides are narrow), so the buttons are as big as the ones above them.
+ */
+@Composable
+internal fun stickFunctionRow(): FunctionRow =
+    if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+        FunctionRow(scale = 1f, spacing = -0.1f)
+    } else {
+        FunctionRow(scale = 0.8f, spacing = -0.3f)
+    }
+
 /** A dial size for working out sizes per dial ([DialSizeGroup.extraBelowPx], [FunctionRow.heightPx]). */
 private const val DIAL_RATIO_UNIT = 10_000
 

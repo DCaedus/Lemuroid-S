@@ -426,8 +426,8 @@ private fun MenuEditTouchControlRow(
 }
 
 /**
- * Lemuroid-S: small overlay with the game's speed (frames the core runs per second). Updated once
- * a second. Settings > New test settings > Show framerate.
+ * Lemuroid-S: small overlay with the game's speed (frames the core runs per second) and the new
+ * pictures put on screen per second (lower in 30 fps mode and fast-forward). Updated once a second. Settings > New test settings > Show framerate.
  */
 @Composable
 private fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
@@ -446,7 +446,8 @@ private fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
                 val gameFps = (current[0] - previous[0]) / seconds
                 val normalFps = current.getOrNull(2)?.let { it / 1000f } ?: 0f
                 val speedPercent = if (normalFps > 0f) (gameFps / normalFps * 100).roundToInt() else 0
-                text = String.format(format, gameFps.roundToInt(), speedPercent)
+                val screenFps = (current[1] - previous[1]) / seconds
+                text = String.format(format, gameFps.roundToInt(), speedPercent, screenFps.roundToInt())
             }
             previous = current
             previousTime = now

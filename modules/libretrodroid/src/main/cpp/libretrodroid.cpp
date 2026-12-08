@@ -719,8 +719,9 @@ void LibretroDroid::step() {
     // picture, so the game is shown at about 30 fps whatever the speed (x2 to x8). All other frames
     // run with video disabled, which saves GPU work and battery. On steps without a new picture the
     // screen simply shows the previous one again.
+    // In 30 fps mode steps already come at 30 a second, so every step shows its picture.
     const bool fastForwarding = frameSpeed > 1;
-    const bool showNewPicture = !fastForwarding || (fastForwardStep++ % 2 == 0);
+    const bool showNewPicture = !fastForwarding || halfFrameRate || (fastForwardStep++ % 2 == 0);
     const size_t totalRuns = frames * frameSpeed;
     const uint32_t picturesBefore = newPictures.load();
     keptSkippedPicture = false;

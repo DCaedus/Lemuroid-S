@@ -1,11 +1,9 @@
 package com.swordfish.touchinput.radial.layouts
 
-import android.content.res.Configuration
 import android.view.KeyEvent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import com.swordfish.touchinput.radial.controls.LemuroidControlButton
 import com.swordfish.touchinput.radial.controls.LemuroidControlCross
 import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
@@ -29,7 +27,7 @@ fun PadKitScope.N64Left(
     BaseLayoutLeft(
         settings = settings,
         modifier = modifier,
-        functionRow = n64FunctionRow(),
+        functionRow = stickFunctionRow(),
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryAnalogLeft()
@@ -51,7 +49,7 @@ fun PadKitScope.N64Right(
     BaseLayoutRight(
         settings = settings,
         modifier = modifier,
-        functionRow = n64FunctionRow(),
+        functionRow = stickFunctionRow(),
         primaryDial = {
             LemuroidControlFaceButtons(
                 rotationInDegrees = 90f,
@@ -85,14 +83,3 @@ fun PadKitScope.N64Right(
     )
 }
 
-/**
- * Lemuroid-S: close under the stick and the C-buttons. Smaller in portrait, where the circles are
- * big; in landscape the circles are small (the sides are narrow), so the buttons are as big as the ones above them.
- */
-@Composable
-private fun n64FunctionRow(): FunctionRow =
-    if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-        FunctionRow(scale = 1f, spacing = -0.1f)
-    } else {
-        FunctionRow(scale = 0.8f, spacing = -0.3f)
-    }

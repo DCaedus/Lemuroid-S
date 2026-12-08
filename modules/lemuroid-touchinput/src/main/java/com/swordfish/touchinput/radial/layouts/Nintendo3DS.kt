@@ -27,6 +27,7 @@ fun PadKitScope.Nintendo3DSLeft(
     BaseLayoutLeft(
         settings = settings,
         modifier = modifier,
+        functionRow = stickFunctionRow(),
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonL()
@@ -44,6 +45,7 @@ fun PadKitScope.Nintendo3DSRight(
     BaseLayoutRight(
         settings = settings,
         modifier = modifier,
+        functionRow = stickFunctionRow(),
         primaryDial = {
             LemuroidControlFaceButtons(
                 ids =
@@ -69,7 +71,7 @@ fun PadKitScope.Nintendo3DSRight(
                 modifier =
                     Modifier
                         .radialPosition(+80f - 180f)
-                        .radialScale(2.2f),
+                        .radialScale(2.0f),
             )
         },
     )
