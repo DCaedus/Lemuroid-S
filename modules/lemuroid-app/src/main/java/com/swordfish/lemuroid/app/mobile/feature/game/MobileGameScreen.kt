@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.game
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import com.swordfish.touchinput.radial.layouts.LocalDialSizeGroup
 import com.swordfish.touchinput.radial.layouts.DialSizeGroup
@@ -235,7 +236,11 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                             if (isLandscape && currentControllerConfig.allowTouchOverlay && sideRoom >= MIN_LANDSCAPE_SIDE_ROOM) {
                                 Modifier.widthIn(max = sideRoom + LANDSCAPE_PAD_OVERLAP)
                             } else if (isLandscape && sideMaxFraction != null) {
-                                Modifier.widthIn(max = maxWidth * sideMaxFraction)
+                                Modifier.widthIn(max = maxOf(maxWidth * sideMaxFraction, MIN_LANDSCAPE_SIDE_WIDTH))
+                            } else if (!isLandscape) {
+                                // Lemuroid-S: on short phones the game keeps at least about half the
+                                // screen; the controls get smaller instead (see modules/lemuroid-touchinput/SIZING.md).
+                                Modifier.heightIn(max = maxHeight * PORTRAIT_MAX_CONTROLS_HEIGHT)
                             } else {
                                 Modifier
                             }
@@ -477,3 +482,12 @@ private val LANDSCAPE_PAD_OVERLAP = 16.dp
 
 /** Lemuroid-S: the room beside a 4:3 picture from which landscape controls are limited to it. */
 private val MIN_LANDSCAPE_SIDE_ROOM = 120.dp
+
+/**
+ * Lemuroid-S: the narrowest a landscape side may be made by ControllerConfig.landscapeSideMaxFraction,
+ * so its buttons keep usable sizes on small phones (see modules/lemuroid-touchinput/SIZING.md).
+ */
+private val MIN_LANDSCAPE_SIDE_WIDTH = 170.dp
+
+/** Lemuroid-S: the most of a portrait screen's height the controls may take. */
+private const val PORTRAIT_MAX_CONTROLS_HEIGHT = 0.55f
