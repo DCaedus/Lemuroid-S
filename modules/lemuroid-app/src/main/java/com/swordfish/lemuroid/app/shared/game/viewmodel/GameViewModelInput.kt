@@ -27,6 +27,8 @@ import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.libretrodroid.Controller
+import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.libretrodroid.Variable
 import com.swordfish.libretrodroid.GLRetroView
 import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_LEFT
 import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_RIGHT
@@ -211,6 +213,13 @@ class GameViewModelInput(
                 Timber.i("Controls setting $port to $controllerId")
                 retroGameView.retroGameView?.setControllerType(port, controllerId)
             }
+        // Lemuroid-S: PicoDrive (32X) picks its pad with a core option, not a controller type: without
+        // it the 6-button touch layout's X, Y, Z and Mode did nothing.
+        val first = controllers[0]
+        if (systemCoreConfig.coreID == CoreID.PICODRIVE && first != null) {
+            val pad = if (first.name == "default_6") "6 button pad" else "3 button pad"
+            retroGameView.retroGameView?.updateVariables(Variable("picodrive_input1", pad))
+        }
     }
 
     private fun findControllerId(
