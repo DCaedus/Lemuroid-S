@@ -36,7 +36,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 
 - 10 new systems
 - All emulator cores and Android libraries updated
-- Nintendo DS now uses melonDS DS
+- Nintendo DS now uses melonDS DS, and 3DS uses Azahar instead of Citra
 - Arcade: FinalBurn Neo as the main core, with MAME 2003-Plus for games it can't run
 - Updated game databases and names; arcade BIOS files no longer show up as games
 - Main Lemuroid-S folder stores games, saves and covers
@@ -86,6 +86,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Virtual Boy (VB) ([beetle_vb](https://docs.libretro.com/library/beetle_vb/))
 - Pokémon Mini (PM) ([pokemini](https://docs.libretro.com/library/pokemini/))
 - Nintendo DS (NDS) ([melonDS DS](https://github.com/JesseTG/melonds-ds))
+- Nintendo 3DS (3DS) ([azahar](https://github.com/azahar-emu/azahar)) (64-bit ARM devices)
 - PlayStation (PSX) ([PCSX-ReARMed](https://docs.libretro.com/library/pcsx_rearmed/))
 - PlayStation Portable (PSP) ([ppsspp](https://docs.libretro.com/library/ppsspp/))
 - Sega SG-1000 (SG-1000) ([genesis_plus_gx](https://docs.libretro.com/library/genesis_plus_gx/))
@@ -112,7 +113,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Vectrex (VEC) ([vecx](https://docs.libretro.com/library/vecx/))
 - DOS ([dosbox_pure](https://github.com/schellingb/dosbox-pure))
 
-Nintendo DS, PSP and Dreamcast need a fast device.
+Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
 Lemuroid-S doesn't include any games: use your own legally obtained game files.
 
