@@ -257,6 +257,7 @@ object ControllerConfigs {
             TouchControllerID.MELONDS,
             mergeDPADAndLeftStickEvents = true,
             allowTouchOverlay = false,
+            landscapeSideMaxFraction = 0.2f,
             tiltConfigurations =
                 listOf(
                     TILT_CONFIGURATION_DISABLED,

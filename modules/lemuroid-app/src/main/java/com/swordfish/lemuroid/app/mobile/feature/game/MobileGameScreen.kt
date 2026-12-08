@@ -230,9 +230,12 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         // smaller instead of covering it. Squarish screens (tablets) have no such room:
                         // there the controls keep their normal size.
                         val sideRoom = (maxWidth - maxHeight * 4f / 3f) / 2f
+                        val sideMaxFraction = currentControllerConfig.landscapeSideMaxFraction
                         val padWidthLimit =
                             if (isLandscape && currentControllerConfig.allowTouchOverlay && sideRoom >= MIN_LANDSCAPE_SIDE_ROOM) {
                                 Modifier.widthIn(max = sideRoom + LANDSCAPE_PAD_OVERLAP)
+                            } else if (isLandscape && sideMaxFraction != null) {
+                                Modifier.widthIn(max = maxWidth * sideMaxFraction)
                             } else {
                                 Modifier
                             }
