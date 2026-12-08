@@ -29,6 +29,7 @@ fun PadKitScope.DOSLeft(
     settings: TouchControllerSettingsManager.Settings,
 ) {
     BaseLayoutLeft(
+        functionRow = stickFunctionRow(),
         settings = settings,
         modifier = modifier,
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
@@ -55,6 +56,7 @@ fun PadKitScope.DOSRight(
     settings: TouchControllerSettingsManager.Settings,
 ) {
     BaseLayoutRight(
+        functionRow = stickFunctionRow(),
         settings = settings,
         modifier = modifier,
         primaryDial = {
