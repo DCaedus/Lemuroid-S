@@ -12,9 +12,8 @@ android {
     defaultConfig {
         // Lemuroid-S: versionCode = major * 10000 + minor * 100 + patch (1.1.0 -> 10100); each
         // version has its changelog in fastlane/metadata/android/en-US/changelogs/<versionCode>.txt.
-        // Fix releases like 1.1.3.1 take the next code (10104), so 1.1.4 will be 10105.
         versionCode = 10104
-        versionName = "1.1.3.1"
+        versionName = "1.1.4"
         applicationId = "app.dcxzero.lemuroids"
     }
     flavorDimensions += listOf("opensource", "cores")

@@ -1,3 +1,4 @@
+- Nintendo 3DS support
 - Cheats list is faster with many cheats
 - Fixed empty space above the touch controls while editing them
 - Fixed the picture freezing with fast-forward in some games
