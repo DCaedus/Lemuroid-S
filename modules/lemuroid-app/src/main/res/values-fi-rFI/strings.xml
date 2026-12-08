@@ -480,4 +480,5 @@
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Violetti</string>
     <string name="app_color_pink">Pinkki</string>
+    <string name="controller_automatic">Automaattinen (pelikohtainen)</string>
 </resources>

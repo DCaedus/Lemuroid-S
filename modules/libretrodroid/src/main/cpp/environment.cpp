@@ -17,6 +17,7 @@
 
 #define MODULE_NAME_CORE "Libretro Core"
 
+#include <algorithm>
 #include <utility>
 #include <vector>
 #include <string>
@@ -65,6 +66,8 @@ void Environment::deinitialize() {
     gameGeometryAspectRatio = -1.0f;
 
     rumbleStates.fill(libretrodroid::RumbleState {});
+
+    joypadButtons.clear();
 }
 
 void Environment::updateVariable(const std::string& key, const std::string& value) {
@@ -236,9 +239,20 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             return true;
         }
 
-        case RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS:
+        case RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS: {
             LOGD("Called SET_INPUT_DESCRIPTORS");
-            return false;
+            // Lemuroid-S: kept so the app can pick a layout for the game (arcade: 4 or 6 buttons).
+            joypadButtons.clear();
+            auto descriptors = static_cast<const struct retro_input_descriptor*>(data);
+            for (auto d = descriptors; d != nullptr && d->description != nullptr; d++) {
+                bool isJoypad = (d->device & RETRO_DEVICE_MASK) == RETRO_DEVICE_JOYPAD;
+                if (d->port != 0 || !isJoypad || d->id > RETRO_DEVICE_ID_JOYPAD_R3) continue;
+                if (std::find(joypadButtons.begin(), joypadButtons.end(), d->id) == joypadButtons.end()) {
+                    joypadButtons.push_back(d->id);
+                }
+            }
+            return true;
+        }
 
         case RETRO_ENVIRONMENT_GET_VARIABLE:
             LOGD("Called RETRO_ENVIRONMENT_GET_VARIABLE");
@@ -462,6 +476,10 @@ const std::vector<struct Variable> Environment::getVariables() const {
 
 const std::vector<std::vector<struct Controller>> &Environment::getControllers() const {
     return controllers;
+}
+
+const std::vector<unsigned> &Environment::getJoypadButtons() const {
+    return joypadButtons;
 }
 
 float Environment::retrieveGameSpecificAspectRatio() {

@@ -483,4 +483,5 @@
     <string name="app_color_indigo">Indigová</string>
     <string name="app_color_purple">Fialová</string>
     <string name="app_color_pink">Růžová</string>
+    <string name="controller_automatic">Automaticky (podle hry)</string>
 </resources>

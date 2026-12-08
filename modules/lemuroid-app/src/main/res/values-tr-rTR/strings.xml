@@ -485,4 +485,5 @@ $SYSTEMS.
     <string name="app_color_indigo">Çivit</string>
     <string name="app_color_purple">Mor</string>
     <string name="app_color_pink">Pembe</string>
+    <string name="controller_automatic">Otomatik (oyuna göre)</string>
 </resources>

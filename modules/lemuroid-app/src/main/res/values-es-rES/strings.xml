@@ -484,4 +484,5 @@
     <string name="app_color_indigo">Índigo</string>
     <string name="app_color_purple">Morado</string>
     <string name="app_color_pink">Rosa</string>
+    <string name="controller_automatic">Automático (según el juego)</string>
 </resources>

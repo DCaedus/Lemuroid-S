@@ -472,4 +472,5 @@
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Mov</string>
     <string name="app_color_pink">Roz</string>
+    <string name="controller_automatic">Automat (în funcție de joc)</string>
 </resources>

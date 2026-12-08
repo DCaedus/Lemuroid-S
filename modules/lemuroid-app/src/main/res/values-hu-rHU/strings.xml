@@ -465,4 +465,5 @@
     <string name="app_color_indigo">Indigó</string>
     <string name="app_color_purple">Lila</string>
     <string name="app_color_pink">Rózsaszín</string>
+    <string name="controller_automatic">Automatikus (játékonként)</string>
 </resources>

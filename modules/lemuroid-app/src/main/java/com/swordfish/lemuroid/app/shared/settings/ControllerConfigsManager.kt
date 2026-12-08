@@ -10,9 +10,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class ControllerConfigsManager(private val sharedPreferences: Lazy<SharedPreferences>) {
+    /**
+     * [sixButtons]: Lemuroid-S, what the "Automatic" controller type picks for the game (see
+     * SixButtonDetector); null when unknown (the smaller controller).
+     */
     suspend fun getControllerConfigs(
         systemId: SystemID,
         systemCoreConfig: SystemCoreConfig,
+        sixButtons: Boolean? = null,
     ): Map<Int, ControllerConfig> =
         withContext(Dispatchers.IO) {
             systemCoreConfig.controllerConfigs.entries
@@ -23,15 +28,43 @@ class ControllerConfigsManager(private val sharedPreferences: Lazy<SharedPrefere
                             null,
                         )
 
+                    val automatic = supportsAutomatic(port, controllers)
+                    val chosen = currentName ?: if (automatic) AUTOMATIC else null
+
                     val currentController =
-                        controllers
-                            .firstOrNull { it.name == currentName } ?: controllers.first()
+                        if (automatic && chosen == AUTOMATIC) {
+                            controllers.firstOrNull { (it.name == SIX_BUTTONS) == (sixButtons == true) } ?: controllers.first()
+                        } else {
+                            controllers.firstOrNull { it.name == chosen } ?: controllers.first()
+                        }
 
                     port to currentController
                 }
         }
 
+    /** Lemuroid-S: whether the system/core is told it uses the "Automatic" controller type. */
+    suspend fun usesAutomatic(
+        systemId: SystemID,
+        systemCoreConfig: SystemCoreConfig,
+    ): Boolean =
+        withContext(Dispatchers.IO) {
+            val controllers = systemCoreConfig.controllerConfigs[0] ?: return@withContext false
+            if (!supportsAutomatic(0, controllers)) return@withContext false
+            val name = sharedPreferences.get().getString(getSharedPreferencesId(systemId.dbname, systemCoreConfig.coreID, 0), null)
+            name == null || name == AUTOMATIC
+        }
+
     companion object {
+        /** Lemuroid-S: the controller type picking 4/3 or 6 buttons per game (see SixButtonDetector). */
+        const val AUTOMATIC = "automatic"
+        private const val SIX_BUTTONS = "default_6"
+
+        /** Genesis, Mega-CD and arcade: the first controller with a 6-button choice. */
+        fun supportsAutomatic(
+            port: Int,
+            controllers: List<ControllerConfig>,
+        ): Boolean = port == 0 && controllers.size == 2 && controllers.any { it.name == SIX_BUTTONS }
+
         fun getSharedPreferencesId(
             systemId: String,
             coreID: CoreID,

@@ -628,6 +628,17 @@ JNIEXPORT jlongArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getF
     return result;
 }
 
+JNIEXPORT jintArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getJoypadButtons(
+    JNIEnv* env,
+    jclass obj
+) {
+    const auto& buttons = Environment::getInstance().getJoypadButtons();
+    std::vector<jint> values(buttons.begin(), buttons.end());
+    jintArray result = env->NewIntArray(static_cast<jsize>(values.size()));
+    env->SetIntArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());
+    return result;
+}
+
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setAudioVolume(
     JNIEnv* env,
     jclass obj,

@@ -484,4 +484,5 @@
     <string name="app_color_indigo">Λουλακί</string>
     <string name="app_color_purple">Μωβ</string>
     <string name="app_color_pink">Ροζ</string>
+    <string name="controller_automatic">Αυτόματα (ανά παιχνίδι)</string>
 </resources>

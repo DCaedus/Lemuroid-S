@@ -482,4 +482,5 @@
     <string name="app_color_indigo">Chàm</string>
     <string name="app_color_purple">Tím</string>
     <string name="app_color_pink">Hồng</string>
+    <string name="controller_automatic">Tự động (theo trò chơi)</string>
 </resources>

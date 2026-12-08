@@ -483,4 +483,5 @@
     <string name="app_color_indigo">نيلي</string>
     <string name="app_color_purple">بنفسجي</string>
     <string name="app_color_pink">وردي</string>
+    <string name="controller_automatic">تلقائي (لكل لعبة)</string>
 </resources>

@@ -113,6 +113,9 @@ public:
 
     const std::vector<std::vector<struct Controller>> &getControllers() const;
 
+    /** Lemuroid-S: the joypad buttons the core says the game uses on the first port (RETRO_DEVICE_ID_JOYPAD_*). */
+    const std::vector<unsigned> &getJoypadButtons() const;
+
 private:
     bool environment_handle_set_variables(const struct retro_variable* received);
     bool environment_handle_get_variable(struct retro_variable* requested);
@@ -155,6 +158,8 @@ private:
     bool dirtyVariables = false;
 
     std::vector<std::vector<struct Controller>> controllers;
+
+    std::vector<unsigned> joypadButtons;
 };
 
 struct Variable {

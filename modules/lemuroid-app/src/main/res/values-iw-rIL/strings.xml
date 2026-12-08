@@ -476,4 +476,5 @@
     <string name="app_color_indigo">אינדיגו</string>
     <string name="app_color_purple">סגול</string>
     <string name="app_color_pink">ורוד</string>
+    <string name="controller_automatic">אוטומטי (לפי משחק)</string>
 </resources>

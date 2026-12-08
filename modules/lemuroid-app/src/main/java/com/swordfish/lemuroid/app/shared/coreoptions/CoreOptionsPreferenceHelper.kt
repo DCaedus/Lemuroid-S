@@ -133,11 +133,17 @@ object CoreOptionsPreferenceHelper {
         val preference = ListPreference(context)
         preference.key = ControllerConfigsManager.getSharedPreferencesId(systemID, coreID, port)
         preference.title = context.getString(R.string.core_settings_controller, (port + 1).toString())
-        preference.entries = controllerConfigs.map { context.getString(it.displayName) }.toTypedArray()
-        preference.entryValues = controllerConfigs.map { it.name }.toTypedArray()
+        // Lemuroid-S: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
+        val automatic = ControllerConfigsManager.supportsAutomatic(port, controllerConfigs)
+        val names = (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) + controllerConfigs.map { it.name }
+        val labels =
+            (if (automatic) listOf(context.getString(R.string.controller_automatic)) else emptyList()) +
+                controllerConfigs.map { context.getString(it.displayName) }
+        preference.entries = labels.toTypedArray()
+        preference.entryValues = names.toTypedArray()
         preference.summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
         preference.isIconSpaceReserved = false
-        preference.setDefaultValue(controllerConfigs.map { it.name }.first())
+        preference.setDefaultValue(names.first())
         return preference
     }
 

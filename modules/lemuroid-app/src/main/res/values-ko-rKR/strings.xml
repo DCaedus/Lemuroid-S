@@ -484,4 +484,5 @@
     <string name="app_color_indigo">남색</string>
     <string name="app_color_purple">보라색</string>
     <string name="app_color_pink">분홍색</string>
+    <string name="controller_automatic">자동 (게임별)</string>
 </resources>

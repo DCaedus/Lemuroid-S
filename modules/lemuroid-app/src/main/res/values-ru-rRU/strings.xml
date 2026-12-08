@@ -484,4 +484,5 @@
     <string name="app_color_indigo">Индиго</string>
     <string name="app_color_purple">Фиолетовый</string>
     <string name="app_color_pink">Розовый</string>
+    <string name="controller_automatic">Автоматически (для каждой игры)</string>
 </resources>

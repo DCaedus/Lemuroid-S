@@ -537,4 +537,5 @@
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Purple</string>
     <string name="app_color_pink">Pink</string>
+    <string name="controller_automatic">Automatic (per game)</string>
 </resources>

@@ -308,6 +308,12 @@ class GLRetroView(
         LibretroDroid.setControllerType(port, type)
     }
 
+    /**
+     * Lemuroid-S: the joypad buttons (libretro RETRO_DEVICE_ID_JOYPAD_* ids) the core says the loaded
+     * game uses on the first port; empty when the core doesn't say.
+     */
+    fun getJoypadButtons(): IntArray = LibretroDroid.getJoypadButtons()
+
     fun getVariables(): Array<Variable> {
         return LibretroDroid.getVariables()
     }

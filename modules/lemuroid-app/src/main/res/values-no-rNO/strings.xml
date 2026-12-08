@@ -484,4 +484,5 @@
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Lilla</string>
     <string name="app_color_pink">Rosa</string>
+    <string name="controller_automatic">Automatisk (per spill)</string>
 </resources>

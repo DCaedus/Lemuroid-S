@@ -481,4 +481,5 @@
     <string name="app_color_indigo">靛藍</string>
     <string name="app_color_purple">紫色</string>
     <string name="app_color_pink">粉紅色</string>
+    <string name="controller_automatic">自動（依遊戲）</string>
 </resources>

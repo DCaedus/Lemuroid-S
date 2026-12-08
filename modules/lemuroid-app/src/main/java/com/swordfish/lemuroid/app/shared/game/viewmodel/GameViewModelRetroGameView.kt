@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.shared.game.viewmodel
 
+import com.swordfish.lemuroid.app.shared.game.SixButtonDetector
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
@@ -67,6 +68,10 @@ class GameViewModelRetroGameView(
 ) : DefaultLifecycleObserver {
     /** Lemuroid-S: the running game's file name, for per-game core option names. */
     private var loadedGameFileName: String? = null
+
+    /** Lemuroid-S: for Sega systems, whether the game wants the 6-button controller (see SixButtonDetector). */
+    var segaSixButtons: Boolean? = null
+        private set
 
     /** Lemuroid-S: the screen's orientation, as last told by the game screen. */
     private var landscape: Boolean? = null
@@ -229,6 +234,10 @@ class GameViewModelRetroGameView(
         lifecycle.lifecycle.addObserver(result)
 
         loadedGameFileName = currentState.gameData.game.fileName
+        // Read before the game starts, while its files are surely open.
+        if (systemCoreConfig.controllerConfigs[0]?.any { it.libretroDescriptor == "MD Joypad 6 Button" } == true) {
+            segaSixButtons = SixButtonDetector.segaSixButtons(currentState.gameData.gameFiles, currentState.gameData.game.title)
+        }
         // Lemuroid-S: always, so Settings > Core settings learns the core's settings (not only in debug).
         runCatching { saveRetroVariables(result) }
 
