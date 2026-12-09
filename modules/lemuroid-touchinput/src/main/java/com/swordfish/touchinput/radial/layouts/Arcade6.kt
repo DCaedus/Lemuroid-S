@@ -36,7 +36,8 @@ fun PadKitScope.Arcade6Right(
     modifier: Modifier = Modifier,
     settings: TouchControllerSettingsManager.Settings,
 ) {
-    // Lemuroid-S: two rows of three, like a 6-button pad (punches on top, kicks below for arcade).
+    // Lemuroid-S: two rows of three, like a 6-button pad (punches on top, kicks below for arcade),
+    // labelled A B C on top and D E F below, the order arcade games number their buttons 1 to 6.
     BaseLayoutRight(
         settings = settings,
         modifier = modifier,
@@ -44,15 +45,15 @@ fun PadKitScope.Arcade6Right(
             LemuroidSixButtons(
                 top =
                     listOf(
-                        SixButton(KeyEvent.KEYCODE_BUTTON_Y),
-                        SixButton(KeyEvent.KEYCODE_BUTTON_X),
-                        SixButton(KeyEvent.KEYCODE_BUTTON_L1),
+                        SixButton(KeyEvent.KEYCODE_BUTTON_Y, "A"),
+                        SixButton(KeyEvent.KEYCODE_BUTTON_X, "B"),
+                        SixButton(KeyEvent.KEYCODE_BUTTON_L1, "C"),
                     ),
                 bottom =
                     listOf(
-                        SixButton(KeyEvent.KEYCODE_BUTTON_B),
-                        SixButton(KeyEvent.KEYCODE_BUTTON_A),
-                        SixButton(KeyEvent.KEYCODE_BUTTON_R1),
+                        SixButton(KeyEvent.KEYCODE_BUTTON_B, "D"),
+                        SixButton(KeyEvent.KEYCODE_BUTTON_A, "E"),
+                        SixButton(KeyEvent.KEYCODE_BUTTON_R1, "F"),
                     ),
                 rotationInDegrees = -settings.rotation * TouchControllerSettingsManager.MAX_ROTATION,
             )

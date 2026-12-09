@@ -38,8 +38,8 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 /**
  * Lemuroid-S: the in-game Video filter. "Only for <console>" on top chooses whether the filters below
  * set this console's own filter (Settings > Video filter per system) or the general Video filter.
- * Picking a filter applies it to the running game and closes the menu; turning the switch on or off
- * applies when the menu closes.
+ * A picked filter shows as selected at once and applies to the game when the menu closes, like
+ * turning the switch on or off.
  */
 @Composable
 fun GameMenuVideoFilterScreen(
@@ -66,7 +66,10 @@ fun GameMenuVideoFilterScreen(
             ?: SettingsManager.SYSTEM_DEFAULT
 
     var perSystem by remember { mutableStateOf(own() != SettingsManager.SYSTEM_DEFAULT) }
-    val current = if (perSystem) own() else global()
+    // Read again whenever a filter is picked, so the new one shows as selected right away (the
+    // game itself shows it once the menu closes).
+    var picks by remember { mutableStateOf(0) }
+    val current = remember(perSystem, picks) { if (perSystem) own() else global() }
 
     Column(
         modifier =
@@ -121,6 +124,7 @@ fun GameMenuVideoFilterScreen(
                                 selected = value == current,
                                 onClick = {
                                     preferences.edit { putString(if (perSystem) systemKey else globalKey, value) }
+                                    picks++
                                     onFilterSelected()
                                 },
                             ).padding(horizontal = 16.dp),

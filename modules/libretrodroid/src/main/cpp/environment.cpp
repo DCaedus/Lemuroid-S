@@ -248,6 +248,9 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             for (auto d = descriptors; d != nullptr && d->description != nullptr; d++) {
                 bool isJoypad = (d->device & RETRO_DEVICE_MASK) == RETRO_DEVICE_JOYPAD;
                 if (d->port != 0 || !isJoypad || d->id > RETRO_DEVICE_ID_JOYPAD_R3) continue;
+                // FBNeo's macros ("Buttons AB", "Buttons 3x Punch"...) press other buttons together:
+                // not buttons of their own (Neo Geo games have 4 buttons plus 4 macros).
+                if (strncmp(d->description, "Buttons ", 8) == 0) continue;
                 if (std::find(joypadButtons.begin(), joypadButtons.end(), d->id) == joypadButtons.end()) {
                     joypadButtons.push_back(d->id);
                 }

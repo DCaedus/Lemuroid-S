@@ -26,7 +26,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Lemuroid-S: one of the six buttons: its key code and label (none for arcade). */
+/** Lemuroid-S: one of the six buttons: its key code and label. */
 data class SixButton(
     val keyCode: Int,
     val label: String? = null,

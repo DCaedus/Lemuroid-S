@@ -2,9 +2,11 @@ package com.swordfish.touchinput.radial.layouts.shared
 
 import android.content.res.Configuration
 import android.view.KeyEvent
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.IntOffset
 import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LocalFastForwardActive
 import com.swordfish.touchinput.radial.LocalFastForwardButtonEnabled
@@ -14,10 +16,21 @@ import com.swordfish.touchinput.radial.LocalTurboButtonEnabled
 import com.swordfish.touchinput.radial.controls.LemuroidControlAnalog
 import com.swordfish.touchinput.radial.controls.LemuroidControlButton
 import com.swordfish.touchinput.radial.controls.LemuroidFunctionButton
+import com.swordfish.touchinput.radial.layouts.LocalDialDropPx
 import com.swordfish.touchinput.radial.layouts.SystemButtonScale
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
+
+/**
+ * Lemuroid-S: a dial let down into its free space (3DS, PSP) would take its Start/Select with it:
+ * they're lifted back, level with the other side's. L and R keep following their dial.
+ */
+@Composable
+private fun Modifier.systemButtonLift(): Modifier {
+    val dropPx = LocalDialDropPx.current
+    return if (dropPx == 0) this else offset { IntOffset(0, -dropPx) }
+}
 
 /**
  * Lemuroid-S: Select, Start and Coin sit at [position] around the dial: 0 the outer side of the top,
@@ -25,6 +38,7 @@ import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
  * reaches over the picture, so layouts with room on the outer side give a [landscapePosition] there:
  * 0 without shoulder buttons, 1 (next to L or R) with them. See SIZING.md.
  */
+
 @Composable
 private fun systemButtonPosition(
     position: Int,
@@ -42,7 +56,7 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonSelect(
 ) {
     val position = systemButtonPosition(position, landscapePosition)
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale),
+        modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale).systemButtonLift(),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
         icon = R.drawable.button_select,
     )
@@ -116,7 +130,7 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(
 ) {
     val position = systemButtonPosition(position, landscapePosition)
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(60f + 30f * position).radialScale(SystemButtonScale),
+        modifier = Modifier.radialPosition(60f + 30f * position).radialScale(SystemButtonScale).systemButtonLift(),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_START),
         icon = R.drawable.button_start,
     )
@@ -190,7 +204,7 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin(
 ) {
     val position = systemButtonPosition(position, landscapePosition)
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale),
+        modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale).systemButtonLift(),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
         icon = R.drawable.button_coin,
     )

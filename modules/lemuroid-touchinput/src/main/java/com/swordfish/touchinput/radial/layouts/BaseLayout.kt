@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -172,6 +173,21 @@ class DialSizeGroup {
     }
 
     /**
+     * Lemuroid-S: how much lower [side]'s dial sits than the other's (let down into its free space,
+     * see [extraBelowPx]), so Start and Select can be lifted back level with the other side's.
+     */
+    fun dropPx(
+        side: Side,
+        dialPx: Int,
+    ): Int {
+        if (below.size != Side.entries.size) return 0
+        val mine = below[side] ?: return 0
+        val difference = (below.values.max() - mine).coerceAtLeast(0f)
+        if (difference < ALIGN_TOLERANCE) return 0
+        return (minOf(difference, MAX_DIAL_DROP) * dialPx).roundToInt()
+    }
+
+    /**
      * Lemuroid-S: Start, Select, Coin and the like, in buttons around the circles: they're rarely
      * pressed, so they have the function buttons' size (see [SystemButtonScale]).
      */
@@ -207,6 +223,9 @@ class DialSizeGroup {
 
 /** Provided by the game screen around both sides; without it each side keeps its own size. */
 val LocalDialSizeGroup = compositionLocalOf<DialSizeGroup?> { null }
+
+/** Lemuroid-S: how far this side's dial is let down (see [DialSizeGroup.dropPx]), for its system buttons. */
+val LocalDialDropPx = compositionLocalOf { 0 }
 
 @Composable
 private fun PadKitScope.SharedSizeLayoutRadial(
@@ -265,7 +284,10 @@ private fun PadKitScope.SharedSizeLayoutRadial(
                                 },
                     ) { primaryDial() }
                 },
-                secondaryDials = secondaryDials,
+                secondaryDials = {
+                    val dropPx = group?.sharedPx?.let { group.dropPx(side, minOf(it, maxDialPx)) } ?: 0
+                    CompositionLocalProvider(LocalDialDropPx provides dropPx) { secondaryDials() }
+                },
                 primaryDialMaxSize = maxSize,
                 secondaryDialsBaseRotationInDegrees = secondaryDialsBaseRotationInDegrees,
             )
