@@ -91,7 +91,7 @@ jobs:
           echo "changelog=fastlane/metadata/android/en-US/changelogs/$code.txt" >> "$GITHUB_OUTPUT"
 
       - name: Keep the Play bundle
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: play-bundle
           path: "*.aab"
@@ -100,7 +100,7 @@ jobs:
       # owner and download like normal files (Actions artifacts often fail to download on phones).
       # Never publish this draft; the .aab is only for uploading to Google Play.
       - name: Keep the Play bundle in a private draft release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: play-${{ env.TAG }}
           name: "Play bundle ${{ env.TAG }} (private draft, don't publish)"
@@ -110,7 +110,7 @@ jobs:
 
       - name: Create the release
         if: ${{ !inputs.play_bundle_only }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
           name: Lemuroid-S v${{ steps.files.outputs.version }}
