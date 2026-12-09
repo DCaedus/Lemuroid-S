@@ -32,6 +32,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetupScreen
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.focusOutline
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
@@ -107,7 +108,7 @@ class TVSetupActivity : ComponentActivity() {
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Button(
-                        modifier = Modifier.focusRequester(focus),
+                        modifier = Modifier.focusOutline().focusRequester(focus),
                         onClick = {
                             LibraryIndexScheduler.scheduleLibrarySync(applicationContext)
                             onDone()
@@ -116,7 +117,7 @@ class TVSetupActivity : ComponentActivity() {
                         Text(text = stringResource(R.string.tv_setup_scan))
                     }
                     if (canBrowse) {
-                        OutlinedButton(onClick = {
+                        OutlinedButton(modifier = Modifier.focusOutline(), onClick = {
                             TVFolderPickerLauncher.pickFolder(this@TVSetupActivity)
                             onDone()
                         }) {

@@ -1,5 +1,9 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.focusOutline
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -164,6 +168,26 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
 
     val reviewing by FirstLaunchSetup.reviewing.collectAsState()
 
+    // Lemuroid-S: on a TV (remote or controller), the focus goes to the first card still to do, and
+    // moves on to the next one when a card is done and goes away.
+    val isTV = remember { TVHelper.isTV(context) }
+    val cardFocus = remember { List(SETUP_CARDS) { FocusRequester() } }
+    val pendingCards =
+        listOf(
+            !status.dataSaver,
+            !status.mainFolder,
+            !status.romsFolder && status.mainFolder,
+            !status.notifications,
+            !(status.microphone || microphoneSkipped),
+            !(importStarted || importSkipped) && status.mainFolder,
+        )
+    val firstPending = pendingCards.indexOfFirst { it }
+    LaunchedEffect(firstPending) {
+        if (!isTV || firstPending < 0) return@LaunchedEffect
+        delay(CARD_FADE_MS.toLong() + 100)
+        runCatching { cardFocus[firstPending].requestFocus() }
+    }
+
     // The setup layer covers the app: Back closes the app instead of acting on the screen below
     // (or just the setup, when it was opened again from Settings).
     BackHandler { if (reviewing) onDone() else (context as? Activity)?.finishAffinity() }
@@ -212,6 +236,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                 }
 
                 SetupCard(
+                    focusRequester = cardFocus[0],
                     titleId = R.string.settings_title_downloads_wifi_only,
                     messageId = R.string.setup_data_saver_message,
                     actionId = R.string.data_saver_turn_on,
@@ -227,6 +252,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                     },
                 )
                 SetupCard(
+                    focusRequester = cardFocus[1],
                     titleId = R.string.main_folder_card_title,
                     messageId = R.string.main_folder_card_message,
                     actionId = R.string.main_folder_card_action,
@@ -234,6 +260,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                     onAction = mainFolderPicker,
                 )
                 SetupCard(
+                    focusRequester = cardFocus[2],
                     titleId = R.string.home_empty_title,
                     messageId = R.string.home_empty_message,
                     actionId = R.string.home_roms_main_action,
@@ -250,6 +277,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                 )
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     SetupCard(
+                        focusRequester = cardFocus[3],
                         titleId = R.string.home_notification_title,
                         messageId = R.string.home_notification_message,
                         actionId = R.string.home_notification_action,
@@ -259,6 +287,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                     )
                 }
                 SetupCard(
+                    focusRequester = cardFocus[4],
                     titleId = R.string.home_microphone_title,
                     messageId = R.string.setup_microphone_message,
                     actionId = R.string.home_microphone_action,
@@ -268,6 +297,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                     onSecondaryAction = { microphoneSkipped = true },
                 )
                 SetupCard(
+                    focusRequester = cardFocus[5],
                     titleId = R.string.home_import_saves_title,
                     messageId = R.string.home_import_saves_message,
                     actionId = R.string.home_import_saves_action,
@@ -279,7 +309,7 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
                 )
                 if (reviewing) {
                     Button(
-                        modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp),
+                        modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp).focusOutline(),
                         onClick = onDone,
                     ) { Text(stringResource(R.string.first_launch_setup_step_done)) }
                 }
@@ -315,6 +345,7 @@ private fun SetupCard(
     onSecondaryAction: () -> Unit = { },
     tertiaryActionId: Int? = null,
     onTertiaryAction: () -> Unit = { },
+    focusRequester: FocusRequester? = null,
 ) {
     // Lemuroid-S: a card goes away once its step is done (but stays, marked done, when the setup is
     // opened again from Settings).
@@ -334,6 +365,7 @@ private fun SetupCard(
             onSecondaryAction,
             tertiaryActionId,
             onTertiaryAction,
+            focusRequester,
         )
     }
 }
@@ -350,6 +382,7 @@ private fun SetupCardContent(
     onSecondaryAction: () -> Unit,
     tertiaryActionId: Int? = null,
     onTertiaryAction: () -> Unit = { },
+    focusRequester: FocusRequester? = null,
 ) {
     ElevatedCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         Column(
@@ -379,16 +412,20 @@ private fun SetupCardContent(
             Text(text = stringResource(messageId), style = MaterialTheme.typography.bodyMedium)
             Row(modifier = Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (tertiaryActionId != null) {
-                    TextButton(onClick = onTertiaryAction, enabled = enabled) {
+                    TextButton(modifier = Modifier.focusOutline(), onClick = onTertiaryAction, enabled = enabled) {
                         Text(stringResource(id = tertiaryActionId))
                     }
                 }
                 if (secondaryActionId != null) {
-                    TextButton(onClick = onSecondaryAction, enabled = enabled) {
+                    TextButton(modifier = Modifier.focusOutline(), onClick = onSecondaryAction, enabled = enabled) {
                         Text(stringResource(id = secondaryActionId))
                     }
                 }
-                OutlinedButton(onClick = onAction, enabled = enabled) {
+                OutlinedButton(
+                    modifier = Modifier.focusOutline().then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier),
+                    onClick = onAction,
+                    enabled = enabled,
+                ) {
                     Text(stringResource(id = actionId))
                 }
             }
@@ -397,3 +434,4 @@ private fun SetupCardContent(
 }
 
 private const val CARD_FADE_MS = 400
+private const val SETUP_CARDS = 6

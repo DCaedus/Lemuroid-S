@@ -40,6 +40,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.tv.main.MainTVActivity
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.mobile.feature.favorites.FavoritesScreen
 import com.swordfish.lemuroid.app.mobile.feature.favorites.FavoritesViewModel
 import com.swordfish.lemuroid.app.mobile.feature.games.GamesScreen
@@ -150,6 +152,13 @@ class MainActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         drawBehindSystemBars()
         super.onCreate(savedInstanceState)
+        // Lemuroid-S: TVs whose launcher only lists phone apps (plain Android on a TV) open this
+        // screen: switch to the TV interface, which works with a remote or a controller.
+        if (TVHelper.isTV(applicationContext)) {
+            startActivity(Intent(this, MainTVActivity::class.java))
+            finish()
+            return
+        }
         menuOrientationListener = OrientationSettings.followMenuOrientation(this)
 
         GlobalScope.safeLaunch {
