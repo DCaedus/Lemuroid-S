@@ -1,5 +1,6 @@
 - Fixed Nintendo 3DS support
 - More app color options
+- On-screen number keypad for ColecoVision, Intellivision and Atari 5200
 - Genesis, Mega-CD, arcade and WonderSwan games pick control layout automatically
 - Fixed and improved fast-forward and FPS code
 - Updated all libraries and dependencies
