@@ -70,6 +70,12 @@ subprojects {
         }
         extensions.findByType<com.android.build.api.dsl.ApplicationExtension>()?.defaultConfig?.targetSdk = deps.android.targetSdkVersion
         extensions.findByType<com.android.build.api.dsl.TestExtension>()?.defaultConfig?.targetSdk = deps.android.targetSdkVersion
+        // -PdebugOptimized makes the app's debug build non-debuggable; Play core modules must match.
+        if (rootProject.hasProperty("debugOptimized")) {
+            extensions.findByType<com.android.build.api.dsl.DynamicFeatureExtension>()?.buildTypes?.named("debug") {
+                isDebuggable = false
+            }
+        }
     }
 
     configurations {
