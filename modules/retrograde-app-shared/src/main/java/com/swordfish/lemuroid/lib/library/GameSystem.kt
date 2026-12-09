@@ -1681,6 +1681,9 @@ data class GameSystem(
                             defaultSettings =
                                 listOf(
                                     CoreVariable("citra_graphics_api", "OpenGL"),
+                                    // Lemuroid-S: screens top-bottom in portrait, left-right in landscape
+                                    // (the app swaps in the core's value, like the DS).
+                                    CoreVariable("citra_layout_option", "auto"),
                                     // Lemuroid-S: the 3DS's own resolution and the fastest CPU emulation.
                                     CoreVariable("citra_resolution_factor", "1"),
                                     CoreVariable("citra_use_cpu_jit", "enabled"),
@@ -1696,6 +1699,10 @@ data class GameSystem(
                                         "citra_layout_option",
                                         R.string.setting_citra_layout_option,
                                         arrayListOf(
+                                            ExposedSetting.Value(
+                                                "auto",
+                                                R.string.value_citra_layout_option_auto,
+                                            ),
                                             ExposedSetting.Value(
                                                 "default",
                                                 R.string.value_citra_layout_option_topbottom,

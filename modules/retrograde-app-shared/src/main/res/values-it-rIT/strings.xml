@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">Sinistra - Destra</string>
     <string name="value_melonds_mic_input_microphone">Microfono reale</string>
     <string name="value_melonds_mic_input_blow">Simulare i suoni di soffio</string>
+    <string name="value_citra_layout_option_auto">Automatico (in base all\'orientamento)</string>
     <string name="value_citra_layout_option_topbottom">Superiore - Inferiore</string>
     <string name="value_citra_layout_option_sidebyside">Sinistra - Destra</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

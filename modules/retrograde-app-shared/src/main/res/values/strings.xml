@@ -99,6 +99,7 @@
     <string name="value_melonds_mic_input_microphone">Real microphone</string>
     <string name="value_melonds_mic_input_blow">Simulate blow sounds</string>
 
+    <string name="value_citra_layout_option_auto">Automatic (by orientation)</string>
     <string name="value_citra_layout_option_topbottom">Top - Bottom</string>
     <string name="value_citra_layout_option_sidebyside">Left - Right</string>
 

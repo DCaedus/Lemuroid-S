@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">左 - 右</string>
     <string name="value_melonds_mic_input_microphone">外接麥克風</string>
     <string name="value_melonds_mic_input_blow">模擬吹氣音效</string>
+    <string name="value_citra_layout_option_auto">自動（依螢幕方向）</string>
     <string name="value_citra_layout_option_topbottom">上 - 下</string>
     <string name="value_citra_layout_option_sidebyside">左 - 右</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

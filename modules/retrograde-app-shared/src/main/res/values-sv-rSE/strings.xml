@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">Vänster - höger</string>
     <string name="value_melonds_mic_input_microphone">Riktig mikrofon</string>
     <string name="value_melonds_mic_input_blow">Simulera blåsljud</string>
+    <string name="value_citra_layout_option_auto">Automatiskt (efter riktning)</string>
     <string name="value_citra_layout_option_topbottom">Topp - botten</string>
     <string name="value_citra_layout_option_sidebyside">Vänster - höger</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

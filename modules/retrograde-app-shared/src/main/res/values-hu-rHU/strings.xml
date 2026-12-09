@@ -90,6 +90,7 @@
     <string name="value_melonds_screen_layout_leftright">Bal - Jobb</string>
     <string name="value_melonds_mic_input_microphone">Valódi mikrofon</string>
     <string name="value_melonds_mic_input_blow">Fújás hangjának szimulálása</string>
+    <string name="value_citra_layout_option_auto">Automatikus (tájolás szerint)</string>
     <string name="value_citra_layout_option_topbottom">Fent - Lent</string>
     <string name="value_citra_layout_option_sidebyside">Bal - Jobb</string>
     <string name="value_wswan_rotate_display_landscape">Fekvő</string>

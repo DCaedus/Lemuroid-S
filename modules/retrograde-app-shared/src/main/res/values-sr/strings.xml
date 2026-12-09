@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">Лево - Десно</string>
     <string name="value_melonds_mic_input_microphone">Прави микрофон</string>
     <string name="value_melonds_mic_input_blow">Симулирај звукове удараца</string>
+    <string name="value_citra_layout_option_auto">Аутоматски (по оријентацији)</string>
     <string name="value_citra_layout_option_topbottom">Горе - Доле</string>
     <string name="value_citra_layout_option_sidebyside">Лево - Десно</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

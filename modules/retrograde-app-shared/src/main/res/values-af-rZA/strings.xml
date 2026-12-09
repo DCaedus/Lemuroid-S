@@ -90,6 +90,7 @@
     <string name="value_melonds_screen_layout_leftright">Links - Regs</string>
     <string name="value_melonds_mic_input_microphone">Regte mikrofoon</string>
     <string name="value_melonds_mic_input_blow">Boots blaasgeluide na</string>
+    <string name="value_citra_layout_option_auto">Outomaties (volgens oriëntasie)</string>
     <string name="value_citra_layout_option_topbottom">Bo - Onder</string>
     <string name="value_citra_layout_option_sidebyside">Links - Regs</string>
     <string name="value_wswan_rotate_display_landscape">Landskap</string>

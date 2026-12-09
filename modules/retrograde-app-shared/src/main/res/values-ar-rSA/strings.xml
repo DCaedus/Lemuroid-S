@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">اليسار - اليمين</string>
     <string name="value_melonds_mic_input_microphone">لاقط صوت فعلي</string>
     <string name="value_melonds_mic_input_blow">محاكاة أصوات الضربة</string>
+    <string name="value_citra_layout_option_auto">تلقائي (حسب الاتجاه)</string>
     <string name="value_citra_layout_option_topbottom">الأعلى - أسفل</string>
     <string name="value_citra_layout_option_sidebyside">اليسار - اليمين</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

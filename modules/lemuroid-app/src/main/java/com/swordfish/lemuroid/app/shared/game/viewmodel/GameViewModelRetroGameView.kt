@@ -89,11 +89,14 @@ class GameViewModelRetroGameView(
     /** Lemuroid-S: the screen's orientation, as last told by the game screen. */
     private var landscape: Boolean? = null
 
+    /** Lemuroid-S: whether the 3DS screens layout setting is "Automatic" (follows the orientation). */
+    private var citraLayoutAuto = true
+
     private fun isLandscape(): Boolean =
         landscape ?: (appContext.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
 
     /**
-     * Lemuroid-S: the DS's screens are top-bottom in portrait and left-right in landscape. melonDS DS
+     * Lemuroid-S: the DS's (and, on "Automatic", the 3DS's) screens are top-bottom in portrait and left-right in landscape. melonDS DS
      * shows its first layout; the other one stays second, for its "next layout" button.
      */
     private fun withScreenLayout(
@@ -107,6 +110,13 @@ class GameViewModelRetroGameView(
         if (vertical != null) {
             return variables.filter { it.key != "wswan_rotate_display" } +
                 CoreVariable("wswan_rotate_display", if (vertical) "portrait" else "landscape")
+        }
+        if (systemCoreConfig.coreID == CoreID.CITRA) {
+            // Lemuroid-S: 3DS screens follow the orientation while the layout setting is "Automatic".
+            variables.firstOrNull { it.key == CITRA_LAYOUT }?.let { citraLayoutAuto = it.value == "auto" }
+            if (!citraLayoutAuto) return variables
+            return variables.filter { it.key != CITRA_LAYOUT } +
+                CoreVariable(CITRA_LAYOUT, if (landscape) "side_by_side" else "default")
         }
         if (systemCoreConfig.coreID != CoreID.MELONDS) return variables
         val (first, second) = if (landscape) "left-right" to "top-bottom" else "top-bottom" to "left-right"
@@ -132,7 +142,9 @@ class GameViewModelRetroGameView(
     fun onScreenOrientationChanged(isLandscape: Boolean) {
         if (landscape == isLandscape) return
         landscape = isLandscape
-        if (systemCoreConfig.coreID != CoreID.MELONDS) return
+        val follows =
+            systemCoreConfig.coreID == CoreID.MELONDS || (systemCoreConfig.coreID == CoreID.CITRA && citraLayoutAuto)
+        if (!follows) return
         updateCoreVariables(withScreenLayout(emptyList(), isLandscape))
     }
 
@@ -484,3 +496,6 @@ class GameViewModelRetroGameView(
         return message
     }
 }
+
+/** Lemuroid-S: Azahar's screens layout core option. */
+private const val CITRA_LAYOUT = "citra_layout_option"

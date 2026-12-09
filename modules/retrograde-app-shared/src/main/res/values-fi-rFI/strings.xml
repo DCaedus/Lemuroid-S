@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">Vasen - Oikea</string>
     <string name="value_melonds_mic_input_microphone">Todellinen mikrofoni</string>
     <string name="value_melonds_mic_input_blow">Simuloi puhallusäänet</string>
+    <string name="value_citra_layout_option_auto">Automaattinen (suunnan mukaan)</string>
     <string name="value_citra_layout_option_topbottom">Ylhäällä - Alhaalla</string>
     <string name="value_citra_layout_option_sidebyside">Vasen - Oikea</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

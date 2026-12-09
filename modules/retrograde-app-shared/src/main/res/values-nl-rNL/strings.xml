@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">Links - Rechts</string>
     <string name="value_melonds_mic_input_microphone">Echte microfoon</string>
     <string name="value_melonds_mic_input_blow">Simuleer blaasgeluiden</string>
+    <string name="value_citra_layout_option_auto">Automatisch (per oriëntatie)</string>
     <string name="value_citra_layout_option_topbottom">Boven - Onder</string>
     <string name="value_citra_layout_option_sidebyside">Links - Rechts</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

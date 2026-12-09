@@ -81,6 +81,7 @@
     <string name="value_melonds_screen_layout_leftright">Levá - Pravá</string>
     <string name="value_melonds_mic_input_microphone">Skutečný mikrofon</string>
     <string name="value_melonds_mic_input_blow">Simulovat zvuky úderů</string>
+    <string name="value_citra_layout_option_auto">Automaticky (podle orientace)</string>
     <string name="value_citra_layout_option_topbottom">Vrch - Spodek</string>
     <string name="value_citra_layout_option_sidebyside">Levá - Pravá</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>
