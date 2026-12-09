@@ -83,6 +83,9 @@ class GameViewModelRetroGameView(
     var wonderSwanVertical: Boolean? = null
         private set
 
+    /** Lemuroid-S: whether controller 1 is still on the Automatic type (checked on each resume). */
+    private var automaticControllerActive = true
+
     /** Lemuroid-S: the screen's orientation, as last told by the game screen. */
     private var landscape: Boolean? = null
 
@@ -98,7 +101,9 @@ class GameViewModelRetroGameView(
         landscape: Boolean,
     ): List<CoreVariable> {
         // Lemuroid-S: WonderSwan with the "Automatic" controller type turns the picture for vertical games.
-        val vertical = wonderSwanVertical
+        // Only while the controller type is still Automatic: a type chosen by hand (in game, too)
+        // leaves the core's own Rotate display setting in charge.
+        val vertical = wonderSwanVertical?.takeIf { automaticControllerActive }
         if (vertical != null) {
             return variables.filter { it.key != "wswan_rotate_display" } +
                 CoreVariable("wswan_rotate_display", if (vertical) "portrait" else "landscape")
@@ -405,6 +410,7 @@ class GameViewModelRetroGameView(
         try {
             waitRetroGameViewInitialized()
             val options = coreVariablesManager.getOptionsForCore(system.id, systemCoreConfig, loadedGameFileName)
+            automaticControllerActive = controllerConfigsManager.usesAutomatic(system.id, systemCoreConfig)
             updateCoreVariables(withScreenLayout(options, landscape ?: isLandscape()))
         } catch (e: Exception) {
             Timber.e(e)

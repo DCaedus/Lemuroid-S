@@ -64,14 +64,17 @@ class LemuroidLibrary(
         // Lemuroid-S: games not seen by this scan are removed only when the scan went through. A
         // failed or cancelled scan (e.g. the ROMs folder can't be read) used to remove them all,
         // with their favorites and play time; now the library stays and the error reaches the caller.
+        // Lemuroid-S: BIOS copies are removed only when the BIOS folder could be read in full: a
+        // folder or file that failed to read would otherwise look like BIOS the user deleted.
+        val biosFolderRead: Boolean
         try {
-            indexBiosFolder(startedAtMs)
+            biosFolderRead = indexBiosFolder(startedAtMs)
             indexProviders(startedAtMs)
         } catch (e: Throwable) {
             Timber.e(e, "Library indexing stopped due to exception")
             throw e
         }
-        cleanUp(startedAtMs)
+        cleanUp(startedAtMs, removeBios = biosFolderRead)
         runCatching { fillInScores() }.onFailure { Timber.w(it, "Could not fill in game scores") }
 
         val executionTime = System.currentTimeMillis() - startedAtMs
@@ -111,22 +114,28 @@ class LemuroidLibrary(
      * BIOS files in Lemuroid-S/bios (like RetroArch's system folder) are checked first; the ROMs
      * folder is still searched afterwards, as Lemuroid does. Subfolders are included.
      */
-    private fun indexBiosFolder(startedAtMs: Long) {
-        val biosFolder = runCatching { MainFolder(appContext).folder(MainFolder.BIOS) }.getOrNull() ?: return
-        indexBiosFiles(biosFolder, startedAtMs, depth = 0)
+    /** Whether the BIOS folder and all its files could be read. */
+    private fun indexBiosFolder(startedAtMs: Long): Boolean {
+        // No folder (not set up, or it couldn't be opened): its BIOS are kept, to be safe.
+        val biosFolder = runCatching { MainFolder(appContext).folder(MainFolder.BIOS) }.getOrNull() ?: return false
+        return indexBiosFiles(biosFolder, startedAtMs, depth = 0)
     }
 
     private fun indexBiosFiles(
         folder: DocumentFolder,
         startedAtMs: Long,
         depth: Int,
-    ) {
-        val children = runCatching { folder.children() }.getOrDefault(emptyMap())
+    ): Boolean {
+        val children =
+            runCatching { folder.children() }
+                .onFailure { Timber.w(it, "Could not list a BIOS folder") }
+                .getOrElse { return false }
+        var complete = true
         for (child in children.values) {
             if (child.isDirectory) {
                 if (depth < MAX_BIOS_DEPTH) {
                     val subFolder = DocumentFolder(appContext.contentResolver, child.uri)
-                    indexBiosFiles(subFolder, startedAtMs, depth + 1)
+                    complete = indexBiosFiles(subFolder, startedAtMs, depth + 1) && complete
                 }
                 continue
             }
@@ -136,8 +145,12 @@ class LemuroidLibrary(
                 appContext.contentResolver.openInputStream(child.uri)?.use {
                     biosManager.tryAddBiosAfter(storageFile, it, startedAtMs)
                 }
-            }.onFailure { Timber.w(it, "Could not check BIOS file ${child.name}") }
+            }.onFailure {
+                Timber.w(it, "Could not check BIOS file ${child.name}")
+                complete = false
+            }
         }
+        return complete
     }
 
     @OptIn(FlowPreview::class)
@@ -362,9 +375,14 @@ class LemuroidLibrary(
             .getOrNull()
     }
 
-    private fun cleanUp(startedAtMs: Long) {
-        kotlin.runCatching {
-            removeDeletedBios(startedAtMs)
+    private fun cleanUp(
+        startedAtMs: Long,
+        removeBios: Boolean,
+    ) {
+        if (removeBios) {
+            kotlin.runCatching {
+                removeDeletedBios(startedAtMs)
+            }
         }
         kotlin.runCatching {
             removeDeletedGames(startedAtMs)

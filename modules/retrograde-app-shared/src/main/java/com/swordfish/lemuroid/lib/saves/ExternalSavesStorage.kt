@@ -87,7 +87,7 @@ class ExternalSavesStorage(private val appContext: Context) {
         fun rename(
             fileName: String,
             backupName: String,
-        )
+        ): Boolean
 
         /**
          * Lemuroid-S: keeps [fileName] as a backup next to it ("Game.srm.backup1", then ".backup2"...)
@@ -100,8 +100,7 @@ class ExternalSavesStorage(private val appContext: Context) {
                 generateSequence(1) { it + 1 }
                     .map { "$fileName$BACKUP_SUFFIX$it" }
                     .first { it !in names }
-            rename(fileName, backupName)
-            return backupName
+            return if (rename(fileName, backupName)) backupName else null
         }
 
         class Local(private val directory: File) : SaveFolder {
@@ -128,10 +127,12 @@ class ExternalSavesStorage(private val appContext: Context) {
             override fun rename(
                 fileName: String,
                 backupName: String,
-            ) {
+            ): Boolean {
                 val file = File(directory, fileName)
+                if (!file.exists()) return false
                 val backup = File(directory, backupName)
                 if (!file.renameTo(backup)) file.copyTo(backup)
+                return true
             }
         }
 
@@ -181,10 +182,13 @@ class ExternalSavesStorage(private val appContext: Context) {
             override fun rename(
                 fileName: String,
                 backupName: String,
-            ) {
+            ): Boolean {
                 try {
-                    val child = children()[fileName] ?: return
+                    val children = children()
+                    // An interrupted write may have left only "<name>.tmp": keep that one.
+                    val child = children[fileName] ?: children[fileName + DocumentFolder.TEMP_SUFFIX] ?: return false
                     check(folder.rename(child, backupName)) { "Could not keep $fileName as $backupName" }
+                    return true
                 } finally {
                     listing = null
                 }

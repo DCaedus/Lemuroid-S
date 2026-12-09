@@ -17,6 +17,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstring>
 #include <cmath>
 #include <jni.h>
 
@@ -657,17 +658,43 @@ public:
         glActiveTexture(GL_TEXTURE0);
         glGetIntegerv(GL_VIEWPORT, viewport);
         glGetBooleanv(GL_COLOR_WRITEMASK, colorMask);
+        glGetFloatv(GL_COLOR_CLEAR_VALUE, clearColor);
         for (int i = 0; i < CAPS; i++) {
             enabled[i] = glIsEnabled(CAP_LIST[i]);
             glDisable(CAP_LIST[i]);
         }
 
         glBindVertexArray(0);
+        // Vertex array 0's attributes, which renderFrame points at its own memory and turns off:
+        // a core drawing with vertex array 0 relies on them staying as it left them.
+        for (GLuint i = 0; i < ATTRIBS; i++) {
+            Attrib& a = attribs[i];
+            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_ENABLED, &a.enabled);
+            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_SIZE, &a.size);
+            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_TYPE, &a.type);
+            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_NORMALIZED, &a.normalized);
+            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_STRIDE, &a.stride);
+            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_INTEGER, &a.integer);
+            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING, &a.buffer);
+            glGetVertexAttribPointerv(i, GL_VERTEX_ATTRIB_ARRAY_POINTER, &a.pointer);
+        }
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
     }
 
     ~CoreGLStateGuard() {
+        glBindVertexArray(0);
+        for (GLuint i = 0; i < ATTRIBS; i++) {
+            const Attrib& a = attribs[i];
+            glBindBuffer(GL_ARRAY_BUFFER, static_cast<GLuint>(a.buffer));
+            if (a.integer) {
+                glVertexAttribIPointer(i, a.size, a.type, a.stride, a.pointer);
+            } else {
+                glVertexAttribPointer(i, a.size, a.type, a.normalized ? GL_TRUE : GL_FALSE, a.stride, a.pointer);
+            }
+            if (a.enabled) glEnableVertexAttribArray(i); else glDisableVertexAttribArray(i);
+        }
+        glClearColor(clearColor[0], clearColor[1], clearColor[2], clearColor[3]);
         for (int i = 0; i < CAPS; i++) {
             if (enabled[i]) glEnable(CAP_LIST[i]);
         }
@@ -688,11 +715,19 @@ public:
 
 private:
     static constexpr int UNITS = 2;
-    static constexpr int CAPS = 7;
+    static constexpr int CAPS = 9;
     static constexpr GLenum CAP_LIST[CAPS] = {
         GL_BLEND, GL_SCISSOR_TEST, GL_STENCIL_TEST, GL_DEPTH_TEST, GL_CULL_FACE, GL_DITHER,
-        GL_RASTERIZER_DISCARD
+        GL_RASTERIZER_DISCARD, GL_SAMPLE_ALPHA_TO_COVERAGE, GL_POLYGON_OFFSET_FILL
     };
+    // Enough for renderFrame's two attributes wherever its shaders put them.
+    static constexpr GLuint ATTRIBS = 4;
+    struct Attrib {
+        GLint enabled = 0, size = 4, type = GL_FLOAT, normalized = 0, stride = 0, integer = 0, buffer = 0;
+        void* pointer = nullptr;
+    };
+    Attrib attribs[ATTRIBS] = {};
+    GLfloat clearColor[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
     GLint vertexArray = 0, arrayBuffer = 0, program = 0;
     GLint drawFramebuffer = 0, readFramebuffer = 0, activeTexture = GL_TEXTURE0;
@@ -745,6 +780,9 @@ void LibretroDroid::step() {
     }
     const uint32_t picturesBefore = newPictures.load();
     keptSkippedPicture = false;
+    // Only a step that shows a picture needs one from its skipped runs (fast-forward steps between
+    // pictures keep the previous one on screen).
+    keepSkippedPictures = !fastForwarding || showNewPicture;
     for (size_t i = 0; i < totalRuns; i++) {
         // Lemuroid-S 30 fps mode: like fast-forward, only the last frame of each step is drawn.
         skipVideoForCurrentRun =
@@ -767,8 +805,12 @@ void LibretroDroid::step() {
     // draw the last one again (see Video::renderFrame).
     const bool gotNewPicture = newPictures.load() != picturesBefore;
     if (!gotNewPicture && keptSkippedPicture) {
+        if (video && !skippedFrame.empty()) {
+            video->onNewFrame(skippedFrame.data(), skippedFrameWidth, skippedFrameHeight, skippedFramePitch);
+        }
         newPictures++;
     }
+    skippedFrame.clear();
     if (video && !video->rendersInVideoCallback()) {
         video->renderFrame(fastForwarding && !gotNewPicture);
     } else if (video && !gotNewPicture) {
@@ -887,10 +929,21 @@ void LibretroDroid::handleVideoRefresh(
         // Keep the core's latest picture, shown at the end of the step. Games drawing at 30 fps only
         // send one every other frame: dropping it could leave the screen frozen while they keep
         // landing on skipped runs (fast-forward, 30 fps mode).
-        if (data != nullptr && video) {
+        if (data == nullptr || !video || !keepSkippedPictures) return;
+        if (data == RETRO_HW_FRAME_BUFFER_VALID) {
+            // Hardware-rendered: nothing is uploaded, the picture is already in the core's framebuffer.
+            skippedFrame.clear();
             video->onNewFrame(data, width, height, pitch);
-            keptSkippedPicture = true;
+        } else {
+            // A copy, uploaded once after the step's runs (see step()).
+            const size_t size = pitch * height;
+            skippedFrame.resize(size);
+            std::memcpy(skippedFrame.data(), data, size);
+            skippedFrameWidth = width;
+            skippedFrameHeight = height;
+            skippedFramePitch = pitch;
         }
+        keptSkippedPicture = true;
         return;
     }
 
@@ -959,7 +1012,7 @@ void LibretroDroid::resetCheat() {
 void LibretroDroid::setCheat(unsigned index, bool enabled, const std::string& code) {
     std::lock_guard<std::mutex> lock(coreLock);
 
-    core->retro_cheat_set(index, enabled, Utils::cloneToCString(code));
+    core->retro_cheat_set(index, enabled, code.c_str());
 }
 
 bool LibretroDroid::requiresVideoRefresh() const {

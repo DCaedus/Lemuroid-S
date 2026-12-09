@@ -180,6 +180,14 @@ private:
     std::chrono::steady_clock::time_point lastFastForwardPicture{};
     double fastForwardRunSeconds = 0.0;
     bool keptSkippedPicture = false;
+    // Lemuroid-S: whether this step keeps a skipped run's picture to show at its end, and that
+    // picture (a copy: the core's buffer is only valid during its callback). Uploaded once, after
+    // the step's runs, instead of once per run.
+    bool keepSkippedPictures = false;
+    std::vector<uint8_t> skippedFrame;
+    unsigned skippedFrameWidth = 0;
+    unsigned skippedFrameHeight = 0;
+    size_t skippedFramePitch = 0;
 
     // Lemuroid-S framerate counter: frames the core ran, and new pictures it produced for the screen.
     std::atomic<uint32_t> emulatedFrames { 0 };

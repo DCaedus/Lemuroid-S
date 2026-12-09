@@ -22,7 +22,6 @@ package com.swordfish.lemuroid.ext.feature.core
 import com.swordfish.lemuroid.lib.core.NativeLibraries
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import com.swordfish.lemuroid.common.files.safeDelete
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresRelease
@@ -65,7 +64,7 @@ class CoreUpdaterImpl(
         withContext(Dispatchers.IO) {
             val bundled = NativeLibraries.names(context)
             val coresDirectory = File(directoriesManager.getCoresDirectory(), coresVersion)
-            val abi = Build.SUPPORTED_ABIS.first()
+            val abi = NativeLibraries.runtimeAbi(context)
             coreIDs.associateWith { coreID ->
                 val fileName = coreID.libretroFileName
                 val isBundled = fileName in bundled
@@ -78,7 +77,7 @@ class CoreUpdaterImpl(
         context: Context,
         coreID: CoreID,
     ) {
-        findBundledLibrary(context, coreID) ?: downloadCore(coreID)
+        findBundledLibrary(context, coreID) ?: downloadCore(context, coreID)
     }
 
     private suspend fun retrieveAssets(
@@ -89,7 +88,10 @@ class CoreUpdaterImpl(
             .retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences)
     }
 
-    private suspend fun downloadCore(coreID: CoreID): File {
+    private suspend fun downloadCore(
+        context: Context,
+        coreID: CoreID,
+    ): File {
         Timber.i("Downloading core $coreID")
 
         val mainCoresDirectory = directoriesManager.getCoresDirectory()
@@ -111,7 +113,7 @@ class CoreUpdaterImpl(
         // Lemuroid-S: downloads cut short by the app being closed leave their temporary file behind.
         runCatching { deleteStaleDownloads(coresDirectory) }
 
-        val abi = Build.SUPPORTED_ABIS.first()
+        val abi = NativeLibraries.runtimeAbi(context)
         // Lemuroid-S: a core is about twice its download once unzipped. Without room for it, fail
         // right away as out of storage, instead of filling the storage up and failing then.
         val downloadSize = CoresRelease.downloadSize(abi, libFileName)
@@ -127,8 +129,8 @@ class CoreUpdaterImpl(
             if (!tempFile.renameTo(destFile)) throw IllegalStateException("Could not save $libFileName")
             return destFile
         } catch (e: Throwable) {
+            // Only this download's own file: destFile may be a good copy another download just saved.
             tempFile.safeDelete()
-            destFile.safeDelete()
             throw e
         }
     }

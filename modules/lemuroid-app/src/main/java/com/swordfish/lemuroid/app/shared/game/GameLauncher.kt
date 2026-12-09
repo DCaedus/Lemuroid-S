@@ -23,6 +23,7 @@ import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -48,26 +49,42 @@ class GameLauncher(
             return false
         }
 
+        // Lemuroid-S: one launch at a time. A launch can wait (previous game, saves work, a core
+        // download); more taps meanwhile would start the game screen several times.
+        if (pendingLaunch?.isActive == true) return true
+        GameLaunchHosts.register(activity.application)
+
         val previousGameRunning = GameProcessLock.isHeldByAnotherProcess(activity.applicationContext)
 
-        GlobalScope.launch {
-            // Lemuroid-S: a game that was just closed may still be writing its saves; wait for it.
-            if (previousGameRunning && !waitForPreviousGame(activity)) {
-                withContext(Dispatchers.Main) { activity.displayToast(R.string.game_process_another_game_running) }
-                return@launch
+        pendingLaunch =
+            GlobalScope.launch {
+                // Lemuroid-S: a game that was just closed may still be writing its saves; wait for it.
+                if (previousGameRunning && !waitForPreviousGame(activity)) {
+                    toast(activity, R.string.game_process_another_game_running)
+                    return@launch
+                }
+                if (!waitForSavesWork(activity)) {
+                    toast(activity, R.string.game_interactory_busy)
+                    return@launch
+                }
+                val system = GameSystem.findById(game.systemId)
+                val coreConfig = coresSelection.getCoreConfigForSystem(system)
+                if (!ensureCoreDownloaded(activity, system, coreConfig.coreID)) return@launch
+                // The screen may have been recreated (rotation) while waiting: use the current one.
+                // None means the user left the app meanwhile: the game isn't started behind their back.
+                val host = withContext(Dispatchers.Main) { GameLaunchHosts.alive(activity) } ?: return@launch
+                gameLaunchTaskHandler.handleGameStart(host.applicationContext)
+                BaseGameActivity.launchGame(host, coreConfig, game, loadSave, leanback)
             }
-            if (!waitForSavesWork(activity)) {
-                withContext(Dispatchers.Main) { activity.displayToast(R.string.game_interactory_busy) }
-                return@launch
-            }
-            val system = GameSystem.findById(game.systemId)
-            val coreConfig = coresSelection.getCoreConfigForSystem(system)
-            if (!ensureCoreDownloaded(activity, system, coreConfig.coreID)) return@launch
-            gameLaunchTaskHandler.handleGameStart(activity.applicationContext)
-            BaseGameActivity.launchGame(activity, coreConfig, game, loadSave, leanback)
-        }
 
         return true
+    }
+
+    private suspend fun toast(
+        activity: Activity,
+        stringId: Int,
+    ) = withContext(Dispatchers.Main) {
+        GameLaunchHosts.alive(activity)?.displayToast(stringId)
     }
 
     /**
@@ -78,7 +95,7 @@ class GameLauncher(
     private suspend fun waitForSavesWork(activity: Activity): Boolean {
         val blocked = PendingOperationsMonitor(activity.applicationContext).gameLaunchBlocked()
         if (!blocked.first()) return true
-        withContext(Dispatchers.Main) { activity.displayToast(R.string.game_launcher_waiting_saves) }
+        toast(activity, R.string.game_launcher_waiting_saves)
         return withTimeoutOrNull(SAVES_WORK_TIMEOUT_MS) { blocked.first { !it } } != null
     }
 
@@ -96,10 +113,14 @@ class GameLauncher(
         val status = runCatching { coreUpdater.coreStatus(context, listOf(coreID))[coreID] }.getOrNull()
         if (status == null || status.installed) return true
 
-        val confirmed = withContext(Dispatchers.Main) { askToDownloadCore(activity, system, coreID, status.sizeBytes) }
+        val confirmed =
+            withContext(Dispatchers.Main) {
+                val host = GameLaunchHosts.alive(activity) ?: return@withContext false
+                askToDownloadCore(host, system, coreID, status.sizeBytes)
+            }
         if (!confirmed) return false
 
-        val progress = withContext(Dispatchers.Main) { showCoreDownloadProgress(activity, coreID) }
+        val progress = withContext(Dispatchers.Main) { GameLaunchHosts.alive(activity)?.let { showCoreDownloadProgress(it, coreID) } }
         var error: Throwable? = null
         try {
             runCatching { coreUpdater.downloadCores(context, listOf(coreID)) }
@@ -116,10 +137,11 @@ class GameLauncher(
             // Lemuroid-S: out of storage gets its own message, so the user knows what to do.
             val noStorage = LowStorage.explains(context, error, (status.sizeBytes ?: 0L) * 2)
             withContext(Dispatchers.Main) {
+                val host = GameLaunchHosts.alive(activity) ?: return@withContext
                 if (noStorage) {
-                    showNoStorage(activity, activity.getString(R.string.storage_full_core, coreID.coreDisplayName))
+                    showNoStorage(host, host.getString(R.string.storage_full_core, coreID.coreDisplayName))
                 } else {
-                    activity.displayToast(R.string.core_download_failed)
+                    host.displayToast(R.string.core_download_failed)
                 }
             }
             return false
@@ -170,6 +192,8 @@ class GameLauncher(
                     .setPositiveButton(R.string.downloads_action) { _, _ -> answer(true) }
                     .setNegativeButton(R.string.cancel) { _, _ -> answer(false) }
                     .setOnCancelListener { answer(false) }
+                    // Closed without an answer (the screen was recreated): no download.
+                    .setOnDismissListener { answer(false) }
                     .show()
             continuation.invokeOnCancellation { runCatching { dialog.dismiss() } }
         }
@@ -200,7 +224,7 @@ class GameLauncher(
     }
 
     private suspend fun waitForPreviousGame(activity: Activity): Boolean {
-        withContext(Dispatchers.Main) { activity.displayToast(R.string.game_saving_previous) }
+        toast(activity, R.string.game_saving_previous)
         return withTimeoutOrNull(PREVIOUS_GAME_TIMEOUT_MS) {
             while (GameProcessLock.isHeldByAnotherProcess(activity.applicationContext)) delay(POLL_MS)
             true
@@ -208,6 +232,9 @@ class GameLauncher(
     }
 
     companion object {
+        @Volatile
+        private var pendingLaunch: Job? = null
+
         private const val PREVIOUS_GAME_TIMEOUT_MS = 20_000L
         private const val SAVES_WORK_TIMEOUT_MS = 120_000L
         private const val POLL_MS = 250L

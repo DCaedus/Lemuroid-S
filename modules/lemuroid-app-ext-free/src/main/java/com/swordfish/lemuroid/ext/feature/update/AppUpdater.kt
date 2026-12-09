@@ -1,6 +1,5 @@
 package com.swordfish.lemuroid.ext.feature.update
 
-import android.os.Build
 import com.swordfish.lemuroid.lib.core.NativeLibraries
 import android.content.Context
 import android.content.Intent
@@ -120,7 +119,7 @@ class AppUpdater(context: Context) {
         }
 
     /** The processor type of the installed APK, from its libraries (lib/arm64-v8a/...). */
-    private fun installedAbi(): String = NativeLibraries.abi(appContext) ?: Build.SUPPORTED_ABIS.first()
+    private fun installedAbi(): String = NativeLibraries.runtimeAbi(appContext)
 
     private fun currentVersion(): String =
         runCatching {

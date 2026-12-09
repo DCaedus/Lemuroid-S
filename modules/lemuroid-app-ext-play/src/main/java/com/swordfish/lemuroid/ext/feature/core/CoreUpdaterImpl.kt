@@ -2,7 +2,6 @@ package com.swordfish.lemuroid.ext.feature.core
 
 import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.core.CoresRelease
-import android.os.Build
 import android.content.Context
 import android.util.Log
 import com.google.android.play.core.ktx.hasTerminalStatus
@@ -69,7 +68,7 @@ class CoreUpdaterImpl(
             val isBundled = !downloaded && it.libretroFileName in bundled
             CoreUpdater.CoreStatus(
                 downloaded || isBundled,
-                CoresRelease.downloadSize(Build.SUPPORTED_ABIS.first(), it.libretroFileName),
+                CoresRelease.downloadSize(NativeLibraries.runtimeAbi(context), it.libretroFileName),
                 isBundled,
             )
         }

@@ -47,6 +47,15 @@ object NativeLibraries {
         }
 
     /**
+     * Lemuroid-S: the processor type this app runs as, for downloading cores that it can load: the
+     * one its libraries are for, else the process's (a 32-bit install on a 64-bit device is 32-bit).
+     */
+    fun runtimeAbi(context: Context): String =
+        abi(context)
+            ?: (if (android.os.Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS else Build.SUPPORTED_32_BIT_ABIS).firstOrNull()
+            ?: Build.SUPPORTED_ABIS.first()
+
+    /**
      * Library entries ("lib/<abi>/<name>") stored uncompressed in [apk], for the first processor type
      * of this device the APK has libraries for.
      */

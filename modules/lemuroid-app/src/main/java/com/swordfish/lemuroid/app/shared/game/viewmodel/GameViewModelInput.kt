@@ -215,10 +215,13 @@ class GameViewModelInput(
             }
         // Lemuroid-S: PicoDrive (32X) picks its pad with a core option, not a controller type: without
         // it the 6-button touch layout's X, Y, Z and Mode did nothing.
-        val first = controllers[0]
-        if (systemCoreConfig.coreID == CoreID.PICODRIVE && first != null) {
-            val pad = if (first.name == "default_6") "6 button pad" else "3 button pad"
-            retroGameView.retroGameView?.updateVariables(Variable("picodrive_input1", pad))
+        if (systemCoreConfig.coreID == CoreID.PICODRIVE) {
+            val variables =
+                listOf(0 to "picodrive_input1", 1 to "picodrive_input2").mapNotNull { (port, key) ->
+                    val config = controllers[port] ?: return@mapNotNull null
+                    Variable(key, if (config.name == "default_6") "6 button pad" else "3 button pad")
+                }
+            if (variables.isNotEmpty()) retroGameView.retroGameView?.updateVariables(*variables.toTypedArray())
         }
     }
 

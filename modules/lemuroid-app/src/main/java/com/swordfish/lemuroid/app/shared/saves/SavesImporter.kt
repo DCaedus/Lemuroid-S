@@ -75,40 +75,48 @@ class SavesImporter(
         withContext(Dispatchers.IO) {
             if (externalSavesStorage.importedSavesFolder() == null) return@withContext null
 
-            val files =
-                if (isZip(uri)) collectFromZip(uri) else collectFromFolder(uri)
-            if (files.isEmpty()) return@withContext null
-
-            // Folder names and ROM extensions first; the game database only for what's left.
-            val unplaced = files.filter { quickSystem(it) == null }.map { gameStem(it.name) }.toSet()
-            val systemsByStem =
-                runCatching { libretroDBManager.findSystemsByFileStem(unplaced) }
-                    .onFailure { Timber.w(it, "Game database lookup failed") }
-                    .getOrDefault(emptyMap())
-
-            // Lemuroid-S: saves are matched to the games in the library, so they get the ROM's name
-            // (other emulators often name them differently) and its console folder.
-            val library = runCatching { retrogradeDb.gameDao().selectAll() }.getOrDefault(emptyList())
-            val matcher = LibraryMatcher(library)
-
-            val counters = Counters()
-            val targets = mutableMapOf<Pair<Boolean, String?>, Target?>()
-            val targetFor = { isState: Boolean, system: String? ->
-                targets.getOrPut(isState to system) {
-                    externalSavesStorage.importTargetFolder(isState, system)?.let { Target(it) }
-                }
+            // ZIP entries are unpacked to a temporary folder rather than kept in memory.
+            val unpackDir = File(appContext.cacheDir, "saves-import").apply { deleteRecursively() }
+            try {
+                importFiles(if (isZip(uri)) collectFromZip(uri, unpackDir) else collectFromFolder(uri))
+            } finally {
+                unpackDir.deleteRecursively()
             }
-            for (file in files) {
-                val databaseSystem = systemsByStem[gameStem(file.name)]?.let { MainFolder.systemFolderName(it) }
-                val guessedSystem = quickSystem(file) ?: databaseSystem
-                val game = matcher.find(gameStem(file.name), guessedSystem)
-                val system = game?.let { MainFolder.systemFolderName(it.systemId) } ?: guessedSystem
-                val target = targetFor(file.isState, system) ?: continue
-                val targetName = targetName(file, game)
-                copy(file, targetName, target, system, counters) { targetFor(true, system) }
-            }
-            Result(counters.saves, counters.states, counters.skipped)
         }
+
+    private suspend fun importFiles(files: List<SourceFile>): Result? {
+        if (files.isEmpty()) return null
+
+        // Folder names and ROM extensions first; the game database only for what's left.
+        val unplaced = files.filter { quickSystem(it) == null }.map { gameStem(it.name) }.toSet()
+        val systemsByStem =
+            runCatching { libretroDBManager.findSystemsByFileStem(unplaced) }
+                .onFailure { Timber.w(it, "Game database lookup failed") }
+                .getOrDefault(emptyMap())
+
+        // Lemuroid-S: saves are matched to the games in the library, so they get the ROM's name
+        // (other emulators often name them differently) and its console folder.
+        val library = runCatching { retrogradeDb.gameDao().selectAll() }.getOrDefault(emptyList())
+        val matcher = LibraryMatcher(library)
+
+        val counters = Counters()
+        val targets = mutableMapOf<Pair<Boolean, String?>, Target?>()
+        val targetFor = { isState: Boolean, system: String? ->
+            targets.getOrPut(isState to system) {
+                externalSavesStorage.importTargetFolder(isState, system)?.let { Target(it) }
+            }
+        }
+        for (file in files) {
+            val databaseSystem = systemsByStem[gameStem(file.name)]?.let { MainFolder.systemFolderName(it) }
+            val guessedSystem = quickSystem(file) ?: databaseSystem
+            val game = matcher.find(gameStem(file.name), guessedSystem)
+            val system = game?.let { MainFolder.systemFolderName(it.systemId) } ?: guessedSystem
+            val target = targetFor(file.isState, system) ?: continue
+            val targetName = targetName(file, game)
+            copy(file, targetName, target, system, counters) { targetFor(true, system) }
+        }
+        return Result(counters.saves, counters.states, counters.skipped)
+    }
 
     // region Sources
 
@@ -120,7 +128,10 @@ class SavesImporter(
             uri.lastPathSegment?.endsWith(".zip", ignoreCase = true) == true
     }
 
-    private fun collectFromZip(uri: Uri): List<SourceFile> {
+    private fun collectFromZip(
+        uri: Uri,
+        unpackDir: File,
+    ): List<SourceFile> {
         val files = mutableListOf<SourceFile>()
         val stream = appContext.contentResolver.openInputStream(uri) ?: return files
         ZipInputStream(stream.buffered()).use { zip ->
@@ -130,9 +141,11 @@ class SavesImporter(
                 val path = entry.name.replace('\\', '/')
                 val name = path.substringAfterLast('/')
                 val kind = classify(name) ?: continue
-                val data = zip.readBytes()
+                unpackDir.mkdirs()
+                val unpacked = File(unpackDir, files.size.toString())
+                unpacked.outputStream().use { zip.copyTo(it) }
                 val parent = path.substringBeforeLast('/', "").substringAfterLast('/')
-                files.add(SourceFile(name, entry.time, parent, kind == Kind.STATE) { data })
+                files.add(SourceFile(name, entry.time, parent, kind == Kind.STATE) { unpacked.readBytes() })
             }
         }
         return files
@@ -303,8 +316,10 @@ class SavesImporter(
             saveStem: String,
             system: String?,
         ): Game? {
+            // Lemuroid-S: when the console is known (folder or ROM name), only its games: a same-named
+            // game of another console would get a save that isn't its own (and lose its own).
             fun List<Game>.pick(): Game? =
-                firstOrNull { system != null && MainFolder.systemFolderName(it.systemId) == system } ?: firstOrNull()
+                if (system != null) firstOrNull { MainFolder.systemFolderName(it.systemId) == system } else firstOrNull()
 
             byStem[saveStem.lowercase()]?.pick()?.let { return it }
 

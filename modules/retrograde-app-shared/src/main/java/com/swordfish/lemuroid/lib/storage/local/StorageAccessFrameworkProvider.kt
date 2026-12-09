@@ -66,7 +66,7 @@ class StorageAccessFrameworkProvider(private val context: Context) : StorageProv
 
                 val result =
                     runCatching {
-                        listBaseStorageFiles(rootUri, currentDirectoryDocumentId)
+                        listBaseStorageFiles(rootUri, currentDirectoryDocumentId, currentDirectoryDocumentId == rootDocumentId)
                     }
                 if (result.isFailure) {
                     Timber.e(result.exceptionOrNull(), "Error while listing files")
@@ -95,6 +95,7 @@ class StorageAccessFrameworkProvider(private val context: Context) : StorageProv
     private fun listBaseStorageFiles(
         treeUri: Uri,
         rootDocumentId: String,
+        isRoot: Boolean,
     ): Pair<List<BaseStorageFile>, List<String>> {
         val resultFiles = mutableListOf<BaseStorageFile>()
         val resultDirectories = mutableListOf<String>()
@@ -122,7 +123,7 @@ class StorageAccessFrameworkProvider(private val context: Context) : StorageProv
                     // (when the ROMs folder is the Lemuroid-S folder itself) hold no games: thousands
                     // of cover images would only slow the scan down.
                     val name = documentName ?: ""
-                    if (!name.startsWith(".") && name.lowercase() !in SKIPPED_FOLDERS) resultDirectories.add(documentId)
+                    if (!name.startsWith(".") && !(isRoot && name.lowercase() in SKIPPED_FOLDERS)) resultDirectories.add(documentId)
                 } else {
                     val documentUri =
                         DocumentsContract.buildDocumentUriUsingTree(
