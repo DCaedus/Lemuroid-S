@@ -811,6 +811,11 @@ float LibretroDroid::getAspectRatio() {
     return gameAspectRatio > 0 ? gameAspectRatio : defaultAspectRatio;
 }
 
+float LibretroDroid::getDisplayAspectRatio() {
+    // The video layout keeps this shape when it turns the picture (see VideoLayout).
+    return getAspectRatio();
+}
+
 void LibretroDroid::refreshAspectRatio() {
     video->updateAspectRatio(getAspectRatio());
 }

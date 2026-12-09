@@ -41,6 +41,8 @@ import com.swordfish.libretrodroid.gamepad.GamepadsManager
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
@@ -314,6 +316,14 @@ class GLRetroView(
      */
     fun getJoypadButtons(): IntArray = LibretroDroid.getJoypadButtons()
 
+    private val displayAspectRatioState = MutableStateFlow(0f)
+
+    /**
+     * Lemuroid-S: the shape of the game picture (width / height), or 0 before the first frame. It
+     * follows the game live (a core's widescreen option, for one).
+     */
+    val displayAspectRatio: StateFlow<Float> = displayAspectRatioState
+
     fun getVariables(): Array<Variable> {
         return LibretroDroid.getVariables()
     }
@@ -417,6 +427,7 @@ class GLRetroView(
         override fun onDrawFrame(gl: GL10) = catchExceptions {
             if (isEmulationReady) {
                 LibretroDroid.step(this@GLRetroView)
+                displayAspectRatioState.value = LibretroDroid.getDisplayAspectRatio()
                 lifecycle?.coroutineScope?.launch {
                     retroGLEventsSubject.emit(GLRetroEvents.FrameRendered)
                 }

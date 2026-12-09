@@ -10,6 +10,7 @@ import com.swordfish.touchinput.radial.LocalTurboButtonEnabled
 import com.swordfish.touchinput.radial.controls.LemuroidControlAnalog
 import com.swordfish.touchinput.radial.controls.LemuroidControlButton
 import com.swordfish.touchinput.radial.controls.LemuroidFunctionButton
+import com.swordfish.touchinput.radial.layouts.SystemButtonScale
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
@@ -18,7 +19,7 @@ context(padKit: PadKitScope)
 @Composable
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonSelect(position: Int = 0) {
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(120f - 30f * position),
+        modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
         icon = R.drawable.button_select,
     )
@@ -88,7 +89,7 @@ context(padKit: PadKitScope)
 @Composable
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(position: Int = 0) {
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(60f + 30f * position),
+        modifier = Modifier.radialPosition(60f + 30f * position).radialScale(SystemButtonScale),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_START),
         icon = R.drawable.button_start,
     )
@@ -150,7 +151,7 @@ context(padKit: PadKitScope)
 @Composable
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin(position: Int = 0) {
     LemuroidControlButton(
-        modifier = Modifier.radialPosition(120f - 30f * position),
+        modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
         icon = R.drawable.button_coin,
     )

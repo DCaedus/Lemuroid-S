@@ -1,7 +1,6 @@
 package com.swordfish.touchinput.radial.layouts
 
 import android.view.KeyEvent
-import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
@@ -88,12 +87,6 @@ fun PadKitScope.PSPRight(
         secondaryDials = {
             SecondaryButtonR()
             SecondaryButtonStart(position = 2)
-            Box(
-                modifier =
-                    Modifier
-                        .radialPosition(+80f - 180f)
-                        .radialScale(2.0f),
-            )
         },
     )
 }

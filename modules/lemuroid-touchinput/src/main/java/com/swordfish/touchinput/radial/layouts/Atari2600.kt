@@ -25,12 +25,12 @@ fun PadKitScope.Atari2600Left(
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             LemuroidControlButton(
-                modifier = Modifier.radialPosition(120f),
+                modifier = Modifier.radialPosition(120f).radialScale(SystemButtonScale),
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_L1),
                 label = "DIFF.A",
             )
             LemuroidControlButton(
-                modifier = Modifier.radialPosition(60f),
+                modifier = Modifier.radialPosition(60f).radialScale(SystemButtonScale),
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
                 label = "DIFF.B",
             )
@@ -58,12 +58,12 @@ fun PadKitScope.Atari2600Right(
         },
         secondaryDials = {
             LemuroidControlButton(
-                modifier = Modifier.radialPosition(60f),
+                modifier = Modifier.radialPosition(60f).radialScale(SystemButtonScale),
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_START),
                 label = "RESET",
             )
             LemuroidControlButton(
-                modifier = Modifier.radialPosition(120f),
+                modifier = Modifier.radialPosition(120f).radialScale(SystemButtonScale),
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
                 label = "SELECT",
             )

@@ -114,6 +114,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
         val turboButtonVisible = remember { viewModel.isTurboButtonVisible() }.collectAsState(false)
         val turboKeys = viewModel.turboKeys.collectAsState(emptySet())
         val buttonRemaps = viewModel.retroGameView.buttonRemapsFlow.collectAsState()
+        val gameAspectRatio = remember { viewModel.retroGameView.displayAspectRatioFlow }.collectAsState(0f)
 
         val touchControllerSettings = touchControllerSettingsState.value
         val currentControllerConfig = controllerConfigState.value
@@ -226,21 +227,30 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         }
 
                         // Lemuroid-S: in landscape the controls go over the game. On wide (phone) screens
-                        // each side is kept to the room beside a 4:3 picture (most home consoles) plus
-                        // about a third of a button, so wide layouts (PlayStation, N64...) get slightly
-                        // smaller instead of covering it. Squarish screens (tablets) have no such room:
-                        // there the controls keep their normal size.
-                        val sideRoom = (maxWidth - maxHeight * 4f / 3f) / 2f
+                        // each side is kept to the room beside the game picture (its real shape, live:
+                        // a widescreen option widens it) plus about a quarter of a button, so wide
+                        // layouts get smaller instead of covering it. They never go under their smallest
+                        // sizes (DialSizeGroup.floorWidthPx): past that they cover the game. Squarish
+                        // screens (tablets) have no room beside a 4:3 picture: there the controls keep
+                        // their normal size; phones always follow the picture. See modules/lemuroid-touchinput/SIZING.md.
+                        val density = LocalDensity.current
+                        val aspectRatio = gameAspectRatio.value.takeIf { it > 0f } ?: DEFAULT_ASPECT_RATIO
+                        val sideRoom = (maxWidth - maxHeight * aspectRatio) / 2f
+                        val isWideScreen =
+                            maxHeight < MAX_PHONE_LANDSCAPE_HEIGHT ||
+                                (maxWidth - maxHeight * DEFAULT_ASPECT_RATIO) / 2f >= MIN_LANDSCAPE_SIDE_ROOM
+                        val floorWidth = dialSizeGroup.floorWidthPx?.let { with(density) { it.toDp() } } ?: 0.dp
+                        val floorHeight = dialSizeGroup.floorHeightPx?.let { with(density) { it.toDp() } } ?: 0.dp
                         val sideMaxFraction = currentControllerConfig.landscapeSideMaxFraction
                         val padWidthLimit =
-                            if (isLandscape && currentControllerConfig.allowTouchOverlay && sideRoom >= MIN_LANDSCAPE_SIDE_ROOM) {
-                                Modifier.widthIn(max = sideRoom + LANDSCAPE_PAD_OVERLAP)
+                            if (isLandscape && currentControllerConfig.allowTouchOverlay && isWideScreen) {
+                                Modifier.widthIn(max = maxOf(sideRoom + LANDSCAPE_PAD_OVERLAP, floorWidth))
                             } else if (isLandscape && sideMaxFraction != null) {
-                                Modifier.widthIn(max = maxOf(maxWidth * sideMaxFraction, MIN_LANDSCAPE_SIDE_WIDTH))
+                                Modifier.widthIn(max = maxOf(maxWidth * sideMaxFraction, MIN_LANDSCAPE_SIDE_WIDTH, floorWidth))
                             } else if (!isLandscape) {
                                 // Lemuroid-S: on short phones the game keeps at least about half the
-                                // screen; the controls get smaller instead (see modules/lemuroid-touchinput/SIZING.md).
-                                Modifier.heightIn(max = maxHeight * PORTRAIT_MAX_CONTROLS_HEIGHT)
+                                // screen; the controls get smaller instead, down to their smallest sizes.
+                                Modifier.heightIn(max = maxOf(maxHeight * PORTRAIT_MAX_CONTROLS_HEIGHT, floorHeight))
                             } else {
                                 Modifier
                             }
@@ -477,10 +487,19 @@ private fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
     }
 }
 
-/** Lemuroid-S: how far landscape controls may reach over a 4:3 game picture (about 1/3 of a button). */
+/**
+ * Lemuroid-S: how far landscape controls may reach over the game picture (about a quarter of a
+ * button), when they don't have to go under their smallest sizes.
+ */
 private val LANDSCAPE_PAD_OVERLAP = 16.dp
 
-/** Lemuroid-S: the room beside a 4:3 picture from which landscape controls are limited to it. */
+/** Lemuroid-S: the game picture's shape until the core tells it (most home consoles). */
+private const val DEFAULT_ASPECT_RATIO = 4f / 3f
+
+/** Lemuroid-S: landscape screens shorter than this are phones: their controls follow the picture. */
+private val MAX_PHONE_LANDSCAPE_HEIGHT = 480.dp
+
+/** Lemuroid-S: the room beside a 4:3 picture from which landscape controls are limited to the picture. */
 private val MIN_LANDSCAPE_SIDE_ROOM = 120.dp
 
 /**

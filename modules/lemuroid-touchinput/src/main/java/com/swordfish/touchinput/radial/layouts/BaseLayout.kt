@@ -16,6 +16,10 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.Layout
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
+import kotlin.math.ceil
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.foundation.layout.Box
 import android.content.res.Configuration
@@ -25,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
@@ -43,6 +48,8 @@ fun PadKitScope.BaseLayoutLeft(
 ) {
     SharedSizeLayoutRadial(
         side = DialSizeGroup.Side.LEFT,
+        outerWidth = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX + LocalLemuroidPadTheme.current.padding * 2,
+        outerHeight = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY + LocalLemuroidPadTheme.current.padding * 2,
         modifier =
             modifier
                 .absolutePadding(
@@ -71,6 +78,8 @@ fun PadKitScope.BaseLayoutRight(
 ) {
     SharedSizeLayoutRadial(
         side = DialSizeGroup.Side.RIGHT,
+        outerWidth = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX + LocalLemuroidPadTheme.current.padding * 2,
+        outerHeight = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY + LocalLemuroidPadTheme.current.padding * 2,
         modifier =
             modifier
                 .absolutePadding(
@@ -137,8 +146,12 @@ class DialSizeGroup {
     }
 
     /**
-     * Lemuroid-S: space to leave under [side] so both dials' centers line up (both sides sit on the
-     * bottom of the screen): the side reaching less far below its dial is raised by the difference.
+     * Lemuroid-S: space to leave under [side] so both dials line up (both sides sit on the bottom of
+     * the screen). The side reaching less far below its dial is raised by the difference, so the
+     * centers line up exactly. When the difference is big (a stick under one dial and nothing under
+     * the other: 3DS, PSP), the emptier side's dial is let down into its free space instead, by at
+     * most half a dial, so its top edge is level with the other dial's center. Differences under a
+     * quarter of a dial (the buttons around the circles) don't count: those stay exactly aligned.
      */
     fun extraBelowPx(
         side: Side,
@@ -146,8 +159,43 @@ class DialSizeGroup {
     ): Int {
         if (below.size != Side.entries.size) return 0
         val mine = below[side] ?: return 0
-        return ((below.values.max() - mine) * dialPx).roundToInt().coerceAtLeast(0)
+        val difference = (below.values.max() - mine).coerceAtLeast(0f)
+        val raise = if (difference < ALIGN_TOLERANCE) difference else difference - minOf(difference, MAX_DIAL_DROP)
+        return (raise * dialPx).roundToInt()
     }
+
+    /**
+     * Lemuroid-S: Start, Select, Coin and the like, in buttons around the circles: they're rarely
+     * pressed, so they have the function buttons' size (see [SystemButtonScale]).
+     */
+    var systemButtonScale by mutableFloatStateOf(DEFAULT_SYSTEM_BUTTON_SCALE)
+        private set
+
+    fun reportSystemButtonScale(scale: Float) {
+        if (abs(scale - systemButtonScale) > 0.02f) systemButtonScale = scale
+    }
+
+    private val floorWidths = mutableStateMapOf<Side, Int>()
+    private val floorHeights = mutableStateMapOf<Side, Int>()
+
+    /** Lemuroid-S: the room [side] needs with every control at its smallest size (see MIN_DIAL_SIZE). */
+    fun reportFloor(
+        side: Side,
+        widthPx: Int,
+        heightPx: Int,
+    ) {
+        if (floorWidths[side]?.let { abs(it - widthPx) <= 2 } != true) floorWidths[side] = widthPx
+        if (floorHeights[side]?.let { abs(it - heightPx) <= 2 } != true) floorHeights[side] = heightPx
+    }
+
+    /**
+     * The narrowest and the shortest the game screen may make a side: below these the controls would
+     * go under their smallest sizes, so they cover the game instead.
+     */
+    val floorWidthPx: Int?
+        get() = floorWidths.values.maxOrNull()
+    val floorHeightPx: Int?
+        get() = floorHeights.values.maxOrNull()
 }
 
 /** Provided by the game screen around both sides; without it each side keeps its own size. */
@@ -156,6 +204,8 @@ val LocalDialSizeGroup = compositionLocalOf<DialSizeGroup?> { null }
 @Composable
 private fun PadKitScope.SharedSizeLayoutRadial(
     side: DialSizeGroup.Side,
+    outerWidth: Dp,
+    outerHeight: Dp,
     modifier: Modifier,
     primaryDial: @Composable () -> Unit,
     secondaryDials: @Composable LayoutRadialSecondaryDialsScope.() -> Unit,
@@ -170,6 +220,10 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     val shared = group?.sharedPx?.let { with(density) { it.toDp() } }
     val maxDialPx = with(density) { primaryDialMaxSize.roundToPx() }
     val functionButtonPx = with(density) { functionButtonSize.roundToPx() }
+    val minDialPx = with(density) { MIN_DIAL_SIZE.roundToPx() }
+    val minFunctionButtonPx = with(density) { MIN_FUNCTION_BUTTON_SIZE.roundToPx() }
+    val outerWidthPx = with(density) { outerWidth.roundToPx() }
+    val outerHeightPx = with(density) { outerHeight.roundToPx() }
     val maxSize = if (shared != null) minOf(primaryDialMaxSize, shared) else primaryDialMaxSize
     // Size padkit gave the main dial in the last measure.
     val primarySize = remember { intArrayOf(0) }
@@ -223,7 +277,8 @@ private fun PadKitScope.SharedSizeLayoutRadial(
             } else {
                 target
             }
-        val ownButton = minOf(target, fitsWidth)
+        // Never under the smallest size: a row that doesn't fit then widens the side.
+        val ownButton = minOf(target, fitsWidth).coerceAtLeast(minFunctionButtonPx)
         group?.reportFunctionButton(side, ownButton)
         val buttonSize = minOf(ownButton, group?.sharedFunctionButtonPx ?: ownButton)
         val rowHeight = functionRow.heightPx(buttonSize)
@@ -263,6 +318,18 @@ private fun PadKitScope.SharedSizeLayoutRadial(
                     (constraints.maxHeight - rowHeight).coerceAtLeast(0) * dial / (placeable.height + extra).coerceAtLeast(1),
                 )
             group.report(side, fit)
+
+            // Start, Select and the like get the function buttons' size, never more than the other
+            // buttons around the circles.
+            val secondaryPx = dial * SECONDARY_BUTTON_SCALE
+            group.reportSystemButtonScale((buttonSize / secondaryPx).coerceIn(MIN_SYSTEM_BUTTON_SCALE, 1f))
+
+            // The room this side needs with the dial and the function buttons at their smallest.
+            val floorRow = minFunctionButtonPx
+            val floorRowWidth = buttons.size * floorRow + (floorRow * FUNCTION_BUTTON_GAP).roundToInt() * (buttons.size - 1).coerceAtLeast(0)
+            val floorWidth = maxOf(ceil(placeable.width * minDialPx / dial.toFloat()).toInt(), floorRowWidth)
+            val floorHeight = ceil((placeable.height + extra) * minDialPx / dial.toFloat()).toInt() + functionRow.heightPx(floorRow)
+            group.reportFloor(side, floorWidth + outerWidthPx, floorHeight + outerHeightPx)
         }
 
         // The whole width given (in portrait, half the screen), so the function row reaches its
@@ -297,6 +364,31 @@ internal fun stickFunctionRow(): FunctionRow =
     } else {
         FunctionRow(spacing = -0.3f)
     }
+
+/** Lemuroid-S: dial-height differences under this (in dials) still line up exactly. */
+private const val ALIGN_TOLERANCE = 0.25f
+
+/** Lemuroid-S: the most a dial is let down below the other one's center line, in dials. */
+private const val MAX_DIAL_DROP = 0.5f
+
+/**
+ * Lemuroid-S: the smallest sizes, at any Size setting and on any screen (see
+ * modules/lemuroid-touchinput/SIZING.md): a 22 mm d-pad / face-button circle (its buttons 9 mm,
+ * shoulders 7 mm, sticks 15 mm follow from it), 6.5 mm function buttons.
+ */
+private val MIN_DIAL_SIZE = 148.dp
+private val MIN_FUNCTION_BUTTON_SIZE = 49.dp
+
+/** Start, Select... before the first measure, and the smallest, in buttons around the circles. */
+private const val DEFAULT_SYSTEM_BUTTON_SCALE = 0.9f
+private const val MIN_SYSTEM_BUTTON_SCALE = 0.75f
+
+/**
+ * Lemuroid-S: the size of Start, Select, Coin and the like (see [DialSizeGroup.systemButtonScale]),
+ * for Modifier.radialScale.
+ */
+val SystemButtonScale: Float
+    @Composable get() = LocalDialSizeGroup.current?.systemButtonScale ?: DEFAULT_SYSTEM_BUTTON_SCALE
 
 /** A dial size for working out sizes per dial ([DialSizeGroup.extraBelowPx]). */
 private const val DIAL_RATIO_UNIT = 10_000
@@ -345,12 +437,14 @@ data class FunctionRow(
  * dial). It's the size they had on the DS in portrait on a common phone.
  */
 private fun functionButtonSize(settings: TouchControllerSettingsManager.Settings): Dp =
-    FUNCTION_BUTTON_SIZE *
-        lerp(
-            TouchControllerSettingsManager.MIN_SCALE,
-            TouchControllerSettingsManager.MAX_SCALE,
-            settings.scale,
-        )
+    (
+        FUNCTION_BUTTON_SIZE *
+            lerp(
+                TouchControllerSettingsManager.MIN_SCALE,
+                TouchControllerSettingsManager.MAX_SCALE,
+                settings.scale,
+            )
+    ).coerceAtLeast(MIN_FUNCTION_BUTTON_SIZE)
 
 private val FUNCTION_BUTTON_SIZE = 53.dp
 
@@ -362,12 +456,14 @@ private val FUNCTION_BUTTON_SIZE = 53.dp
 private fun primaryDialMaxSize(settings: TouchControllerSettingsManager.Settings): Dp {
     val isPortrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     val base = if (isPortrait) PORTRAIT_DIAL_SIZE else LANDSCAPE_DIAL_SIZE
-    return base *
-        lerp(
-            TouchControllerSettingsManager.MIN_SCALE,
-            TouchControllerSettingsManager.MAX_SCALE,
-            settings.scale,
-        )
+    val scaled =
+        base *
+            lerp(
+                TouchControllerSettingsManager.MIN_SCALE,
+                TouchControllerSettingsManager.MAX_SCALE,
+                settings.scale,
+            )
+    return scaled.coerceAtLeast(MIN_DIAL_SIZE)
 }
 
 private val LANDSCAPE_DIAL_SIZE = 160.dp

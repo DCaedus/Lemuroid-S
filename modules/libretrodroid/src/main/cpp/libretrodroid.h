@@ -111,6 +111,7 @@ public:
 
     void refreshAspectRatio();
     float getAspectRatio();
+    float getDisplayAspectRatio();
 
     bool requiresVideoRefresh() const;
     void clearRequiresVideoRefresh();
