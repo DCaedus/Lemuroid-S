@@ -106,6 +106,7 @@ public:
     void loadGameFromVirtualFiles(std::vector<VFSFile> virtualFiles, const std::string& linkDirectory, const std::string& archiveEntry, const std::string& contentUri);
 
     void onKeyEvent(unsigned int port, int action, int keyCode);
+    void onKeyboardEvent(bool down, unsigned int keycode, unsigned int character);
     void onMotionEvent(unsigned int port, unsigned int source, float xAxis, float yAxis);
     void onTouchEvent(float xAxis, float yAxis);
 

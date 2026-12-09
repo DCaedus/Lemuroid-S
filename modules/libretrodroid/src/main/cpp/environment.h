@@ -90,6 +90,7 @@ public:
     retro_hw_context_reset_t getHwContextDestroy() const;
 
     struct retro_disk_control_callback* getRetroDiskControlCallback() const;
+    retro_keyboard_event_t getKeyboardCallback() const;
 
     int getPixelFormat() const;
     bool isUseHwAcceleration() const;
@@ -128,6 +129,7 @@ private:
     retro_hw_context_reset_t hw_context_reset = nullptr;
     retro_hw_context_reset_t hw_context_destroy = nullptr;
     struct retro_disk_control_callback *retro_disk_control_callback = nullptr;
+    retro_keyboard_event_t keyboardCallback = nullptr;
 
     std::string savesDirectory;
     std::string systemDirectory;

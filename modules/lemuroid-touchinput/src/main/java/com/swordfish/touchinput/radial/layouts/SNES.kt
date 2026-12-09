@@ -28,7 +28,7 @@ fun PadKitScope.SNESLeft(
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonL()
-            SecondaryButtonSelect(position = 2)
+            SecondaryButtonSelect(position = 2, landscapePosition = 1)
         },
     )
 }
@@ -61,7 +61,7 @@ fun PadKitScope.SNESRight(
         },
         secondaryDials = {
             SecondaryButtonR()
-            SecondaryButtonStart(position = 2)
+            SecondaryButtonStart(position = 2, landscapePosition = 1)
         },
     )
 }

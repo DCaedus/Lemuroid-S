@@ -53,7 +53,7 @@ fun PadKitScope.SMSRight(
             )
         },
         secondaryDials = {
-            SecondaryButtonStart(position = 2)
+            SecondaryButtonStart(position = 2, landscapePosition = 0)
         },
     )
 }

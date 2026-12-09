@@ -368,8 +368,8 @@ internal fun stickFunctionRow(): FunctionRow =
 /** Lemuroid-S: dial-height differences under this (in dials) still line up exactly. */
 private const val ALIGN_TOLERANCE = 0.25f
 
-/** Lemuroid-S: the most a dial is let down below the other one's center line, in dials. */
-private const val MAX_DIAL_DROP = 0.5f
+/** Lemuroid-S: the most a dial is let down below the other one's center line, in dials (a third: half looked too much). */
+private const val MAX_DIAL_DROP = 1f / 3f
 
 /**
  * Lemuroid-S: the smallest sizes, at any Size setting and on any screen (see

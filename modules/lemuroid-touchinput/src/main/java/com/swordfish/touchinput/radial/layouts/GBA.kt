@@ -28,8 +28,7 @@ fun PadKitScope.GBALeft(
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonL()
-            // Lemuroid-S: next to L, off the game picture in landscape (GBA has no other top buttons).
-            SecondaryButtonSelect(position = 1)
+            SecondaryButtonSelect(position = 2, landscapePosition = 1)
         },
     )
 }
@@ -59,8 +58,7 @@ fun PadKitScope.GBARight(
         },
         secondaryDials = {
             SecondaryButtonR()
-            // Lemuroid-S: next to R, off the game picture in landscape.
-            SecondaryButtonStart(position = 1)
+            SecondaryButtonStart(position = 2, landscapePosition = 1)
         },
     )
 }

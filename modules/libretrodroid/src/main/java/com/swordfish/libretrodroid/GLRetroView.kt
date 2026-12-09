@@ -206,6 +206,16 @@ class GLRetroView(
         queueEvent { LibretroDroid.onKeyEvent(port, action, target) }
     }
 
+    /** Sends a key as is, ignoring [buttonRemaps]: for fixed functions such as an on-screen keypad. */
+    fun sendRawKeyEvent(action: Int, keyCode: Int, port: Int = 0) {
+        queueEvent { LibretroDroid.onKeyEvent(port, action, keyCode) }
+    }
+
+    /** Sends a key to the core's keyboard callback ([keycode] and [character] are libretro values). */
+    fun sendKeyboardEvent(down: Boolean, keycode: Int, character: Int = keycode) {
+        queueEvent { LibretroDroid.onKeyboardEvent(down, keycode, character) }
+    }
+
     fun sendMotionEvent(source: Int, xAxis: Float, yAxis: Float, port: Int = 0) {
         queueEvent { LibretroDroid.onMotionEvent(port, source, xAxis, yAxis) }
     }

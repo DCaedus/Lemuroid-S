@@ -42,6 +42,7 @@ class GameViewModelTouchControls(
     private val inputs: GameViewModelInput,
     private val tilt: GameViewModelTilt,
     private val turbo: GameViewModelTurbo,
+    private val keypad: GameViewModelKeypad,
     private val sideEffects: GameViewModelSideEffects,
     private val scope: CoroutineScope,
 ) : DefaultLifecycleObserver {
@@ -130,6 +131,9 @@ class GameViewModelTouchControls(
                     if (event.id == ComposeTouchLayouts.KEYCODE_FAST_FORWARD) {
                         // On-screen fast-forward button: tap to toggle. Not sent to the core.
                         if (event.pressed) sideEffects.toggleFastForward()
+                    } else if (event.id == ComposeTouchLayouts.KEYCODE_KEYPAD) {
+                        // On-screen keypad button: tap to show or hide the keypad. Not sent to the core.
+                        if (event.pressed) keypad.toggle()
                     } else if (event.id == ComposeTouchLayouts.KEYCODE_TURBO) {
                         // On-screen turbo button: hold it and press a button to turn turbo on or off.
                         turbo.setTurboHeld(0, event.pressed)

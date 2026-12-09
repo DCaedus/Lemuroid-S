@@ -16,6 +16,7 @@ import com.swordfish.lemuroid.app.mobile.feature.game.GameService
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelInput
+import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelKeypad
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelRetroGameView
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelSaves
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelSideEffects
@@ -130,6 +131,7 @@ class BaseGameScreenViewModel(
             sideEffects,
             viewModelScope,
         )
+    val keypad = GameViewModelKeypad(retroGameView, systemCoreConfig.coreID)
     private val touchControls =
         GameViewModelTouchControls(
             settingsManager,
@@ -138,6 +140,7 @@ class BaseGameScreenViewModel(
             inputs,
             tilt,
             turbo,
+            keypad,
             sideEffects,
             viewModelScope,
         )

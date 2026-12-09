@@ -30,7 +30,7 @@ fun PadKitScope.Nintendo3DSLeft(
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonL()
-            SecondaryButtonSelect(position = 2)
+            SecondaryButtonSelect(position = 2, landscapePosition = 1)
             SecondaryAnalogLeft()
         },
     )
@@ -65,7 +65,7 @@ fun PadKitScope.Nintendo3DSRight(
         },
         secondaryDials = {
             SecondaryButtonR()
-            SecondaryButtonStart(position = 2)
+            SecondaryButtonStart(position = 2, landscapePosition = 1)
         },
     )
 }

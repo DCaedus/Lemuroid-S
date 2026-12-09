@@ -48,6 +48,7 @@ void Environment::deinitialize() {
     hw_context_destroy = nullptr;
 
     retro_disk_control_callback = nullptr;
+    keyboardCallback = nullptr;
 
     savesDirectory = std::string();
     systemDirectory = std::string();
@@ -313,6 +314,13 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             return true;
         }
 
+        case RETRO_ENVIRONMENT_SET_KEYBOARD_CALLBACK: {
+            LOGD("Called RETRO_ENVIRONMENT_SET_KEYBOARD_CALLBACK");
+            auto callback = static_cast<const struct retro_keyboard_callback*>(data);
+            keyboardCallback = callback ? callback->callback : nullptr;
+            return true;
+        }
+
         case RETRO_ENVIRONMENT_GET_PERF_INTERFACE:
             LOGD("Called RETRO_ENVIRONMENT_GET_PERF_INTERFACE");
             return false;
@@ -402,6 +410,10 @@ retro_hw_context_reset_t Environment::getHwContextReset() const {
 
 retro_hw_context_reset_t Environment::getHwContextDestroy() const {
     return hw_context_destroy;
+}
+
+retro_keyboard_event_t Environment::getKeyboardCallback() const {
+    return keyboardCallback;
 }
 
 struct retro_disk_control_callback* Environment::getRetroDiskControlCallback() const {

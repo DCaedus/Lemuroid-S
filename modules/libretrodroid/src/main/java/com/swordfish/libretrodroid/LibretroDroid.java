@@ -150,6 +150,8 @@ public class LibretroDroid {
 
     public static native void onKeyEvent(int port, int action, int keyCode);
 
+    public static native void onKeyboardEvent(boolean down, int keycode, int character);
+
     public static native void refreshAspectRatio();
 
     public static native float getDisplayAspectRatio();

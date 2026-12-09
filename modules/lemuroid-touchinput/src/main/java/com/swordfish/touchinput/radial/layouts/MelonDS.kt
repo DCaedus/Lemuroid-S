@@ -31,7 +31,7 @@ fun PadKitScope.MelonDSLeft(
         primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonL()
-            SecondaryButtonSelect(position = 2)
+            SecondaryButtonSelect(position = 2, landscapePosition = 1)
         },
     )
 }
@@ -64,7 +64,7 @@ fun PadKitScope.MelonDSRight(
         },
         secondaryDials = {
             SecondaryButtonR()
-            SecondaryButtonStart(position = 2)
+            SecondaryButtonStart(position = 2, landscapePosition = 1)
         },
         // Lemuroid-S: the microphone and the screens button in the function row, left of the menu.
         functionButtons = {

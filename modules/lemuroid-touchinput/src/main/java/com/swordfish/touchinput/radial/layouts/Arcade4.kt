@@ -28,7 +28,7 @@ fun PadKitScope.Arcade4Left(
             LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD_AND_LEFT_STICK))
         },
         secondaryDials = {
-            SecondaryButtonCoin(position = 2)
+            SecondaryButtonCoin(position = 2, landscapePosition = 0)
         },
     )
 }
@@ -61,7 +61,7 @@ fun PadKitScope.Arcade4Right(
             )
         },
         secondaryDials = {
-            SecondaryButtonStart(position = 2)
+            SecondaryButtonStart(position = 2, landscapePosition = 0)
         },
     )
 }

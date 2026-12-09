@@ -1,11 +1,15 @@
 package com.swordfish.touchinput.radial.layouts.shared
 
+import android.content.res.Configuration
 import android.view.KeyEvent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LocalFastForwardActive
 import com.swordfish.touchinput.radial.LocalFastForwardButtonEnabled
+import com.swordfish.touchinput.radial.LocalKeypadButtonEnabled
+import com.swordfish.touchinput.radial.LocalKeypadShown
 import com.swordfish.touchinput.radial.LocalTurboButtonEnabled
 import com.swordfish.touchinput.radial.controls.LemuroidControlAnalog
 import com.swordfish.touchinput.radial.controls.LemuroidControlButton
@@ -15,9 +19,28 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
 
+/**
+ * Lemuroid-S: Select, Start and Coin sit at [position] around the dial: 0 the outer side of the top,
+ * 1 straight above, 2 the inner side. In landscape the controls are beside the game: the inner side
+ * reaches over the picture, so layouts with room on the outer side give a [landscapePosition] there:
+ * 0 without shoulder buttons, 1 (next to L or R) with them. See SIZING.md.
+ */
+@Composable
+private fun systemButtonPosition(
+    position: Int,
+    landscapePosition: Int?,
+): Int {
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    return if (landscape && landscapePosition != null) landscapePosition else position
+}
+
 context(padKit: PadKitScope)
 @Composable
-fun LayoutRadialSecondaryDialsScope.SecondaryButtonSelect(position: Int = 0) {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonSelect(
+    position: Int = 0,
+    landscapePosition: Int? = null,
+) {
+    val position = systemButtonPosition(position, landscapePosition)
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
@@ -87,7 +110,11 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonR() {
 
 context(padKit: PadKitScope)
 @Composable
-fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(position: Int = 0) {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(
+    position: Int = 0,
+    landscapePosition: Int? = null,
+) {
+    val position = systemButtonPosition(position, landscapePosition)
     LemuroidControlButton(
         modifier = Modifier.radialPosition(60f + 30f * position).radialScale(SystemButtonScale),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_START),
@@ -102,6 +129,14 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(position: Int = 0) {
  */
 @Composable
 fun PadKitScope.FunctionButtonMenu() {
+    // Systems with a number keypad: the button that shows and hides it, next to the menu.
+    if (LocalKeypadButtonEnabled.current) {
+        LemuroidFunctionButton(
+            id = Id.Key(ComposeTouchLayouts.KEYCODE_KEYPAD),
+            icon = R.drawable.button_keypad,
+            active = LocalKeypadShown.current,
+        )
+    }
     LemuroidFunctionButton(id = Id.Key(KeyEvent.KEYCODE_BUTTON_MODE), icon = R.drawable.button_menu)
 }
 
@@ -149,7 +184,11 @@ fun LayoutRadialSecondaryDialsScope.SecondaryAnalogRight() {
 
 context(padKit: PadKitScope)
 @Composable
-fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin(position: Int = 0) {
+fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin(
+    position: Int = 0,
+    landscapePosition: Int? = null,
+) {
+    val position = systemButtonPosition(position, landscapePosition)
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f - 30f * position).radialScale(SystemButtonScale),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
@@ -169,4 +208,7 @@ object ComposeTouchLayouts {
 
     /** Key sent by the on-screen turbo button. It's handled by the app and never sent to the core. */
     const val KEYCODE_TURBO = KeyEvent.KEYCODE_BUTTON_16
+
+    /** Key sent by the on-screen keypad button. It's handled by the app and never sent to the core. */
+    const val KEYCODE_KEYPAD = KeyEvent.KEYCODE_BUTTON_15
 }

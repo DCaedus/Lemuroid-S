@@ -340,6 +340,16 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onTouchEve
     LibretroDroid::getInstance().onTouchEvent(xAxis, yAxis);
 }
 
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onKeyboardEvent(
+    JNIEnv* env,
+    jclass obj,
+    jboolean down,
+    jint keycode,
+    jint character
+) {
+    LibretroDroid::getInstance().onKeyboardEvent(down, keycode, character);
+}
+
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onKeyEvent(
     JNIEnv* env,
     jclass obj,

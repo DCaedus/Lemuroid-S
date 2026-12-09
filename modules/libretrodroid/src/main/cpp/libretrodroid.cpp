@@ -267,6 +267,14 @@ void LibretroDroid::onKeyEvent(unsigned int port, int action, int keyCode) {
     }
 }
 
+// Sends a key to the core's keyboard callback, if it registered one. Called on the emulation thread.
+void LibretroDroid::onKeyboardEvent(bool down, unsigned int keycode, unsigned int character) {
+    auto callback = Environment::getInstance().getKeyboardCallback();
+    if (callback) {
+        callback(down, keycode, character, 0);
+    }
+}
+
 void LibretroDroid::create(
     unsigned int GLESVersion,
     const std::string& soFilePath,

@@ -77,6 +77,12 @@ val LocalFastForwardActive = compositionLocalOf { false }
 /** Whether to show the on-screen turbo button (next to the fast-forward button). */
 val LocalTurboButtonEnabled = compositionLocalOf { false }
 
+/** Whether to show the keypad button (systems whose controllers have a number keypad). */
+val LocalKeypadButtonEnabled = compositionLocalOf { false }
+
+/** Whether the keypad is shown: the keypad button then keeps its pressed (dark) look. */
+val LocalKeypadShown = compositionLocalOf { false }
+
 /** Key codes with turbo on: their buttons get a halo. */
 val LocalTurboKeys = compositionLocalOf { emptySet<Int>() }
 

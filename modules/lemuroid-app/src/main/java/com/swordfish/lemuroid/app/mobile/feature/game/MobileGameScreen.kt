@@ -69,6 +69,8 @@ import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LemuroidPadTheme
 import com.swordfish.touchinput.radial.LocalFastForwardActive
 import com.swordfish.touchinput.radial.LocalFastForwardButtonEnabled
+import com.swordfish.touchinput.radial.LocalKeypadButtonEnabled
+import com.swordfish.touchinput.radial.LocalKeypadShown
 import com.swordfish.touchinput.radial.LocalTurboButtonEnabled
 import com.swordfish.touchinput.radial.LocalTurboKeys
 import com.swordfish.touchinput.radial.LocalButtonRemaps
@@ -139,6 +141,10 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                 HapticFeedbackMode.PRESS_RELEASE -> HapticFeedbackType.PRESS_RELEASE
             }
 
+        val viewportPosition = remember { mutableStateOf<Rect?>(null) }
+        val keypadShown = viewModel.keypad.shown.collectAsState()
+        val keypadKeys = viewModel.keypad.keys
+
         PadKit(
             modifier = Modifier.fillMaxSize(),
             onInputEvents = { viewModel.handleVirtualInputEvent(it) },
@@ -150,7 +156,6 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
             val lifecycle = LocalLifecycleOwner.current
 
             val fullScreenPosition = remember { mutableStateOf<Rect?>(null) }
-            val viewportPosition = remember { mutableStateOf<Rect?>(null) }
 
             AndroidView(
                 modifier =
@@ -213,6 +218,8 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         LocalFastForwardActive provides fastForwardActive.value,
                         LocalTurboButtonEnabled provides turboButtonVisible.value,
                         LocalTurboKeys provides turboKeys.value,
+                        LocalKeypadButtonEnabled provides (keypadKeys != null),
+                        LocalKeypadShown provides keypadShown.value,
                         LocalButtonRemaps provides buttonRemaps.value[0].orEmpty(),
                     ) {
                         if (!isLandscape) {
@@ -276,6 +283,11 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                     }
                 }
             }
+        }
+
+        // Over the touch controls, so its keys take their touches first. Shown with them only, like its button.
+        if (keypadKeys != null && keypadShown.value && touchControlsVisibleState.value) {
+            KeypadOverlay(keypadKeys, viewportPosition.value, viewModel.keypad::onKey)
         }
 
         val framerateCounterEnabled = remember { viewModel.isFramerateCounterEnabled() }.collectAsState()

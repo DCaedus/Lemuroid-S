@@ -29,8 +29,8 @@ the dial). Android's minimum touch target is 48 dp (≈ 7.6 mm) including paddin
 `DialSizeGroup.extraBelowPx`: each side reports how far its layout reaches below its dial's
 center. The side reaching less far is raised so the centers line up exactly, unless the difference
 is at least a quarter dial (`ALIGN_TOLERANCE`): then that side's dial is let down into its free
-space by up to half a dial (`MAX_DIAL_DROP`). Today that's 3DS and PSP (face buttons half a circle
-lower); every other layout lines up exactly.
+space by up to a third of a dial (`MAX_DIAL_DROP`). Today that's 3DS and PSP (face buttons a third
+of a circle lower); every other layout lines up exactly.
 
 ## Screen rules
 
@@ -48,7 +48,11 @@ lower); every other layout lines up exactly.
 - **Landscape, game beside the controls (DS, 3DS):** DS sides take at most 20% of the width each,
   but never under 170 dp (nor under the minimums). The picture reaches 48 dp under each side's
   inner edge (`LANDSCAPE_PICTURE_OVERLAP`), so the wide DS/3DS pictures are bigger.
-- **GBA:** Select and Start sit next to L and R (straight above the dials), off the picture.
+- **Select and Start (and Coin) in landscape:** they move to the outer side of the top of each
+  circle, away from the picture: next to L and R in layouts with shoulder buttons (GBA, SNES, DS,
+  3DS, PSP), in the outer top corner in layouts without them (NES, GB, GG, SMS, PCE, Genesis 3
+  buttons, Atari 7800, Lynx, NGP, arcade 4 buttons). In portrait they stay on the inner side
+  (`landscapePosition` of `SecondaryButtonSelect`, `SecondaryButtonStart`, `SecondaryButtonCoin`).
 - **Tablets:** no room beside the picture; the dial caps (200/160 dp × Size) keep the controls
   from growing with the screen; they stay in the bottom corners.
 - **Bottom row:** a row that can't fit its side's width (DS: three buttons) shrinks to fit, never
