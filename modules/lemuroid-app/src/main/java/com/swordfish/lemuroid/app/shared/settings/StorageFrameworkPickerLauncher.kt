@@ -8,6 +8,7 @@ import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
+import com.swordfish.lemuroid.app.shared.storage.showDeviceStorage
 import com.swordfish.lemuroid.app.utils.android.displayErrorDialog
 import com.swordfish.lemuroid.lib.android.RetrogradeActivity
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
@@ -27,14 +28,15 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
 
         if (savedInstanceState == null) {
             val intent =
-                Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
-                    this.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    // Write access lets Lemuroid-S store saves next to the ROMs, if chosen in Settings.
-                    this.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-                    this.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
-                    this.addFlags(Intent.FLAG_GRANT_PREFIX_URI_PERMISSION)
-                    this.putExtra(Intent.EXTRA_LOCAL_ONLY, true)
-                }
+                Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                    .apply {
+                        this.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        // Write access lets Lemuroid-S store saves next to the ROMs, if chosen in Settings.
+                        this.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+                        this.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                        this.addFlags(Intent.FLAG_GRANT_PREFIX_URI_PERMISSION)
+                        this.putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+                    }.showDeviceStorage()
             try {
                 folderPicker.launch(intent)
             } catch (e: Exception) {

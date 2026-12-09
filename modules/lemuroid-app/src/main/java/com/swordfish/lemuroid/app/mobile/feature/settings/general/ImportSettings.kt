@@ -29,6 +29,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.saves.SavesImportWork
+import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
 import com.swordfish.lemuroid.app.shared.storage.RetroArchFolder
 import com.swordfish.lemuroid.app.shared.storage.rememberRetroArchFolderAccess
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
@@ -61,7 +62,7 @@ fun ImportSavesDialog(
             if (uri != null) runImport(uri)
         }
     val folder =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        rememberLauncherForActivityResult(FolderPickerContract()) { uri ->
             if (uri != null) runImport(uri)
         }
 

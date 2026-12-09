@@ -1,9 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
-import com.swordfish.lemuroid.app.tv.shared.TVHelper
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.focusOutline
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.FocusRequester
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -51,6 +47,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -61,9 +59,11 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.rememberMainFolderPicker
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.useMainRomsFolder
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.focusOutline
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.common.displayDetailsSettingsScreen
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
@@ -422,7 +422,8 @@ private fun SetupCardContent(
                     }
                 }
                 OutlinedButton(
-                    modifier = Modifier.focusOutline().then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier),
+                    modifier =
+                        Modifier.focusOutline().then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier),
                     onClick = onAction,
                     enabled = enabled,
                 ) {

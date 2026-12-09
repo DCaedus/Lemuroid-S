@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import com.swordfish.lemuroid.R
@@ -55,7 +54,7 @@ object RetroArchFolder {
 fun rememberRetroArchFolderAccess(onReady: (Uri) -> Unit): () -> Unit {
     val context = LocalContext.current
     val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        rememberLauncherForActivityResult(FolderPickerContract()) { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
             RetroArchFolder.save(context, uri)
             onReady(uri)
