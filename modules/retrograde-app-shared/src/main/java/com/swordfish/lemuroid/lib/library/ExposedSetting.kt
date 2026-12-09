@@ -26,6 +26,11 @@ data class ExposedSetting(
      * change video filters made for the native resolution.
      */
     val raisesResolution: Boolean = false,
+    /**
+     * Lemuroid-S: values the app turns into core values itself (the screens layout's "auto"):
+     * offered although the core doesn't list them.
+     */
+    val appValues: Set<String> = emptySet(),
 ) : Serializable {
     data class Value(val key: String, val titleId: Int) : Serializable
 
@@ -42,6 +47,9 @@ data class ExposedSetting(
 
     companion object {
         const val GAME = "{game}"
+
+        /** Lemuroid-S: the DS's and 3DS's screens layout value that follows the screen's orientation. */
+        const val SCREENS_LAYOUT_AUTO = "auto"
 
         /** [key] for the game whose file is [gameFileName]. */
         fun resolveKey(

@@ -94,6 +94,8 @@
     <string name="value_melonds_mic_input_microphone">מיקרופון אמיתי</string>
     <string name="value_melonds_mic_input_blow">הדמיית קולות נשיפה</string>
     <string name="value_citra_layout_option_auto">אוטומטי (לפי כיוון המסך)</string>
+    <string name="value_screens_layout_large_top">מסך עליון גדול</string>
+    <string name="value_screens_layout_top_only">מסך עליון בלבד</string>
     <string name="value_citra_layout_option_topbottom">למעלה - למטה</string>
     <string name="value_citra_layout_option_sidebyside">שמאל - ימין</string>
     <string name="value_wswan_rotate_display_landscape">לרוחב</string>

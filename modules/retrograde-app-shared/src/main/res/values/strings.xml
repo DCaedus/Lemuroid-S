@@ -100,6 +100,8 @@
     <string name="value_melonds_mic_input_blow">Simulate blow sounds</string>
 
     <string name="value_citra_layout_option_auto">Automatic (by orientation)</string>
+    <string name="value_screens_layout_large_top">Large top screen</string>
+    <string name="value_screens_layout_top_only">Top screen only</string>
     <string name="value_citra_layout_option_topbottom">Top - Bottom</string>
     <string name="value_citra_layout_option_sidebyside">Left - Right</string>
 

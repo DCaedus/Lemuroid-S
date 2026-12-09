@@ -82,6 +82,8 @@
     <string name="value_melonds_mic_input_microphone">Πραγματικό μικρόφωνο</string>
     <string name="value_melonds_mic_input_blow">Προσομοίωση ήχων πλήγματος</string>
     <string name="value_citra_layout_option_auto">Αυτόματα (ανά προσανατολισμό)</string>
+    <string name="value_screens_layout_large_top">Μεγάλη πάνω οθόνη</string>
+    <string name="value_screens_layout_top_only">Μόνο η πάνω οθόνη</string>
     <string name="value_citra_layout_option_topbottom">Πάνω-κάτω</string>
     <string name="value_citra_layout_option_sidebyside">Αριστερά - Δεξιά</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

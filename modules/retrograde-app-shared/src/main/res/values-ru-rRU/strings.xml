@@ -82,6 +82,8 @@
     <string name="value_melonds_mic_input_microphone">Микрофон устройства</string>
     <string name="value_melonds_mic_input_blow">Имитировать звук</string>
     <string name="value_citra_layout_option_auto">Автоматически (по ориентации)</string>
+    <string name="value_screens_layout_large_top">Большой верхний экран</string>
+    <string name="value_screens_layout_top_only">Только верхний экран</string>
     <string name="value_citra_layout_option_topbottom">Сверху/Снизу</string>
     <string name="value_citra_layout_option_sidebyside">Слева/Справа</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

@@ -96,6 +96,8 @@
     <string name="value_melonds_mic_input_microphone">Micròfon real</string>
     <string name="value_melonds_mic_input_blow">Simula sons de bufar</string>
     <string name="value_citra_layout_option_auto">Automàtic (segons l\'orientació)</string>
+    <string name="value_screens_layout_large_top">Pantalla superior gran</string>
+    <string name="value_screens_layout_top_only">Només pantalla superior</string>
     <string name="value_citra_layout_option_topbottom">Dalt - Baix</string>
     <string name="value_citra_layout_option_sidebyside">Esquerra - Dreta</string>
     <string name="value_wswan_rotate_display_landscape">Horitzontal</string>

@@ -68,6 +68,6 @@ data class LemuroidCoreOption(
 
     private fun getCorrectExposedSettings(): List<ExposedSetting.Value> {
         return exposedSetting.values
-            .filter { it.key in coreOption.optionValues }
+            .filter { it.key in coreOption.optionValues || it.key in exposedSetting.appValues }
     }
 }

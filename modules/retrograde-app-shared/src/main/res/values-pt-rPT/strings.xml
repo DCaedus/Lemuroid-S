@@ -82,6 +82,8 @@
     <string name="value_melonds_mic_input_microphone">Microfone real</string>
     <string name="value_melonds_mic_input_blow">Simular sons de sopro</string>
     <string name="value_citra_layout_option_auto">Automático (pela orientação)</string>
+    <string name="value_screens_layout_large_top">Ecrã superior grande</string>
+    <string name="value_screens_layout_top_only">Apenas o ecrã superior</string>
     <string name="value_citra_layout_option_topbottom">Superior - Inferior</string>
     <string name="value_citra_layout_option_sidebyside">Esquerda - Direita</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

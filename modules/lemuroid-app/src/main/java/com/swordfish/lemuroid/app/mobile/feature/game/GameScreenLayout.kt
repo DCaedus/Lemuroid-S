@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.game
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ChainStyle
 import androidx.constraintlayout.compose.ConstraintSet
 import androidx.constraintlayout.compose.Dimension
@@ -16,11 +18,12 @@ object GameScreenLayout {
     fun buildConstraintSet(
         isLandscape: Boolean,
         allowTouchOverlay: Boolean,
+        pictureOverlap: Dp = 0.dp,
     ): ConstraintSet {
         return when {
             !isLandscape -> buildConstraintSetPortrait()
             allowTouchOverlay -> buildConstraintSetLandscape()
-            else -> buildConstraintSetLandscapeNoOverlay()
+            else -> buildConstraintSetLandscapeNoOverlay(pictureOverlap)
         }
     }
 
@@ -122,7 +125,11 @@ object GameScreenLayout {
         }
     }
 
-    private fun buildConstraintSetLandscapeNoOverlay(): ConstraintSet {
+    /**
+     * Lemuroid-S: the game between the two sides of the controls, reaching [pictureOverlap] under
+     * each side's inner edge (DS and 3DS: their wide pictures get bigger, the controls cover a bit).
+     */
+    private fun buildConstraintSetLandscapeNoOverlay(pictureOverlap: Dp): ConstraintSet {
         return ConstraintSet {
             val gameView = createRefFor(CONSTRAINTS_GAME_VIEW)
             val leftPad = createRefFor(CONSTRAINTS_LEFT_PAD)
@@ -143,8 +150,8 @@ object GameScreenLayout {
             constrain(gameView) {
                 width = Dimension.fillToConstraints
                 height = Dimension.fillToConstraints
-                absoluteLeft.linkTo(leftPad.absoluteRight)
-                absoluteRight.linkTo(rightPad.absoluteLeft)
+                absoluteLeft.linkTo(leftPad.absoluteRight, margin = -pictureOverlap)
+                absoluteRight.linkTo(rightPad.absoluteLeft, margin = -pictureOverlap)
                 top.linkTo(parent.top)
                 bottom.linkTo(parent.bottom)
                 width = Dimension.fillToConstraints // Expands between leftPad and rightPad
@@ -168,7 +175,7 @@ object GameScreenLayout {
 
             constrain(leftContainer) {
                 absoluteLeft.linkTo(parent.absoluteLeft)
-                absoluteRight.linkTo(leftPad.absoluteRight)
+                absoluteRight.linkTo(gameView.absoluteLeft)
                 top.linkTo(parent.top)
                 bottom.linkTo(parent.bottom)
                 width = Dimension.fillToConstraints
@@ -177,7 +184,7 @@ object GameScreenLayout {
 
             constrain(rightContainer) {
                 absoluteRight.linkTo(parent.absoluteRight)
-                absoluteLeft.linkTo(rightPad.absoluteLeft)
+                absoluteLeft.linkTo(gameView.absoluteRight)
                 top.linkTo(parent.top)
                 bottom.linkTo(parent.bottom)
                 width = Dimension.fillToConstraints

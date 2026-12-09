@@ -26,6 +26,7 @@ import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.game.GameLoader
 import com.swordfish.lemuroid.lib.game.GameLoaderError
 import com.swordfish.lemuroid.lib.game.GameLoaderException
+import com.swordfish.lemuroid.lib.library.ExposedSetting
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -89,15 +90,29 @@ class GameViewModelRetroGameView(
     /** Lemuroid-S: the screen's orientation, as last told by the game screen. */
     private var landscape: Boolean? = null
 
-    /** Lemuroid-S: whether the 3DS screens layout setting is "Automatic" (follows the orientation). */
-    private var citraLayoutAuto = true
+    /** Lemuroid-S: the DS's or 3DS's screens layout setting as chosen ("auto": follows the orientation). */
+    private var screensLayoutChoice = ExposedSetting.SCREENS_LAYOUT_AUTO
 
     private fun isLandscape(): Boolean =
         landscape ?: (appContext.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
 
+    private fun screensLayoutKey(): String? =
+        when (systemCoreConfig.coreID) {
+            CoreID.MELONDS -> DS_LAYOUT1
+            CoreID.CITRA -> CITRA_LAYOUT
+            else -> null
+        }
+
     /**
-     * Lemuroid-S: the DS's (and, on "Automatic", the 3DS's) screens are top-bottom in portrait and left-right in landscape. melonDS DS
-     * shows its first layout; the other one stays second, for its "next layout" button.
+     * Lemuroid-S: settings whose chosen value isn't what the core was given (the screens layout's
+     * "auto"), so the game menu shows the choice.
+     */
+    fun chosenSettingValues(): Map<String, String> = screensLayoutKey()?.let { mapOf(it to screensLayoutChoice) }.orEmpty()
+
+    /**
+     * Lemuroid-S: the DS's and 3DS's screens layout. On "Automatic" the screens are top-bottom in
+     * portrait and left-right in landscape. melonDS DS shows its first layout; its "next layout"
+     * button switches to the second one.
      */
     private fun withScreenLayout(
         variables: List<CoreVariable>,
@@ -111,17 +126,23 @@ class GameViewModelRetroGameView(
             return variables.filter { it.key != "wswan_rotate_display" } +
                 CoreVariable("wswan_rotate_display", if (vertical) "portrait" else "landscape")
         }
+        val key = screensLayoutKey() ?: return variables
+        variables.firstOrNull { it.key == key }?.let { screensLayoutChoice = it.value }
+        val auto = screensLayoutChoice == ExposedSetting.SCREENS_LAYOUT_AUTO
         if (systemCoreConfig.coreID == CoreID.CITRA) {
-            // Lemuroid-S: 3DS screens follow the orientation while the layout setting is "Automatic".
-            variables.firstOrNull { it.key == CITRA_LAYOUT }?.let { citraLayoutAuto = it.value == "auto" }
-            if (!citraLayoutAuto) return variables
+            if (!auto) return variables
             return variables.filter { it.key != CITRA_LAYOUT } +
                 CoreVariable(CITRA_LAYOUT, if (landscape) "side_by_side" else "default")
         }
-        if (systemCoreConfig.coreID != CoreID.MELONDS) return variables
-        val (first, second) = if (landscape) "left-right" to "top-bottom" else "top-bottom" to "left-right"
-        return variables.filter { it.key != "melonds_screen_layout1" && it.key != "melonds_screen_layout2" } +
-            listOf(CoreVariable("melonds_screen_layout1", first), CoreVariable("melonds_screen_layout2", second))
+        val first =
+            when {
+                !auto -> screensLayoutChoice
+                landscape -> "left-right"
+                else -> "top-bottom"
+            }
+        val second = DS_SECOND_LAYOUT[first] ?: "top-bottom"
+        return variables.filter { it.key != DS_LAYOUT1 && it.key != DS_LAYOUT2 } +
+            listOf(CoreVariable(DS_LAYOUT1, first), CoreVariable(DS_LAYOUT2, second))
     }
 
     /** Lemuroid-S: reads the game's files (still open, before it starts) for the "Automatic" controller type. */
@@ -142,9 +163,7 @@ class GameViewModelRetroGameView(
     fun onScreenOrientationChanged(isLandscape: Boolean) {
         if (landscape == isLandscape) return
         landscape = isLandscape
-        val follows =
-            systemCoreConfig.coreID == CoreID.MELONDS || (systemCoreConfig.coreID == CoreID.CITRA && citraLayoutAuto)
-        if (!follows) return
+        if (screensLayoutKey() == null || screensLayoutChoice != ExposedSetting.SCREENS_LAYOUT_AUTO) return
         updateCoreVariables(withScreenLayout(emptyList(), isLandscape))
     }
 
@@ -499,3 +518,16 @@ class GameViewModelRetroGameView(
 
 /** Lemuroid-S: Azahar's screens layout core option. */
 private const val CITRA_LAYOUT = "citra_layout_option"
+
+/** Lemuroid-S: melonDS DS's first and second screens layouts. */
+private const val DS_LAYOUT1 = "melonds_screen_layout1"
+private const val DS_LAYOUT2 = "melonds_screen_layout2"
+
+/** Lemuroid-S: the DS's second layout (its "next layout" button) for each first one. */
+private val DS_SECOND_LAYOUT =
+    mapOf(
+        "top-bottom" to "left-right",
+        "left-right" to "top-bottom",
+        "largescreen-top" to "largescreen-bottom",
+        "top" to "bottom",
+    )

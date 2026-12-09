@@ -184,6 +184,8 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                     GameScreenLayout.buildConstraintSet(
                         isLandscape,
                         currentControllerConfig?.allowTouchOverlay ?: true,
+                        // Without the controls shown there's nothing to reach under.
+                        pictureOverlap = if (touchControlsVisibleState.value) LANDSCAPE_PICTURE_OVERLAP else 0.dp,
                     ),
             ) {
                 Box(
@@ -492,6 +494,12 @@ private fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
  * button), when they don't have to go under their smallest sizes.
  */
 private val LANDSCAPE_PAD_OVERLAP = 16.dp
+
+/**
+ * Lemuroid-S: how far the DS's and 3DS's landscape picture reaches under each side of the controls
+ * (about a third of a dial): their wide pictures get bigger, the controls cover their edges a bit.
+ */
+private val LANDSCAPE_PICTURE_OVERLAP = 48.dp
 
 /** Lemuroid-S: the game picture's shape until the core tells it (most home consoles). */
 private const val DEFAULT_ASPECT_RATIO = 4f / 3f

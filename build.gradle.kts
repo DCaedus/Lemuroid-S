@@ -23,6 +23,20 @@ plugins {
 }
 
 allprojects {
+    // Lemuroid-S: ktlint 1.8 runs on Kotlin 2.2.21. Kotlin's Gradle plugin aligns every Kotlin
+    // artifact to the project's Kotlin version, which would give ktlint a compiler it can't use.
+    plugins.withId("org.jlleitschuh.gradle.ktlint") {
+        extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> { version.set("1.8.0") }
+        // After Kotlin's own rules (registered later on projects with the Kotlin plugin), so this one wins.
+        afterEvaluate {
+            configurations.matching { it.name.startsWith("ktlint") }.configureEach {
+                resolutionStrategy.eachDependency {
+                    if (requested.group == "org.jetbrains.kotlin") useVersion("2.2.21")
+                }
+            }
+        }
+    }
+
     repositories {
         mavenLocal()
         google()

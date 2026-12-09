@@ -91,6 +91,8 @@
     <string name="value_melonds_mic_input_microphone">Micrô thật</string>
     <string name="value_melonds_mic_input_blow">Giả lập tiếng thổi</string>
     <string name="value_citra_layout_option_auto">Tự động (theo hướng màn hình)</string>
+    <string name="value_screens_layout_large_top">Màn hình trên lớn</string>
+    <string name="value_screens_layout_top_only">Chỉ màn hình trên</string>
     <string name="value_citra_layout_option_topbottom">Trên - Dưới</string>
     <string name="value_citra_layout_option_sidebyside">Trái - Phải</string>
     <string name="value_wswan_rotate_display_landscape">Ngang</string>

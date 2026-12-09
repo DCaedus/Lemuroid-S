@@ -82,6 +82,8 @@
     <string name="value_melonds_mic_input_microphone">本物のマイク</string>
     <string name="value_melonds_mic_input_blow">吹き出し音をシミュレートする</string>
     <string name="value_citra_layout_option_auto">自動（画面の向きに合わせる）</string>
+    <string name="value_screens_layout_large_top">上画面を大きく</string>
+    <string name="value_screens_layout_top_only">上画面のみ</string>
     <string name="value_citra_layout_option_topbottom">上 - 下</string>
     <string name="value_citra_layout_option_sidebyside">左 - 右</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

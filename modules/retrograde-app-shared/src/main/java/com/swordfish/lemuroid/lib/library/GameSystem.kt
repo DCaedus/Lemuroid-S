@@ -1070,10 +1070,22 @@ data class GameSystem(
                             CoreID.MELONDS,
                             // melonDS DS has no 32-bit x86 build.
                             supportedOnlyArchitectures = setOf("arm64-v8a", "armeabi-v7a", "x86_64"),
-                            // Lemuroid-S: the screens are top-bottom in portrait and left-right in
-                            // landscape, switched by the app (see GameViewModelRetroGameView).
+                            // Lemuroid-S: on "Automatic" the screens are top-bottom in portrait and
+                            // left-right in landscape, switched by the app (see GameViewModelRetroGameView).
                             exposedSettings =
                                 listOf(
+                                    ExposedSetting(
+                                        "melonds_screen_layout1",
+                                        R.string.setting_citra_layout_option,
+                                        arrayListOf(
+                                            ExposedSetting.Value(ExposedSetting.SCREENS_LAYOUT_AUTO, R.string.value_citra_layout_option_auto),
+                                            ExposedSetting.Value("top-bottom", R.string.value_citra_layout_option_topbottom),
+                                            ExposedSetting.Value("left-right", R.string.value_citra_layout_option_sidebyside),
+                                            ExposedSetting.Value("largescreen-top", R.string.value_screens_layout_large_top),
+                                            ExposedSetting.Value("top", R.string.value_screens_layout_top_only),
+                                        ),
+                                        appValues = setOf(ExposedSetting.SCREENS_LAYOUT_AUTO),
+                                    ),
                                     ExposedSetting(
                                         "melonds_mic_input",
                                         R.string.setting_melonds_mic_input,
@@ -1128,7 +1140,7 @@ data class GameSystem(
                             defaultSettings =
                                 listOf(
                                     CoreVariable("melonds_number_of_screen_layouts", "2"),
-                                    CoreVariable("melonds_screen_layout1", "top-bottom"),
+                                    CoreVariable("melonds_screen_layout1", ExposedSetting.SCREENS_LAYOUT_AUTO),
                                     CoreVariable("melonds_screen_layout2", "left-right"),
                                     CoreVariable("melonds_battery_update_interval", "60"),
                                     // The DS username set in Lemuroid-S (Core settings), else "melonDS DS".
@@ -1683,7 +1695,7 @@ data class GameSystem(
                                     CoreVariable("citra_graphics_api", "OpenGL"),
                                     // Lemuroid-S: screens top-bottom in portrait, left-right in landscape
                                     // (the app swaps in the core's value, like the DS).
-                                    CoreVariable("citra_layout_option", "auto"),
+                                    CoreVariable("citra_layout_option", ExposedSetting.SCREENS_LAYOUT_AUTO),
                                     // Lemuroid-S: the 3DS's own resolution and the fastest CPU emulation.
                                     CoreVariable("citra_resolution_factor", "1"),
                                     CoreVariable("citra_use_cpu_jit", "enabled"),
@@ -1699,19 +1711,13 @@ data class GameSystem(
                                         "citra_layout_option",
                                         R.string.setting_citra_layout_option,
                                         arrayListOf(
-                                            ExposedSetting.Value(
-                                                "auto",
-                                                R.string.value_citra_layout_option_auto,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "default",
-                                                R.string.value_citra_layout_option_topbottom,
-                                            ),
-                                            ExposedSetting.Value(
-                                                "side_by_side",
-                                                R.string.value_citra_layout_option_sidebyside,
-                                            ),
+                                            ExposedSetting.Value(ExposedSetting.SCREENS_LAYOUT_AUTO, R.string.value_citra_layout_option_auto),
+                                            ExposedSetting.Value("default", R.string.value_citra_layout_option_topbottom),
+                                            ExposedSetting.Value("side_by_side", R.string.value_citra_layout_option_sidebyside),
+                                            ExposedSetting.Value("large_screen", R.string.value_screens_layout_large_top),
+                                            ExposedSetting.Value("single_screen", R.string.value_screens_layout_top_only),
                                         ),
+                                        appValues = setOf(ExposedSetting.SCREENS_LAYOUT_AUTO),
                                     ),
                                     ExposedSetting(
                                         "citra_shaders_accurate_mul",

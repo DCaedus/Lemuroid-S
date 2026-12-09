@@ -268,7 +268,10 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     protected abstract fun getDialogClass(): Class<out Activity>
 
     private fun getCoreOptions(): List<CoreOption> {
+        // Lemuroid-S: show the value chosen, not the one the app gave the core (the screens layout's "auto").
+        val chosen = baseGameScreenViewModel.retroGameView.chosenSettingValues()
         return baseGameScreenViewModel.retroGameView.retroGameView?.getVariables()
+            ?.map { variable -> chosen[variable.key]?.let { variable.copy(value = it) } ?: variable }
             ?.mapNotNull {
                 val coreOptionResult =
                     runCatching {

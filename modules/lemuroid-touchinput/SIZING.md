@@ -46,7 +46,9 @@ lower); every other layout lines up exactly.
   (`GLRetroView.displayAspectRatio`: GBA 3:2, a widescreen option's 16:9), so wider pictures shrink
   the controls, down to their minimums; then they cover the game. The dial grows up to 160 dp × Size.
 - **Landscape, game beside the controls (DS, 3DS):** DS sides take at most 20% of the width each,
-  but never under 170 dp (nor under the minimums).
+  but never under 170 dp (nor under the minimums). The picture reaches 48 dp under each side's
+  inner edge (`LANDSCAPE_PICTURE_OVERLAP`), so the wide DS/3DS pictures are bigger.
+- **GBA:** Select and Start sit next to L and R (straight above the dials), off the picture.
 - **Tablets:** no room beside the picture; the dial caps (200/160 dp × Size) keep the controls
   from growing with the screen; they stay in the bottom corners.
 - **Bottom row:** a row that can't fit its side's width (DS: three buttons) shrinks to fit, never

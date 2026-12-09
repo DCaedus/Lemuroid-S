@@ -82,6 +82,8 @@
     <string name="value_melonds_mic_input_microphone">Prawdziwy mikrofon</string>
     <string name="value_melonds_mic_input_blow">Symuluj odgłosy dmuchania</string>
     <string name="value_citra_layout_option_auto">Automatycznie (według orientacji)</string>
+    <string name="value_screens_layout_large_top">Duży górny ekran</string>
+    <string name="value_screens_layout_top_only">Tylko górny ekran</string>
     <string name="value_citra_layout_option_topbottom">Góra - Dół</string>
     <string name="value_citra_layout_option_sidebyside">Lewo - Prawo</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>

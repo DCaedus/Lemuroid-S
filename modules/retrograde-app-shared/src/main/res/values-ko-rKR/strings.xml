@@ -82,6 +82,8 @@
     <string name="value_melonds_mic_input_microphone">실제 마이크 사용</string>
     <string name="value_melonds_mic_input_blow">바람 소리 시뮬레이션</string>
     <string name="value_citra_layout_option_auto">자동 (화면 방향별)</string>
+    <string name="value_screens_layout_large_top">위 화면 크게</string>
+    <string name="value_screens_layout_top_only">위 화면만</string>
     <string name="value_citra_layout_option_topbottom">위 - 아래</string>
     <string name="value_citra_layout_option_sidebyside">좌 - 우</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>
