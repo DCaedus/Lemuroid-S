@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.utils.android.settings
 
+import androidx.compose.runtime.SideEffect
+import androidx.compose.material3.SliderState
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.runtime.remember
 import androidx.compose.material3.SliderDefaults
@@ -341,12 +343,13 @@ private fun SlimSlider(
     enabled: Boolean,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    // Material 3 only takes a custom thumb and track with a SliderState; it follows [value].
+    val state = remember(steps, valueRange) { SliderState(value = value, steps = steps, trackRange = valueRange) }
+    SideEffect { state.value = value }
     Slider(
+        state = state,
         modifier = modifier.height(SLIDER_HEIGHT),
-        value = value,
         onValueChange = onValueChange,
-        valueRange = valueRange,
-        steps = steps,
         enabled = enabled,
         interactionSource = interactionSource,
         thumb = {
@@ -356,7 +359,7 @@ private fun SlimSlider(
                 thumbSize = DpSize(SLIDER_THUMB_SIZE, SLIDER_THUMB_SIZE),
             )
         },
-        track = { sliderState ->
+        track = { sliderState: SliderState ->
             SliderDefaults.Track(
                 sliderState = sliderState,
                 modifier = Modifier.height(SLIDER_TRACK_HEIGHT),

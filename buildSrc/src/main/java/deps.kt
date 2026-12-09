@@ -2,32 +2,33 @@
 object deps {
     object android {
         const val targetSdkVersion  = 36
-        const val compileSdkVersion = 36
-        const val minSdkVersion     = 23
-        const val buildToolsVersion = "36.0.0"
+        const val compileSdkVersion = 37
+        const val compileSdkMinorVersion = 2
+        const val minSdkVersion     = 24
+        const val buildToolsVersion = "37.0.0"
     }
 
     object versions {
-        const val dagger          = "2.60.1"
-        const val gms             = "21.6.0"
-        const val kotlin          = "2.4.21"
+        const val dagger          = "2.61"
+        const val gms             = "22.0.0"
+        const val kotlin          = "2.5.0"
         const val ksp             = "2.3.15"
-        const val okHttp          = "4.12.0"
+        const val okHttp          = "5.5.1"
         const val retrofit        = "3.0.0"
-        const val work            = "2.10.5"
-        const val navigation      = "2.9.7"
-        const val lifecycle       = "2.10.0"
+        const val work            = "2.12.0"
+        const val navigation      = "2.10.2"
+        const val lifecycle       = "2.11.1"
         const val leanback        = "1.2.0"
-        const val googleApiClient = "2.9.2"
-        const val paging          = "3.3.6"
-        const val room            = "2.8.4"
-        const val serialization   = "1.9.0"
-        const val fragment        = "1.8.9"
+        const val googleApiClient = "2.9.3"
+        const val paging          = "3.5.3"
+        const val room            = "2.8.5"
+        const val serialization   = "1.13.0"
+        const val fragment        = "1.9.1"
         const val activity        = "1.13.0"
         const val libretrodroid   = "0.14.0"
-        const val composeBom      = "2026.06.01"
+        const val composeBom      = "2026.12.00"
         const val padkit          = "1.0.0"
-        const val coroutines      = "1.10.2"
+        const val coroutines      = "1.11.0"
 
         // Make sure this is compatible with current bom versions:
         // https://developer.android.com/jetpack/compose/bom/bom-mapping
@@ -37,9 +38,9 @@ object deps {
     object libs {
         object androidx {
             object appcompat {
-                const val appcompat = "androidx.appcompat:appcompat:1.7.1"
+                const val appcompat = "androidx.appcompat:appcompat:1.8.0"
                 const val recyclerView = "androidx.recyclerview:recyclerview:1.4.0"
-                const val constraintLayout = "androidx.constraintlayout:constraintlayout:2.2.1"
+                const val constraintLayout = "androidx.constraintlayout:constraintlayout:2.2.2"
             }
             object leanback {
                 const val leanback = "androidx.leanback:leanback:${versions.leanback}"
@@ -48,9 +49,9 @@ object deps {
                 const val tvProvider = "androidx.tvprovider:tvprovider:1.1.0"
             }
             object ktx {
-                const val core = "androidx.core:core-ktx:1.17.0"
-                const val coreKtx = "androidx.core:core-ktx:1.17.0"
-                const val collection = "androidx.collection:collection-ktx:1.5.0"
+                const val core = "androidx.core:core-ktx:1.19.1"
+                const val coreKtx = "androidx.core:core-ktx:1.19.1"
+                const val collection = "androidx.collection:collection-ktx:1.7.0"
             }
             object lifecycle {
                 const val commonJava8 = "androidx.lifecycle:lifecycle-common-java8:${versions.lifecycle}"
@@ -97,7 +98,7 @@ object deps {
                 const val toolingPreview = "androidx.compose.ui:ui-tooling-preview"
                 const val geometry = "androidx.compose.ui:ui-geometry"
                 const val runtime = "androidx.compose.runtime:runtime"
-                const val constraintLayout = "androidx.constraintlayout:constraintlayout-compose:1.1.0"
+                const val constraintLayout = "androidx.constraintlayout:constraintlayout-compose:1.1.2"
                 const val unit = "androidx.compose.ui:ui-unit-android"
                 const val ui = "androidx.compose.ui:ui"
 
@@ -130,8 +131,8 @@ object deps {
             const val serializationJson = "org.jetbrains.kotlinx:kotlinx-serialization-json:${versions.serialization}"
         }
         object play {
-            const val review = "com.google.android.play:review:2.0.0"
-            const val reviewKtx = "com.google.android.play:review-ktx:2.0.0"
+            const val review = "com.google.android.play:review:2.0.2"
+            const val reviewKtx = "com.google.android.play:review-ktx:2.0.2"
             const val featureDelivery = "com.google.android.play:feature-delivery:2.1.0"
             const val featureDeliveryKtx = "com.google.android.play:feature-delivery-ktx:2.1.0"
             const val playServices = "com.google.android.gms:play-services-auth:${versions.gms}"
@@ -147,31 +148,30 @@ object deps {
         }
 
         object composeSettings {
-            const val uiTiles = "com.github.alorma.compose-settings:ui-tiles:2.1.0"
-            const val uiTilesExtended = "com.github.alorma.compose-settings:ui-tiles-extended:2.1.0"
+            const val uiTiles = "com.github.alorma.compose-settings:ui-tiles:3.5.0"
+            const val uiTilesExtended = "com.github.alorma.compose-settings:ui-tiles-extended:3.5.0"
             const val diskStorage = "com.github.alorma:compose-settings-storage-disk:2.0.0"
             const val memoryStorage = "com.github.alorma:compose-settings-storage-memory:2.0.0"
         }
 
         const val kotlinxCoroutinesAndroid = "org.jetbrains.kotlinx:kotlinx-coroutines-android:${versions.coroutines}"
-        const val okio                     = "com.squareup.okio:okio:3.9.1"
+        const val okio                     = "com.squareup.okio:okio:3.18.2"
         const val okHttp3                  = "com.squareup.okhttp3:okhttp:${versions.okHttp}"
         const val retrofit                 = "com.squareup.retrofit2:retrofit:${versions.retrofit}"
-        const val flowPreferences          = "com.fredporciuncula:flow-preferences:1.8.0"
+        const val flowPreferences          = "com.fredporciuncula:flow-preferences:1.9.1"
         const val timber                   = "com.jakewharton.timber:timber:5.0.1"
-        const val material                 = "com.google.android.material:material:1.12.0"
-        const val guava                    = "com.google.guava:guava:33.4.8-android"
+        const val material                 = "com.google.android.material:material:1.14.0"
+        const val guava                    = "com.google.guava:guava:33.8.0-android"
         const val harmony                  = "com.frybits.harmony:harmony:1.2.7"
         const val startup                  = "androidx.startup:startup-runtime:1.2.0"
-        const val composeHtmlText          = "de.charlex.compose.material3:material3-html-text:2.0.0-beta01"
-        const val collectionsImmutable     = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.3.8"
+        const val collectionsImmutable     = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2"
         const val padkit                   = "io.github.swordfish90:padkit:${versions.padkit}"
         const val libretrodroid            = "com.github.Swordfish90:LibretroDroid:${versions.libretrodroid}"
 //        const val libretrodroid            = "com.swordfish:libretrodroid:unspecified"
     }
 
     object plugins {
-        const val android = "com.android.tools.build:gradle:8.13.2"
+        const val android = "com.android.tools.build:gradle:9.5.3"
         const val navigationSafeArgs = "androidx.navigation:navigation-safe-args-gradle-plugin:${versions.navigation}"
         const val kotlinGradlePlugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${versions.kotlin}"
     }

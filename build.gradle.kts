@@ -1,5 +1,3 @@
-import com.android.build.gradle.BaseExtension
-
 buildscript {
     repositories {
         google()
@@ -14,13 +12,12 @@ buildscript {
 
 plugins {
     id("org.jetbrains.kotlin.jvm") version deps.versions.kotlin
-    id("com.github.ben-manes.versions") version "0.51.0"
+    id("com.github.ben-manes.versions") version "0.67.0"
     id("org.jetbrains.kotlin.plugin.serialization") version deps.versions.kotlin apply false
-    id("org.jlleitschuh.gradle.ktlint") version "12.1.0"
-    id("com.android.test") version "8.13.2" apply false
-    id("org.jetbrains.kotlin.android") version deps.versions.kotlin apply false
-    id("androidx.baselineprofile") version "1.4.1" apply false
-    id("com.android.application") version "8.13.2" apply false
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
+    id("com.android.test") version "9.5.3" apply false
+    id("androidx.baselineprofile") version "1.5.0" apply false
+    id("com.android.application") version "9.5.3" apply false
     id("org.jetbrains.kotlin.plugin.compose") version deps.versions.kotlin apply false
     id("com.google.devtools.ksp") version deps.versions.ksp apply false
 }
@@ -55,32 +52,24 @@ subprojects {
         compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 
-    afterEvaluate {
-        if (hasProperty("android")) {
-            // BaseExtension is common parent for application, library and test modules
-            apply(plugin = "org.jlleitschuh.gradle.ktlint")
+    // Lemuroid-S: shared Android settings for every module (AGP 9 DSL).
+    plugins.withType<com.android.build.gradle.api.AndroidBasePlugin> {
+        apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
-            extensions.configure(BaseExtension::class.java) {
-                compileSdkVersion(deps.android.compileSdkVersion)
-                buildToolsVersion(deps.android.buildToolsVersion)
-                defaultConfig {
-                    minSdkVersion(deps.android.minSdkVersion)
-                    targetSdkVersion(deps.android.targetSdkVersion)
-                    multiDexEnabled = true
-                }
-                lintOptions {
-                    isAbortOnError = true
-                    disable("UnusedResources") // https://issuetracker.google.com/issues/63150366
-                    disable("InvalidPackage")
-                    disable("VectorPath")
-                    disable("TrustAllX509TrustManager")
-                }
-                compileOptions {
-                    sourceCompatibility = JavaVersion.VERSION_17
-                    targetCompatibility = JavaVersion.VERSION_17
-                }
+        extensions.configure<com.android.build.api.dsl.CommonExtension>("android") {
+            compileSdk {
+                version = release(deps.android.compileSdkVersion) { minorApiLevel = deps.android.compileSdkMinorVersion }
             }
+            buildToolsVersion = deps.android.buildToolsVersion
+            defaultConfig.minSdk = deps.android.minSdkVersion
+            lint.abortOnError = true
+            // https://issuetracker.google.com/issues/63150366
+            lint.disable += setOf("UnusedResources", "InvalidPackage", "VectorPath", "TrustAllX509TrustManager")
+            compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+            compileOptions.targetCompatibility = JavaVersion.VERSION_17
         }
+        extensions.findByType<com.android.build.api.dsl.ApplicationExtension>()?.defaultConfig?.targetSdk = deps.android.targetSdkVersion
+        extensions.findByType<com.android.build.api.dsl.TestExtension>()?.defaultConfig?.targetSdk = deps.android.targetSdkVersion
     }
 
     configurations {
@@ -92,6 +81,6 @@ subprojects {
 
 tasks {
     "clean"(Delete::class) {
-        delete(buildDir)
+        delete(layout.buildDirectory)
     }
 }

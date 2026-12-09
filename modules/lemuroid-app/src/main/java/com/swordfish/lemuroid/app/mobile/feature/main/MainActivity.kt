@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
+import androidx.compose.material3.Text
+import androidx.compose.ui.text.fromHtml
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
@@ -95,7 +98,6 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import dagger.Provides
-import de.charlex.compose.material3.HtmlText
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -467,7 +469,8 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity, GameLaunchHost
                     }
 
                 AlertDialog(
-                    text = { HtmlText(text = message) },
+                    // Lemuroid-S: Compose's own HTML support (bold, italic, line breaks).
+                    text = { Text(text = AnnotatedString.fromHtml(message)) },
                     onDismissRequest = { infoDialogDisplayed.value = false },
                     confirmButton = { },
                 )

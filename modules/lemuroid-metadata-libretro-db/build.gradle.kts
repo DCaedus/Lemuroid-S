@@ -1,6 +1,5 @@
 plugins {
     id("com.android.library")
-    id("kotlin-android")
     id("com.google.devtools.ksp")
 }
 
@@ -18,6 +17,6 @@ dependencies {
 }
 
 android {
-    resourcePrefix("libretrodb_")
+    resourcePrefix = "libretrodb_"
     namespace = "com.swordfish.lemuroid.metadata.libretrodb"
 }
