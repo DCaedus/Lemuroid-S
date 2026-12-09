@@ -33,9 +33,14 @@ object SeededColors {
 
     fun chromaOf(argb: Int): Double = Hct.fromInt(argb).chroma
 
+    /**
+     * [lighterAccent]: the accent one step lighter than Material's (pink: a candy-like pink instead of a
+     * deep one). Text on it stays readable: white on the light theme's accent keeps a 4.5:1 contrast.
+     */
     fun scheme(
         hue: Double,
         dark: Boolean,
+        lighterAccent: Boolean = false,
     ): ColorScheme {
         val scheme =
             DynamicScheme(
@@ -53,43 +58,69 @@ object SeededColors {
 
         fun DynamicColor.c() = Color(getArgb(scheme))
         val base = if (dark) darkColorScheme() else lightColorScheme()
-        return base.copy(
-            primary = m.primary().c(),
-            onPrimary = m.onPrimary().c(),
-            primaryContainer = m.primaryContainer().c(),
-            onPrimaryContainer = m.onPrimaryContainer().c(),
-            inversePrimary = m.inversePrimary().c(),
-            secondary = m.secondary().c(),
-            onSecondary = m.onSecondary().c(),
-            secondaryContainer = m.secondaryContainer().c(),
-            onSecondaryContainer = m.onSecondaryContainer().c(),
-            tertiary = m.tertiary().c(),
-            onTertiary = m.onTertiary().c(),
-            tertiaryContainer = m.tertiaryContainer().c(),
-            onTertiaryContainer = m.onTertiaryContainer().c(),
-            background = m.background().c(),
-            onBackground = m.onBackground().c(),
-            surface = m.surface().c(),
-            onSurface = m.onSurface().c(),
-            surfaceVariant = m.surfaceVariant().c(),
-            onSurfaceVariant = m.onSurfaceVariant().c(),
-            surfaceTint = m.surfaceTint().c(),
-            inverseSurface = m.inverseSurface().c(),
-            inverseOnSurface = m.inverseOnSurface().c(),
-            error = m.error().c(),
-            onError = m.onError().c(),
-            errorContainer = m.errorContainer().c(),
-            onErrorContainer = m.onErrorContainer().c(),
-            outline = m.outline().c(),
-            outlineVariant = m.outlineVariant().c(),
-            scrim = m.scrim().c(),
-            surfaceBright = m.surfaceBright().c(),
-            surfaceDim = m.surfaceDim().c(),
-            surfaceContainerLowest = m.surfaceContainerLowest().c(),
-            surfaceContainerLow = m.surfaceContainerLow().c(),
-            surfaceContainer = m.surfaceContainer().c(),
-            surfaceContainerHigh = m.surfaceContainerHigh().c(),
-            surfaceContainerHighest = m.surfaceContainerHighest().c(),
-        )
+        val colors =
+            base.copy(
+                primary = m.primary().c(),
+                onPrimary = m.onPrimary().c(),
+                primaryContainer = m.primaryContainer().c(),
+                onPrimaryContainer = m.onPrimaryContainer().c(),
+                inversePrimary = m.inversePrimary().c(),
+                secondary = m.secondary().c(),
+                onSecondary = m.onSecondary().c(),
+                secondaryContainer = m.secondaryContainer().c(),
+                onSecondaryContainer = m.onSecondaryContainer().c(),
+                tertiary = m.tertiary().c(),
+                onTertiary = m.onTertiary().c(),
+                tertiaryContainer = m.tertiaryContainer().c(),
+                onTertiaryContainer = m.onTertiaryContainer().c(),
+                background = m.background().c(),
+                onBackground = m.onBackground().c(),
+                surface = m.surface().c(),
+                onSurface = m.onSurface().c(),
+                surfaceVariant = m.surfaceVariant().c(),
+                onSurfaceVariant = m.onSurfaceVariant().c(),
+                surfaceTint = m.surfaceTint().c(),
+                inverseSurface = m.inverseSurface().c(),
+                inverseOnSurface = m.inverseOnSurface().c(),
+                error = m.error().c(),
+                onError = m.onError().c(),
+                errorContainer = m.errorContainer().c(),
+                onErrorContainer = m.onErrorContainer().c(),
+                outline = m.outline().c(),
+                outlineVariant = m.outlineVariant().c(),
+                scrim = m.scrim().c(),
+                surfaceBright = m.surfaceBright().c(),
+                surfaceDim = m.surfaceDim().c(),
+                surfaceContainerLowest = m.surfaceContainerLowest().c(),
+                surfaceContainerLow = m.surfaceContainerLow().c(),
+                surfaceContainer = m.surfaceContainer().c(),
+                surfaceContainerHigh = m.surfaceContainerHigh().c(),
+                surfaceContainerHighest = m.surfaceContainerHighest().c(),
+            )
+        if (!lighterAccent) return colors
+        val accent = TonalPalette.fromHueAndChroma(hue, PRIMARY_CHROMA)
+
+        fun tone(t: Int) = Color(accent.tone(t))
+        return if (dark) {
+            colors.copy(
+                primary = tone(LIGHTER_DARK_PRIMARY),
+                surfaceTint = tone(LIGHTER_DARK_PRIMARY),
+                primaryContainer = tone(LIGHTER_DARK_CONTAINER),
+                inversePrimary = tone(LIGHTER_LIGHT_PRIMARY),
+            )
+        } else {
+            colors.copy(
+                primary = tone(LIGHTER_LIGHT_PRIMARY),
+                surfaceTint = tone(LIGHTER_LIGHT_PRIMARY),
+                primaryContainer = tone(LIGHTER_LIGHT_CONTAINER),
+                inversePrimary = tone(LIGHTER_DARK_PRIMARY),
+            )
+        }
     }
+
+    // Material's tones are 40/90 (light theme) and 80/30 (dark theme).
+    private const val LIGHTER_LIGHT_PRIMARY = 48
+    private const val LIGHTER_LIGHT_CONTAINER = 92
+    private const val LIGHTER_DARK_PRIMARY = 85
+    private const val LIGHTER_DARK_CONTAINER = 35
 }
