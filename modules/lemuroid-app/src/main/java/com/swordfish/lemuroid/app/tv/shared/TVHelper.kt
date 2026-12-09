@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
-import android.os.Build
-import android.os.Environment
 
 object TVHelper {
     fun isSAFSupported(context: Context): Boolean {
@@ -19,14 +17,13 @@ object TVHelper {
                 !packageManager.hasSystemFeature("android.hardware.type.automotive"),
             ).all { it }
 
-        val isNotLegacyStorage =
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !Environment.isExternalStorageLegacy()
-
-        // Lemuroid-S: many TVs on Android 10+ have no folder picker at all; check that one exists.
+        // Lemuroid-S: many TVs have no folder picker at all; check that one exists. TVs that have one
+        // (even on Android 7) get the phone setup: the Lemuroid-S and ROMs folders can each go on the
+        // device's own storage or a USB drive.
         val hasFolderPicker =
             Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).resolveActivity(packageManager) != null
 
-        return isStandardHardware || (isNotLegacyStorage && hasFolderPicker)
+        return isStandardHardware || hasFolderPicker
     }
 
     /**

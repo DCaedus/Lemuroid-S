@@ -272,7 +272,7 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
             }
 
             getString(R.string.pref_key_tv_first_launch_setup) -> {
-                TVSetupActivity.start(requireContext())
+                TVSetupActivity.start(requireContext(), review = true)
             }
 
             getString(R.string.pref_key_tv_check_updates) -> {

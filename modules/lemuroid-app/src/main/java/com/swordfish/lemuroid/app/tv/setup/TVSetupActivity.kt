@@ -132,8 +132,15 @@ class TVSetupActivity : ComponentActivity() {
     companion object {
         private const val EXTRA_APP_FOLDER_INFO = "EXTRA_APP_FOLDER_INFO"
 
-        /** First launch: the setup that fits this TV. */
-        fun start(context: Context) {
+        /**
+         * First launch: the setup that fits this TV. [review]: opened again from Settings, every step
+         * shows (done or not), so the Lemuroid-S or ROMs folder can be changed.
+         */
+        fun start(
+            context: Context,
+            review: Boolean = false,
+        ) {
+            if (review) FirstLaunchSetup.show()
             context.startActivity(Intent(context, TVSetupActivity::class.java))
         }
 
