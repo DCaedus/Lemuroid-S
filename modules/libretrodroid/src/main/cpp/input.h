@@ -65,7 +65,8 @@ private:
     bool anyPressed(unsigned int port, unsigned int id) const;
     int convertAndroidToLibretroKey(int keyCode) const;
 
-    GamePadState pads[4];
+    static constexpr int MAX_PORTS = 4;
+    GamePadState pads[MAX_PORTS];
 };
 
 }

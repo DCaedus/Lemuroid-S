@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.scan
+import kotlinx.coroutines.flow.withIndex
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import kotlin.math.abs
@@ -81,8 +82,9 @@ class GameViewModelInput(
         if (port < 0) return
         when (event.source) {
             InputDevice.SOURCE_JOYSTICK -> {
-                if (controllerConfigsState.value[port]?.mergeDPADAndLeftStickEvents == true) {
-                    sendMergedMotionEvents(event, port)
+                val config = controllerConfigsState.value[port]
+                if (config?.mergeDPADAndLeftStickEvents == true) {
+                    sendMergedMotionEvents(event, port, sendLeftStick = !config.mergeIntoDPADOnly)
                 } else {
                     sendSeparateMotionEvents(event, port)
                 }
@@ -93,6 +95,7 @@ class GameViewModelInput(
     private fun sendMergedMotionEvents(
         event: MotionEvent,
         port: Int,
+        sendLeftStick: Boolean,
     ) {
         val events =
             listOf(
@@ -104,7 +107,9 @@ class GameViewModelInput(
         val yVal = events.maxByOrNull { abs(it.y) }?.y ?: 0f
 
         retroGameView.retroGameView?.sendMotionEvent(MOTION_SOURCE_DPAD, xVal, yVal, port)
-        retroGameView.retroGameView?.sendMotionEvent(MOTION_SOURCE_ANALOG_LEFT, xVal, yVal, port)
+        if (sendLeftStick) {
+            retroGameView.retroGameView?.sendMotionEvent(MOTION_SOURCE_ANALOG_LEFT, xVal, yVal, port)
+        }
 
         sendStickMotion(
             event,
@@ -293,6 +298,8 @@ class GameViewModelInput(
                 .filter { it.repeatCount == 0 }
                 .map { Triple(it.device, it.action, it.keyCode) }
                 .distinctUntilChanged()
+                // Numbered, so an event combine sends again (when a setting below changes) is ignored.
+                .withIndex()
 
         val combinedObservable =
             combine(
@@ -303,11 +310,14 @@ class GameViewModelInput(
                 ::NTuple4,
             )
 
+        var lastEventIndex = -1
         combinedObservable
             .onStart { pressedKeys.clear() }
             .onCompletion { pressedKeys.clear() }
-            .safeCollect { (shortcuts, ports, bindings, event) ->
-                val (device, action, keyCode) = event
+            .safeCollect { (shortcuts, ports, bindings, indexedEvent) ->
+                if (indexedEvent.index == lastEventIndex) return@safeCollect
+                lastEventIndex = indexedEvent.index
+                val (device, action, keyCode) = indexedEvent.value
                 val port = ports(device)
                 val bindKeyCode = bindings(device)[InputKey(keyCode)]?.keyCode ?: keyCode
 

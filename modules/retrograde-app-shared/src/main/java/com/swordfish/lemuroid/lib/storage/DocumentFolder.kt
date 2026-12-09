@@ -136,12 +136,20 @@ class DocumentFolder(
      * Writes [name] so that an interrupted write never leaves a half-written file in its place: the
      * data goes to "[name].tmp" first, which then replaces the old file. If the app is killed
      * between the two steps, "[name].tmp" holds the complete new data (see [TEMP_SUFFIX] readers).
-     * [children] is a listing of this folder taken before the write.
+     * Writes of the same file never overlap (an autosave and the exit save can come together), and
+     * each one looks at the folder afresh once it has its turn.
      */
     fun writeSafely(
         name: String,
         data: ByteArray,
-        children: Map<String, Child> = children(),
+    ) = synchronized(writeLocks.computeIfAbsent("$uri/$name") { Any() }) {
+        writeSafelyLocked(name, data, children())
+    }
+
+    private fun writeSafelyLocked(
+        name: String,
+        data: ByteArray,
+        children: Map<String, Child>,
     ) {
         val tempName = name + TEMP_SUFFIX
         children[tempName]?.let { deleteFile(it.uri) }
@@ -181,6 +189,7 @@ class DocumentFolder(
         const val TEMP_SUFFIX = ".tmp"
 
         private val folderLock = Any()
+        private val writeLocks = java.util.concurrent.ConcurrentHashMap<String, Any>()
         private val knownFolders = java.util.concurrent.ConcurrentHashMap<String, Uri>()
 
         /** Forget remembered folders, e.g. after the Lemuroid-S folder is chosen again. */

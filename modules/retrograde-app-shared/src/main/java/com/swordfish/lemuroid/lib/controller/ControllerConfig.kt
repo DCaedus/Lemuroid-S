@@ -16,6 +16,11 @@ data class ControllerConfig(
      */
     val landscapeSideMaxFraction: Float? = null,
     val mergeDPADAndLeftStickEvents: Boolean = false,
+    /**
+     * Lemuroid-S: with [mergeDPADAndLeftStickEvents], a gamepad's d-pad and left stick only move the
+     * d-pad, never the core's left stick (Gearcoleco reads that as keypad keys).
+     */
+    val mergeIntoDPADOnly: Boolean = false,
     val libretroDescriptor: String? = null,
     val libretroId: Int? = null,
     val tiltConfigurations: List<TiltConfiguration> = emptyList(),

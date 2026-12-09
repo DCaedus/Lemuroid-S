@@ -180,7 +180,9 @@ class GLRetroView(
     var buttonRemaps: Map<Int, Map<Int, Int?>> = emptyMap()
         set(value) {
             field = value
-            synchronized(remappedHeld) { remappedHeld.clear() }
+            // Buttons held through the old remaps are let go, or they'd stay pressed.
+            val held = synchronized(remappedHeld) { remappedHeld.keys.toList().also { remappedHeld.clear() } }
+            held.forEach { (port, target) -> queueEvent { LibretroDroid.onKeyEvent(port, KeyEvent.ACTION_UP, target) } }
         }
 
     /** Remapped buttons held, per (port, target key): which pressed buttons hold each target down. */
@@ -226,7 +228,8 @@ class GLRetroView(
                 normalizeTouchCoordinates(event.x, event.y)
             }
 
-            MotionEvent.ACTION_UP -> {
+            // A cancelled touch (taken by a system gesture) lets go of the screen too.
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 TOUCH_EVENT_OUTSIDE
             }
 
@@ -516,14 +519,18 @@ class GLRetroView(
         }
 
         val latch = CountDownLatch(1)
-        var result: T? = null
+        var result: Result<T>? = null
         queueEvent {
-            result = block()
-            latch.countDown()
+            // Always let the caller go, also when the block fails (it gets the error).
+            try {
+                result = runCatching(block)
+            } finally {
+                latch.countDown()
+            }
         }
 
         latch.awaitUninterruptibly()
-        return result!!
+        return result!!.getOrThrow()
     }
 
     private fun buildShader(config: ShaderConfig): GLRetroShader {

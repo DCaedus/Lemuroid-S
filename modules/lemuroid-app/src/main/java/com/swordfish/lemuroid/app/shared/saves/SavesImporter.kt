@@ -429,7 +429,8 @@ class SavesImporter(
         /** Folders holding saves inside an emulator's main folder (RetroArch, Lemuroid, Pizza Boy). */
         private val SAVE_FOLDER_NAMES = setOf("saves", "states", "save")
 
-        private val STATE_FILE = Regex("""\.(state\d*|state\.auto|slot\d|state\.metadata|slot\d\.metadata)$""")
+        // With their info files: "Game.state1.metadata", "Game.state.auto.metadata", "Game.gba.slot1.metadata"...
+        private val STATE_FILE = Regex("""\.(state\d*|state\.auto|slot\d)(\.metadata)?$""")
         private val SAVE_SUFFIXES =
             Regex("""(\.(srm|sav|png|auto|metadata|slot\d|state\d*))+$""", RegexOption.IGNORE_CASE)
 

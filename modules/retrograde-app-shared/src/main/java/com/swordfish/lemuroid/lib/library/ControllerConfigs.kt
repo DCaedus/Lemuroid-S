@@ -53,6 +53,25 @@ object ControllerConfigs {
                 ),
         )
 
+    /**
+     * Lemuroid-S: the SNES pad, but a gamepad's d-pad and left stick only move the d-pad: Gearcoleco
+     * reads the left stick as keypad 9 (up/down) and 0 (left/right).
+     */
+    val COLECOVISION =
+        ControllerConfig(
+            "default",
+            R.string.controller_default,
+            TouchControllerID.SNES,
+            mergeDPADAndLeftStickEvents = true,
+            mergeIntoDPADOnly = true,
+            tiltConfigurations =
+                listOf(
+                    TILT_CONFIGURATION_DISABLED,
+                    TILT_CONFIGURATION_CROSS,
+                    TILT_CONFIGURATION_L_R,
+                ),
+        )
+
     val SMS =
         ControllerConfig(
             "default",

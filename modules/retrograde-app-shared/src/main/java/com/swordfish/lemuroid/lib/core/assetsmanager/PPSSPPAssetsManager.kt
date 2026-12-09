@@ -35,16 +35,24 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
             val response = coreUpdaterApi.downloadZip(CoresRelease.PPSSPP_ASSETS_URL)
             handleSuccess(directoriesManager, response, sharedPreferences)
         } catch (e: Throwable) {
+            // Lemuroid-S: nothing half-extracted is kept, and the error is reported (the core then
+            // counts as not installed, so the next launch tries again).
             getAssetsDirectory(directoriesManager).deleteRecursively()
+            throw e
         }
     }
+
+    override suspend fun assetsReady(
+        directoriesManager: DirectoriesManager,
+        sharedPreferences: SharedPreferences,
+    ): Boolean = !updatedRequested(directoriesManager, sharedPreferences)
 
     private suspend fun handleSuccess(
         directoriesManager: DirectoriesManager,
         response: Response<ZipInputStream>,
         sharedPreferences: SharedPreferences,
     ) {
-        val zip = response.body() ?: return
+        val zip = response.body() ?: throw java.io.IOException("Empty response for the PPSSPP files")
         extract(directoriesManager, zip, sharedPreferences)
     }
 

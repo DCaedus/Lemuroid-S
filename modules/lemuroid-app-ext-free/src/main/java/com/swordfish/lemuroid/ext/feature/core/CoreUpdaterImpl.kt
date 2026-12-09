@@ -51,11 +51,15 @@ class CoreUpdaterImpl(
         coreIDs: List<CoreID>,
     ) {
         val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
-        coreIDs
-            .asFlow()
-            .onEach { retrieveAssets(it, sharedPreferences) }
-            .onEach { retrieveFile(context, it) }
-            .collect()
+        // Lemuroid-S: one core failing doesn't stop the others; the first error is reported at the end.
+        var error: Throwable? = null
+        coreIDs.forEach { coreID ->
+            runCatching {
+                retrieveAssets(coreID, sharedPreferences)
+                retrieveFile(context, coreID)
+            }.onFailure { if (error == null) error = it }
+        }
+        error?.let { throw it }
     }
 
     override suspend fun coreStatus(
@@ -66,10 +70,12 @@ class CoreUpdaterImpl(
             val bundled = NativeLibraries.names(context)
             val coresDirectory = File(directoriesManager.getCoresDirectory(), coresVersion)
             val abi = NativeLibraries.runtimeAbi(context)
+            val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
             coreIDs.associateWith { coreID ->
                 val fileName = coreID.libretroFileName
                 val isBundled = fileName in bundled
-                val installed = isBundled || File(coresDirectory, fileName).exists()
+                val assetsReady = CoreID.getAssetManager(coreID).assetsReady(directoriesManager, sharedPreferences)
+                val installed = (isBundled || File(coresDirectory, fileName).exists()) && assetsReady
                 CoreUpdater.CoreStatus(installed, CoresRelease.downloadSize(abi, fileName), isBundled)
             }
         }
@@ -78,7 +84,10 @@ class CoreUpdaterImpl(
         context: Context,
         coreID: CoreID,
     ) {
-        findBundledLibrary(context, coreID) ?: downloadCore(context, coreID)
+        findBundledLibrary(context, coreID)
+            ?: File(File(directoriesManager.getCoresDirectory(), coresVersion), coreID.libretroFileName)
+                .takeIf { it.exists() }
+            ?: downloadCore(context, coreID)
     }
 
     private suspend fun retrieveAssets(

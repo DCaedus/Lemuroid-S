@@ -192,8 +192,15 @@ std::pair<int8_t*, size_t> LibretroDroid::serializeSRAM() {
     std::lock_guard<std::mutex> lock(coreLock);
 
     size_t size = core->retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
+    auto* source = (int8_t*) core->retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
+    if (source == nullptr) {
+        // Some cores report a size before their save memory exists: nothing to save yet.
+        size = 0;
+    }
     auto* data = new int8_t[size];
-    memcpy(data, (int8_t*) core->retro_get_memory_data(RETRO_MEMORY_SAVE_RAM), size);
+    if (size > 0) {
+        memcpy(data, source, size);
+    }
 
     return std::pair(data, size);
 }
@@ -1055,7 +1062,8 @@ void LibretroDroid::afterGameLoad() {
 
 float LibretroDroid::findDefaultAspectRatio(const retro_system_av_info& system_av_info) {
     float result = system_av_info.geometry.aspect_ratio;
-    if (result < 0) {
+    // libretro: 0 or less means "use the picture's own shape".
+    if (result <= 0 && system_av_info.geometry.base_height > 0) {
         result =
             (float) system_av_info.geometry.base_width / (float) system_av_info.geometry.base_height;
     }

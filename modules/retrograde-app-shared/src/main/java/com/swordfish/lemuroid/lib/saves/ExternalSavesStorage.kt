@@ -175,7 +175,7 @@ class ExternalSavesStorage(
                 data: ByteArray,
             ) {
                 try {
-                    folder.writeSafely(fileName, data, children())
+                    folder.writeSafely(fileName, data)
                 } finally {
                     listing = null
                 }

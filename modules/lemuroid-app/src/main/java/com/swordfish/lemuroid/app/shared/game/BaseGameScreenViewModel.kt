@@ -52,6 +52,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import timber.log.Timber
 
 class BaseGameScreenViewModel(
@@ -162,8 +163,11 @@ class BaseGameScreenViewModel(
 
     private inline fun withLoading(block: () -> Unit) {
         loadingState.value = true
-        block()
-        loadingState.value = false
+        try {
+            block()
+        } finally {
+            loadingState.value = false
+        }
     }
 
     fun getGameState(): Flow<GameViewModelRetroGameView.GameState> = retroGameView.getGameState()
@@ -401,10 +405,13 @@ class BaseGameScreenViewModel(
 
     fun requestBackgroundSave() {
         if (loadingState.value) return
-        GameService.schedule {
-            val snapshot = saves.captureSaveSnapshot(false)
-            saves.writeSaveSnapshot(snapshot)
-        }
+        // The game is paused (onStop): its state is taken now, on this thread, while the core is
+        // surely still loaded; only the slow write is left to GameService (the core may be gone by then).
+        val snapshot =
+            runCatching { runBlocking { saves.captureSaveSnapshot(false) } }
+                .onFailure { Timber.e(it, "Background save failed") }
+                .getOrNull() ?: return
+        GameService.schedule { saves.writeSaveSnapshot(snapshot) }
     }
 
     fun handleVirtualInputEvent(events: List<InputEvent>) {

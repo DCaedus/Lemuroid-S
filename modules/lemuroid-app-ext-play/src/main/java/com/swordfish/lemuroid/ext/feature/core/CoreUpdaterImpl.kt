@@ -63,11 +63,13 @@ class CoreUpdaterImpl(
     ): Map<CoreID, CoreUpdater.CoreStatus> {
         val bundled = NativeLibraries.names(context)
         val installedModules = SplitInstallManagerFactory.create(context).installedModules
+        val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
         return coreIDs.associateWith {
             val downloaded = computePlayModuleName(it) in installedModules
             val isBundled = !downloaded && it.libretroFileName in bundled
+            val assetsReady = CoreID.getAssetManager(it).assetsReady(directoriesManager, sharedPreferences)
             CoreUpdater.CoreStatus(
-                downloaded || isBundled,
+                (downloaded || isBundled) && assetsReady,
                 CoresRelease.downloadSize(NativeLibraries.runtimeAbi(context), it.libretroFileName),
                 isBundled,
             )
@@ -79,19 +81,19 @@ class CoreUpdaterImpl(
         coreIDs: List<CoreID>,
         context: Context,
     ): Int? {
-        val installSession = requestCoresInstall(installManager, coreIDs) ?: return null
+        val installSession = requestCoresInstall(installManager, coreIDs)
 
-        try {
-            waitForCompletion(installSession, installManager)
-        } catch (e: Throwable) {
-            log("Error while waiting for core install: ${e.message}")
+        if (installSession != null) {
+            try {
+                waitForCompletion(installSession, installManager)
+            } catch (e: Throwable) {
+                log("Error while waiting for core install: ${e.message}")
+            }
         }
 
-        try {
-            installAssets(context, coreIDs)
-        } catch (e: Throwable) {
-            log("Error while installing assets: ${e.message}")
-        }
+        // Lemuroid-S: also when the core was already installed (a failed or outdated download of its
+        // files is retried), and a failure is reported.
+        installAssets(context, coreIDs)
 
         return installSession
     }
@@ -140,11 +142,17 @@ class CoreUpdaterImpl(
         coreIDs: List<CoreID>,
     ) {
         val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
-        coreIDs
-            .asFlow()
-            .map { CoreID.getAssetManager(it) }
-            .onEach { it.retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences) }
-            .collect()
+        // One core failing doesn't stop the others; the first error is reported at the end.
+        var error: Throwable? = null
+        coreIDs.forEach { coreID ->
+            runCatching {
+                CoreID
+                    .getAssetManager(
+                        coreID,
+                    ).retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences)
+            }.onFailure { if (error == null) error = it }
+        }
+        error?.let { throw it }
     }
 
     private suspend fun cancelPendingInstalls(

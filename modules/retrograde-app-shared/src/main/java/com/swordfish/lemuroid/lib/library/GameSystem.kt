@@ -1826,8 +1826,8 @@ data class GameSystem(
                             CoreID.GEARCOLECO,
                             controllerConfigs =
                                 hashMapOf(
-                                    0 to arrayListOf(ControllerConfigs.SNES),
-                                    1 to arrayListOf(ControllerConfigs.SNES),
+                                    0 to arrayListOf(ControllerConfigs.COLECOVISION),
+                                    1 to arrayListOf(ControllerConfigs.COLECOVISION),
                                 ),
                             requiredBIOSFiles = listOf("colecovision.rom"),
                         ),

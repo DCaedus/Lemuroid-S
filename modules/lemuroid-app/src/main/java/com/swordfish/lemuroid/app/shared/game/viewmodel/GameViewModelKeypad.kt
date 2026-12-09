@@ -43,6 +43,9 @@ class GameViewModelKeypad(
     /** The 12 keys, in rows of 3 (1 2 3 / 4 5 6 / 7 8 9 / bottom row), or null: no keypad. */
     val keys: List<Key>? = keysFor(coreID)
 
+    /** Stick keys held, per stick, in the order they were pressed. */
+    private val heldStickKeys = HashMap<Int, MutableList<Action.Stick>>()
+
     private val shownState = MutableStateFlow(false)
     val shown: StateFlow<Boolean> = shownState
 
@@ -61,11 +64,16 @@ class GameViewModelKeypad(
             }
 
             is Action.Stick -> {
-                if (pressed) {
-                    view.sendMotionEvent(action.source, action.x, action.y)
-                } else {
-                    view.sendMotionEvent(action.source, 0f, 0f)
-                }
+                // A stick points one way at a time: the last key pressed on it wins, and letting it
+                // go goes back to a key still held on the same stick (centered when none is).
+                val held =
+                    synchronized(heldStickKeys) {
+                        val keys = heldStickKeys.getOrPut(action.source) { mutableListOf() }
+                        keys.remove(action)
+                        if (pressed) keys.add(action)
+                        keys.lastOrNull()
+                    }
+                view.sendMotionEvent(action.source, held?.x ?: 0f, held?.y ?: 0f)
             }
 
             is Action.Keyboard -> {

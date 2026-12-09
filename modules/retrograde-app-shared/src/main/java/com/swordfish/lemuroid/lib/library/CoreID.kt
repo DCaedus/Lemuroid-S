@@ -169,6 +169,12 @@ enum class CoreID(
         )
 
         suspend fun clearAssets(directoriesManager: DirectoriesManager)
+
+        /** Lemuroid-S: whether the core's extra files are in place (a core without them isn't ready). */
+        suspend fun assetsReady(
+            directoriesManager: DirectoriesManager,
+            sharedPreferences: SharedPreferences,
+        ): Boolean = true
     }
 }
 
