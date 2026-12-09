@@ -179,8 +179,8 @@ val APP_COLOR_PRESETS: List<Pair<String, Int>> =
         "cyan" to 0xFF00ACC1.toInt(),
         "blue" to 0xFF1E88E5.toInt(),
         "indigo" to 0xFF3949AB.toInt(),
-        // Lemuroid-S: violet, so it stays apart from the magenta pink.
-        "purple" to 0xFF7C3EBA.toInt(),
+        // Lemuroid-S: a vivid amethyst, so it stays apart from both indigo and pink.
+        "purple" to 0xFF7737D0.toInt(),
         // Lemuroid-S: a vivid "Barbie" pink, drawn one step lighter and more saturated (see below).
         "pink" to 0xFFC430AD.toInt(),
     )
@@ -189,7 +189,7 @@ val APP_COLOR_PRESETS: List<Pair<String, Int>> =
 private val LIGHTER_ACCENT_PRESETS = setOf("pink")
 
 /** Lemuroid-S: presets whose accent is more saturated than the others' (HCT chroma). */
-private val PRESET_ACCENT_CHROMA = mapOf("pink" to 80.0)
+private val PRESET_ACCENT_CHROMA = mapOf("purple" to 72.0, "pink" to 80.0)
 
 /** Wallpaper colours need Android 12. */
 fun wallpaperColorsSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
