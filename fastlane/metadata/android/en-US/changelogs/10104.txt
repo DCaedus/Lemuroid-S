@@ -5,4 +5,4 @@
 - Fixed and improved fast-forward and FPS code
 - Updated all libraries and dependencies
 - Many fixes and improvements
-- Requires Android 7.0
+- Now requires Android 7.0 or newer
