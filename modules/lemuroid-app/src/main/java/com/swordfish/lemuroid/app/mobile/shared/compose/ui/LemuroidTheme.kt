@@ -181,12 +181,15 @@ val APP_COLOR_PRESETS: List<Pair<String, Int>> =
         "indigo" to 0xFF3949AB.toInt(),
         // Lemuroid-S: violet, so it stays apart from the magenta pink.
         "purple" to 0xFF7C3EBA.toInt(),
-        // Lemuroid-S: an orchid (magenta) pink, drawn one step lighter (see LIGHTER_ACCENT_PRESETS).
-        "pink" to 0xFFB54EB0.toInt(),
+        // Lemuroid-S: a vivid "Barbie" pink, drawn one step lighter and more saturated (see below).
+        "pink" to 0xFFC430AD.toInt(),
     )
 
 /** Lemuroid-S: presets whose accent is drawn lighter than Material's (see SeededColors.scheme). */
 private val LIGHTER_ACCENT_PRESETS = setOf("pink")
+
+/** Lemuroid-S: presets whose accent is more saturated than the others' (HCT chroma). */
+private val PRESET_ACCENT_CHROMA = mapOf("pink" to 80.0)
 
 /** Wallpaper colours need Android 12. */
 fun wallpaperColorsSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -208,7 +211,13 @@ fun appColorScheme(
     darkTheme: Boolean,
 ): ColorScheme {
     APP_COLOR_PRESETS.firstOrNull { it.first == appColor }?.let { (_, seed) ->
-        return SeededColors.scheme(SeededColors.hueOf(seed), darkTheme, appColor in LIGHTER_ACCENT_PRESETS)
+        val hue = SeededColors.hueOf(seed)
+        val chroma = PRESET_ACCENT_CHROMA[appColor]
+        return if (chroma != null) {
+            SeededColors.scheme(hue, darkTheme, appColor in LIGHTER_ACCENT_PRESETS, chroma)
+        } else {
+            SeededColors.scheme(hue, darkTheme, appColor in LIGHTER_ACCENT_PRESETS)
+        }
     }
     if (!wallpaperColorsSupported()) return defaultScheme(darkTheme)
     return when (appColor) {

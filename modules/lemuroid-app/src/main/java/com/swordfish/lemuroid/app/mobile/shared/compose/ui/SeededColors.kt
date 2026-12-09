@@ -36,19 +36,21 @@ object SeededColors {
     /**
      * [lighterAccent]: the accent one step lighter than Material's (pink: a candy-like pink instead of a
      * deep one). Text on it stays readable: white on the light theme's accent keeps a 4.5:1 contrast.
+     * [primaryChroma]: the accent's strength (pink is drawn more vivid than the others).
      */
     fun scheme(
         hue: Double,
         dark: Boolean,
         lighterAccent: Boolean = false,
+        primaryChroma: Double = PRIMARY_CHROMA,
     ): ColorScheme {
         val scheme =
             DynamicScheme(
-                Hct.from(hue, PRIMARY_CHROMA, 50.0),
+                Hct.from(hue, primaryChroma, 50.0),
                 Variant.TONAL_SPOT,
                 dark,
                 0.0,
-                TonalPalette.fromHueAndChroma(hue, PRIMARY_CHROMA),
+                TonalPalette.fromHueAndChroma(hue, primaryChroma),
                 TonalPalette.fromHueAndChroma(hue, SECONDARY_CHROMA),
                 TonalPalette.fromHueAndChroma((hue + TERTIARY_HUE_SHIFT) % 360.0, TERTIARY_CHROMA),
                 TonalPalette.fromHueAndChroma(hue, NEUTRAL_CHROMA),
@@ -98,7 +100,7 @@ object SeededColors {
                 surfaceContainerHighest = m.surfaceContainerHighest().c(),
             )
         if (!lighterAccent) return colors
-        val accent = TonalPalette.fromHueAndChroma(hue, PRIMARY_CHROMA)
+        val accent = TonalPalette.fromHueAndChroma(hue, primaryChroma)
 
         fun tone(t: Int) = Color(accent.tone(t))
         return if (dark) {
