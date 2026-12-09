@@ -2,44 +2,34 @@
 
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
-import androidx.compose.material3.TopAppBarDefaults
-import com.swordfish.lemuroid.app.utils.android.settings.SettingsChoicePage
-import com.swordfish.lemuroid.app.utils.android.settings.SettingsChoice
-import com.swordfish.lemuroid.app.utils.android.settings.LocalSettingsChoicePage
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.animation.AnimatedVisibility
-import com.swordfish.lemuroid.app.utils.android.settings.LocalCompactSettingsRowHeight
-import androidx.compose.runtime.CompositionLocalProvider
-import android.content.res.Configuration
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import com.swordfish.lemuroid.app.utils.android.drawBehindSystemBars
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import com.swordfish.lemuroid.app.shared.game.GameSystemBars
-import androidx.compose.foundation.layout.union
-import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
@@ -51,7 +41,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,21 +57,27 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.coreoptions.GameMenuCoreOptionsScreen
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.coreoptions.GameMenuCoreOptionsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesScreen
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesViewModel
 import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
+import com.swordfish.lemuroid.app.shared.game.GameSystemBars
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
+import com.swordfish.lemuroid.app.utils.android.drawBehindSystemBars
+import com.swordfish.lemuroid.app.utils.android.settings.LocalCompactSettingsRowHeight
+import com.swordfish.lemuroid.app.utils.android.settings.LocalSettingsChoicePage
+import com.swordfish.lemuroid.app.utils.android.settings.SettingsChoice
+import com.swordfish.lemuroid.app.utils.android.settings.SettingsChoicePage
 import com.swordfish.lemuroid.common.kotlin.serializable
 import com.swordfish.lemuroid.lib.android.RetrogradeComponentActivity
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
@@ -123,11 +123,13 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         val gameMenuRequest =
             GameMenuRequest(
                 coreOptions =
-                    intent.serializable<Array<LemuroidCoreOption>>(GameMenuContract.EXTRA_CORE_OPTIONS)
+                    intent
+                        .serializable<Array<LemuroidCoreOption>>(GameMenuContract.EXTRA_CORE_OPTIONS)
                         ?.toList()
                         ?: throw InvalidParameterException("Missing EXTRA_CORE_OPTIONS"),
                 advancedCoreOptions =
-                    intent.serializable<Array<LemuroidCoreOption>>(GameMenuContract.EXTRA_ADVANCED_CORE_OPTIONS)
+                    intent
+                        .serializable<Array<LemuroidCoreOption>>(GameMenuContract.EXTRA_ADVANCED_CORE_OPTIONS)
                         ?.toList()
                         ?: throw InvalidParameterException("Missing EXTRA_ADVANCED_CORE_OPTIONS"),
                 game =
@@ -150,7 +152,8 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     intent.serializable<TiltConfiguration>(GameMenuContract.EXTRA_CURRENT_TILT_CONFIG)
                         ?: TiltConfiguration.Disabled,
                 allTiltConfigurations =
-                    intent.serializable<Array<TiltConfiguration>>(GameMenuContract.EXTRA_TILT_ALL_CONFIGS)
+                    intent
+                        .serializable<Array<TiltConfiguration>>(GameMenuContract.EXTRA_TILT_ALL_CONFIGS)
                         ?.toList()
                         ?: emptyList(),
             )
@@ -174,7 +177,8 @@ class GameMenuActivity : RetrogradeComponentActivity() {
             val currentDestination = navBackStackEntry.value?.destination
 
             val currentRoute =
-                currentDestination?.route
+                currentDestination
+                    ?.route
                     ?.let { GameMenuRoute.findByRoute(it) }
                     ?: GameMenuRoute.HOME
 
@@ -183,7 +187,10 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
             SideMenu {
                 TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
+                    colors =
+                        TopAppBarDefaults.topAppBarColors(
+                            containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                        ),
                     title = {
                         val choice = pendingChoice.value
                         if (currentRoute == GameMenuRoute.CHOICE && choice != null) {
@@ -224,81 +231,81 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         navController.navigate(GameMenuRoute.CHOICE.route)
                     },
                 ) {
-                NavHost(
-                    modifier =
-                        Modifier
-                            .fillMaxSize(),
-                    navController = navController,
-                    startDestination = GameMenuRoute.HOME.route,
-                    enterTransition = { fadeIn(tween(SCREEN_FADE_MS)) },
-                    exitTransition = { fadeOut(tween(SCREEN_FADE_MS)) },
-                    popEnterTransition = { fadeIn(tween(SCREEN_FADE_MS)) },
-                    popExitTransition = { fadeOut(tween(SCREEN_FADE_MS)) },
-                ) {
-                    composable(GameMenuRoute.CHOICE) {
-                        val choice = pendingChoice.value
-                        if (choice != null) {
-                            SettingsChoicePage(choice, onDone = { navController.popBackStack() })
-                        } else {
-                            LaunchedEffect(Unit) { navController.popBackStack() }
+                    NavHost(
+                        modifier =
+                            Modifier
+                                .fillMaxSize(),
+                        navController = navController,
+                        startDestination = GameMenuRoute.HOME.route,
+                        enterTransition = { fadeIn(tween(SCREEN_FADE_MS)) },
+                        exitTransition = { fadeOut(tween(SCREEN_FADE_MS)) },
+                        popEnterTransition = { fadeIn(tween(SCREEN_FADE_MS)) },
+                        popExitTransition = { fadeOut(tween(SCREEN_FADE_MS)) },
+                    ) {
+                        composable(GameMenuRoute.CHOICE) {
+                            val choice = pendingChoice.value
+                            if (choice != null) {
+                                SettingsChoicePage(choice, onDone = { navController.popBackStack() })
+                            } else {
+                                LaunchedEffect(Unit) { navController.popBackStack() }
+                            }
+                        }
+                        composable(GameMenuRoute.VIDEO_FILTER) {
+                            GameMenuVideoFilterScreen(gameMenuRequest.game.systemId) {
+                                onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) }
+                            }
+                        }
+                        composable(GameMenuRoute.CHEATS) {
+                            GameMenuCheatsScreen(gameMenuRequest.game) {
+                                onSetting { putExtra(GameMenuContract.RESULT_CHEATS_CHANGED, true) }
+                            }
+                        }
+                        composable(GameMenuRoute.HOME) {
+                            GameMenuHomeScreen(navController, gameMenuRequest, ::onResult, ::onSetting)
+                        }
+                        composable(GameMenuRoute.SAVE) {
+                            GameMenuStatesScreen(
+                                viewModel(
+                                    factory =
+                                        GameMenuStatesViewModel.Factory(
+                                            application,
+                                            gameMenuRequest,
+                                            statesManager,
+                                            false,
+                                            statesPreviewManager,
+                                        ),
+                                ),
+                                onStateClicked = {
+                                    onResult { putExtra(GameMenuContract.RESULT_SAVE, it) }
+                                },
+                            )
+                        }
+                        composable(GameMenuRoute.LOAD) {
+                            GameMenuStatesScreen(
+                                viewModel(
+                                    factory =
+                                        GameMenuStatesViewModel.Factory(
+                                            application,
+                                            gameMenuRequest,
+                                            statesManager,
+                                            true,
+                                            statesPreviewManager,
+                                        ),
+                                ),
+                                onStateClicked = {
+                                    onResult { putExtra(GameMenuContract.RESULT_LOAD, it) }
+                                },
+                            )
+                        }
+                        composable(GameMenuRoute.OPTIONS) {
+                            GameMenuCoreOptionsScreen(
+                                viewModel(
+                                    factory = GameMenuCoreOptionsViewModel.Factory(inputDeviceManager),
+                                ),
+                                gameMenuRequest,
+                            )
                         }
                     }
-                    composable(GameMenuRoute.VIDEO_FILTER) {
-                        GameMenuVideoFilterScreen(gameMenuRequest.game.systemId) {
-                            onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) }
-                        }
-                    }
-                    composable(GameMenuRoute.CHEATS) {
-                        GameMenuCheatsScreen(gameMenuRequest.game) {
-                            onSetting { putExtra(GameMenuContract.RESULT_CHEATS_CHANGED, true) }
-                        }
-                    }
-                    composable(GameMenuRoute.HOME) {
-                        GameMenuHomeScreen(navController, gameMenuRequest, ::onResult, ::onSetting)
-                    }
-                    composable(GameMenuRoute.SAVE) {
-                        GameMenuStatesScreen(
-                            viewModel(
-                                factory =
-                                    GameMenuStatesViewModel.Factory(
-                                        application,
-                                        gameMenuRequest,
-                                        statesManager,
-                                        false,
-                                        statesPreviewManager,
-                                    ),
-                            ),
-                            onStateClicked = {
-                                onResult { putExtra(GameMenuContract.RESULT_SAVE, it) }
-                            },
-                        )
-                    }
-                    composable(GameMenuRoute.LOAD) {
-                        GameMenuStatesScreen(
-                            viewModel(
-                                factory =
-                                    GameMenuStatesViewModel.Factory(
-                                        application,
-                                        gameMenuRequest,
-                                        statesManager,
-                                        true,
-                                        statesPreviewManager,
-                                    ),
-                            ),
-                            onStateClicked = {
-                                onResult { putExtra(GameMenuContract.RESULT_LOAD, it) }
-                            },
-                        )
-                    }
-                    composable(GameMenuRoute.OPTIONS) {
-                        GameMenuCoreOptionsScreen(
-                            viewModel(
-                                factory = GameMenuCoreOptionsViewModel.Factory(inputDeviceManager),
-                            ),
-                            gameMenuRequest,
-                        )
-                    }
-                }
                 }
             }
         }
@@ -321,8 +328,10 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = SCRIM_ALPHA))
-                        .clickable(
+                        .background(
+                            androidx.compose.ui.graphics.Color.Black
+                                .copy(alpha = SCRIM_ALPHA),
+                        ).clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = { onResult { } },

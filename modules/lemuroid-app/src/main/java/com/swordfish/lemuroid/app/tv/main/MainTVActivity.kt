@@ -13,6 +13,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
@@ -25,9 +26,8 @@ import com.swordfish.lemuroid.app.tv.favorites.TVFavoritesFragment
 import com.swordfish.lemuroid.app.tv.games.TVGamesFragment
 import com.swordfish.lemuroid.app.tv.home.TVHomeFragment
 import com.swordfish.lemuroid.app.tv.search.TVSearchFragment
-import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
-import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
+import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.tv.shared.TVUpdateDialogs
 import com.swordfish.lemuroid.common.coroutines.launchOnState
@@ -44,7 +44,10 @@ import kotlinx.coroutines.GlobalScope
 import javax.inject.Inject
 
 @OptIn(DelicateCoroutinesApi::class)
-class MainTVActivity : BaseTVActivity(), BusyActivity, GameLaunchHost {
+class MainTVActivity :
+    BaseTVActivity(),
+    BusyActivity,
+    GameLaunchHost {
     @Inject
     lateinit var gameLaunchTaskHandler: GameLaunchTaskHandler
 

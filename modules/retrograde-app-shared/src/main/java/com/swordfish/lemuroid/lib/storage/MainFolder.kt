@@ -20,7 +20,9 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
  * The user picks it once with Android's folder picker; without full file access Android doesn't let
  * apps create folders in storage root on their own.
  */
-class MainFolder(private val appContext: Context) {
+class MainFolder(
+    private val appContext: Context,
+) {
     private fun preferences() = SharedPreferencesHelper.getSharedPreferences(appContext)
 
     fun isSet(): Boolean = getRoot() != null
@@ -45,13 +47,14 @@ class MainFolder(private val appContext: Context) {
         if (!hasPermission) return Access.LOST
         val exists =
             runCatching {
-                appContext.contentResolver.query(
-                    root.uri,
-                    arrayOf(DocumentsContract.Document.COLUMN_MIME_TYPE),
-                    null,
-                    null,
-                    null,
-                )?.use { it.moveToFirst() && it.getString(0) == DocumentsContract.Document.MIME_TYPE_DIR } == true
+                appContext.contentResolver
+                    .query(
+                        root.uri,
+                        arrayOf(DocumentsContract.Document.COLUMN_MIME_TYPE),
+                        null,
+                        null,
+                        null,
+                    )?.use { it.moveToFirst() && it.getString(0) == DocumentsContract.Document.MIME_TYPE_DIR } == true
             }.getOrDefault(false)
         return if (exists) Access.OK else Access.LOST
     }
@@ -85,7 +88,8 @@ class MainFolder(private val appContext: Context) {
             } ?: return false
 
         DocumentFolder.clearKnownFolders()
-        preferences().edit()
+        preferences()
+            .edit()
             .putString(appContext.getString(R.string.pref_key_main_folder), root.uri.toString())
             .putString(appContext.getString(R.string.pref_key_main_folder_tree), treeUri.toString())
             .apply()
@@ -134,7 +138,9 @@ class MainFolder(private val appContext: Context) {
             if (complete) folder.delete(duplicate)
         }
         if (depth >= MAX_MERGE_DEPTH) return
-        folder.children().values
+        folder
+            .children()
+            .values
             .filter { it.isDirectory }
             .forEach { mergeDuplicates(DocumentFolder(appContext.contentResolver, it.uri), depth + 1) }
     }
@@ -161,7 +167,9 @@ class MainFolder(private val appContext: Context) {
                         val data = from.read(child) ?: return@runCatching false
                         if (current != null) {
                             val backupName =
-                                generateSequence(1) { it + 1 }.map { "${child.name}.backup$it" }.first { it !in existing }
+                                generateSequence(
+                                    1,
+                                ) { it + 1 }.map { "${child.name}.backup$it" }.first { it !in existing }
                             if (!to.rename(current, backupName)) return@runCatching false
                         }
                         to.write(child.name, data, null)
@@ -187,6 +195,7 @@ class MainFolder(private val appContext: Context) {
         private const val PREF_NOMEDIA_DONE = "main_folder_nomedia_done"
         private val DUPLICATE_NAME = Regex("""^(.+) \(\d+\)$""")
         private const val MAX_MERGE_DEPTH = 2
+
         /**
          * Lemuroid-S: in capitals since 1.1.3. A "roms" folder made by earlier versions keeps being
          * used as it is (folders are found ignoring case): renaming it would change every game's
@@ -323,7 +332,11 @@ class MainFolder(private val appContext: Context) {
         ) {
             val existing = romsFolder.children()
             // Lemuroid-S: ignoring case, so lowercase folders from earlier versions count.
-            val existingNames = existing.values.filter { it.isDirectory }.map { it.name.lowercase() }.toSet()
+            val existingNames =
+                existing.values
+                    .filter { it.isDirectory }
+                    .map { it.name.lowercase() }
+                    .toSet()
             val hasSystemFolders = ROM_FOLDERS.values.any { it.lowercase() in existingNames }
             if (onlyIfOrganized && existing.isNotEmpty() && !hasSystemFolders) return
             visibleRomFolders()

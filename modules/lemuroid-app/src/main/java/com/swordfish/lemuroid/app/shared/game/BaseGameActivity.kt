@@ -116,6 +116,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                 display.supportedModes.filter {
                     it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight
                 }
+
             fun modeNear(rate: Float) = sameSize.firstOrNull { abs(it.refreshRate - rate) < REFRESH_RATE_TOLERANCE }
             val mode = (if (halfFrameRate) modeNear(30f) else null) ?: modeNear(60f)
             window.attributes = window.attributes.apply { preferredDisplayModeId = mode?.modeId ?: 0 }
@@ -210,11 +211,10 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     private fun transformExposedSetting(
         exposedSetting: ExposedSetting,
         coreOptions: List<CoreOption>,
-    ): LemuroidCoreOption? {
-        return coreOptions
+    ): LemuroidCoreOption? =
+        coreOptions
             .firstOrNull { exposedSetting.matches(it.variable.key) }
             ?.let { LemuroidCoreOption(exposedSetting, it) }
-    }
 
     private fun displayOptionsDialog(
         currentTiltConfiguration: TiltConfiguration,
@@ -270,7 +270,8 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     private fun getCoreOptions(): List<CoreOption> {
         // Lemuroid-S: show the value chosen, not the one the app gave the core (the screens layout's "auto").
         val chosen = baseGameScreenViewModel.retroGameView.chosenSettingValues()
-        return baseGameScreenViewModel.retroGameView.retroGameView?.getVariables()
+        return baseGameScreenViewModel.retroGameView.retroGameView
+            ?.getVariables()
             ?.map { variable -> chosen[variable.key]?.let { variable.copy(value = it) } ?: variable }
             ?.mapNotNull {
                 val coreOptionResult =
@@ -282,20 +283,40 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     }
 
     private suspend fun initializeViewModelsEffectsFlow() {
-        baseGameScreenViewModel.getSideEffects()
+        baseGameScreenViewModel
+            .getSideEffects()
             .collect {
                 when (it) {
-                    is GameViewModelSideEffects.UiEffect.ShowMenu ->
+                    is GameViewModelSideEffects.UiEffect.ShowMenu -> {
                         displayOptionsDialog(
                             it.currentTiltConfiguration,
                             it.tiltConfigurations,
                         )
-                    is GameViewModelSideEffects.UiEffect.ShowToast -> displayToast(it.message)
-                    is GameViewModelSideEffects.UiEffect.SuccessfulFinish -> performSuccessfulActivityFinish()
-                    is GameViewModelSideEffects.UiEffect.FailureFinish -> performErrorFinish(it.message)
-                    is GameViewModelSideEffects.UiEffect.SaveQuickSave -> performSaveQuickSave()
-                    is GameViewModelSideEffects.UiEffect.LoadQuickSave -> performLoadQuickSave()
-                    is GameViewModelSideEffects.UiEffect.ToggleFastForward -> performToggleFastForward()
+                    }
+
+                    is GameViewModelSideEffects.UiEffect.ShowToast -> {
+                        displayToast(it.message)
+                    }
+
+                    is GameViewModelSideEffects.UiEffect.SuccessfulFinish -> {
+                        performSuccessfulActivityFinish()
+                    }
+
+                    is GameViewModelSideEffects.UiEffect.FailureFinish -> {
+                        performErrorFinish(it.message)
+                    }
+
+                    is GameViewModelSideEffects.UiEffect.SaveQuickSave -> {
+                        performSaveQuickSave()
+                    }
+
+                    is GameViewModelSideEffects.UiEffect.LoadQuickSave -> {
+                        performLoadQuickSave()
+                    }
+
+                    is GameViewModelSideEffects.UiEffect.ToggleFastForward -> {
+                        performToggleFastForward()
+                    }
                 }
             }
     }

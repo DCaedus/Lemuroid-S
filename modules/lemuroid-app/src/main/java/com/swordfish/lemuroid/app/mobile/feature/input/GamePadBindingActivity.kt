@@ -1,9 +1,8 @@
 package com.swordfish.lemuroid.app.mobile.feature.input
 
-import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
-import android.view.MotionEvent
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.MotionEvent
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.focusable
 import androidx.compose.material3.AlertDialog
@@ -15,6 +14,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.onGloballyPositioned
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
 import com.swordfish.lemuroid.app.shared.input.InputBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.lib.android.RetrogradeActivity

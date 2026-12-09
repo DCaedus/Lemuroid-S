@@ -8,7 +8,9 @@ import coil.request.ImageResult
  * Loads a [CoverRequest]: finds the artwork on the phone (RetroArch's folder, then Lemuroid-S's)
  * or downloads it once and stores it permanently, then loads that file.
  */
-class CoverFallbackInterceptor(private val coverStore: CoverStore) : Interceptor {
+class CoverFallbackInterceptor(
+    private val coverStore: CoverStore,
+) : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
         val coverRequest = chain.request.data as? CoverRequest ?: return chain.proceed(chain.request)
 
@@ -24,7 +26,8 @@ class CoverFallbackInterceptor(private val coverStore: CoverStore) : Interceptor
         // images do the fade themselves (over the game's generic tile), so they're only told.
         val fadesItself = chain.request.parameters.value<Boolean>(PARAM_FADES_ITSELF) == true
         val request =
-            chain.request.newBuilder()
+            chain.request
+                .newBuilder()
                 .data(resolved.data)
                 .crossfade(resolved.downloaded && !fadesItself)
                 .setParameter(PARAM_DOWNLOADED, resolved.downloaded, memoryCacheKey = null)

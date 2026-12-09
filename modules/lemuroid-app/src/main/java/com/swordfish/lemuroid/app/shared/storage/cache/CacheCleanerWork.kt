@@ -10,10 +10,10 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
-import dagger.multibindings.ClassKey
 import com.swordfish.lemuroid.lib.storage.cache.CacheCleaner
 import dagger.Binds
 import dagger.android.AndroidInjector
+import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
 import timber.log.Timber
 import javax.inject.Inject
@@ -41,9 +41,7 @@ class CacheCleanerWork(
         cleanAll(applicationContext)
     }
 
-    private suspend fun cleanAll(context: Context) {
-        return CacheCleaner.cleanAll(context)
-    }
+    private suspend fun cleanAll(context: Context) = CacheCleaner.cleanAll(context)
 
     companion object {
         private val UNIQUE_WORK_ID: String = CacheCleanerWork::class.java.simpleName

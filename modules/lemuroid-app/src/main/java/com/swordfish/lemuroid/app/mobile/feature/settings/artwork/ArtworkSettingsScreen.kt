@@ -1,22 +1,22 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.artwork
 
-import com.swordfish.lemuroid.app.shared.covers.CoverStore
-import com.swordfish.lemuroid.app.mobile.feature.settings.resetPreferencesWithPrefix
-import com.swordfish.lemuroid.app.mobile.feature.settings.ResetAllSystemsButton
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.settings.ResetAllSystemsButton
+import com.swordfish.lemuroid.app.mobile.feature.settings.resetPreferencesWithPrefix
 import com.swordfish.lemuroid.app.shared.covers.ArtworkType
+import com.swordfish.lemuroid.app.shared.covers.CoverStore
 import com.swordfish.lemuroid.app.shared.covers.CoverUrls
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
@@ -63,18 +63,18 @@ fun ArtworkSettingsScreen(modifier: Modifier = Modifier) {
                 resetCount++
             })
             key(resetCount) {
-            systems.forEach { system ->
-                LemuroidSettingsList(
-                    state =
-                        indexPreferenceState(
-                            CoverUrls.systemArtworkKey(context, system),
-                            ArtworkType.PREF_VALUE_DEFAULT,
-                            systemValues,
-                        ),
-                    title = { Text(text = stringResource(id = system.titleResId)) },
-                    items = systemNames,
-                )
-            }
+                systems.forEach { system ->
+                    LemuroidSettingsList(
+                        state =
+                            indexPreferenceState(
+                                CoverUrls.systemArtworkKey(context, system),
+                                ArtworkType.PREF_VALUE_DEFAULT,
+                                systemValues,
+                            ),
+                        title = { Text(text = stringResource(id = system.titleResId)) },
+                        items = systemNames,
+                    )
+                }
             }
         }
     }

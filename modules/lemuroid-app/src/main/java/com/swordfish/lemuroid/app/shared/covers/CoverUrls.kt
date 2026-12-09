@@ -40,18 +40,15 @@ object CoverUrls {
     fun candidates(
         context: Context,
         game: Game,
-    ): List<String> {
-        return target(context, game)?.let { candidates(it) } ?: emptyList()
-    }
+    ): List<String> = target(context, game)?.let { candidates(it) } ?: emptyList()
 
-    fun candidates(target: CoverTarget): List<String> {
-        return target.names.flatMap { name ->
+    fun candidates(target: CoverTarget): List<String> =
+        target.names.flatMap { name ->
             listOf(
                 libretroServerUrl(target.systemFolder, target.artworkType, name),
                 githubUrl(target.systemFolder, target.artworkType, name),
             )
         }
-    }
 
     /** The artwork type for [system]: its own setting if set, otherwise the global one. */
     fun artworkType(
@@ -69,9 +66,7 @@ object CoverUrls {
     fun systemArtworkKey(
         context: Context,
         system: GameSystem,
-    ): String {
-        return context.getString(R.string.pref_key_artwork_type_system_prefix) + system.id.dbname
-    }
+    ): String = context.getString(R.string.pref_key_artwork_type_system_prefix) + system.id.dbname
 
     private fun thumbnailSystemName(system: GameSystem): String {
         // The specific MAME version Lemuroid uses has no folder of its own on the server.
@@ -92,9 +87,7 @@ object CoverUrls {
         systemName: String,
         artworkType: ArtworkType,
         name: String,
-    ): String {
-        return "$LIBRETRO_SERVER/${Uri.encode(systemName)}/${artworkType.libretroFolder}/${Uri.encode(name)}.png"
-    }
+    ): String = "$LIBRETRO_SERVER/${Uri.encode(systemName)}/${artworkType.libretroFolder}/${Uri.encode(name)}.png"
 
     private fun githubUrl(
         systemName: String,

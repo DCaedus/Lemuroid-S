@@ -15,9 +15,9 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
-import dagger.multibindings.ClassKey
 import dagger.Binds
 import dagger.android.AndroidInjector
+import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
 import timber.log.Timber
 
@@ -25,8 +25,10 @@ import timber.log.Timber
  * Runs "Import RetroArch Covers" in the background, like the ROMs scan and the saves import: with a
  * notification and the app's "working" animation, and it keeps going if the user leaves Settings.
  */
-class CoversImportWork(context: Context, workerParams: WorkerParameters) :
-    CoroutineWorker(context, workerParams) {
+class CoversImportWork(
+    context: Context,
+    workerParams: WorkerParameters,
+) : CoroutineWorker(context, workerParams) {
     override suspend fun doWork(): Result {
         AndroidWorkerInjection.inject(this)
         val folder = inputData.getString(KEY_FOLDER)?.let { Uri.parse(it) } ?: return Result.failure()

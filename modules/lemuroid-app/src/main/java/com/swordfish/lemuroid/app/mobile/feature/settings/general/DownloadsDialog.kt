@@ -81,7 +81,9 @@ class CoreDownloads(
     }
 
     /** Lemuroid-S: how the list is grouped, in this order. */
-    enum class Section(val titleId: Int) {
+    enum class Section(
+        val titleId: Int,
+    ) {
         AVAILABLE(R.string.downloads_section_available),
         DOWNLOADED(R.string.downloads_section_downloaded),
         INCLUDED(R.string.downloads_section_included),
@@ -95,33 +97,42 @@ class CoreDownloads(
         val librarySystems = retrogradeDb.gameDao().selectSystems().toSet()
         // Lemuroid-S: cores this phone can't run (e.g. 3DS on 32-bit phones) aren't offered.
         val byCore =
-            GameSystem.all()
+            GameSystem
+                .all()
                 .filter { system ->
                     val only = system.systemCoreConfigs.first().supportedOnlyArchitectures
-                    only == null || android.os.Build.SUPPORTED_ABIS.any { it in only }
-                }
-                .groupBy { it.systemCoreConfigs.first().coreID }
+                    only == null ||
+                        android.os.Build.SUPPORTED_ABIS
+                            .any { it in only }
+                }.groupBy { it.systemCoreConfigs.first().coreID }
         val statuses = coreUpdater.coreStatus(appContext, byCore.keys.toList())
         return byCore
             .map { (coreID, coreSystems) ->
                 // Lemuroid-S: full console names ("Super Nintendo", not "SNES") for casual players; the
                 // core's name only for arcade, where two cores run the same kind of games.
                 val names =
-                    coreSystems.map {
-                        when (it.id) {
-                            SystemID.FBNEO, SystemID.MAME2003PLUS ->
-                                "${appContext.getString(com.swordfish.lemuroid.lib.R.string.game_system_title_arcade)} (${coreID.coreDisplayName})"
-                            else -> appContext.getString(it.titleResId)
-                        }
-                    }.distinct().sorted()
+                    coreSystems
+                        .map {
+                            when (it.id) {
+                                SystemID.FBNEO, SystemID.MAME2003PLUS -> {
+                                    "${appContext.getString(
+                                        com.swordfish.lemuroid.lib.R.string.game_system_title_arcade,
+                                    )} (${coreID.coreDisplayName})"
+                                }
+
+                                else -> {
+                                    appContext.getString(it.titleResId)
+                                }
+                            }
+                        }.distinct()
+                        .sorted()
                 Choice(
                     coreID = coreID,
                     label = names.joinToString(", "),
                     status = statuses[coreID] ?: CoreUpdater.CoreStatus(false, null),
                     inLibrary = coreSystems.any { it.id.dbname in librarySystems },
                 )
-            }
-            .sortedWith(compareBy<Choice>({ it.section }, { !it.inLibrary }, { it.label.lowercase() }))
+            }.sortedWith(compareBy<Choice>({ it.section }, { !it.inLibrary }, { it.label.lowercase() }))
     }
 
     fun start(
@@ -205,14 +216,21 @@ fun DownloadsDialog(
                         },
                     )
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(text = stringResource(R.string.downloads_cores), style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = stringResource(R.string.downloads_cores),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                         if (loaded != null) {
                             Text(
                                 text =
                                     if (available.isEmpty()) {
                                         stringResource(R.string.downloads_cores_all_installed)
                                     } else {
-                                        stringResource(R.string.downloads_cores_selected, selectedCores.size, available.size)
+                                        stringResource(
+                                            R.string.downloads_cores_selected,
+                                            selectedCores.size,
+                                            available.size,
+                                        )
                                     },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -221,18 +239,26 @@ fun DownloadsDialog(
                     }
                     Icon(
                         imageVector = if (coresExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                        contentDescription = stringResource(if (coresExpanded) R.string.downloads_hide_cores else R.string.downloads_show_cores),
+                        contentDescription =
+                            stringResource(
+                                if (coresExpanded) R.string.downloads_hide_cores else R.string.downloads_show_cores,
+                            ),
                     )
                 }
 
                 AnimatedVisibility(visible = coresExpanded) {
                     Column(modifier = Modifier.padding(start = 12.dp)) {
                         when {
-                            loaded == null ->
-                                Box(modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp), contentAlignment = Alignment.Center) {
+                            loaded == null -> {
+                                Box(
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
                                     CircularProgressIndicator()
                                 }
-                            else ->
+                            }
+
+                            else -> {
                                 loaded.forEachIndexed { index, choice ->
                                     if (index == 0 || loaded[index - 1].section != choice.section) {
                                         Text(
@@ -245,9 +271,25 @@ fun DownloadsDialog(
                                     val size = choice.status.sizeBytes
                                     val detail =
                                         when (choice.section) {
-                                            CoreDownloads.Section.INCLUDED -> null
-                                            CoreDownloads.Section.DOWNLOADED -> stringResource(R.string.downloads_core_installed)
-                                            CoreDownloads.Section.AVAILABLE -> size?.let { Formatter.formatShortFileSize(context, it) }
+                                            CoreDownloads.Section.INCLUDED -> {
+                                                null
+                                            }
+
+                                            CoreDownloads.Section.DOWNLOADED -> {
+                                                stringResource(
+                                                    R.string.downloads_core_installed,
+                                                )
+                                            }
+
+                                            CoreDownloads.Section.AVAILABLE -> {
+                                                size?.let {
+                                                    Formatter
+                                                        .formatShortFileSize(
+                                                            context,
+                                                            it,
+                                                        )
+                                                }
+                                            }
                                         }
                                     CheckRow(
                                         choice.label,
@@ -255,9 +297,16 @@ fun DownloadsDialog(
                                         choice.coreID in selectedCores || choice.status.installed,
                                         !choice.status.installed,
                                     ) { checked ->
-                                        if (checked) selectedCores.add(choice.coreID) else selectedCores.remove(choice.coreID)
+                                        if (checked) {
+                                            selectedCores.add(
+                                                choice.coreID,
+                                            )
+                                        } else {
+                                            selectedCores.remove(choice.coreID)
+                                        }
                                     }
                                 }
+                            }
                         }
                     }
                 }
@@ -306,10 +355,21 @@ private fun CheckRow(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
             // Rows that can't be ticked (cores already on the device) are greyed out.
-            color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            color =
+                if (enabled) {
+                    MaterialTheme.colorScheme.onSurface
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(
+                        alpha = 0.38f,
+                    )
+                },
         )
         if (detail != null) {
-            Text(text = detail, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

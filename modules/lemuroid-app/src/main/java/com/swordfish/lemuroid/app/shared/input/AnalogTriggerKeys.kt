@@ -18,7 +18,10 @@ class AnalogTriggerKeys {
         if (event.source and InputDevice.SOURCE_JOYSTICK != InputDevice.SOURCE_JOYSTICK) return emptyList()
 
         val values =
-            device.getInputClass().getAxesMap().entries
+            device
+                .getInputClass()
+                .getAxesMap()
+                .entries
                 .filter { (axis, _) -> device.getMotionRange(axis, event.source) != null }
                 .groupBy({ it.value }, { event.getAxisValue(it.key) })
                 .mapValues { (_, axisValues) -> axisValues.max() }

@@ -1,8 +1,8 @@
 package com.swordfish.lemuroid.app.shared.covers
 
-import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import android.content.Context
 import android.net.Uri
+import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.MainFolder
@@ -24,8 +24,13 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * Both folders use the same layout: covers/<system>/boxarts|screenshots|titles/<game>.png
  */
-class CoverStore(private val appContext: Context) {
-    data class Resolved(val data: Any, val downloaded: Boolean)
+class CoverStore(
+    private val appContext: Context,
+) {
+    data class Resolved(
+        val data: Any,
+        val downloaded: Boolean,
+    )
 
     private val httpClient by lazy { OkHttpClient() }
 
@@ -38,7 +43,10 @@ class CoverStore(private val appContext: Context) {
     private val mainFolderListings = ConcurrentHashMap<String, MainFolderListing>()
     private var mainFolderListingsRoot: String? = null
 
-    private class MainFolderListing(val folder: DocumentFolder?, val files: MutableMap<String, Uri>)
+    private class MainFolderListing(
+        val folder: DocumentFolder?,
+        val files: MutableMap<String, Uri>,
+    )
 
     val localCoversDirectory: File
         get() = File(appContext.getExternalFilesDir(null), "covers")
@@ -65,15 +73,12 @@ class CoverStore(private val appContext: Context) {
     private fun localFile(
         target: CoverTarget,
         name: String,
-    ): File {
-        return File(localCoversDirectory, "${target.systemFolder}/${target.artworkType.folderName}/$name.png")
-    }
+    ): File = File(localCoversDirectory, "${target.systemFolder}/${target.artworkType.folderName}/$name.png")
 
-    private fun findInLocalFolder(target: CoverTarget): File? {
-        return target.names
+    private fun findInLocalFolder(target: CoverTarget): File? =
+        target.names
             .map { localFile(target, it) }
             .firstOrNull { it.exists() && it.length() > 0 }
-    }
 
     /** Forget cached folder listings, e.g. after covers were imported. */
     fun forgetMainFolderListings() {
@@ -151,7 +156,8 @@ class CoverStore(private val appContext: Context) {
     }
 
     private fun isImage(bytes: ByteArray): Boolean {
-        fun startsWith(vararg prefix: Int) = bytes.size > prefix.size && prefix.indices.all { bytes[it] == prefix[it].toByte() }
+        fun startsWith(vararg prefix: Int) =
+            bytes.size > prefix.size && prefix.indices.all { bytes[it] == prefix[it].toByte() }
         return startsWith(0x89, 0x50, 0x4E, 0x47) || startsWith(0xFF, 0xD8, 0xFF) ||
             (startsWith(0x52, 0x49, 0x46, 0x46) && bytes.size > 12 && String(bytes, 8, 4, Charsets.US_ASCII) == "WEBP")
     }
@@ -165,10 +171,9 @@ class CoverStore(private val appContext: Context) {
         @Volatile
         private var instance: CoverStore? = null
 
-        fun get(context: Context): CoverStore {
-            return instance ?: synchronized(this) {
+        fun get(context: Context): CoverStore =
+            instance ?: synchronized(this) {
                 instance ?: CoverStore(context.applicationContext).also { instance = it }
             }
-        }
     }
 }

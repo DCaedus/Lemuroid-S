@@ -26,8 +26,11 @@ object ShaderChooser {
                 HDModeQuality.LOW
             }
         return when {
-            hdMode -> getHDShaderForSystem(system, hdModeQuality)
-            else ->
+            hdMode -> {
+                getHDShaderForSystem(system, hdModeQuality)
+            }
+
+            else -> {
                 when (screenFilter) {
                     "crt" -> ShaderConfig.CRT
                     "lcd" -> ShaderConfig.LCD
@@ -37,6 +40,7 @@ object ShaderChooser {
                     "xbr" -> ShaderConfig.XBR
                     else -> getDefaultShaderForSystem(system)
                 }
+            }
         }
     }
 
@@ -45,8 +49,8 @@ object ShaderChooser {
      * LCD pixel grid; Dreamcast's 480-line picture and Vectrex's vector lines look best smooth.
      * The demanding xBR filter is never picked here.
      */
-    private fun getDefaultShaderForSystem(system: GameSystem): ShaderConfig {
-        return when (system.id) {
+    private fun getDefaultShaderForSystem(system: GameSystem): ShaderConfig =
+        when (system.id) {
             SystemID.GBA -> ShaderConfig.LCD
             SystemID.GBC -> ShaderConfig.LCD
             SystemID.GB -> ShaderConfig.LCD
@@ -83,18 +87,16 @@ object ShaderChooser {
             SystemID.COLECOVISION -> ShaderConfig.CRT
             SystemID.INTELLIVISION -> ShaderConfig.CRT
         }
-    }
 
     private fun getHDShaderForSystem(
         system: GameSystem,
         hdModeQuality: HDModeQuality,
-    ): ShaderConfig {
-        return when (hdModeQuality) {
+    ): ShaderConfig =
+        when (hdModeQuality) {
             HDModeQuality.LOW -> getLowQualityHdMode(system)
             HDModeQuality.MEDIUM -> getMediumQualityHdMode(system)
             HDModeQuality.HIGH -> getHighQualityHdMode(system)
         }
-    }
 
     private fun getLowQualityHdMode(system: GameSystem): ShaderConfig {
         val upscale8BitsMobile =
@@ -278,8 +280,8 @@ object ShaderChooser {
         upscale16Bits: ShaderConfig,
         upscale8Bits: ShaderConfig,
         modern: ShaderConfig,
-    ): ShaderConfig {
-        return when (system.id) {
+    ): ShaderConfig =
+        when (system.id) {
             SystemID.GBA -> upscale16BitsMobile
             SystemID.GBC -> upscale8BitsMobile
             SystemID.GB -> upscale8BitsMobile
@@ -316,5 +318,4 @@ object ShaderChooser {
             SystemID.COLECOVISION -> upscale8Bits
             SystemID.INTELLIVISION -> upscale8Bits
         }
-    }
 }

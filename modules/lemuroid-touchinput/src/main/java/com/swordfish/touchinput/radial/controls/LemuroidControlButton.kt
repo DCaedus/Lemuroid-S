@@ -14,8 +14,8 @@ import gg.padkit.controls.ControlButton
 import gg.padkit.ids.Id
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.LemuroidControlButton(
     modifier: Modifier = Modifier,
     id: Id.Key,

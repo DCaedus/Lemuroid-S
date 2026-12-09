@@ -26,7 +26,10 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /** Lemuroid-S: how a screen shows its games or consoles. */
-enum class LemuroidLayout(val icon: ImageVector, val labelId: Int) {
+enum class LemuroidLayout(
+    val icon: ImageVector,
+    val labelId: Int,
+) {
     TILES_LARGE(Icons.Outlined.GridView, R.string.view_layout_large_tiles),
     TILES_SMALL(Icons.Outlined.Apps, R.string.view_layout_small_tiles),
     LIST(Icons.AutoMirrored.Outlined.ViewList, R.string.view_layout_list),
@@ -41,7 +44,11 @@ enum class LemuroidViewMode(
     private val default: LemuroidLayout,
     private val layouts: List<LemuroidLayout> = LemuroidLayout.entries,
 ) {
-    HOME("view_layout_home", LemuroidLayout.TILES_LARGE, listOf(LemuroidLayout.TILES_LARGE, LemuroidLayout.TILES_SMALL)),
+    HOME(
+        "view_layout_home",
+        LemuroidLayout.TILES_LARGE,
+        listOf(LemuroidLayout.TILES_LARGE, LemuroidLayout.TILES_SMALL),
+    ),
     FAVORITES("view_layout_favorites", LemuroidLayout.TILES_LARGE),
     SEARCH("view_layout_search", LemuroidLayout.LIST),
     SYSTEMS("view_layout_systems", LemuroidLayout.TILES_SMALL),
@@ -49,7 +56,8 @@ enum class LemuroidViewMode(
     ;
 
     private fun read(preferences: SharedPreferences): LemuroidLayout =
-        preferences.getString(preferenceKey, null)
+        preferences
+            .getString(preferenceKey, null)
             ?.let { name -> layouts.firstOrNull { it.name == name } }
             ?: default
 

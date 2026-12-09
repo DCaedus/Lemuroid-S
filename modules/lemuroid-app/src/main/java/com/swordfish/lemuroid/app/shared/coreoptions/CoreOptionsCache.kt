@@ -5,10 +5,10 @@ import android.util.Base64
 import com.swordfish.lemuroid.lib.core.CoreVariable
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
-import org.json.JSONObject
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.libretrodroid.Variable
+import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.ObjectInputStream
@@ -41,8 +41,13 @@ object CoreOptionsCache {
         loadCached(context, config.coreID).forEach { merged[it.getKey()] = it }
         options.forEach { merged[it.getKey()] = it }
 
-        val bytes = ByteArrayOutputStream().also { ObjectOutputStream(it).use { out -> out.writeObject(ArrayList(merged.values)) } }
-        SharedPreferencesHelper.getSharedPreferences(context).edit()
+        val bytes =
+            ByteArrayOutputStream().also {
+                ObjectOutputStream(it).use { out -> out.writeObject(ArrayList(merged.values)) }
+            }
+        SharedPreferencesHelper
+            .getSharedPreferences(context)
+            .edit()
             .putString(KEY_PREFIX + config.coreID.coreName, Base64.encodeToString(bytes.toByteArray(), Base64.NO_WRAP))
             .apply()
     }
@@ -59,11 +64,16 @@ object CoreOptionsCache {
     ): List<LemuroidCoreOption> {
         val options =
             runCatching {
-                val json = context.assets.open(SNAPSHOT_ASSET).bufferedReader().use { it.readText() }
+                val json =
+                    context.assets
+                        .open(SNAPSHOT_ASSET)
+                        .bufferedReader()
+                        .use { it.readText() }
                 JSONObject(json).optJSONObject(coreID.name)
             }.getOrNull() ?: return emptyList()
         val configs =
-            GameSystem.all()
+            GameSystem
+                .all()
                 .flatMap { it.systemCoreConfigs }
                 .filter { it.coreID == coreID }
         val overrides = configs.flatMap { it.defaultSettings }.associate { it.key to it.value }
@@ -75,7 +85,10 @@ object CoreOptionsCache {
                 val array = option.getJSONArray("values")
                 val values = (0 until array.length()).map { array.getString(it) }
                 val default = overrides[setting.key]?.takeIf { it in values } ?: option.getString("default")
-                LemuroidCoreOption(setting, CoreOption(CoreVariable(setting.key, default), setting.key, values, option.getString("default")))
+                LemuroidCoreOption(
+                    setting,
+                    CoreOption(CoreVariable(setting.key, default), setting.key, values, option.getString("default")),
+                )
             }
     }
 
@@ -88,7 +101,8 @@ object CoreOptionsCache {
         preferred: SystemCoreConfig? = null,
     ): Map<String, String> {
         val others =
-            GameSystem.all()
+            GameSystem
+                .all()
                 .flatMap { it.systemCoreConfigs }
                 .filter { it.coreID == coreID }
                 .flatMap { it.defaultSettings }

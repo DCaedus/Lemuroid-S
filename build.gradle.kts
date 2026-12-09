@@ -72,7 +72,8 @@ subprojects {
 
         extensions.configure<com.android.build.api.dsl.CommonExtension>("android") {
             compileSdk {
-                version = release(deps.android.compileSdkVersion) { minorApiLevel = deps.android.compileSdkMinorVersion }
+                version =
+                    release(deps.android.compileSdkVersion) { minorApiLevel = deps.android.compileSdkMinorVersion }
             }
             buildToolsVersion = deps.android.buildToolsVersion
             defaultConfig.minSdk = deps.android.minSdkVersion
@@ -82,8 +83,10 @@ subprojects {
             compileOptions.sourceCompatibility = JavaVersion.VERSION_17
             compileOptions.targetCompatibility = JavaVersion.VERSION_17
         }
-        extensions.findByType<com.android.build.api.dsl.ApplicationExtension>()?.defaultConfig?.targetSdk = deps.android.targetSdkVersion
-        extensions.findByType<com.android.build.api.dsl.TestExtension>()?.defaultConfig?.targetSdk = deps.android.targetSdkVersion
+        extensions.findByType<com.android.build.api.dsl.ApplicationExtension>()?.defaultConfig?.targetSdk =
+            deps.android.targetSdkVersion
+        extensions.findByType<com.android.build.api.dsl.TestExtension>()?.defaultConfig?.targetSdk =
+            deps.android.targetSdkVersion
         // -PdebugOptimized makes the app's debug build non-debuggable; Play core modules must match.
         if (rootProject.hasProperty("debugOptimized")) {
             extensions.findByType<com.android.build.api.dsl.DynamicFeatureExtension>()?.buildTypes?.named("debug") {

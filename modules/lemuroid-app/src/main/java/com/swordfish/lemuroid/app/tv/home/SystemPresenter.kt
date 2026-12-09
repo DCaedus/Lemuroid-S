@@ -1,21 +1,24 @@
 package com.swordfish.lemuroid.app.tv.home
 
-import androidx.core.graphics.ColorUtils
-import android.graphics.drawable.LayerDrawable
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.Drawable
-import android.graphics.drawable.ColorDrawable
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.graphics.ColorUtils
 import androidx.leanback.widget.ImageCardView
 import androidx.leanback.widget.Presenter
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 
-class SystemPresenter(private val cardSize: Int, private val cardPadding: Int) : Presenter() {
+class SystemPresenter(
+    private val cardSize: Int,
+    private val cardPadding: Int,
+) : Presenter() {
     override fun onBindViewHolder(
         viewHolder: Presenter.ViewHolder,
         item: Any?,
@@ -54,7 +57,9 @@ class SystemPresenter(private val cardSize: Int, private val cardPadding: Int) :
 
     override fun onUnbindViewHolder(viewHolder: Presenter.ViewHolder) {}
 
-    class ViewHolder(view: ImageCardView) : Presenter.ViewHolder(view) {
+    class ViewHolder(
+        view: ImageCardView,
+    ) : Presenter.ViewHolder(view) {
         val mCardView: ImageCardView = view
     }
 }
@@ -62,4 +67,3 @@ class SystemPresenter(private val cardSize: Int, private val cardPadding: Int) :
 private const val TV_TILE_COLOR = 0xFF2B2E35.toInt()
 private const val TV_TOP_LIGHT_ALPHA = 80
 private const val TV_ACCENT = 0xFF4BB2FF.toInt()
-

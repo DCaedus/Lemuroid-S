@@ -78,8 +78,7 @@ object GameMenuHelper {
                         R.string.game_menu_change_disk_disk,
                         (it + 1).toString(),
                     )
-                }
-                .toTypedArray()
+                }.toTypedArray()
 
         changeDiskPreference?.entryValues =
             (0 until numDisks)
@@ -171,17 +170,44 @@ object GameMenuHelper {
     fun onPreferenceTreeClicked(
         activity: Activity?,
         preference: Preference?,
-    ): Boolean {
-        return when (preference?.key) {
-            "pref_game_save_0" -> handleSaveAction(activity, 0)
-            "pref_game_save_1" -> handleSaveAction(activity, 1)
-            "pref_game_save_2" -> handleSaveAction(activity, 2)
-            "pref_game_save_3" -> handleSaveAction(activity, 3)
-            "pref_game_load_auto" -> handleLoadAction(activity, AUTOSAVE_SLOT)
-            "pref_game_load_0" -> handleLoadAction(activity, 0)
-            "pref_game_load_1" -> handleLoadAction(activity, 1)
-            "pref_game_load_2" -> handleLoadAction(activity, 2)
-            "pref_game_load_3" -> handleLoadAction(activity, 3)
+    ): Boolean =
+        when (preference?.key) {
+            "pref_game_save_0" -> {
+                handleSaveAction(activity, 0)
+            }
+
+            "pref_game_save_1" -> {
+                handleSaveAction(activity, 1)
+            }
+
+            "pref_game_save_2" -> {
+                handleSaveAction(activity, 2)
+            }
+
+            "pref_game_save_3" -> {
+                handleSaveAction(activity, 3)
+            }
+
+            "pref_game_load_auto" -> {
+                handleLoadAction(activity, AUTOSAVE_SLOT)
+            }
+
+            "pref_game_load_0" -> {
+                handleLoadAction(activity, 0)
+            }
+
+            "pref_game_load_1" -> {
+                handleLoadAction(activity, 1)
+            }
+
+            "pref_game_load_2" -> {
+                handleLoadAction(activity, 2)
+            }
+
+            "pref_game_load_3" -> {
+                handleLoadAction(activity, 3)
+            }
+
             "pref_game_mute" -> {
                 val currentValue = (preference as SwitchPreference).isChecked
                 val resultIntent =
@@ -191,6 +217,7 @@ object GameMenuHelper {
                 setResultAndFinish(activity, resultIntent)
                 true
             }
+
             "pref_game_fast_forward" -> {
                 val currentValue = (preference as SwitchPreference).isChecked
                 val resultIntent =
@@ -200,6 +227,7 @@ object GameMenuHelper {
                 setResultAndFinish(activity, resultIntent)
                 true
             }
+
             "pref_game_reset" -> {
                 val resultIntent =
                     Intent().apply {
@@ -208,6 +236,7 @@ object GameMenuHelper {
                 setResultAndFinish(activity, resultIntent)
                 true
             }
+
             "pref_game_quit" -> {
                 val resultIntent =
                     Intent().apply {
@@ -216,6 +245,7 @@ object GameMenuHelper {
                 setResultAndFinish(activity, resultIntent)
                 true
             }
+
             "pref_game_edit_touch_controls" -> {
                 val resultIntent =
                     Intent().apply {
@@ -224,9 +254,11 @@ object GameMenuHelper {
                 setResultAndFinish(activity, resultIntent)
                 true
             }
-            else -> false
+
+            else -> {
+                false
+            }
         }
-    }
 
     private fun handleSaveAction(
         activity: Activity?,

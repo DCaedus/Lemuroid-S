@@ -11,20 +11,22 @@ import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
-import dagger.multibindings.ClassKey
 import com.swordfish.lemuroid.lib.library.LemuroidLibrary
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import dagger.Binds
 import dagger.android.AndroidInjector
+import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 
-class LibraryIndexWork(context: Context, workerParams: WorkerParameters) :
-    CoroutineWorker(context, workerParams) {
+class LibraryIndexWork(
+    context: Context,
+    workerParams: WorkerParameters,
+) : CoroutineWorker(context, workerParams) {
     @Inject
     lateinit var lemuroidLibrary: LemuroidLibrary
 
@@ -78,11 +80,12 @@ class LibraryIndexWork(context: Context, workerParams: WorkerParameters) :
                 message,
             )
             Handler(Looper.getMainLooper()).post {
-                Toast.makeText(
-                    applicationContext,
-                    applicationContext.getString(R.string.library_failed_title) + "\n" + message,
-                    Toast.LENGTH_LONG,
-                ).show()
+                Toast
+                    .makeText(
+                        applicationContext,
+                        applicationContext.getString(R.string.library_failed_title) + "\n" + message,
+                        Toast.LENGTH_LONG,
+                    ).show()
             }
         }
 

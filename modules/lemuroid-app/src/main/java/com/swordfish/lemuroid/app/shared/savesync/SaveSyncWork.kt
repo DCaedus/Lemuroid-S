@@ -16,11 +16,11 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
-import dagger.multibindings.ClassKey
 import com.swordfish.lemuroid.lib.library.findByName
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import dagger.Binds
 import dagger.android.AndroidInjector
+import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
@@ -28,8 +28,10 @@ import timber.log.Timber
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
-class SaveSyncWork(context: Context, workerParams: WorkerParameters) :
-    CoroutineWorker(context, workerParams) {
+class SaveSyncWork(
+    context: Context,
+    workerParams: WorkerParameters,
+) : CoroutineWorker(context, workerParams) {
     @Inject
     lateinit var saveSyncManager: SaveSyncManager
 
@@ -46,7 +48,8 @@ class SaveSyncWork(context: Context, workerParams: WorkerParameters) :
         displayNotification()
 
         val coresToSync =
-            settingsManager.syncStatesCores()
+            settingsManager
+                .syncStatesCores()
                 .mapNotNull { findByName(it) }
                 .toSet()
 
@@ -74,7 +77,7 @@ class SaveSyncWork(context: Context, workerParams: WorkerParameters) :
     private suspend fun shouldScheduleThisSync(): Boolean {
         val isAutoSync = inputData.getBoolean(IS_AUTO, false)
         val isManualSync = !isAutoSync
-        return settingsManager.autoSaveSync() && isAutoSync || isManualSync
+        return (settingsManager.autoSaveSync() && isAutoSync) || isManualSync
     }
 
     private fun displayNotification() {
@@ -116,12 +119,12 @@ class SaveSyncWork(context: Context, workerParams: WorkerParameters) :
                 ExistingPeriodicWorkPolicy.REPLACE,
                 PeriodicWorkRequestBuilder<SaveSyncWork>(3, TimeUnit.HOURS)
                     .setConstraints(
-                        Constraints.Builder()
+                        Constraints
+                            .Builder()
                             .setRequiredNetworkType(NetworkType.UNMETERED)
                             .setRequiresBatteryNotLow(true)
                             .build(),
-                    )
-                    .setInputData(inputData)
+                    ).setInputData(inputData)
                     .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
                     .build(),
             )

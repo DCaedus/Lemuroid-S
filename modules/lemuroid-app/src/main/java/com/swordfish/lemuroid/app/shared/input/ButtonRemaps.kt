@@ -50,7 +50,9 @@ object ButtonRemaps {
         gameName: String,
     ): String? =
         runCatching {
-            MainFolder(context).folder(REMAPS_FOLDER, core, create = false)?.read("$gameName.rmp")?.toString(Charsets.UTF_8)
+            MainFolder(
+                context,
+            ).folder(REMAPS_FOLDER, core, create = false)?.read("$gameName.rmp")?.toString(Charsets.UTF_8)
         }.getOrNull()
 
     private fun readAppFile(
@@ -59,7 +61,10 @@ object ButtonRemaps {
         gameName: String,
     ): String? =
         runCatching {
-            context.assets.open("$REMAPS_FOLDER/$core/$gameName.rmp").bufferedReader().use { it.readText() }
+            context.assets
+                .open("$REMAPS_FOLDER/$core/$gameName.rmp")
+                .bufferedReader()
+                .use { it.readText() }
         }.getOrNull()
 
     /** RetroArch names remap folders after the core's library name; the display name as a fallback. */

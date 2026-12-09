@@ -1,8 +1,8 @@
 package com.swordfish.lemuroid.app.tv.gamemenu
 
-import com.swordfish.lemuroid.R
 import android.os.Bundle
 import androidx.fragment.app.Fragment
+import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
@@ -84,7 +84,9 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
                     fastForwardEnabled,
                     fastForwardSupported,
                 )
-            supportFragmentManager.beginTransaction().replace(android.R.id.content, fragment)
+            supportFragmentManager
+                .beginTransaction()
+                .replace(android.R.id.content, fragment)
                 .commit()
         }
     }
@@ -108,8 +110,8 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
         private val fastForwardEnabled: Boolean,
         private val fastForwardSupported: Boolean,
     ) : BaseSettingsFragmentWrapper() {
-        override fun createFragment(): Fragment {
-            return TVGameMenuFragment(
+        override fun createFragment(): Fragment =
+            TVGameMenuFragment(
                 statesManager,
                 statesPreviewManager,
                 inputDeviceManager,
@@ -123,6 +125,5 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
                 fastForwardEnabled,
                 fastForwardSupported,
             )
-        }
     }
 }

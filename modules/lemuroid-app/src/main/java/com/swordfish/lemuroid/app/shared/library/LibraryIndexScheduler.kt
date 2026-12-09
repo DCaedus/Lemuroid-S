@@ -1,14 +1,14 @@
 package com.swordfish.lemuroid.app.shared.library
 
-import com.swordfish.lemuroid.lib.library.CoreID
-import androidx.work.workDataOf
-import androidx.work.NetworkType
-import androidx.work.Constraints
 import android.content.Context
+import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
+import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequest
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
+import androidx.work.workDataOf
+import com.swordfish.lemuroid.lib.library.CoreID
 
 object LibraryIndexScheduler {
     val CORE_UPDATE_WORK_ID: String = CoreUpdateWork::class.java.simpleName
@@ -20,24 +20,24 @@ object LibraryIndexScheduler {
             DownloadSettings.deferScan(applicationContext)
             return
         }
-        WorkManager.getInstance(applicationContext)
+        WorkManager
+            .getInstance(applicationContext)
             .beginUniqueWork(
                 LIBRARY_INDEX_WORK_ID,
                 ExistingWorkPolicy.APPEND_OR_REPLACE,
                 OneTimeWorkRequestBuilder<LibraryIndexWork>().build(),
-            )
-            .enqueue()
+            ).enqueue()
     }
 
     fun scheduleCoreUpdate(applicationContext: Context) {
         if (DownloadSettings.isChoicePending(applicationContext)) return
-        WorkManager.getInstance(applicationContext)
+        WorkManager
+            .getInstance(applicationContext)
             .beginUniqueWork(
                 CORE_UPDATE_WORK_ID,
                 ExistingWorkPolicy.APPEND_OR_REPLACE,
                 coreWorkRequest(applicationContext, null, DownloadSettings.wifiOnly(applicationContext)),
-            )
-            .enqueue()
+            ).enqueue()
     }
 
     /** Lemuroid-S: downloads [cores] now, or once on Wi-Fi when [wifiOnly]. */
@@ -47,24 +47,24 @@ object LibraryIndexScheduler {
         wifiOnly: Boolean,
     ) {
         if (wifiOnly) {
-            WorkManager.getInstance(applicationContext)
+            WorkManager
+                .getInstance(applicationContext)
                 .beginUniqueWork(
                     CORE_UPDATE_WORK_ID,
                     ExistingWorkPolicy.APPEND_OR_REPLACE,
                     coreWorkRequest(applicationContext, cores, true),
-                )
-                .enqueue()
+                ).enqueue()
             return
         }
         // Asked for on any connection: it must not wait behind downloads waiting for Wi-Fi. It
         // replaces them and the automatic core update is queued again after it.
-        WorkManager.getInstance(applicationContext)
+        WorkManager
+            .getInstance(applicationContext)
             .beginUniqueWork(
                 CORE_UPDATE_WORK_ID,
                 ExistingWorkPolicy.REPLACE,
                 coreWorkRequest(applicationContext, cores, false),
-            )
-            .then(coreWorkRequest(applicationContext, null, DownloadSettings.wifiOnly(applicationContext)))
+            ).then(coreWorkRequest(applicationContext, null, DownloadSettings.wifiOnly(applicationContext)))
             .enqueue()
     }
 
@@ -76,13 +76,18 @@ object LibraryIndexScheduler {
         val builder =
             OneTimeWorkRequestBuilder<CoreUpdateWork>()
                 .setConstraints(networkConstraints(wifiOnly))
-        if (cores != null) builder.setInputData(workDataOf(CoreUpdateWork.KEY_CORES to cores.map { it.name }.toTypedArray()))
+        if (cores !=
+            null
+        ) {
+            builder.setInputData(workDataOf(CoreUpdateWork.KEY_CORES to cores.map { it.name }.toTypedArray()))
+        }
         if (wifiOnly) builder.addTag(DownloadSettings.WAITS_FOR_WIFI_TAG)
         return builder.build()
     }
 
     fun networkConstraints(wifiOnly: Boolean): Constraints =
-        Constraints.Builder()
+        Constraints
+            .Builder()
             .setRequiredNetworkType(if (wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
             .build()
 

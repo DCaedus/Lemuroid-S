@@ -4,8 +4,8 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import com.swordfish.lemuroid.lib.library.GameSystem
-import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.saves.ExternalSavesStorage
 import com.swordfish.lemuroid.lib.saves.RetroArchStates
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
@@ -65,7 +65,9 @@ class SavesImporter(
         val read: () -> ByteArray?,
     )
 
-    private class Target(val folder: ExternalSavesStorage.SaveFolder) {
+    private class Target(
+        val folder: ExternalSavesStorage.SaveFolder,
+    ) {
         /** Source dates of what this import wrote: two sources can map to one name (Game.srm and Game.sav). */
         val imported = mutableMapOf<String, Long>()
     }
@@ -254,11 +256,14 @@ class SavesImporter(
             val converted =
                 when {
                     file.name.endsWith(".metadata") -> bytes
+
                     // Stored like Lemuroid-S's own states: RetroArch's rzip format.
                     file.isState -> RetroArchStates.decode(bytes)?.let { RetroArchStates.encodeRzip(it) }
+
                     // Pizza Boy appends extra data after GBA saves (the save itself is the first
                     // 128 KB, the most a GBA game uses); keep just the save.
                     system == GBA && bytes.size > GBA_MAX_SAVE_SIZE -> bytes.copyOf(GBA_MAX_SAVE_SIZE)
+
                     else -> bytes
                 }
             if (converted == null) {
@@ -305,7 +310,9 @@ class SavesImporter(
      * punctuation and the like are ignored (also against the game's title), then a name contained in
      * the other one when only one game of that console matches.
      */
-    private class LibraryMatcher(games: List<Game>) {
+    private class LibraryMatcher(
+        games: List<Game>,
+    ) {
         private val byStem = games.groupBy { it.fileName.substringBeforeLast('.').lowercase() }
         private val normalized =
             games.map { game ->
@@ -319,13 +326,20 @@ class SavesImporter(
             // Lemuroid-S: when the console is known (folder or ROM name), only its games: a same-named
             // game of another console would get a save that isn't its own (and lose its own).
             fun List<Game>.pick(): Game? =
-                if (system != null) firstOrNull { MainFolder.systemFolderName(it.systemId) == system } else firstOrNull()
+                if (system !=
+                    null
+                ) {
+                    firstOrNull { MainFolder.systemFolderName(it.systemId) == system }
+                } else {
+                    firstOrNull()
+                }
 
             byStem[saveStem.lowercase()]?.pick()?.let { return it }
 
             val name = normalize(saveStem)
             if (name.length < MIN_MATCH_LENGTH) return null
-            normalized.filter { (_, file, title) -> name == file || name == title }
+            normalized
+                .filter { (_, file, title) -> name == file || name == title }
                 .map { it.first }
                 .pick()
                 ?.let { return it }
@@ -333,13 +347,17 @@ class SavesImporter(
             val contained =
                 normalized.filter { (game, file, title) ->
                     (system == null || MainFolder.systemFolderName(game.systemId) == system) &&
-                        listOf(file, title).any { it.length >= MIN_MATCH_LENGTH && (it.contains(name) || name.contains(it)) }
+                        listOf(file, title).any {
+                            it.length >= MIN_MATCH_LENGTH &&
+                                (it.contains(name) || name.contains(it))
+                        }
                 }
             return contained.singleOrNull()?.first
         }
 
         private fun normalize(name: String): String =
-            name.lowercase()
+            name
+                .lowercase()
                 .replace(BRACKETS, " ")
                 .replace(NOISE_WORDS, " ")
                 .replace(NOT_ALPHANUMERIC, "")

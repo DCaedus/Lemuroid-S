@@ -40,12 +40,19 @@ object AppUpdateRequests {
 private sealed interface UpdateState {
     data object Idle : UpdateState
 
-    data class Available(val release: AppUpdater.Release) : UpdateState
+    data class Available(
+        val release: AppUpdater.Release,
+    ) : UpdateState
 
     /** Lemuroid-S: Data saver is on and the phone is on mobile data: ask before downloading. */
-    data class ConfirmMobileData(val release: AppUpdater.Release) : UpdateState
+    data class ConfirmMobileData(
+        val release: AppUpdater.Release,
+    ) : UpdateState
 
-    data class Downloading(val release: AppUpdater.Release, val progress: Float?) : UpdateState
+    data class Downloading(
+        val release: AppUpdater.Release,
+        val progress: Float?,
+    ) : UpdateState
 }
 
 /**
@@ -71,7 +78,7 @@ fun AppUpdateDialogs() {
     LaunchedEffect(Unit) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             AppUpdateRequests.manualCheck.collect {
-            Toast.makeText(context, R.string.update_checking, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.update_checking, Toast.LENGTH_SHORT).show()
                 val release = updater.checkNow()
                 if (release != null) {
                     state = UpdateState.Available(release)
@@ -101,7 +108,7 @@ fun AppUpdateDialogs() {
     }
 
     when (val current = state) {
-        is UpdateState.Available ->
+        is UpdateState.Available -> {
             AlertDialog(
                 onDismissRequest = { state = UpdateState.Idle },
                 title = { Text(stringResource(R.string.update_available_title, current.release.version)) },
@@ -136,7 +143,9 @@ fun AppUpdateDialogs() {
                     TextButton(onClick = { state = UpdateState.Idle }) { Text(stringResource(R.string.update_later)) }
                 },
             )
-        is UpdateState.Downloading ->
+        }
+
+        is UpdateState.Downloading -> {
             AlertDialog(
                 onDismissRequest = {},
                 title = { Text(stringResource(R.string.update_downloading, current.release.version)) },
@@ -150,7 +159,9 @@ fun AppUpdateDialogs() {
                 },
                 confirmButton = {},
             )
-        is UpdateState.ConfirmMobileData ->
+        }
+
+        is UpdateState.ConfirmMobileData -> {
             AlertDialog(
                 onDismissRequest = { state = UpdateState.Idle },
                 text = { Text(stringResource(R.string.update_mobile_data_message)) },
@@ -163,7 +174,11 @@ fun AppUpdateDialogs() {
                     TextButton(onClick = { state = UpdateState.Idle }) { Text(stringResource(R.string.update_later)) }
                 },
             )
-        UpdateState.Idle -> Unit
+        }
+
+        UpdateState.Idle -> {
+            Unit
+        }
     }
 }
 

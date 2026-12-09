@@ -22,8 +22,8 @@ class SavesManager(
     suspend fun getSaveRAM(
         game: Game,
         systemCoreConfig: SystemCoreConfig,
-    ): ByteArray? {
-        return withContext(Dispatchers.IO) {
+    ): ByteArray? =
+        withContext(Dispatchers.IO) {
             val result =
                 runCatchingWithRetry(FILE_ACCESS_RETRIES) {
                     val save = findSave(game, readData = true)
@@ -36,7 +36,6 @@ class SavesManager(
                 }
             result.getOrNull()
         }
-    }
 
     suspend fun setSaveRAM(
         game: Game,
@@ -61,12 +60,11 @@ class SavesManager(
         }
     }
 
-    suspend fun getSaveRAMInfo(game: Game): SaveInfo {
-        return withContext(Dispatchers.IO) {
+    suspend fun getSaveRAMInfo(game: Game): SaveInfo =
+        withContext(Dispatchers.IO) {
             val save = findSave(game, readData = false)
             SaveInfo(save != null, save?.lastModified ?: 0)
         }
-    }
 
     /** Moves [game]'s battery save from app storage into the SAVES folder, if one is left there. */
     suspend fun moveFallbackToFolder(game: Game) {

@@ -104,8 +104,14 @@ data class GameSystem(
                                         arrayListOf(
                                             ExposedSetting.Value("default", R.string.value_fceumm_palette_default),
                                             ExposedSetting.Value("rgb", R.string.value_fceumm_palette_rgb),
-                                            ExposedSetting.Value("smooth-fbx", R.string.value_fceumm_palette_smooth_fbx),
-                                            ExposedSetting.Value("sony-cxa2025as-us", R.string.value_fceumm_palette_sony),
+                                            ExposedSetting.Value(
+                                                "smooth-fbx",
+                                                R.string.value_fceumm_palette_smooth_fbx,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "sony-cxa2025as-us",
+                                                R.string.value_fceumm_palette_sony,
+                                            ),
                                             ExposedSetting.Value("wii-vc", R.string.value_fceumm_palette_wii_vc),
                                         ),
                                     ),
@@ -160,18 +166,43 @@ data class GameSystem(
                                         "snes9x_blargg",
                                         R.string.setting_genesis_plus_gx_blargg_ntsc_filter,
                                         arrayListOf(
-                                            ExposedSetting.Value("disabled", R.string.value_genesis_plus_gx_blargg_ntsc_filter_disabled),
-                                            ExposedSetting.Value("monochrome", R.string.value_genesis_plus_gx_blargg_ntsc_filter_monochrome),
-                                            ExposedSetting.Value("composite", R.string.value_genesis_plus_gx_blargg_ntsc_filter_composite),
-                                            ExposedSetting.Value("s-video", R.string.value_genesis_plus_gx_blargg_ntsc_filter_svideo),
-                                            ExposedSetting.Value("rgb", R.string.value_genesis_plus_gx_blargg_ntsc_filter_rgb),
+                                            ExposedSetting.Value(
+                                                "disabled",
+                                                R.string.value_genesis_plus_gx_blargg_ntsc_filter_disabled,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "monochrome",
+                                                R.string.value_genesis_plus_gx_blargg_ntsc_filter_monochrome,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "composite",
+                                                R.string.value_genesis_plus_gx_blargg_ntsc_filter_composite,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "s-video",
+                                                R.string.value_genesis_plus_gx_blargg_ntsc_filter_svideo,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "rgb",
+                                                R.string.value_genesis_plus_gx_blargg_ntsc_filter_rgb,
+                                            ),
                                         ),
                                     ),
                                     ExposedSetting(
                                         "snes9x_overclock_superfx",
                                         R.string.setting_snes9x_overclock_superfx,
                                         section = 1,
-                                        offeredValues = arrayListOf("50%", "60%", "70%", "80%", "90%", "100%", "150%", "200%"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "50%",
+                                                "60%",
+                                                "70%",
+                                                "80%",
+                                                "90%",
+                                                "100%",
+                                                "150%",
+                                                "200%",
+                                            ),
                                     ),
                                 ),
                             defaultSettings =
@@ -238,7 +269,18 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
-                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "10",
+                                                "20",
+                                                "30",
+                                                "40",
+                                                "50",
+                                                "60",
+                                                "70",
+                                                "80",
+                                                "90",
+                                            ),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -305,7 +347,18 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
-                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "10",
+                                                "20",
+                                                "30",
+                                                "40",
+                                                "50",
+                                                "60",
+                                                "70",
+                                                "80",
+                                                "90",
+                                            ),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -391,7 +444,18 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
-                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "10",
+                                                "20",
+                                                "30",
+                                                "40",
+                                                "50",
+                                                "60",
+                                                "70",
+                                                "80",
+                                                "90",
+                                            ),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -469,7 +533,18 @@ data class GameSystem(
                                         "genesis_plus_gx_lowpass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 1,
-                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "10",
+                                                "20",
+                                                "30",
+                                                "40",
+                                                "50",
+                                                "60",
+                                                "70",
+                                                "80",
+                                                "90",
+                                            ),
                                     ),
                                 ),
                             exposedAdvancedSettings =
@@ -501,11 +576,17 @@ data class GameSystem(
                                         "gambatte_gb_colorization",
                                         R.string.setting_gambatte_gb_colorization,
                                         arrayListOf(
-                                            ExposedSetting.Value("disabled", R.string.value_gambatte_colorization_disabled),
+                                            ExposedSetting.Value(
+                                                "disabled",
+                                                R.string.value_gambatte_colorization_disabled,
+                                            ),
                                             ExposedSetting.Value("auto", R.string.value_gambatte_colorization_auto),
                                             ExposedSetting.Value("GBC", R.string.value_gambatte_colorization_gbc),
                                             ExposedSetting.Value("SGB", R.string.value_gambatte_colorization_sgb),
-                                            ExposedSetting.Value("internal", R.string.value_gambatte_colorization_internal),
+                                            ExposedSetting.Value(
+                                                "internal",
+                                                R.string.value_gambatte_colorization_internal,
+                                            ),
                                         ),
                                     ),
                                     ExposedSetting(
@@ -516,9 +597,18 @@ data class GameSystem(
                                         "gambatte_gbc_color_correction",
                                         R.string.setting_gambatte_gbc_color_correction,
                                         arrayListOf(
-                                            ExposedSetting.Value("GBC only", R.string.value_gambatte_gbc_color_correction_gbc_only),
-                                            ExposedSetting.Value("always", R.string.value_gambatte_gbc_color_correction_always),
-                                            ExposedSetting.Value("disabled", R.string.value_gambatte_gbc_color_correction_disabled),
+                                            ExposedSetting.Value(
+                                                "GBC only",
+                                                R.string.value_gambatte_gbc_color_correction_gbc_only,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "always",
+                                                R.string.value_gambatte_gbc_color_correction_always,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "disabled",
+                                                R.string.value_gambatte_gbc_color_correction_disabled,
+                                            ),
                                         ),
                                     ),
                                     ExposedSetting(
@@ -582,9 +672,18 @@ data class GameSystem(
                                         "gambatte_gbc_color_correction",
                                         R.string.setting_gambatte_gbc_color_correction,
                                         arrayListOf(
-                                            ExposedSetting.Value("GBC only", R.string.value_gambatte_gbc_color_correction_gbc_only),
-                                            ExposedSetting.Value("always", R.string.value_gambatte_gbc_color_correction_always),
-                                            ExposedSetting.Value("disabled", R.string.value_gambatte_gbc_color_correction_disabled),
+                                            ExposedSetting.Value(
+                                                "GBC only",
+                                                R.string.value_gambatte_gbc_color_correction_gbc_only,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "always",
+                                                R.string.value_gambatte_gbc_color_correction_always,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "disabled",
+                                                R.string.value_gambatte_gbc_color_correction_disabled,
+                                            ),
                                         ),
                                     ),
                                     ExposedSetting(
@@ -666,9 +765,18 @@ data class GameSystem(
                                         arrayListOf(
                                             ExposedSetting.Value("OFF", R.string.value_mgba_interframe_blending_off),
                                             ExposedSetting.Value("mix", R.string.value_mgba_interframe_blending_mix),
-                                            ExposedSetting.Value("mix_smart", R.string.value_mgba_interframe_blending_mix_smart),
-                                            ExposedSetting.Value("lcd_ghosting", R.string.value_mgba_interframe_blending_lcd_ghosting),
-                                            ExposedSetting.Value("lcd_ghosting_fast", R.string.value_mgba_interframe_blending_lcd_ghosting_fast),
+                                            ExposedSetting.Value(
+                                                "mix_smart",
+                                                R.string.value_mgba_interframe_blending_mix_smart,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "lcd_ghosting",
+                                                R.string.value_mgba_interframe_blending_lcd_ghosting,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "lcd_ghosting_fast",
+                                                R.string.value_mgba_interframe_blending_lcd_ghosting_fast,
+                                            ),
                                         ),
                                         section = 1,
                                     ),
@@ -681,13 +789,37 @@ data class GameSystem(
                                         "mgba_audio_low_pass_range",
                                         R.string.setting_mgba_audio_low_pass_range,
                                         section = 2,
-                                        offeredValues = arrayListOf("10", "20", "30", "40", "50", "60", "70", "80", "90"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "10",
+                                                "20",
+                                                "30",
+                                                "40",
+                                                "50",
+                                                "60",
+                                                "70",
+                                                "80",
+                                                "90",
+                                            ),
                                     ),
                                     ExposedSetting(
                                         "mgba_solar_sensor_level",
                                         R.string.setting_mgba_solar_sensor_level,
                                         section = 3,
-                                        offeredValues = arrayListOf("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "0",
+                                                "1",
+                                                "2",
+                                                "3",
+                                                "4",
+                                                "5",
+                                                "6",
+                                                "7",
+                                                "8",
+                                                "9",
+                                                "10",
+                                            ),
                                     ),
                                 ),
                             rumbleSupported = true,
@@ -720,7 +852,10 @@ data class GameSystem(
                                         R.string.setting_mupen64plus_aspect,
                                         arrayListOf(
                                             ExposedSetting.Value("4:3", R.string.value_mupen64plus_aspect_original),
-                                            ExposedSetting.Value("16:9 adjusted", R.string.value_mupen64plus_aspect_wide),
+                                            ExposedSetting.Value(
+                                                "16:9 adjusted",
+                                                R.string.value_mupen64plus_aspect_wide,
+                                            ),
                                         ),
                                     ),
                                     ExposedSetting(
@@ -986,7 +1121,25 @@ data class GameSystem(
                                     ExposedSetting(
                                         "fbneo-cpu-speed-adjust",
                                         R.string.setting_fbneo_cpu_speed_adjust,
-                                        offeredValues = arrayListOf("50%", "60%", "70%", "80%", "90%", "100%", "110%", "120%", "130%", "140%", "150%", "160%", "170%", "180%", "190%", "200%"),
+                                        offeredValues =
+                                            arrayListOf(
+                                                "50%",
+                                                "60%",
+                                                "70%",
+                                                "80%",
+                                                "90%",
+                                                "100%",
+                                                "110%",
+                                                "120%",
+                                                "130%",
+                                                "140%",
+                                                "150%",
+                                                "160%",
+                                                "170%",
+                                                "180%",
+                                                "190%",
+                                                "200%",
+                                            ),
                                     ),
                                     // Neo Geo games' DIP switches: FBNeo names them after the game.
                                     ExposedSetting(
@@ -1078,10 +1231,22 @@ data class GameSystem(
                                         "melonds_screen_layout1",
                                         R.string.setting_citra_layout_option,
                                         arrayListOf(
-                                            ExposedSetting.Value(ExposedSetting.SCREENS_LAYOUT_AUTO, R.string.value_citra_layout_option_auto),
-                                            ExposedSetting.Value("top-bottom", R.string.value_citra_layout_option_topbottom),
-                                            ExposedSetting.Value("left-right", R.string.value_citra_layout_option_sidebyside),
-                                            ExposedSetting.Value("largescreen-top", R.string.value_screens_layout_large_top),
+                                            ExposedSetting.Value(
+                                                ExposedSetting.SCREENS_LAYOUT_AUTO,
+                                                R.string.value_citra_layout_option_auto,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "top-bottom",
+                                                R.string.value_citra_layout_option_topbottom,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "left-right",
+                                                R.string.value_citra_layout_option_sidebyside,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "largescreen-top",
+                                                R.string.value_screens_layout_large_top,
+                                            ),
                                             ExposedSetting.Value("top", R.string.value_screens_layout_top_only),
                                         ),
                                         appValues = setOf(ExposedSetting.SCREENS_LAYOUT_AUTO),
@@ -1090,7 +1255,10 @@ data class GameSystem(
                                         "melonds_mic_input",
                                         R.string.setting_melonds_mic_input,
                                         arrayListOf(
-                                            ExposedSetting.Value("microphone", R.string.value_melonds_mic_input_microphone),
+                                            ExposedSetting.Value(
+                                                "microphone",
+                                                R.string.value_melonds_mic_input_microphone,
+                                            ),
                                             ExposedSetting.Value("blow", R.string.value_melonds_mic_input_blow),
                                             ExposedSetting.Value("noise", R.string.value_melonds_mic_input_noise),
                                             ExposedSetting.Value("silence", R.string.value_melonds_mic_input_silence),
@@ -1583,18 +1751,36 @@ data class GameSystem(
                                         arrayListOf(
                                             ExposedSetting.Value("Default", R.string.value_pokemini_palette_default),
                                             ExposedSetting.Value("Old", R.string.value_pokemini_palette_old),
-                                            ExposedSetting.Value("Monochrome", R.string.value_pokemini_palette_monochrome),
-                                            ExposedSetting.Value("Monochrome Vector", R.string.value_pokemini_palette_monochrome_inverted),
+                                            ExposedSetting.Value(
+                                                "Monochrome",
+                                                R.string.value_pokemini_palette_monochrome,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "Monochrome Vector",
+                                                R.string.value_pokemini_palette_monochrome_inverted,
+                                            ),
                                             ExposedSetting.Value("Green", R.string.value_pokemini_palette_green),
-                                            ExposedSetting.Value("Green Vector", R.string.value_pokemini_palette_green_inverted),
+                                            ExposedSetting.Value(
+                                                "Green Vector",
+                                                R.string.value_pokemini_palette_green_inverted,
+                                            ),
                                             ExposedSetting.Value("Red", R.string.value_pokemini_palette_red),
-                                            ExposedSetting.Value("Red Vector", R.string.value_pokemini_palette_red_inverted),
+                                            ExposedSetting.Value(
+                                                "Red Vector",
+                                                R.string.value_pokemini_palette_red_inverted,
+                                            ),
                                             ExposedSetting.Value("Blue", R.string.value_pokemini_palette_blue),
-                                            ExposedSetting.Value("Blue Vector", R.string.value_pokemini_palette_blue_inverted),
+                                            ExposedSetting.Value(
+                                                "Blue Vector",
+                                                R.string.value_pokemini_palette_blue_inverted,
+                                            ),
                                             ExposedSetting.Value("Blue LCD", R.string.value_pokemini_palette_blue_lcd),
                                             ExposedSetting.Value("LEDBacklight", R.string.value_pokemini_palette_led),
                                             ExposedSetting.Value("Sepia", R.string.value_pokemini_palette_sepia),
-                                            ExposedSetting.Value("Girl Power", R.string.value_pokemini_palette_girl_power),
+                                            ExposedSetting.Value(
+                                                "Girl Power",
+                                                R.string.value_pokemini_palette_girl_power,
+                                            ),
                                         ),
                                     ),
                                 ),
@@ -1711,11 +1897,26 @@ data class GameSystem(
                                         "citra_layout_option",
                                         R.string.setting_citra_layout_option,
                                         arrayListOf(
-                                            ExposedSetting.Value(ExposedSetting.SCREENS_LAYOUT_AUTO, R.string.value_citra_layout_option_auto),
-                                            ExposedSetting.Value("default", R.string.value_citra_layout_option_topbottom),
-                                            ExposedSetting.Value("side_by_side", R.string.value_citra_layout_option_sidebyside),
-                                            ExposedSetting.Value("large_screen", R.string.value_screens_layout_large_top),
-                                            ExposedSetting.Value("single_screen", R.string.value_screens_layout_top_only),
+                                            ExposedSetting.Value(
+                                                ExposedSetting.SCREENS_LAYOUT_AUTO,
+                                                R.string.value_citra_layout_option_auto,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "default",
+                                                R.string.value_citra_layout_option_topbottom,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "side_by_side",
+                                                R.string.value_citra_layout_option_sidebyside,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "large_screen",
+                                                R.string.value_screens_layout_large_top,
+                                            ),
+                                            ExposedSetting.Value(
+                                                "single_screen",
+                                                R.string.value_screens_layout_top_only,
+                                            ),
                                         ),
                                         appValues = setOf(ExposedSetting.SCREENS_LAYOUT_AUTO),
                                     ),
@@ -1774,16 +1975,17 @@ data class GameSystem(
 
         fun all() = VISIBLE_SYSTEMS
 
-        fun getSupportedExtensions(): List<String> {
-            return VISIBLE_SYSTEMS.flatMap { it.supportedExtensions }
-        }
+        fun getSupportedExtensions(): List<String> = VISIBLE_SYSTEMS.flatMap { it.supportedExtensions }
 
         /** Lemuroid-S: cores of the systems shown in the app. */
         fun visibleCores(): List<CoreID> = CoreID.values().filter { findSystemForCore(it).isNotEmpty() }
 
-        fun findSystemForCore(coreID: CoreID): List<GameSystem> {
-            return all().filter { system -> system.systemCoreConfigs.any { it.coreID == coreID } }
-        }
+        fun findSystemForCore(coreID: CoreID): List<GameSystem> =
+            all().filter { system ->
+                system.systemCoreConfigs.any {
+                    it.coreID == coreID
+                }
+            }
 
         fun findByUniqueFileExtension(fileExtension: String): GameSystem? =
             byExtensionCache[fileExtension.lowercase(Locale.US)]

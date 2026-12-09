@@ -1,27 +1,27 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.ui.graphics.luminance
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
@@ -207,7 +207,10 @@ fun appColorScheme(
     }
     if (!wallpaperColorsSupported()) return defaultScheme(darkTheme)
     return when (appColor) {
-        APP_COLOR_WALLPAPER -> if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        APP_COLOR_WALLPAPER -> {
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+
         APP_COLOR_WALLPAPER_VIVID -> {
             // Android's seed colour from the wallpaper (or the colour picked in the phone's wallpaper
             // settings). Its hue is kept; the scheme is built more colourful than Android's own. An almost
@@ -219,7 +222,10 @@ fun appColorScheme(
                 SeededColors.scheme(SeededColors.hueOf(seed), darkTheme)
             }
         }
-        else -> defaultScheme(darkTheme)
+
+        else -> {
+            defaultScheme(darkTheme)
+        }
     }
 }
 

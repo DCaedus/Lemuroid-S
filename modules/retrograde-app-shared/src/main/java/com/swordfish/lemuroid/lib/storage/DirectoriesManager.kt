@@ -3,7 +3,9 @@ package com.swordfish.lemuroid.lib.storage
 import android.content.Context
 import java.io.File
 
-class DirectoriesManager(private val appContext: Context) {
+class DirectoriesManager(
+    private val appContext: Context,
+) {
     /** Lemuroid-S: a file packed in the app's assets (the "full" APK includes core support files), or null. */
     fun openBundledAsset(name: String): java.io.InputStream? = runCatching { appContext.assets.open(name) }.getOrNull()
 

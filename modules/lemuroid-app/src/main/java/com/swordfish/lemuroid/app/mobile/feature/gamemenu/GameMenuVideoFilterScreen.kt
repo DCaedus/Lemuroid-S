@@ -85,15 +85,17 @@ fun GameMenuVideoFilterScreen(
                         // general filter, and its own is kept for when the switch is turned on again.
                         preferences.edit {
                             if (on) {
-                                putString(systemKey, preferences.getString(lastKey, null)?.takeIf { it in values } ?: global())
+                                putString(
+                                    systemKey,
+                                    preferences.getString(lastKey, null)?.takeIf { it in values } ?: global(),
+                                )
                             } else {
                                 putString(lastKey, own())
                                 putString(systemKey, SettingsManager.SYSTEM_DEFAULT)
                             }
                         }
                         perSystem = on
-                    }
-                    .padding(horizontal = 16.dp),
+                    }.padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -121,8 +123,7 @@ fun GameMenuVideoFilterScreen(
                                     preferences.edit { putString(if (perSystem) systemKey else globalKey, value) }
                                     onFilterSelected()
                                 },
-                            )
-                            .padding(horizontal = 16.dp),
+                            ).padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(selected = value == current, onClick = null)
@@ -147,13 +148,24 @@ fun videoFilterSignature(
     systemId: String,
 ): String {
     val preferences = SharedPreferencesHelper.getSharedPreferences(context)
-    val own = preferences.getString(SettingsManager.screenFilterSystemKey(context, systemId), SettingsManager.SYSTEM_DEFAULT)
+    val own =
+        preferences.getString(
+            SettingsManager.screenFilterSystemKey(context, systemId),
+            SettingsManager.SYSTEM_DEFAULT,
+        )
     val filter =
         if (own == null || own == SettingsManager.SYSTEM_DEFAULT) {
-            preferences.getString(context.getString(R.string.pref_key_shader_filter), SettingsManager.DEFAULT_SHADER_FILTER)
+            preferences.getString(
+                context.getString(R.string.pref_key_shader_filter),
+                SettingsManager.DEFAULT_SHADER_FILTER,
+            )
         } else {
             own
         }
-    val quality = preferences.getInt(context.getString(R.string.pref_key_hd_mode_quality), SettingsManager.DEFAULT_HD_MODE_QUALITY)
+    val quality =
+        preferences.getInt(
+            context.getString(R.string.pref_key_hd_mode_quality),
+            SettingsManager.DEFAULT_HD_MODE_QUALITY,
+        )
     return "$filter|$quality"
 }

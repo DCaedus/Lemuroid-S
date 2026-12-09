@@ -1,11 +1,11 @@
 package com.swordfish.lemuroid.ext.feature.update
 
-import com.swordfish.lemuroid.lib.core.NativeLibraries
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.net.Uri
 import androidx.core.content.FileProvider
+import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -21,7 +21,9 @@ import java.util.concurrent.TimeUnit
  * Settings), downloads its APK and hands it to Android's installer. Google Play updates its own apps,
  * so the Play version has a stand-in that does nothing.
  */
-class AppUpdater(context: Context) {
+class AppUpdater(
+    context: Context,
+) {
     data class Release(
         val version: String,
         val notes: String,
@@ -32,7 +34,11 @@ class AppUpdater(context: Context) {
     private val appContext = context.applicationContext
     private val preferences = SharedPreferencesHelper.getSharedPreferences(appContext)
     private val client by lazy {
-        OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build()
+        OkHttpClient
+            .Builder()
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .build()
     }
 
     val isSupported: Boolean = true
@@ -50,7 +56,8 @@ class AppUpdater(context: Context) {
         withContext(Dispatchers.IO) {
             runCatching {
                 val request =
-                    Request.Builder()
+                    Request
+                        .Builder()
                         .url(LATEST_RELEASE_URL)
                         .header("Accept", "application/vnd.github+json")
                         .header("User-Agent", "Lemuroid-S")
@@ -70,26 +77,38 @@ class AppUpdater(context: Context) {
         withContext(Dispatchers.IO) {
             val url = release.apkUrl ?: return@withContext null
             runCatching {
-                val folder = File(appContext.cacheDir, UPDATE_FOLDER).apply { deleteRecursively(); mkdirs() }
+                val folder =
+                    File(appContext.cacheDir, UPDATE_FOLDER).apply {
+                        deleteRecursively()
+                        mkdirs()
+                    }
                 val target = File(folder, "lemuroid-s-${release.version}.apk")
-                client.newCall(Request.Builder().url(url).header("User-Agent", "Lemuroid-S").build()).execute().use { response ->
-                    check(response.isSuccessful) { "HTTP ${response.code}" }
-                    val body = checkNotNull(response.body) { "Empty response" }
-                    val total = body.contentLength().takeIf { it > 0 }
-                    body.byteStream().use { input ->
-                        target.outputStream().use { output ->
-                            val buffer = ByteArray(64 * 1024)
-                            var done = 0L
-                            while (true) {
-                                val count = input.read(buffer)
-                                if (count < 0) break
-                                output.write(buffer, 0, count)
-                                done += count
-                                if (total != null) onProgress(done.toFloat() / total)
+                client
+                    .newCall(
+                        Request
+                            .Builder()
+                            .url(url)
+                            .header("User-Agent", "Lemuroid-S")
+                            .build(),
+                    ).execute()
+                    .use { response ->
+                        check(response.isSuccessful) { "HTTP ${response.code}" }
+                        val body = checkNotNull(response.body) { "Empty response" }
+                        val total = body.contentLength().takeIf { it > 0 }
+                        body.byteStream().use { input ->
+                            target.outputStream().use { output ->
+                                val buffer = ByteArray(64 * 1024)
+                                var done = 0L
+                                while (true) {
+                                    val count = input.read(buffer)
+                                    if (count < 0) break
+                                    output.write(buffer, 0, count)
+                                    done += count
+                                    if (total != null) onProgress(done.toFloat() / total)
+                                }
                             }
                         }
                     }
-                }
                 target
             }.onFailure { Timber.w(it, "Update download failed") }.getOrNull()
         }

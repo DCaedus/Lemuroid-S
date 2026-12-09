@@ -24,24 +24,38 @@ class SavesFallbackMover(
             val gameDao = retrogradeDatabase.gameDao()
 
             val saveStems =
-                directoriesManager.getSavesDirectory().listFiles()
+                directoriesManager
+                    .getSavesDirectory()
+                    .listFiles()
                     ?.filter { it.isFile && it.name.endsWith(SRM) }
                     ?.map { it.name.removeSuffix(SRM) }
                     .orEmpty()
             for (stem in saveStems) {
                 runCatching {
-                    gameDao.selectByFileStem(stem)
+                    gameDao
+                        .selectByFileStem(stem)
                         .filter { it.fileName.substringBeforeLast(".") == stem }
                         .forEach { savesManager.moveFallbackToFolder(it) }
                 }.onFailure { Timber.w(it, "Could not move save $stem") }
             }
 
-            val coreFolders = directoriesManager.getStatesDirectory().listFiles()?.filter { it.isDirectory }.orEmpty()
+            val coreFolders =
+                directoriesManager
+                    .getStatesDirectory()
+                    .listFiles()
+                    ?.filter { it.isDirectory }
+                    .orEmpty()
             for (coreFolder in coreFolders) {
-                val stems = coreFolder.listFiles()?.mapNotNull { stateStem(it) }?.toSet().orEmpty()
+                val stems =
+                    coreFolder
+                        .listFiles()
+                        ?.mapNotNull { stateStem(it) }
+                        ?.toSet()
+                        .orEmpty()
                 for (stem in stems) {
                     runCatching {
-                        gameDao.selectByFileStem(stem)
+                        gameDao
+                            .selectByFileStem(stem)
                             .filter { it.fileName.substringBeforeLast(".") == stem }
                             .forEach { statesManager.moveFallbackToFolder(it, coreFolder.name) }
                     }.onFailure { Timber.w(it, "Could not move states of $stem") }

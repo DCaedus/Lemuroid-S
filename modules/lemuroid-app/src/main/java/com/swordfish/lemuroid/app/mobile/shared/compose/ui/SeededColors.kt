@@ -50,6 +50,7 @@ object SeededColors {
                 TonalPalette.fromHueAndChroma(hue, NEUTRAL_VARIANT_CHROMA),
             )
         val m = MaterialDynamicColors()
+
         fun DynamicColor.c() = Color(getArgb(scheme))
         val base = if (dark) darkColorScheme() else lightColorScheme()
         return base.copy(

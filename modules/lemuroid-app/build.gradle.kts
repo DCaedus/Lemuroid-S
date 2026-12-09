@@ -159,7 +159,6 @@ dependencies {
     implementation(deps.libs.arch.work.runtimeKtx)
     implementation(deps.libs.androidx.lifecycle.commonJava8)
 
-
     implementation(deps.libs.androidx.leanback.leanback)
     implementation(deps.libs.androidx.leanback.leanbackPreference)
     implementation(deps.libs.androidx.leanback.leanbackPaging)

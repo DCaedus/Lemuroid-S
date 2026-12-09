@@ -70,8 +70,8 @@ object RetroArchStates {
      * RetroArch's compressed format (rzip): "#RZIPv<version>#", chunk size (uint32), total size
      * (uint64), then chunks of [compressed size (uint32) + zlib data].
      */
-    private fun decodeRzip(bytes: ByteArray): ByteArray? {
-        return runCatching {
+    private fun decodeRzip(bytes: ByteArray): ByteArray? =
+        runCatching {
             val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
             buffer.position(RZIP_HEADER_SIZE - 12)
             buffer.int // chunk size
@@ -94,7 +94,6 @@ object RetroArchStates {
             }
             output.toByteArray().takeIf { it.size.toLong() == totalSize }
         }.onFailure { Timber.w(it, "Could not decode RetroArch state") }.getOrNull()
-    }
 
     /**
      * Newer RetroArch versions wrap states in a "RASTATE" container: an 8-byte header ("RASTATE" +

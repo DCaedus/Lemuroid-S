@@ -16,7 +16,9 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.CoreUpdateBroadcastReceiver
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexBroadcastReceiver
 
-class NotificationsManager(private val applicationContext: Context) {
+class NotificationsManager(
+    private val applicationContext: Context,
+) {
     fun gameRunningNotification(gameIntent: Intent): Notification {
         createDefaultNotificationChannel()
 
@@ -35,7 +37,8 @@ class NotificationsManager(private val applicationContext: Context) {
         val title = applicationContext.getString(R.string.game_running_notification_title_alternative)
 
         val builder =
-            NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+            NotificationCompat
+                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(title)
                 .setContentText(applicationContext.getString(R.string.game_running_notification_message))
@@ -51,7 +54,8 @@ class NotificationsManager(private val applicationContext: Context) {
     /** Lemuroid-S: shown while "Import Saves from other Emulators" runs, like the ROMs scan. */
     fun savesImportNotification(): Notification {
         createDefaultNotificationChannel()
-        return NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+        return NotificationCompat
+            .Builder(applicationContext, DEFAULT_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_lemuroid_tiny)
             .setContentTitle(applicationContext.getString(R.string.saves_import_notification_title))
             .setContentText(applicationContext.getString(R.string.saves_import_notification_message))
@@ -62,7 +66,8 @@ class NotificationsManager(private val applicationContext: Context) {
 
     fun coversDownloadNotification(): Notification {
         createDefaultNotificationChannel()
-        return NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+        return NotificationCompat
+            .Builder(applicationContext, DEFAULT_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_lemuroid_tiny)
             .setContentTitle(applicationContext.getString(R.string.covers_download_notification_title))
             .setContentText(applicationContext.getString(R.string.covers_download_notification_message))
@@ -73,7 +78,8 @@ class NotificationsManager(private val applicationContext: Context) {
 
     fun cheatsDownloadNotification(): Notification {
         createDefaultNotificationChannel()
-        return NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+        return NotificationCompat
+            .Builder(applicationContext, DEFAULT_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_lemuroid_tiny)
             .setContentTitle(applicationContext.getString(R.string.cheats_download_notification_title))
             .setContentText(applicationContext.getString(R.string.cheats_download_notification_message))
@@ -84,7 +90,8 @@ class NotificationsManager(private val applicationContext: Context) {
 
     fun coversImportNotification(): Notification {
         createDefaultNotificationChannel()
-        return NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+        return NotificationCompat
+            .Builder(applicationContext, DEFAULT_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_lemuroid_tiny)
             .setContentTitle(applicationContext.getString(R.string.covers_import_notification_title))
             .setContentText(applicationContext.getString(R.string.covers_import_notification_message))
@@ -114,7 +121,8 @@ class NotificationsManager(private val applicationContext: Context) {
                 PendingIntent.getActivity(applicationContext, id, it, PendingIntent.FLAG_IMMUTABLE)
             }
         val notification =
-            NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+            NotificationCompat
+                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(title)
                 .setContentText(message)
@@ -139,7 +147,8 @@ class NotificationsManager(private val applicationContext: Context) {
             )
 
         val builder =
-            NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+            NotificationCompat
+                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(applicationContext.getString(R.string.library_index_notification_title))
                 .setContentText(applicationContext.getString(R.string.library_index_notification_message))
@@ -169,19 +178,18 @@ class NotificationsManager(private val applicationContext: Context) {
             )
 
         val builder =
-            NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+            NotificationCompat
+                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(
                     applicationContext.getString(
                         com.swordfish.lemuroid.ext.R.string.installing_core_notification_title,
                     ),
-                )
-                .setContentText(
+                ).setContentText(
                     applicationContext.getString(
                         com.swordfish.lemuroid.ext.R.string.installing_core_notification_message,
                     ),
-                )
-                .setProgress(100, 0, true)
+                ).setProgress(100, 0, true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .addAction(
                     NotificationCompat.Action(
@@ -198,7 +206,8 @@ class NotificationsManager(private val applicationContext: Context) {
         createDefaultNotificationChannel()
 
         val builder =
-            NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
+            NotificationCompat
+                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(applicationContext.getString(R.string.save_sync_notification_title))
                 .setContentText(applicationContext.getString(R.string.save_sync_notification_message))

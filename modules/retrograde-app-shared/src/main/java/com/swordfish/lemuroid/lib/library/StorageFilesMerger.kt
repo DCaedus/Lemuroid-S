@@ -128,9 +128,15 @@ object StorageFilesMerger {
     ): List<String> {
         val pattern = if (file.extension == "gdi") GDI_TRACK else CUE_FILE
         return runCatching {
-            storageProvider.getInputStream(file.uri)?.readLines()
+            storageProvider
+                .getInputStream(file.uri)
+                ?.readLines()
                 ?.mapNotNull { line ->
-                    pattern.find(line)?.groupValues?.drop(1)?.firstOrNull { it.isNotEmpty() }
+                    pattern
+                        .find(line)
+                        ?.groupValues
+                        ?.drop(1)
+                        ?.firstOrNull { it.isNotEmpty() }
                 }
                 ?: listOf()
         }.getOrDefault(listOf())

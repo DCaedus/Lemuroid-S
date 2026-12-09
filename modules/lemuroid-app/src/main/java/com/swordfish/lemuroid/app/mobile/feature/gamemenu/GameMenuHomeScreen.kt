@@ -199,7 +199,9 @@ fun GameMenuHomeScreen(
                         speedValues,
                     ),
                 onItemSelected = { index, _ ->
-                    SharedPreferencesHelper.getSharedPreferences(context).edit()
+                    SharedPreferencesHelper
+                        .getSharedPreferences(context)
+                        .edit()
                         .putString(speedKey, speedValues[index])
                         .apply()
                     onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, true) }
@@ -276,11 +278,16 @@ fun GameMenuHomeScreen(
             state =
                 rememberMemoryBooleanSettingState(
                     remember {
-                        SharedPreferencesHelper.getSharedPreferences(frameRateContext).getBoolean(showFramerateKey, false)
+                        SharedPreferencesHelper
+                            .getSharedPreferences(
+                                frameRateContext,
+                            ).getBoolean(showFramerateKey, false)
                     },
                 ),
             onCheckedChange = { enabled ->
-                SharedPreferencesHelper.getSharedPreferences(frameRateContext).edit()
+                SharedPreferencesHelper
+                    .getSharedPreferences(frameRateContext)
+                    .edit()
                     .putBoolean(showFramerateKey, enabled)
                     .apply()
                 onSetting { putExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, true) }
@@ -300,11 +307,16 @@ fun GameMenuHomeScreen(
             state =
                 rememberMemoryBooleanSettingState(
                     remember {
-                        SharedPreferencesHelper.getSharedPreferences(frameRateContext).getBoolean(halfFrameRateKey, false)
+                        SharedPreferencesHelper
+                            .getSharedPreferences(
+                                frameRateContext,
+                            ).getBoolean(halfFrameRateKey, false)
                     },
                 ),
             onCheckedChange = { enabled ->
-                SharedPreferencesHelper.getSharedPreferences(frameRateContext).edit()
+                SharedPreferencesHelper
+                    .getSharedPreferences(frameRateContext)
+                    .edit()
                     .putBoolean(halfFrameRateKey, enabled)
                     .apply()
                 onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
@@ -328,7 +340,9 @@ fun GameMenuHomeScreen(
             },
             state = indexPreferenceState(orientationKey, orientationValues.first(), orientationValues),
             onItemSelected = { index, _ ->
-                SharedPreferencesHelper.getSharedPreferences(orientationContext).edit()
+                SharedPreferencesHelper
+                    .getSharedPreferences(orientationContext)
+                    .edit()
                     .putString(orientationKey, orientationValues[index])
                     .apply()
                 onSetting { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
@@ -365,12 +379,17 @@ fun GameMenuHomeScreen(
                     remember { SettingsManager.turboButtonShown(turboContext, gameMenuRequest.game.systemId) },
                 ),
             onCheckedChange = { shown ->
-                SharedPreferencesHelper.getSharedPreferences(turboContext).edit()
+                SharedPreferencesHelper
+                    .getSharedPreferences(turboContext)
+                    .edit()
                     .putString(
                         SettingsManager.turboButtonSystemKey(turboContext, gameMenuRequest.game.systemId),
-                        if (shown) SettingsManager.FAST_FORWARD_BUTTON_SHOW else SettingsManager.FAST_FORWARD_BUTTON_HIDE,
-                    )
-                    .apply()
+                        if (shown) {
+                            SettingsManager.FAST_FORWARD_BUTTON_SHOW
+                        } else {
+                            SettingsManager.FAST_FORWARD_BUTTON_HIDE
+                        },
+                    ).apply()
                 onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
             },
         )
@@ -408,7 +427,8 @@ fun GameMenuHomeScreen(
 
         // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
         val showCheats = CheatStore.supports(gameMenuRequest.coreConfig.coreID)
-        val showCoreSettings = gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
+        val showCoreSettings =
+            gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
         if (showCheats || showCoreSettings) MenuGroupDivider()
         if (showCheats) {
             LemuroidSettingsMenuLink(
@@ -453,7 +473,9 @@ private fun VolumeDialog(
     val context = LocalContext.current
     val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context) }
     val key = stringResource(R.string.pref_key_game_volume)
-    var volume by remember { mutableFloatStateOf(preferences.getInt(key, SettingsManager.DEFAULT_GAME_VOLUME_STEPS).toFloat()) }
+    var volume by remember {
+        mutableFloatStateOf(preferences.getInt(key, SettingsManager.DEFAULT_GAME_VOLUME_STEPS).toFloat())
+    }
     var mute by remember { mutableStateOf(muted) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -471,7 +493,11 @@ private fun VolumeDialog(
                     )
                     Text(
                         modifier = Modifier.width(56.dp).padding(start = 8.dp),
-                        text = stringResource(R.string.settings_description_fast_forward_volume, volume.roundToInt() * 10),
+                        text =
+                            stringResource(
+                                R.string.settings_description_fast_forward_volume,
+                                volume.roundToInt() * 10,
+                            ),
                     )
                 }
                 Row(
@@ -482,7 +508,10 @@ private fun VolumeDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(checked = mute, onCheckedChange = null)
-                    Text(modifier = Modifier.padding(start = 8.dp), text = stringResource(R.string.game_menu_mute_audio))
+                    Text(
+                        modifier = Modifier.padding(start = 8.dp),
+                        text = stringResource(R.string.game_menu_mute_audio),
+                    )
                 }
             }
         },

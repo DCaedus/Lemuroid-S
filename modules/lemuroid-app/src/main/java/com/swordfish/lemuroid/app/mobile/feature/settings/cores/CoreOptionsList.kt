@@ -1,6 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.cores
 
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
+import android.content.Context
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -22,10 +22,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.alorma.compose.settings.storage.base.SettingValueState
-import android.content.Context
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsPreferenceHelper
 import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
@@ -36,6 +35,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
@@ -54,7 +54,14 @@ fun CoreOptionsList(
     var resetAll by remember { mutableIntStateOf(0) }
     var confirmResetAll by rememberSaveable { mutableStateOf(false) }
 
-    val sections = remember(options) { options.groupBy { it.getSection() }.toSortedMap().values.toList() }
+    val sections =
+        remember(options) {
+            options
+                .groupBy { it.getSection() }
+                .toSortedMap()
+                .values
+                .toList()
+        }
     sections.forEachIndexed { index, section ->
         if (index > 0) SectionDivider()
         section.forEach { CoreOptionRow(coreID, it, lemuroidDefaults, resetAll) }
@@ -174,9 +181,13 @@ private object ResolutionFilter {
     ): List<Pair<GameSystem, String>> {
         val preferences = SharedPreferencesHelper.getSharedPreferences(context)
         val general =
-            preferences.getString(context.getString(R.string.pref_key_shader_filter), SettingsManager.DEFAULT_SHADER_FILTER)
+            preferences.getString(
+                context.getString(R.string.pref_key_shader_filter),
+                SettingsManager.DEFAULT_SHADER_FILTER,
+            )
                 ?: SettingsManager.DEFAULT_SHADER_FILTER
-        return GameSystem.all()
+        return GameSystem
+            .all()
             .filter { system -> system.systemCoreConfigs.any { it.coreID == coreID } }
             .map { system ->
                 val own =
@@ -185,8 +196,7 @@ private object ResolutionFilter {
                         SettingsManager.SYSTEM_DEFAULT,
                     )
                 system to (if (own == SettingsManager.SYSTEM_DEFAULT || own == null) general else own)
-            }
-            .filter { (_, filter) -> filter !in ANY_RESOLUTION }
+            }.filter { (_, filter) -> filter !in ANY_RESOLUTION }
     }
 
     fun isAutomatic(filter: String) = filter in AUTOMATIC

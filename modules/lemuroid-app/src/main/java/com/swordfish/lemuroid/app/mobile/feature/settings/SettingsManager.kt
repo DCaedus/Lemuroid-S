@@ -1,19 +1,22 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings
 
-import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import android.content.Context
 import android.content.SharedPreferences
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
 import com.swordfish.lemuroid.common.math.Fraction
+import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import dagger.Lazy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
-class SettingsManager(private val context: Context, sharedPreferences: Lazy<SharedPreferences>) {
+class SettingsManager(
+    private val context: Context,
+    sharedPreferences: Lazy<SharedPreferences>,
+) {
     private val sharedPreferences by lazy { FlowSharedPreferences(sharedPreferences.get()) }
 
     private fun getString(resId: Int) = context.getString(resId)
@@ -36,7 +39,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
     suspend fun screenFilter(systemDbName: String): String {
         val own =
             withContext(Dispatchers.IO) {
-                sharedPreferences.getString(screenFilterSystemKey(context, systemDbName), SYSTEM_DEFAULT)
+                sharedPreferences
+                    .getString(screenFilterSystemKey(context, systemDbName), SYSTEM_DEFAULT)
                     .asFlow()
                     .first()
             }
@@ -86,11 +90,11 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
     suspend fun showFastForwardButton(systemDbName: String): Boolean {
         val choice =
             withContext(Dispatchers.IO) {
-                sharedPreferences.getString(
-                    fastForwardButtonSystemKey(context, systemDbName),
-                    FAST_FORWARD_BUTTON_DEFAULT,
-                )
-                    .asFlow()
+                sharedPreferences
+                    .getString(
+                        fastForwardButtonSystemKey(context, systemDbName),
+                        FAST_FORWARD_BUTTON_DEFAULT,
+                    ).asFlow()
                     .first()
             }
         return when (choice) {
@@ -118,7 +122,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         default: Boolean,
     ): Boolean =
         withContext(Dispatchers.IO) {
-            sharedPreferences.getBoolean(getString(keyId), default)
+            sharedPreferences
+                .getBoolean(getString(keyId), default)
                 .asFlow()
                 .first()
         }
@@ -128,7 +133,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         default: String,
     ): String =
         withContext(Dispatchers.IO) {
-            sharedPreferences.getString(getString(keyId), default)
+            sharedPreferences
+                .getString(getString(keyId), default)
                 .asFlow()
                 .first()
         }
@@ -138,7 +144,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         default: Set<String>,
     ): Set<String> =
         withContext(Dispatchers.IO) {
-            sharedPreferences.getStringSet(getString(keyId), default)
+            sharedPreferences
+                .getStringSet(getString(keyId), default)
                 .asFlow()
                 .first()
         }
@@ -149,7 +156,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         defaultNumerator: Int,
     ): Float =
         withContext(Dispatchers.IO) {
-            sharedPreferences.getInt(getString(keyId), defaultNumerator)
+            sharedPreferences
+                .getInt(getString(keyId), defaultNumerator)
                 .asFlow()
                 .map { Fraction(it, denominator).floatValue }
                 .first()
@@ -160,7 +168,8 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         default: Int,
     ): Int =
         withContext(Dispatchers.IO) {
-            sharedPreferences.getInt(getString(keyId), default)
+            sharedPreferences
+                .getInt(getString(keyId), default)
                 .asFlow()
                 .first()
         }
@@ -170,6 +179,7 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         const val DEFAULT_FAST_FORWARD_VOLUME_STEPS = 2
         const val DEFAULT_FAST_FORWARD_AUDIO = "lower"
         const val HD_FILTER = "hd"
+
         /** Lemuroid-S: Sharp: faithful, the lightest, and right at any resolution. */
         const val DEFAULT_SHADER_FILTER = "sharp"
         const val DEFAULT_HD_MODE_QUALITY = 0
@@ -204,7 +214,12 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
             systemDbName: String,
         ): Boolean {
             val preferences = SharedPreferencesHelper.getSharedPreferences(context)
-            return when (preferences.getString(turboButtonSystemKey(context, systemDbName), FAST_FORWARD_BUTTON_DEFAULT)) {
+            return when (
+                preferences.getString(
+                    turboButtonSystemKey(context, systemDbName),
+                    FAST_FORWARD_BUTTON_DEFAULT,
+                )
+            ) {
                 FAST_FORWARD_BUTTON_SHOW -> true
                 FAST_FORWARD_BUTTON_HIDE -> false
                 else -> preferences.getBoolean(context.getString(R.string.pref_key_turbo_button), true)

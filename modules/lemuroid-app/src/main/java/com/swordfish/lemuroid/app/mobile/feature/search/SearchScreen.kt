@@ -1,7 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.feature.search
 
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGamesCollection
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidViewMode
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -22,6 +20,8 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidEmptyView
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameListRow
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGamesCollection
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidViewMode
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 
 @Composable

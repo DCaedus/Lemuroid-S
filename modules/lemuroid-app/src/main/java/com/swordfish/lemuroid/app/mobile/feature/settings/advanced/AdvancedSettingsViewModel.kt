@@ -14,9 +14,8 @@ class AdvancedSettingsViewModel(
         private val appContext: Context,
         private val settingsInteractor: SettingsInteractor,
     ) : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return AdvancedSettingsViewModel(appContext, settingsInteractor) as T
-        }
+        override fun <T : ViewModel> create(modelClass: Class<T>): T =
+            AdvancedSettingsViewModel(appContext, settingsInteractor) as T
     }
 
     fun resetAllSettings() {

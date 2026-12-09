@@ -34,8 +34,8 @@ private fun systemButtonPosition(
     return if (landscape && landscapePosition != null) landscapePosition else position
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonSelect(
     position: Int = 0,
     landscapePosition: Int? = null,
@@ -48,8 +48,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonSelect(
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonL1() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(90f),
@@ -58,8 +58,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonL1() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonL2() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f),
@@ -68,8 +68,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonL2() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonR1() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(90f),
@@ -78,8 +78,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonR1() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonR2() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(60f),
@@ -88,8 +88,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonR2() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonL() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(120f),
@@ -98,8 +98,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonL() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonR() {
     LemuroidControlButton(
         modifier = Modifier.radialPosition(60f),
@@ -108,8 +108,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonR() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(
     position: Int = 0,
     landscapePosition: Int? = null,
@@ -156,8 +156,8 @@ fun PadKitScope.FunctionButtonsSpeed() {
     }
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryAnalogLeft() {
     padKit.LemuroidControlAnalog(
         modifier =
@@ -169,8 +169,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryAnalogLeft() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryAnalogRight() {
     padKit.LemuroidControlAnalog(
         modifier =
@@ -182,8 +182,8 @@ fun LayoutRadialSecondaryDialsScope.SecondaryAnalogRight() {
     )
 }
 
-context(padKit: PadKitScope)
 @Composable
+context(padKit: PadKitScope)
 fun LayoutRadialSecondaryDialsScope.SecondaryButtonCoin(
     position: Int = 0,
     landscapePosition: Int? = null,

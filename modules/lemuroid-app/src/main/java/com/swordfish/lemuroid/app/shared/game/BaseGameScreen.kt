@@ -1,33 +1,33 @@
 package com.swordfish.lemuroid.app.shared.game
 
 import androidx.compose.animation.AnimatedVisibility
-import kotlinx.coroutines.delay
-import com.swordfish.lemuroid.R
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.graphics.Color
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.background
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelRetroGameView
+import kotlinx.coroutines.delay
 
 @Composable
 fun BaseGameScreen(
@@ -35,7 +35,8 @@ fun BaseGameScreen(
     gameScreen: @Composable (BaseGameScreenViewModel) -> Unit,
 ) {
     val gameState =
-        viewModel.getGameState()
+        viewModel
+            .getGameState()
             .collectAsState(GameViewModelRetroGameView.GameState.Uninitialized)
             .value
 

@@ -141,7 +141,8 @@ abstract class LemuroidApplicationModule {
         @PerApp
         @JvmStatic
         fun retrogradeDb(app: LemuroidApplication) =
-            Room.databaseBuilder(app, RetrogradeDatabase::class.java, RetrogradeDatabase.DB_NAME)
+            Room
+                .databaseBuilder(app, RetrogradeDatabase::class.java, RetrogradeDatabase.DB_NAME)
                 .addCallback(GameSearchDao.CALLBACK)
                 .addMigrations(
                     GameSearchDao.MIGRATION,
@@ -149,8 +150,7 @@ abstract class LemuroidApplicationModule {
                     Migrations.VERSION_9_10,
                     Migrations.VERSION_10_11,
                     Migrations.VERSION_11_12,
-                )
-                .fallbackToDestructiveMigration()
+                ).fallbackToDestructiveMigration()
                 .build()
 
         @Provides
@@ -198,7 +198,8 @@ abstract class LemuroidApplicationModule {
         @PerApp
         @JvmStatic
         fun okHttpClient(): OkHttpClient =
-            OkHttpClient.Builder()
+            OkHttpClient
+                .Builder()
                 .connectTimeout(1, TimeUnit.MINUTES)
                 .readTimeout(1, TimeUnit.MINUTES)
                 .build()
@@ -207,7 +208,8 @@ abstract class LemuroidApplicationModule {
         @PerApp
         @JvmStatic
         fun retrofit(): Retrofit =
-            Retrofit.Builder()
+            Retrofit
+                .Builder()
                 .baseUrl("https://example.com")
                 .addConverterFactory(
                     object : Converter.Factory() {
@@ -229,8 +231,7 @@ abstract class LemuroidApplicationModule {
                             return null
                         }
                     },
-                )
-                .build()
+                ).build()
 
         @Provides
         @PerApp

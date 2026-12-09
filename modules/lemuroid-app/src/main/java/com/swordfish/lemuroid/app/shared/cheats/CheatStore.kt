@@ -23,16 +23,21 @@ import java.util.concurrent.TimeUnit
  *
  * Without the Lemuroid-S folder, the files are kept in the app's own storage instead.
  */
-class CheatStore(private val appContext: Context) {
+class CheatStore(
+    private val appContext: Context,
+) {
     sealed class Result {
-        data class Found(val cheats: List<Cheat>) : Result()
+        data class Found(
+            val cheats: List<Cheat>,
+        ) : Result()
 
         /** The game's cheats are in the database, but couldn't be downloaded (no connection...). */
         object DownloadFailed : Result()
     }
 
     private val httpClient by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient
+            .Builder()
             .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .build()
@@ -43,8 +48,10 @@ class CheatStore(private val appContext: Context) {
         val system = systemOf(game) ?: return Result.Found(emptyList())
         when (val local = readLocal(system, game)) {
             is Local.Found -> return Result.Found(ChtFile.parse(local.text))
+
             // Lemuroid-S: the file may be there: never download over it (the user's cheats would go).
             Local.Unreadable -> return Result.Found(emptyList())
+
             Local.Missing -> Unit
         }
         val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
@@ -223,17 +230,22 @@ class CheatStore(private val appContext: Context) {
         system: GameSystem,
         create: Boolean = false,
     ): DocumentFolder? =
-        MainFolder(appContext).folder(MainFolder.CHEATS, MainFolder.SYSTEM_FOLDERS[system.id] ?: system.id.dbname, create = create)
+        MainFolder(
+            appContext,
+        ).folder(MainFolder.CHEATS, MainFolder.SYSTEM_FOLDERS[system.id] ?: system.id.dbname, create = create)
 
     private fun mainFolderIsSet(): Boolean = MainFolder(appContext).isSet()
 
     private fun localFile(
         system: GameSystem,
         game: Game,
-    ): File = File(File(File(appContext.getExternalFilesDir(null), MainFolder.CHEATS), system.id.dbname), fileName(game))
+    ): File =
+        File(File(File(appContext.getExternalFilesDir(null), MainFolder.CHEATS), system.id.dbname), fileName(game))
 
     private sealed class Local {
-        class Found(val text: String) : Local()
+        class Found(
+            val text: String,
+        ) : Local()
 
         object Missing : Local()
 
@@ -254,7 +266,9 @@ class CheatStore(private val appContext: Context) {
             val root = MainFolder(appContext).getRoot() ?: return@runCatching Local.Unreadable
             val systemFolder = MainFolder.SYSTEM_FOLDERS[system.id] ?: system.id.dbname
             // No cheats folder for the system yet: no file.
-            val folder = root.subFolder(listOf(MainFolder.CHEATS, systemFolder), create = false) ?: return@runCatching Local.Missing
+            val folder =
+                root.subFolder(listOf(MainFolder.CHEATS, systemFolder), create = false)
+                    ?: return@runCatching Local.Missing
             val bytes = folder.read(fileName(game))
             if (bytes != null) {
                 Local.Found(bytes.toString(Charsets.UTF_8))

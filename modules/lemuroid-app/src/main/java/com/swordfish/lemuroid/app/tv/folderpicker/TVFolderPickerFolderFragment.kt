@@ -57,7 +57,8 @@ class TVFolderPickerFolderFragment : GuidedStepSupportFragment() {
     ) {
         super.onCreateActions(actions, savedInstanceState)
 
-        directory.listFiles()
+        directory
+            .listFiles()
             ?.filter { it.isDirectory }
             ?.forEach {
                 addAction(actions, ACTION_NAVIGATE, it.name, it.absolutePath)
@@ -75,8 +76,14 @@ class TVFolderPickerFolderFragment : GuidedStepSupportFragment() {
                 activity?.setResult(Activity.RESULT_OK, resultIntent)
                 activity?.finish()
             }
-            ACTION_CANCEL -> activity?.finish()
-            else -> (activity as TVFolderPickerActivity).navigateTo(action.description.toString())
+
+            ACTION_CANCEL -> {
+                activity?.finish()
+            }
+
+            else -> {
+                (activity as TVFolderPickerActivity).navigateTo(action.description.toString())
+            }
         }
     }
 
@@ -87,7 +94,8 @@ class TVFolderPickerFolderFragment : GuidedStepSupportFragment() {
         desc: String,
     ) {
         actions.add(
-            GuidedAction.Builder(activity)
+            GuidedAction
+                .Builder(activity)
                 .id(id)
                 .title(title)
                 .description(desc)

@@ -18,22 +18,21 @@ import java.io.File
  * while the folder can't be reached (not chosen yet, access lost); those files move into the
  * folder as soon as it is available again.
  */
-class ExternalSavesStorage(private val appContext: Context) {
+class ExternalSavesStorage(
+    private val appContext: Context,
+) {
     val mainFolder = MainFolder(appContext)
 
     /** Folder for [game]'s battery save, or null if the Lemuroid-S folder can't be reached. */
-    fun savesFolder(game: Game): SaveFolder? {
-        return mainFolder.folder(MainFolder.SAVES, systemFolder(game))?.let { SaveFolder.Document(it) }
-    }
+    fun savesFolder(game: Game): SaveFolder? =
+        mainFolder.folder(MainFolder.SAVES, systemFolder(game))?.let { SaveFolder.Document(it) }
 
     /** Folder for [game]'s save states, or null if the Lemuroid-S folder can't be reached. */
     @Suppress("UNUSED_PARAMETER")
     fun statesFolder(
         game: Game,
         coreName: String,
-    ): SaveFolder? {
-        return mainFolder.folder(MainFolder.STATES, systemFolder(game))?.let { SaveFolder.Document(it) }
-    }
+    ): SaveFolder? = mainFolder.folder(MainFolder.STATES, systemFolder(game))?.let { SaveFolder.Document(it) }
 
     /**
      * Where "Import Saves from other Emulators" puts files whose system isn't known, as they are:
@@ -56,14 +55,18 @@ class ExternalSavesStorage(private val appContext: Context) {
         return mainFolder.folder(kind, systemFolder)?.let { SaveFolder.Document(it) }
     }
 
-    private fun importFolder(mainFolderName: String): SaveFolder? {
-        return mainFolder.folder(mainFolderName)?.let { SaveFolder.Document(it) }
-    }
+    private fun importFolder(mainFolderName: String): SaveFolder? =
+        mainFolder.folder(mainFolderName)?.let {
+            SaveFolder.Document(it)
+        }
 
     private fun systemFolder(game: Game): String = MainFolder.systemFolderName(game.systemId)
 
     /** A save file found in the chosen folder. */
-    data class ExternalFile(val data: ByteArray, val lastModified: Long)
+    data class ExternalFile(
+        val data: ByteArray,
+        val lastModified: Long,
+    )
 
     /**
      * A folder holding saves or states. Its file listing is read once and remembered until the
@@ -103,10 +106,13 @@ class ExternalSavesStorage(private val appContext: Context) {
             return if (rename(fileName, backupName)) backupName else null
         }
 
-        class Local(private val directory: File) : SaveFolder {
-            override fun lastModifiedTimes(): Map<String, Long> {
-                return directory.listFiles()?.associate { it.name to it.lastModified() } ?: emptyMap()
-            }
+        class Local(
+            private val directory: File,
+        ) : SaveFolder {
+            override fun lastModifiedTimes(): Map<String, Long> =
+                directory.listFiles()?.associate {
+                    it.name to it.lastModified()
+                } ?: emptyMap()
 
             override fun read(fileName: String): ExternalFile? {
                 val file = File(directory, fileName)
@@ -136,13 +142,14 @@ class ExternalSavesStorage(private val appContext: Context) {
             }
         }
 
-        class Document(private val folder: DocumentFolder) : SaveFolder {
+        class Document(
+            private val folder: DocumentFolder,
+        ) : SaveFolder {
             @Volatile
             private var listing: Map<String, DocumentFolder.Child>? = null
 
-            private fun children(): Map<String, DocumentFolder.Child> {
-                return listing ?: folder.children().also { listing = it }
-            }
+            private fun children(): Map<String, DocumentFolder.Child> =
+                listing ?: folder.children().also { listing = it }
 
             override fun lastModifiedTimes(): Map<String, Long> {
                 val children = children()
@@ -204,15 +211,14 @@ class ExternalSavesStorage(private val appContext: Context) {
         inline fun <T> safely(
             what: String,
             block: () -> T,
-        ): T? {
-            return runCatching(block)
+        ): T? =
+            runCatching(block)
                 .onFailure {
                     Timber.w(it, "External saves: $what failed")
                     // Lemuroid-S: a remembered folder may have been deleted or moved outside the app;
                     // look folders up again next time instead of failing until the app restarts.
-                    com.swordfish.lemuroid.lib.storage.DocumentFolder.clearKnownFolders()
-                }
-                .getOrNull()
-        }
+                    com.swordfish.lemuroid.lib.storage.DocumentFolder
+                        .clearKnownFolders()
+                }.getOrNull()
     }
 }

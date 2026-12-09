@@ -29,7 +29,10 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.flow.Flow
 
 /** Lemuroid-S: a game's id and score. */
-data class GameIdScore(val id: Int, val score: Int?)
+data class GameIdScore(
+    val id: Int,
+    val score: Int?,
+)
 
 @Dao
 interface GameDao {
@@ -148,4 +151,7 @@ interface GameDao {
     fun update(games: List<Game>)
 }
 
-data class SystemCount(val systemId: String, val count: Int)
+data class SystemCount(
+    val systemId: String,
+    val count: Int,
+)

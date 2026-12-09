@@ -15,9 +15,9 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
-import dagger.multibindings.ClassKey
 import dagger.Binds
 import dagger.android.AndroidInjector
+import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
 import timber.log.Timber
 import javax.inject.Inject
@@ -26,8 +26,10 @@ import javax.inject.Inject
  * Runs "Import Saves from other Emulators" in the background, like the library scan, so the app
  * shows the same "working" animation and the import isn't interrupted by leaving the screen.
  */
-class SavesImportWork(context: Context, workerParams: WorkerParameters) :
-    CoroutineWorker(context, workerParams) {
+class SavesImportWork(
+    context: Context,
+    workerParams: WorkerParameters,
+) : CoroutineWorker(context, workerParams) {
     @Inject
     lateinit var savesImporter: SavesImporter
 

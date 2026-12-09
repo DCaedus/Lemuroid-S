@@ -50,10 +50,15 @@ object CheatIndex {
         }
 
     private fun baseName(name: String): String =
-        name.replace(TAGS, "").lowercase(Locale.ROOT).replace("&", "and").replace(NOT_ALPHANUMERIC, "")
+        name
+            .replace(TAGS, "")
+            .lowercase(Locale.ROOT)
+            .replace("&", "and")
+            .replace(NOT_ALPHANUMERIC, "")
 
     private fun regions(name: String): Set<String> =
-        TAG_CONTENT.findAll(name)
+        TAG_CONTENT
+            .findAll(name)
             .flatMap { it.groupValues[1].split(',') }
             .mapNotNull { REGIONS[it.trim().lowercase(Locale.ROOT)] }
             .toSet()
@@ -85,13 +90,35 @@ object CheatIndex {
 
     private val REGIONS =
         mapOf(
-            "usa" to "usa", "us" to "usa", "u" to "usa", "ntsc-u" to "usa",
-            "europe" to "europe", "eu" to "europe", "eur" to "europe", "e" to "europe", "pal" to "europe",
-            "uk" to "europe", "germany" to "europe", "france" to "europe", "spain" to "europe",
-            "italy" to "europe", "g" to "europe", "f" to "europe", "s" to "europe", "i" to "europe",
-            "japan" to "japan", "jp" to "japan", "jpn" to "japan", "j" to "japan", "ntsc-j" to "japan",
-            "korea" to "korea", "k" to "korea", "asia" to "asia", "china" to "china",
-            "brazil" to "brazil", "australia" to "europe",
+            "usa" to "usa",
+            "us" to "usa",
+            "u" to "usa",
+            "ntsc-u" to "usa",
+            "europe" to "europe",
+            "eu" to "europe",
+            "eur" to "europe",
+            "e" to "europe",
+            "pal" to "europe",
+            "uk" to "europe",
+            "germany" to "europe",
+            "france" to "europe",
+            "spain" to "europe",
+            "italy" to "europe",
+            "g" to "europe",
+            "f" to "europe",
+            "s" to "europe",
+            "i" to "europe",
+            "japan" to "japan",
+            "jp" to "japan",
+            "jpn" to "japan",
+            "j" to "japan",
+            "ntsc-j" to "japan",
+            "korea" to "korea",
+            "k" to "korea",
+            "asia" to "asia",
+            "china" to "china",
+            "brazil" to "brazil",
+            "australia" to "europe",
             "world" to WORLD,
         )
 }

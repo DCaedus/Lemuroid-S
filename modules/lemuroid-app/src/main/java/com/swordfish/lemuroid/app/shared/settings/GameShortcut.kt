@@ -2,9 +2,9 @@ package com.swordfish.lemuroid.app.shared.settings
 
 import android.content.Context
 import android.view.InputDevice
+import android.view.KeyEvent
 import androidx.annotation.StringRes
 import com.swordfish.lemuroid.R
-import android.view.KeyEvent
 import com.swordfish.lemuroid.app.shared.input.InputKey
 
 data class GameShortcut(

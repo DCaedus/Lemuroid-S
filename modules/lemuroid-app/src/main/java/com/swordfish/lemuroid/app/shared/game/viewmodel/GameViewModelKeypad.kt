@@ -18,16 +18,27 @@ class GameViewModelKeypad(
 ) {
     sealed interface Action {
         /** A RetroPad button (an Android key code), pressed while the key is. */
-        data class Button(val keyCode: Int) : Action
+        data class Button(
+            val keyCode: Int,
+        ) : Action
 
         /** A stick pushed to ([x], [y]) while the key is pressed (libretro directions: y down). */
-        data class Stick(val source: Int, val x: Float, val y: Float) : Action
+        data class Stick(
+            val source: Int,
+            val x: Float,
+            val y: Float,
+        ) : Action
 
         /** A key of the core's keyboard (a libretro key code, which is the ASCII value here). */
-        data class Keyboard(val keyCode: Int) : Action
+        data class Keyboard(
+            val keyCode: Int,
+        ) : Action
     }
 
-    data class Key(val label: String, val action: Action)
+    data class Key(
+        val label: String,
+        val action: Action,
+    )
 
     /** The 12 keys, in rows of 3 (1 2 3 / 4 5 6 / 7 8 9 / bottom row), or null: no keypad. */
     val keys: List<Key>? = keysFor(coreID)
@@ -48,6 +59,7 @@ class GameViewModelKeypad(
             is Action.Button -> {
                 view.sendRawKeyEvent(if (pressed) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP, action.keyCode)
             }
+
             is Action.Stick -> {
                 if (pressed) {
                     view.sendMotionEvent(action.source, action.x, action.y)
@@ -55,7 +67,10 @@ class GameViewModelKeypad(
                     view.sendMotionEvent(action.source, 0f, 0f)
                 }
             }
-            is Action.Keyboard -> view.sendKeyboardEvent(pressed, action.keyCode)
+
+            is Action.Keyboard -> {
+                view.sendKeyboardEvent(pressed, action.keyCode)
+            }
         }
     }
 
@@ -83,7 +98,7 @@ class GameViewModelKeypad(
             when (coreID) {
                 // Gearcoleco: the RetroPad buttons, plus the left stick for 9 (up or down) and 0
                 // (left or right).
-                CoreID.GEARCOLECO ->
+                CoreID.GEARCOLECO -> {
                     listOf(
                         button("1", KeyEvent.KEYCODE_BUTTON_Y),
                         button("2", KeyEvent.KEYCODE_BUTTON_X),
@@ -98,8 +113,10 @@ class GameViewModelKeypad(
                         stick("0", GLRetroView.MOTION_SOURCE_ANALOG_LEFT, 1f, 0f),
                         button("#", KeyEvent.KEYCODE_BUTTON_SELECT),
                     )
+                }
+
                 // FreeIntv: its keyboard, the keys 0-9, [ (Clear) and ] (Enter).
-                CoreID.FREEINTV ->
+                CoreID.FREEINTV -> {
                     listOf(
                         keyboard("1", '1'),
                         keyboard("2", '2'),
@@ -114,6 +131,8 @@ class GameViewModelKeypad(
                         keyboard("0", '0'),
                         keyboard("ENT", ']'),
                     )
+                }
+
                 // a5200: the right stick is a keypad around 5 (pushed towards a key presses it), and
                 // the RetroPad buttons do 0, 5, * and #.
                 CoreID.A5200 -> {
@@ -133,7 +152,10 @@ class GameViewModelKeypad(
                         button("#", KeyEvent.KEYCODE_BUTTON_X),
                     )
                 }
-                else -> null
+
+                else -> {
+                    null
+                }
             }
     }
 }

@@ -13,11 +13,11 @@ import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.storage.LowStorage
 import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
-import com.swordfish.lemuroid.lib.storage.LowStorage
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -26,8 +26,10 @@ import javax.inject.Inject
  * library that doesn't have it yet (from
  * "Download cores and covers"), instead of waiting for each game to show up on screen.
  */
-class CoversDownloadWork(context: Context, workerParams: WorkerParameters) :
-    CoroutineWorker(context, workerParams) {
+class CoversDownloadWork(
+    context: Context,
+    workerParams: WorkerParameters,
+) : CoroutineWorker(context, workerParams) {
     @Inject
     lateinit var retrogradeDatabase: RetrogradeDatabase
 

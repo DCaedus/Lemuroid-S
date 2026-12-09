@@ -196,9 +196,8 @@ class StatesManager(
         }.getOrDefault(SaveState.Metadata())
     }
 
-    private fun encodeMetadata(metadata: SaveState.Metadata): String {
-        return Json.encodeToString(SaveState.Metadata.serializer(), metadata)
-    }
+    private fun encodeMetadata(metadata: SaveState.Metadata): String =
+        Json.encodeToString(SaveState.Metadata.serializer(), metadata)
 
     private fun metadataName(stateFileName: String) = "$stateFileName.metadata"
 
@@ -229,7 +228,9 @@ class StatesManager(
             val folderTime = folderTimes[file.name]
             // The copy in app storage exists because a write to the folder failed: it wins unless the
             // folder's copy is clearly newer.
-            if (file.length() > 0 && (folderTime == null || folderTime <= file.lastModified() + SavesManager.SYNC_TOLERANCE_MS)) {
+            if (file.length() > 0 &&
+                (folderTime == null || folderTime <= file.lastModified() + SavesManager.SYNC_TOLERANCE_MS)
+            ) {
                 folder.write(file.name, file.readBytes())
             }
             file.delete()

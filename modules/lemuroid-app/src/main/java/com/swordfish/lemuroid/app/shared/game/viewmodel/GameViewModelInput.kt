@@ -1,7 +1,5 @@
 package com.swordfish.lemuroid.app.shared.game.viewmodel
 
-import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
-import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
 import android.content.Context
 import android.graphics.PointF
 import android.view.InputDevice
@@ -11,6 +9,8 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
+import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.input.InputKey
 import com.swordfish.lemuroid.app.shared.input.inputclass.getInputClass
@@ -24,15 +24,15 @@ import com.swordfish.lemuroid.common.kotlin.filterNotNullValues
 import com.swordfish.lemuroid.common.kotlin.toIndexedMap
 import com.swordfish.lemuroid.common.kotlin.zipOnKeys
 import com.swordfish.lemuroid.lib.controller.ControllerConfig
+import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.libretrodroid.Controller
-import com.swordfish.lemuroid.lib.library.CoreID
-import com.swordfish.libretrodroid.Variable
 import com.swordfish.libretrodroid.GLRetroView
 import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_LEFT
 import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_RIGHT
 import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_DPAD
+import com.swordfish.libretrodroid.Variable
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -63,20 +63,16 @@ class GameViewModelInput(
     private val sideEffects: GameViewModelSideEffects,
     private val scope: CoroutineScope,
 ) : DefaultLifecycleObserver {
-
     private val controllerConfigsState = MutableStateFlow<Map<Int, ControllerConfig>>(mapOf())
     private val keyEventsFlow: MutableSharedFlow<KeyEvent?> = MutableSharedFlow()
     private val motionEventsFlow: MutableSharedFlow<MotionEvent> = MutableSharedFlow()
 
-    fun getAllTiltConfigurations(): List<TiltConfiguration> {
-        return controllerConfigsState.value[0]
+    fun getAllTiltConfigurations(): List<TiltConfiguration> =
+        controllerConfigsState.value[0]
             ?.tiltConfigurations
             ?: emptyList()
-    }
 
-    fun getControllerConfigState(): Flow<Map<Int, ControllerConfig>> {
-        return controllerConfigsState
-    }
+    fun getControllerConfigState(): Flow<Map<Int, ControllerConfig>> = controllerConfigsState
 
     private fun sendStickMotions(
         event: MotionEvent,
@@ -176,9 +172,7 @@ class GameViewModelInput(
         event: MotionEvent,
         xAxis: Int,
         yAxis: Int,
-    ): PointF {
-        return PointF(event.getAxisValue(xAxis), event.getAxisValue(yAxis))
-    }
+    ): PointF = PointF(event.getAxisValue(xAxis), event.getAxisValue(yAxis))
 
     fun sendKeyEvent(
         keyCode: Int,
@@ -200,13 +194,12 @@ class GameViewModelInput(
         return true
     }
 
-    fun getEnabledInputDevices(): Flow<List<InputDevice>> {
-        return inputDeviceManager.getEnabledInputsObservable()
-    }
+    fun getEnabledInputDevices(): Flow<List<InputDevice>> = inputDeviceManager.getEnabledInputsObservable()
 
     private fun updateControllers(controllers: Map<Int, ControllerConfig>) {
         retroGameView.retroGameView
-            ?.getControllers()?.toIndexedMap()
+            ?.getControllers()
+            ?.toIndexedMap()
             ?.zipOnKeys(controllers, this::findControllerId)
             ?.filterNotNullValues()
             ?.forEach { (port, controllerId) ->
@@ -228,15 +221,14 @@ class GameViewModelInput(
     private fun findControllerId(
         supported: Array<Controller>,
         controllerConfig: ControllerConfig,
-    ): Int? {
-        return supported
+    ): Int? =
+        supported
             .firstOrNull { controller ->
                 sequenceOf(
                     controller.id == controllerConfig.libretroId,
                     controller.description == controllerConfig.libretroDescriptor,
                 ).any { it }
             }?.id
-    }
 
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
@@ -274,14 +266,14 @@ class GameViewModelInput(
     }
 
     private suspend fun initializeGamePadShortcutsFlow() {
-        inputDeviceManager.getGameShortcutsObservable()
+        inputDeviceManager
+            .getGameShortcutsObservable()
             .distinctUntilChanged()
             .safeCollect { allShortcuts ->
                 allShortcuts.values
                     .firstNotNullOfOrNull { shortcuts ->
                         shortcuts.firstOrNull { it.type == GameShortcutType.MENU }
-                    }
-                    ?.let {
+                    }?.let {
                         val message =
                             appContext.resources.getString(
                                 R.string.game_toast_settings_button_using_gamepad,
@@ -349,7 +341,9 @@ class GameViewModelInput(
 
                     shortcuts[device]?.forEach { shortcut ->
                         if (shortcut.type == GameShortcutType.TURBO) return@forEach
-                        if (newlyPressed && shortcut.keys.isNotEmpty() && devicePressedKeys.containsAll(shortcut.keys)) {
+                        if (newlyPressed && shortcut.keys.isNotEmpty() &&
+                            devicePressedKeys.containsAll(shortcut.keys)
+                        ) {
                             when (shortcut.type) {
                                 GameShortcutType.MENU -> sideEffects.showMenu(tilt, this)
                                 GameShortcutType.QUICK_LOAD -> sideEffects.loadQuickSave()

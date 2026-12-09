@@ -9,7 +9,9 @@ import dagger.Lazy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class ControllerConfigsManager(private val sharedPreferences: Lazy<SharedPreferences>) {
+class ControllerConfigsManager(
+    private val sharedPreferences: Lazy<SharedPreferences>,
+) {
     /**
      * Lemuroid-S: what the "Automatic" controller type picks for the game (see
      * AutomaticControllerDetector): [sixButtons] for 3/4 or 6 buttons, [vertical] for WonderSwan's
@@ -36,11 +38,17 @@ class ControllerConfigsManager(private val sharedPreferences: Lazy<SharedPrefere
                     val currentController =
                         if (automatic && chosen == AUTOMATIC) {
                             when {
-                                controllers.any { it.name == PORTRAIT } ->
+                                controllers.any { it.name == PORTRAIT } -> {
                                     controllers.firstOrNull { (it.name == PORTRAIT) == (vertical == true) }
-                                sixButtons != null ->
+                                }
+
+                                sixButtons != null -> {
                                     controllers.firstOrNull { (it.name == SIX_BUTTONS) == sixButtons }
-                                else -> null
+                                }
+
+                                else -> {
+                                    null
+                                }
                             } ?: controllers.first()
                         } else {
                             controllers.firstOrNull { it.name == chosen } ?: controllers.first()
@@ -58,7 +66,11 @@ class ControllerConfigsManager(private val sharedPreferences: Lazy<SharedPrefere
         withContext(Dispatchers.IO) {
             val controllers = systemCoreConfig.controllerConfigs[0] ?: return@withContext false
             if (!supportsAutomatic(0, controllers)) return@withContext false
-            val name = sharedPreferences.get().getString(getSharedPreferencesId(systemId.dbname, systemCoreConfig.coreID, 0), null)
+            val name =
+                sharedPreferences.get().getString(
+                    getSharedPreferencesId(systemId.dbname, systemCoreConfig.coreID, 0),
+                    null,
+                )
             name == null || name == AUTOMATIC
         }
 

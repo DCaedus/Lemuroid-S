@@ -19,12 +19,12 @@
 
 package com.swordfish.lemuroid.ext.feature.core
 
-import com.swordfish.lemuroid.lib.core.NativeLibraries
 import android.content.Context
 import android.content.SharedPreferences
 import com.swordfish.lemuroid.common.files.safeDelete
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresRelease
+import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
@@ -51,7 +51,8 @@ class CoreUpdaterImpl(
         coreIDs: List<CoreID>,
     ) {
         val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
-        coreIDs.asFlow()
+        coreIDs
+            .asFlow()
             .onEach { retrieveAssets(it, sharedPreferences) }
             .onEach { retrieveFile(context, it) }
             .collect()
@@ -84,7 +85,8 @@ class CoreUpdaterImpl(
         coreID: CoreID,
         sharedPreferences: SharedPreferences,
     ) {
-        CoreID.getAssetManager(coreID)
+        CoreID
+            .getAssetManager(coreID)
             .retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences)
     }
 
@@ -171,7 +173,8 @@ class CoreUpdaterImpl(
     /** Temporary download files old enough that no download is still writing them. */
     private fun deleteStaleDownloads(coresDirectory: File) {
         val limit = System.currentTimeMillis() - STALE_DOWNLOAD_MS
-        coresDirectory.listFiles()
+        coresDirectory
+            .listFiles()
             ?.filter { it.name.endsWith(".download") && it.lastModified() < limit }
             ?.forEach { it.safeDelete() }
     }
@@ -185,7 +188,8 @@ class CoreUpdaterImpl(
         mainCoresDirectory: File,
         applicationVersion: String,
     ) {
-        mainCoresDirectory.listFiles()
+        mainCoresDirectory
+            .listFiles()
             ?.filter { it.name != applicationVersion }
             ?.forEach { it.deleteRecursively() }
     }

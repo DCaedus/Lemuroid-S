@@ -6,7 +6,9 @@ import java.io.File
 
 /** Google Play updates the app itself: the GitHub updater (free version) is not part of this build. */
 @Suppress("UNUSED_PARAMETER")
-class AppUpdater(context: Context) {
+class AppUpdater(
+    context: Context,
+) {
     data class Release(
         val version: String,
         val notes: String,

@@ -119,7 +119,6 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
     }
 
     companion object {
-
         fun pickFolder(context: Context) {
             context.startActivity(Intent(context, StorageFrameworkPickerLauncher::class.java))
         }

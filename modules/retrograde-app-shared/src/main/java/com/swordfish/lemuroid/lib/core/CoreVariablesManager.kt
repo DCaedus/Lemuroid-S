@@ -9,7 +9,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.security.InvalidParameterException
 
-class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences>) {
+class CoreVariablesManager(
+    private val sharedPreferences: Lazy<SharedPreferences>,
+) {
     suspend fun getOptionsForCore(
         systemID: SystemID,
         systemCoreConfig: SystemCoreConfig,
@@ -30,13 +32,15 @@ class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences
             .filter { ExposedSetting.GAME !in it.key }
     }
 
-    private fun convertMapToCoreVariables(variablesMap: Map<String, String>): List<CoreVariable> {
-        return variablesMap.entries.map { CoreVariable(it.key, it.value) }
-    }
+    private fun convertMapToCoreVariables(variablesMap: Map<String, String>): List<CoreVariable> =
+        variablesMap.entries.map {
+            CoreVariable(it.key, it.value)
+        }
 
-    private fun convertCoreVariablesToMap(coreVariables: List<CoreVariable>): Map<String, String> {
-        return coreVariables.associate { it.key to it.value }
-    }
+    private fun convertCoreVariablesToMap(coreVariables: List<CoreVariable>): Map<String, String> =
+        coreVariables.associate {
+            it.key to it.value
+        }
 
     private suspend fun retrieveCustomCoreVariables(
         systemID: SystemID,
@@ -50,7 +54,10 @@ class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences
                 (exposedKeys + exposedAdvancedKeys)
                     .associateBy { computeSharedPreferenceKey(it.key, systemCoreConfig.coreID.coreName) }
 
-            sharedPreferences.get().all.filter { it.key in settings }
+            sharedPreferences
+                .get()
+                .all
+                .filter { it.key in settings }
                 .mapNotNull { (key, value) ->
                     val result =
                         when (value!!) {
@@ -68,7 +75,10 @@ class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences
 
     /** The values [setting] offers, or null when it offers all the core's. */
     private fun allowedValues(setting: ExposedSetting): Set<String>? =
-        setting.values.map { it.key }.takeIf { it.isNotEmpty() }?.toSet() ?: setting.offeredValues?.toSet()
+        setting.values
+            .map { it.key }
+            .takeIf { it.isNotEmpty() }
+            ?.toSet() ?: setting.offeredValues?.toSet()
 
     companion object {
         private const val RETRO_OPTION_PREFIX = "cv"
@@ -77,19 +87,13 @@ class CoreVariablesManager(private val sharedPreferences: Lazy<SharedPreferences
         fun computeSharedPreferenceKey(
             retroVariableName: String,
             coreName: String,
-        ): String {
-            return "${computeSharedPreferencesPrefix(coreName)}$retroVariableName"
-        }
+        ): String = "${computeSharedPreferencesPrefix(coreName)}$retroVariableName"
 
         fun computeOriginalKey(
             sharedPreferencesKey: String,
             coreName: String,
-        ): String {
-            return sharedPreferencesKey.replace(computeSharedPreferencesPrefix(coreName), "")
-        }
+        ): String = sharedPreferencesKey.replace(computeSharedPreferencesPrefix(coreName), "")
 
-        private fun computeSharedPreferencesPrefix(coreName: String): String {
-            return "${RETRO_OPTION_PREFIX}_${coreName}_"
-        }
+        private fun computeSharedPreferencesPrefix(coreName: String): String = "${RETRO_OPTION_PREFIX}_${coreName}_"
     }
 }

@@ -21,13 +21,15 @@ data class Cheat(
     companion object {
         /** A code typed by the user, one line per code line, as stored in .cht files ("line+line"). */
         fun codeFromLines(text: String): String =
-            text.lines()
+            text
+                .lines()
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }
                 .joinToString(CODE_SEPARATOR)
 
         /** [code]'s lines, for showing it. */
-        fun codeLines(code: String): List<String> = code.split(CODE_SEPARATOR).map { it.trim() }.filter { it.isNotEmpty() }
+        fun codeLines(code: String): List<String> =
+            code.split(CODE_SEPARATOR).map { it.trim() }.filter { it.isNotEmpty() }
 
         const val CODE_SEPARATOR = "+"
     }

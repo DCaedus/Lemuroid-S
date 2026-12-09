@@ -52,8 +52,11 @@ object NativeLibraries {
      */
     fun runtimeAbi(context: Context): String =
         abi(context)
-            ?: (if (android.os.Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS else Build.SUPPORTED_32_BIT_ABIS).firstOrNull()
+            ?: deviceAbis().firstOrNull()
             ?: Build.SUPPORTED_ABIS.first()
+
+    private fun deviceAbis(): Array<String> =
+        if (android.os.Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS else Build.SUPPORTED_32_BIT_ABIS
 
     /**
      * Library entries ("lib/<abi>/<name>") stored uncompressed in [apk], for the first processor type
@@ -64,9 +67,13 @@ object NativeLibraries {
             runCatching {
                 ZipFile(apk).use { zip ->
                     val libraries =
-                        zip.entries().asSequence()
-                            .filter { it.name.startsWith("lib/") && it.name.endsWith(".so") && it.method == ZipEntry.STORED }
-                            .map { it.name }
+                        zip
+                            .entries()
+                            .asSequence()
+                            .filter {
+                                it.name.startsWith("lib/") && it.name.endsWith(".so") &&
+                                    it.method == ZipEntry.STORED
+                            }.map { it.name }
                             .toList()
                     val abi = Build.SUPPORTED_ABIS.firstOrNull { abi -> libraries.any { it.startsWith("lib/$abi/") } }
                     libraries.filter { abi != null && it.startsWith("lib/$abi/") }

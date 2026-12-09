@@ -1,9 +1,9 @@
 package com.swordfish.lemuroid.app.shared.library
 
-import com.swordfish.lemuroid.app.shared.covers.CoverStore
-import androidx.core.content.edit
 import android.content.Context
 import android.net.ConnectivityManager
+import androidx.core.content.edit
+import com.swordfish.lemuroid.app.shared.covers.CoverStore
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
@@ -64,7 +64,8 @@ object DownloadSettings {
     }
 
     fun wifiOnly(context: Context): Boolean =
-        SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
+        SharedPreferencesHelper
+            .getSharedPreferences(context.applicationContext)
             .getBoolean(PREF_WIFI_ONLY, DEFAULT_WIFI_ONLY)
 
     /** Data saver is on and the phone is on mobile (metered) data. */

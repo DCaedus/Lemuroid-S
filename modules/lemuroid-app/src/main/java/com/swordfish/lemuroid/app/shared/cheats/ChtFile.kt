@@ -43,11 +43,31 @@ object ChtFile {
         buildString {
             append("cheats = ").append(cheats.size).append("\n\n")
             cheats.forEachIndexed { index, cheat ->
-                append("cheat").append(index).append("_desc = ").append(quote(cheat.description)).append('\n')
-                append("cheat").append(index).append("_code = ").append(quote(cheat.code)).append('\n')
+                append("cheat")
+                    .append(index)
+                    .append("_desc = ")
+                    .append(quote(cheat.description))
+                    .append('\n')
+                append("cheat")
+                    .append(index)
+                    .append("_code = ")
+                    .append(quote(cheat.code))
+                    .append('\n')
                 append("cheat").append(index).append("_enable = false\n")
-                if (cheat.custom) append("cheat").append(index).append('_').append(CUSTOM_KEY).append(" = true\n")
-                if (cheat.pinned) append("cheat").append(index).append('_').append(PINNED_KEY).append(" = true\n")
+                if (cheat.custom) {
+                    append("cheat")
+                        .append(index)
+                        .append('_')
+                        .append(CUSTOM_KEY)
+                        .append(" = true\n")
+                }
+                if (cheat.pinned) {
+                    append("cheat")
+                        .append(index)
+                        .append('_')
+                        .append(PINNED_KEY)
+                        .append(" = true\n")
+                }
                 append('\n')
             }
         }

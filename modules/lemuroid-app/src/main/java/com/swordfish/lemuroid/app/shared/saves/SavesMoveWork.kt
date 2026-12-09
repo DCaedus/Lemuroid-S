@@ -7,10 +7,10 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
-import dagger.multibindings.ClassKey
 import com.swordfish.lemuroid.lib.saves.SavesFallbackMover
 import dagger.Binds
 import dagger.android.AndroidInjector
+import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
 import timber.log.Timber
 import javax.inject.Inject
@@ -19,8 +19,10 @@ import javax.inject.Inject
  * At app start, moves saves and states left in app storage into the SAVES folder (see
  * [SavesFallbackMover]). Quick when there is nothing to move.
  */
-class SavesMoveWork(context: Context, workerParams: WorkerParameters) :
-    CoroutineWorker(context, workerParams) {
+class SavesMoveWork(
+    context: Context,
+    workerParams: WorkerParameters,
+) : CoroutineWorker(context, workerParams) {
     @Inject
     lateinit var savesFallbackMover: SavesFallbackMover
 

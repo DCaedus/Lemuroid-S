@@ -1,7 +1,5 @@
 package com.swordfish.lemuroid.ext.feature.core
 
-import com.swordfish.lemuroid.lib.core.NativeLibraries
-import com.swordfish.lemuroid.lib.core.CoresRelease
 import android.content.Context
 import android.util.Log
 import com.google.android.play.core.ktx.hasTerminalStatus
@@ -14,6 +12,8 @@ import com.google.android.play.core.splitinstall.SplitInstallManager
 import com.google.android.play.core.splitinstall.SplitInstallManagerFactory
 import com.swordfish.lemuroid.common.coroutines.retry
 import com.swordfish.lemuroid.lib.core.CoreUpdater
+import com.swordfish.lemuroid.lib.core.CoresRelease
+import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
@@ -102,7 +102,8 @@ class CoreUpdaterImpl(
         sessionId: Int,
         installManager: SplitInstallManager,
     ) {
-        installManager.requestProgressFlow()
+        installManager
+            .requestProgressFlow()
             .filter { it.sessionId() == sessionId }
             .onEach { log("Session status for id $sessionId updated to $it") }
             .takeWhile { !it.hasTerminalStatus }
@@ -139,7 +140,8 @@ class CoreUpdaterImpl(
         coreIDs: List<CoreID>,
     ) {
         val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
-        coreIDs.asFlow()
+        coreIDs
+            .asFlow()
             .map { CoreID.getAssetManager(it) }
             .onEach { it.retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences) }
             .collect()

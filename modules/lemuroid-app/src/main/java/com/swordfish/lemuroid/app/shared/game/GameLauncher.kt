@@ -1,35 +1,35 @@
 package com.swordfish.lemuroid.app.shared.game
 
-import kotlin.coroutines.resume
-import kotlinx.coroutines.suspendCancellableCoroutine
-import android.widget.TextView
-import android.widget.ProgressBar
-import android.widget.LinearLayout
-import android.view.Gravity
-import android.text.format.Formatter
-import android.app.AlertDialog
-import timber.log.Timber
-import com.swordfish.lemuroid.lib.library.CoreID
-import com.swordfish.lemuroid.lib.core.CoreUpdater
 import android.app.Activity
+import android.app.AlertDialog
+import android.text.format.Formatter
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
 import com.swordfish.lemuroid.common.displayToast
+import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
+import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withTimeoutOrNull
+import timber.log.Timber
+import kotlin.coroutines.resume
 
 class GameLauncher(
     private val coresSelection: CoresSelection,
@@ -120,7 +120,10 @@ class GameLauncher(
             }
         if (!confirmed) return false
 
-        val progress = withContext(Dispatchers.Main) { GameLaunchHosts.alive(activity)?.let { showCoreDownloadProgress(it, coreID) } }
+        val progress =
+            withContext(
+                Dispatchers.Main,
+            ) { GameLaunchHosts.alive(activity)?.let { showCoreDownloadProgress(it, coreID) } }
         var error: Throwable? = null
         try {
             runCatching { coreUpdater.downloadCores(context, listOf(coreID)) }
@@ -154,7 +157,8 @@ class GameLauncher(
         message: String,
     ) {
         if (activity.isFinishing || activity.isDestroyed) return
-        AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        AlertDialog
+            .Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle(R.string.storage_full_title)
             .setMessage(message)
             .setPositiveButton(R.string.ok, null)
@@ -186,7 +190,8 @@ class GameLauncher(
                 }
             val answer = { value: Boolean -> if (continuation.isActive) continuation.resume(value) }
             val dialog =
-                AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                AlertDialog
+                    .Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setTitle(R.string.core_download_title)
                     .setMessage(message)
                     .setPositiveButton(R.string.downloads_action) { _, _ -> answer(true) }
@@ -217,7 +222,8 @@ class GameLauncher(
                     },
                 )
             }
-        return AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        return AlertDialog
+            .Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setView(content)
             .setCancelable(false)
             .show()

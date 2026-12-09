@@ -40,14 +40,15 @@ object CoverUtils {
 
     fun buildImageLoader(applicationContext: Context): ImageLoader {
         // Artwork is stored permanently by CoverStore, so no disk cache is used.
-        return ImageLoader.Builder(applicationContext)
+        return ImageLoader
+            .Builder(applicationContext)
             .components { add(CoverFallbackInterceptor(CoverStore.get(applicationContext))) }
             .memoryCache {
-                MemoryCache.Builder(applicationContext)
+                MemoryCache
+                    .Builder(applicationContext)
                     .maxSizePercent(0.20)
                     .build()
-            }
-            .crossfade(true)
+            }.crossfade(true)
             .interceptorDispatcher(Dispatchers.IO)
             .diskCachePolicy(CachePolicy.DISABLED)
             .memoryCachePolicy(CachePolicy.ENABLED)
@@ -58,10 +59,12 @@ object CoverUtils {
 
     private fun computeTitle(game: Game): String {
         val sanitizedName =
-            game.displayName()
+            game
+                .displayName()
                 .replace(Regex("\\(.*\\)"), "")
 
-        return sanitizedName.asSequence()
+        return sanitizedName
+            .asSequence()
             .filter { it.isDigit() or it.isUpperCase() or (it == '&') }
             .take(3)
             .joinToString("")
@@ -69,7 +72,5 @@ object CoverUtils {
             .replaceFirstChar { it.uppercaseChar() }
     }
 
-    private fun computeColor(game: Game): Int {
-        return ColorUtils.randomColor(game.title)
-    }
+    private fun computeColor(game: Game): Int = ColorUtils.randomColor(game.title)
 }

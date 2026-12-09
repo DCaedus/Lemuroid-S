@@ -1,11 +1,11 @@
 package com.swordfish.lemuroid.ext.feature.savesync
 
-import androidx.activity.ComponentActivity
-import androidx.activity.result.IntentSenderRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import com.google.android.gms.auth.api.identity.AuthorizationResult
 import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.ConnectionResult
@@ -33,13 +33,20 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
                 Toast.makeText(this, R.string.gdrive_missing_play_services, Toast.LENGTH_LONG).show()
                 finish()
             }
-            DriveAuth.isConnected(this) -> disconnect()
-            else -> connect()
+
+            DriveAuth.isConnected(this) -> {
+                disconnect()
+            }
+
+            else -> {
+                connect()
+            }
         }
     }
 
     private fun connect() {
-        DriveAuth.authorize(this, email = null)
+        DriveAuth
+            .authorize(this, email = null)
             .addOnSuccessListener { result ->
                 val pendingIntent = result.pendingIntent
                 if (result.hasResolution() && pendingIntent != null) {
@@ -50,8 +57,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
                 } else {
                     onConnected(result)
                 }
-            }
-            .addOnFailureListener { onFailed(it) }
+            }.addOnFailureListener { onFailed(it) }
     }
 
     private fun onAuthorizeResult(data: Intent?) {
@@ -76,7 +82,12 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
     }
 
     private fun onSignedIn(email: String?) {
-        Toast.makeText(this, getString(R.string.gdrive_sign_in_success, email ?: "Google Drive"), Toast.LENGTH_SHORT).show()
+        Toast
+            .makeText(
+                this,
+                getString(R.string.gdrive_sign_in_success, email ?: "Google Drive"),
+                Toast.LENGTH_SHORT,
+            ).show()
         finish()
     }
 

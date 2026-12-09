@@ -125,10 +125,14 @@ object AutomaticControllerDetector {
         val base =
             when {
                 text(0x100, "SEGA") -> 0
+
                 text(0x0, "SEGADISCSYSTEM") -> 0
+
                 // A raw CD sector (2352 bytes) starts with 16 bytes of sync and address.
                 text(0x10, "SEGADISCSYSTEM") -> 0x10
+
                 name.endsWith(".smd", ignoreCase = true) || isSmd(head) -> return smdIoSupport(head)
+
                 else -> return null
             }
         val start = base + IO_SUPPORT_OFFSET
@@ -183,7 +187,9 @@ object AutomaticControllerDetector {
     }
 
     /** Reads a file from the start without moving its shared position (the emulator's). */
-    private class PositionalInputStream(private val channel: FileChannel) : InputStream() {
+    private class PositionalInputStream(
+        private val channel: FileChannel,
+    ) : InputStream() {
         private var position = 0L
 
         override fun read(): Int {

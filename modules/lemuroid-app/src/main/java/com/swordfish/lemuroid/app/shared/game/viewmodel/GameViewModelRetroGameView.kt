@@ -1,9 +1,8 @@
 package com.swordfish.lemuroid.app.shared.game.viewmodel
 
-import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
-import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -12,20 +11,22 @@ import com.swordfish.lemuroid.BuildConfig
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsCache
+import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
+import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
 import com.swordfish.lemuroid.app.shared.game.ShaderChooser
 import com.swordfish.lemuroid.app.shared.input.ButtonRemaps
 import com.swordfish.lemuroid.app.shared.rumble.RumbleManager
+import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
 import com.swordfish.lemuroid.common.coroutines.MutableStateProperty
 import com.swordfish.lemuroid.common.coroutines.launchOnState
 import com.swordfish.lemuroid.common.view.disableTouchEvents
-import android.content.res.Configuration
 import com.swordfish.lemuroid.lib.core.CoreVariable
-import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.game.GameLoader
 import com.swordfish.lemuroid.lib.game.GameLoaderError
 import com.swordfish.lemuroid.lib.game.GameLoaderException
+import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.ExposedSetting
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
@@ -33,9 +34,8 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.RomFiles
 import com.swordfish.libretrodroid.GLRetroView
 import com.swordfish.libretrodroid.GLRetroViewData
-import com.swordfish.libretrodroid.LibretroDroid
-import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.libretrodroid.ImmersiveMode
+import com.swordfish.libretrodroid.LibretroDroid
 import com.swordfish.libretrodroid.Variable
 import com.swordfish.libretrodroid.ViewportAlignment
 import com.swordfish.libretrodroid.VirtualFile
@@ -107,7 +107,8 @@ class GameViewModelRetroGameView(
      * Lemuroid-S: settings whose chosen value isn't what the core was given (the screens layout's
      * "auto"), so the game menu shows the choice.
      */
-    fun chosenSettingValues(): Map<String, String> = screensLayoutKey()?.let { mapOf(it to screensLayoutChoice) }.orEmpty()
+    fun chosenSettingValues(): Map<String, String> =
+        screensLayoutKey()?.let { mapOf(it to screensLayoutChoice) }.orEmpty()
 
     /**
      * Lemuroid-S: the DS's and 3DS's screens layout. On "Automatic" the screens are top-bottom in
@@ -170,7 +171,9 @@ class GameViewModelRetroGameView(
     sealed interface GameState {
         data object Uninitialized : GameState
 
-        data class Loading(val message: String) : GameState
+        data class Loading(
+            val message: String,
+        ) : GameState
 
         data class Loaded(
             val gameData: GameLoader.GameData,
@@ -194,9 +197,7 @@ class GameViewModelRetroGameView(
     val displayAspectRatioFlow: Flow<Float> =
         retroGameViewFlow.flatMapLatest { it?.displayAspectRatio ?: flowOf(0f) }
 
-    fun getGameState(): Flow<GameState> {
-        return gameState.debounce(200)
-    }
+    fun getGameState(): Flow<GameState> = gameState.debounce(200)
 
     suspend fun initialize(
         applicationContext: Context,
@@ -227,7 +228,8 @@ class GameViewModelRetroGameView(
         val enableMicrophone = systemCoreConfig.supportsMicrophone && hasMicrophonePermission
 
         // Lemuroid-S: the game's button remaps (RetroArch .rmp files), if it has any.
-        buttonRemaps = withContext(Dispatchers.IO) { ButtonRemaps.load(applicationContext, game, systemCoreConfig.coreID) }
+        buttonRemaps =
+            withContext(Dispatchers.IO) { ButtonRemaps.load(applicationContext, game, systemCoreConfig.coreID) }
         buttonRemapsFlow.value = buttonRemaps
 
         val loadingStatesFlow =
@@ -248,8 +250,7 @@ class GameViewModelRetroGameView(
                         ""
                     }
                 sideEffects.requestFailureFinish(message)
-            }
-            .debounce(200)
+            }.debounce(200)
             .collect { loadingState ->
                 gameState.value =
                     if (loadingState is GameLoader.LoadingState.Ready) {
@@ -325,7 +326,8 @@ class GameViewModelRetroGameView(
 
     suspend inline fun <reified T> waitGLEvent() {
         val retroView = retroGameViewFlow()
-        retroView.getGLRetroEvents()
+        retroView
+            .getGLRetroEvents()
             .filterIsInstance<T>()
             .first()
     }
@@ -343,8 +345,8 @@ class GameViewModelRetroGameView(
         requestMicrophone: Boolean,
         enableImmersiveMode: Boolean,
         halfFrameRate: Boolean,
-    ): GLRetroViewData {
-        return GLRetroViewData(appContext).apply {
+    ): GLRetroViewData =
+        GLRetroViewData(appContext).apply {
             coreFilePath = gameData.coreLibrary
 
             when (val gameFiles = gameData.gameFiles) {
@@ -385,18 +387,16 @@ class GameViewModelRetroGameView(
             immersiveMode = buildImmersiveModeConfiguration(enableImmersiveMode)
             this.halfFrameRate = halfFrameRate
         }
-    }
 
-    private fun buildImmersiveModeConfiguration(enableImmersiveMode: Boolean): ImmersiveMode? {
-        return if (enableImmersiveMode) {
+    private fun buildImmersiveModeConfiguration(enableImmersiveMode: Boolean): ImmersiveMode? =
+        if (enableImmersiveMode) {
             ImmersiveMode(blendFactor = 0.05f)
         } else {
             null
         }
-    }
 
-    private fun getLoadingMessage(loadingState: GameLoader.LoadingState): String {
-        return when (loadingState) {
+    private fun getLoadingMessage(loadingState: GameLoader.LoadingState): String =
+        when (loadingState) {
             is GameLoader.LoadingState.LoadingCore -> {
                 appContext.getString(com.swordfish.lemuroid.ext.R.string.game_loading_download_core)
             }
@@ -405,9 +405,10 @@ class GameViewModelRetroGameView(
                 appContext.getString(R.string.game_loading_preparing_game)
             }
 
-            else -> ""
+            else -> {
+                ""
+            }
         }
-    }
 
     private fun saveRetroVariables(retroGameView: GLRetroView) {
         scope.launch {
@@ -455,14 +456,16 @@ class GameViewModelRetroGameView(
     }
 
     private suspend fun initializeRetroGameViewErrorsFlow() {
-        retroGameViewFlow().getGLRetroErrors()
+        retroGameViewFlow()
+            .getGLRetroErrors()
             .catch { Timber.e(it, "Exception in GLRetroErrors. Ironic.") }
             .collect { handleRetroViewError(it) }
     }
 
     private fun updateCoreVariables(options: List<CoreVariable>) {
         val updatedVariables =
-            options.map { Variable(it.key, it.value) }
+            options
+                .map { Variable(it.key, it.value) }
                 .toTypedArray()
 
         updatedVariables.forEach {
@@ -492,21 +495,27 @@ class GameViewModelRetroGameView(
                 is GameLoaderError.GLIncompatible -> {
                     appContext.getString(R.string.game_loader_error_gl_incompatible)
                 }
+
                 is GameLoaderError.Generic -> {
                     appContext.getString(R.string.game_loader_error_generic)
                 }
+
                 is GameLoaderError.LoadCore -> {
                     appContext.getString(com.swordfish.lemuroid.ext.R.string.game_loader_error_load_core)
                 }
+
                 is GameLoaderError.LoadGame -> {
                     appContext.getString(R.string.game_loader_error_load_game)
                 }
+
                 is GameLoaderError.Saves -> {
                     appContext.getString(R.string.game_loader_error_save)
                 }
+
                 is GameLoaderError.UnsupportedArchitecture -> {
                     appContext.getString(R.string.game_loader_error_unsupported_architecture)
                 }
+
                 is GameLoaderError.MissingBiosFiles -> {
                     appContext.getString(R.string.game_loader_error_missing_bios, gameError.missingFiles)
                 }

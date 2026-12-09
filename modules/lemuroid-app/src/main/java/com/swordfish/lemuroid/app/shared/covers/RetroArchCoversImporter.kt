@@ -16,7 +16,9 @@ import timber.log.Timber
  * (thumbnails/<RetroArch console name>/Named_Boxarts|Named_Snaps|Named_Titles) into Lemuroid-S's
  * covers/<system>/boxarts|screenshots|titles, for the systems Lemuroid-S runs. Existing files are kept.
  */
-class RetroArchCoversImporter(private val appContext: Context) {
+class RetroArchCoversImporter(
+    private val appContext: Context,
+) {
     /** Number of covers copied, or null if the Lemuroid-S folder or RetroArch's thumbnails aren't available. */
     suspend fun importFrom(treeUri: Uri): Int? =
         withContext(Dispatchers.IO) {

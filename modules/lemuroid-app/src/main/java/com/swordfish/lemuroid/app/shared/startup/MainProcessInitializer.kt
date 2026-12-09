@@ -34,7 +34,6 @@ class MainProcessInitializer : Initializer<Unit> {
         preferences.edit().putString(PREF_CORES_CHECKED, CoresRelease.VERSION).apply()
     }
 
-    override fun dependencies(): List<Class<out Initializer<*>>> {
-        return listOf(WorkManagerInitializer::class.java, DebugInitializer::class.java)
-    }
+    override fun dependencies(): List<Class<out Initializer<*>>> =
+        listOf(WorkManagerInitializer::class.java, DebugInitializer::class.java)
 }

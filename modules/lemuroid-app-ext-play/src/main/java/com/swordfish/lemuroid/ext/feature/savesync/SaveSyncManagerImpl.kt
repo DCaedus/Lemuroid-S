@@ -123,30 +123,32 @@ class SaveSyncManagerImpl(
 
     override fun computeSavesSpace(): String {
         val size = mainFolderTree(MainFolder.SAVES)?.files()?.values?.sumOf { it.size } ?: 0L
-        return android.text.format.Formatter.formatShortFileSize(appContext, size)
+        return android.text.format.Formatter
+            .formatShortFileSize(appContext, size)
     }
 
     override fun computeStatesSpace(core: CoreID): String {
         val folders = systemFolders(setOf(core))
         val size =
-            mainFolderTree(MainFolder.STATES)?.files()
+            mainFolderTree(MainFolder.STATES)
+                ?.files()
                 ?.filterKeys { path -> folders.any { path.startsWith(it) } }
-                ?.values?.sumOf { it.size } ?: 0L
-        return android.text.format.Formatter.formatShortFileSize(appContext, size)
+                ?.values
+                ?.sumOf { it.size } ?: 0L
+        return android.text.format.Formatter
+            .formatShortFileSize(appContext, size)
     }
 
     /** The Lemuroid-S saves or states folder, if it can be reached. */
-    private fun mainFolderTree(name: String): LocalTree? {
-        return externalSavesStorage.mainFolder.folder(name)?.let { LocalTree.Documents(it) }
-    }
+    private fun mainFolderTree(name: String): LocalTree? =
+        externalSavesStorage.mainFolder.folder(name)?.let { LocalTree.Documents(it) }
 
     /** Path prefixes ("gba/", ...) of the system folders whose states the [cores] write. */
-    private fun systemFolders(cores: Set<CoreID>): Set<String> {
-        return cores
+    private fun systemFolders(cores: Set<CoreID>): Set<String> =
+        cores
             .flatMap { GameSystem.findSystemForCore(it) }
             .map { "${MainFolder.systemFolderName(it.id.dbname)}/" }
             .toSet()
-    }
 
     private fun syncLocalAndRemoteFolder(
         drive: Drive,
@@ -220,7 +222,9 @@ class SaveSyncManagerImpl(
         val upload =
             when {
                 localChanged && !remoteChanged -> true
+
                 remoteChanged && !localChanged -> false
+
                 // Changed on both sides, or never synced: the newer one wins.
                 else -> remoteFile.modifiedTime.value < localFile.lastModified
             }
@@ -259,9 +263,13 @@ class SaveSyncManagerImpl(
         Timber.i("Local file updated ${localFile.path}")
 
         val mediaContent = ByteArrayContent(MIME_TYPE, localFile.read())
-        val metadata = com.google.api.services.drive.model.File()
+        val metadata =
+            com.google.api.services.drive.model
+                .File()
         metadata.modifiedTime = DateTime(localFile.lastModified)
-        drive.files().update(remoteFile.id, metadata, mediaContent)
+        drive
+            .files()
+            .update(remoteFile.id, metadata, mediaContent)
             .execute()
     }
 
@@ -273,13 +281,17 @@ class SaveSyncManagerImpl(
     ) {
         Timber.i("Local-only file detected ${localFile.path}")
 
-        val metadata = com.google.api.services.drive.model.File()
+        val metadata =
+            com.google.api.services.drive.model
+                .File()
         metadata.parents = listOf(remoteParentFolderId)
         metadata.name = localFile.path.substringAfterLast('/')
         metadata.appProperties = mapOf(GDRIVE_PROPERTY_LOCAL_PATH to localFile.path)
         metadata.modifiedTime = DateTime(localFile.lastModified)
         val mediaContent = ByteArrayContent(MIME_TYPE, data)
-        drive.files().create(metadata, mediaContent)
+        drive
+            .files()
+            .create(metadata, mediaContent)
             .setFields("id")
             .execute()
     }
@@ -293,7 +305,8 @@ class SaveSyncManagerImpl(
         if (remoteFile.size == 0) return
         Timber.i("Downloading file to $path")
         val output = ByteArrayOutputStream()
-        drive.files()
+        drive
+            .files()
             .get(remoteFile.id)
             .executeMediaAndDownloadTo(output)
         localTree.write(path, output.toByteArray(), remoteFile.modifiedTime.value)
@@ -301,16 +314,16 @@ class SaveSyncManagerImpl(
 
     private fun buildRemoteFileMap(
         remoteFiles: Sequence<com.google.api.services.drive.model.File>,
-    ): Map<String, com.google.api.services.drive.model.File> {
-        return remoteFiles
+    ): Map<String, com.google.api.services.drive.model.File> =
+        remoteFiles
             .filter { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH) != null }
             .map { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH)!! to it }
             .toMap()
-    }
 
-    private fun md5(data: ByteArray): String {
-        return MessageDigest.getInstance("MD5").digest(data).joinToString("") { "%02x".format(it) }
-    }
+    private fun md5(data: ByteArray): String =
+        MessageDigest.getInstance("MD5").digest(data).joinToString("") {
+            "%02x".format(it)
+        }
 
     private fun getOrCreateAppDataFolder(folderName: String): String {
         val drive =
@@ -318,7 +331,9 @@ class SaveSyncManagerImpl(
                 ?: throw UnsupportedOperationException()
 
         val query =
-            drive.files().list()
+            drive
+                .files()
+                .list()
                 .setSpaces("appDataFolder")
                 .setQ("name = '$folderName' and mimeType = 'application/vnd.google-apps.folder'")
                 .setFields("files(id)")
@@ -328,13 +343,17 @@ class SaveSyncManagerImpl(
             return query.files[0].id
         }
 
-        val metadata = com.google.api.services.drive.model.File()
+        val metadata =
+            com.google.api.services.drive.model
+                .File()
         metadata.parents = listOf("appDataFolder")
         metadata.name = folderName
         metadata.mimeType = "application/vnd.google-apps.folder"
 
         val file =
-            drive.files().create(metadata)
+            drive
+                .files()
+                .create(metadata)
                 .setFields("id")
                 .execute()
 
@@ -356,7 +375,9 @@ class SaveSyncManagerImpl(
                         "files(id, name, size, appProperties, modifiedTime, parents, md5Checksum)"
 
                 val result =
-                    drive.files().list()
+                    drive
+                        .files()
+                        .list()
                         .setPageSize(500)
                         .setSpaces("appDataFolder")
                         .setQ(query)
@@ -372,7 +393,12 @@ class SaveSyncManagerImpl(
 
     /** Files on the phone to sync, by path relative to the synced folder ("gba/Game.srm"). */
     private sealed interface LocalTree {
-        class Entry(val path: String, val lastModified: Long, val size: Long, val read: () -> ByteArray)
+        class Entry(
+            val path: String,
+            val lastModified: Long,
+            val size: Long,
+            val read: () -> ByteArray,
+        )
 
         fun files(): Map<String, Entry>
 
@@ -383,15 +409,18 @@ class SaveSyncManagerImpl(
             lastModified: Long,
         )
 
-        class Files(private val root: File, private val include: (File) -> Boolean = { true }) : LocalTree {
-            override fun files(): Map<String, Entry> {
-                return root.walkBottomUp()
+        class Files(
+            private val root: File,
+            private val include: (File) -> Boolean = { true },
+        ) : LocalTree {
+            override fun files(): Map<String, Entry> =
+                root
+                    .walkBottomUp()
                     .filter { it.isFile && it.length() > 0 && include(it) }
                     .associate { file ->
                         val path = file.toRelativeString(root)
                         path to Entry(path, file.lastModified(), file.length()) { file.readBytes() }
                     }
-            }
 
             override fun write(
                 path: String,
@@ -406,7 +435,9 @@ class SaveSyncManagerImpl(
         }
 
         /** The Lemuroid-S saves/states folder: files at the top and one folder per system. */
-        class Documents(private val root: DocumentFolder) : LocalTree {
+        class Documents(
+            private val root: DocumentFolder,
+        ) : LocalTree {
             override fun files(): Map<String, Entry> {
                 val result = mutableMapOf<String, Entry>()
                 collect(root, "", 0, result)

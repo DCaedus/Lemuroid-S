@@ -13,7 +13,9 @@ import com.swordfish.lemuroid.app.shared.input.retroKeysOf
 import com.swordfish.lemuroid.app.shared.input.supportsAllKeys
 import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
 
-class LemuroidInputDeviceGamePad(private val device: InputDevice) : LemuroidInputDevice {
+class LemuroidInputDeviceGamePad(
+    private val device: InputDevice,
+) : LemuroidInputDevice {
     override fun getDefaultBindings(): Map<InputKey, RetroKey> {
         val allAvailableInputs =
             InputDeviceManager.OUTPUT_KEYS
@@ -46,27 +48,26 @@ class LemuroidInputDeviceGamePad(private val device: InputDevice) : LemuroidInpu
         return defaultBinding
     }
 
-    override fun isEnabledByDefault(appContext: Context): Boolean {
-        return device.supportsAllKeys(MINIMAL_KEYS_DEFAULT_ENABLED)
-    }
+    override fun isEnabledByDefault(appContext: Context): Boolean = device.supportsAllKeys(MINIMAL_KEYS_DEFAULT_ENABLED)
 
     override fun getSupportedShortcuts(): List<GameShortcutType> = GameShortcutType.values().toList()
 
-    override fun isSupported(): Boolean {
-        return sequenceOf(
+    override fun isSupported(): Boolean =
+        sequenceOf(
             device.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD,
             device.supportsAllKeys(MINIMAL_SUPPORTED_KEYS),
             device.isVirtual.not(),
             device.controllerNumber > 0,
         ).all { it }
-    }
 
     // Lemuroid-S: analog triggers can be remapped too (they act as L2/R2 buttons).
     override fun getCustomizableKeys(): List<RetroKey> = CUSTOMIZABLE_KEYS
 
     private fun keysMappedToAxes(): Set<Int> {
         val deviceAxes = device.motionRanges.map { it.axis }.toSet()
-        return device.getInputClass().getAxesMap()
+        return device
+            .getInputClass()
+            .getAxesMap()
             .filter { it.key in deviceAxes }
             .map { it.value }
             .toSet()

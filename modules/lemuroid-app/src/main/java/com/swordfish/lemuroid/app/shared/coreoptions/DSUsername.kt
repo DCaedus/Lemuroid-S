@@ -14,13 +14,19 @@ object DSUsername {
     const val MAX_LENGTH = 10
 
     fun get(context: Context): String =
-        SharedPreferencesHelper.getSharedPreferences(context).getString(PREFERENCE_KEY, null).orEmpty().trim()
+        SharedPreferencesHelper
+            .getSharedPreferences(context)
+            .getString(PREFERENCE_KEY, null)
+            .orEmpty()
+            .trim()
 
     fun set(
         context: Context,
         value: String,
     ) {
-        SharedPreferencesHelper.getSharedPreferences(context).edit()
+        SharedPreferencesHelper
+            .getSharedPreferences(context)
+            .edit()
             .putString(PREFERENCE_KEY, value.trim().take(MAX_LENGTH))
             .apply()
     }

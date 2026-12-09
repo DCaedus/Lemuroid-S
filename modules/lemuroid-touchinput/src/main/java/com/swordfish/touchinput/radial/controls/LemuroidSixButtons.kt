@@ -27,7 +27,10 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** Lemuroid-S: one of the six buttons: its key code and label (none for arcade). */
-data class SixButton(val keyCode: Int, val label: String? = null)
+data class SixButton(
+    val keyCode: Int,
+    val label: String? = null,
+)
 
 /**
  * Lemuroid-S: six face buttons laid out like a 6-button pad: two rows of three ([top] and
@@ -44,17 +47,23 @@ fun PadKitScope.LemuroidSixButtons(
     val buttons = top + bottom
     val anchors =
         remember(buttons, geometry) {
-            buttons.mapIndexed { index, button ->
-                Anchor(geometry.anchorPositions[index], persistentSetOf(Id.Key(button.keyCode)), geometry.buttonSize)
-            }.toPersistentList()
+            buttons
+                .mapIndexed { index, button ->
+                    Anchor(
+                        geometry.anchorPositions[index],
+                        persistentSetOf(Id.Key(button.keyCode)),
+                        geometry.buttonSize,
+                    )
+                }.toPersistentList()
         }
     val foregrounds =
         remember(buttons) {
-            buttons.associate { button ->
-                Id.Key(button.keyCode) to @Composable { pressed: State<Boolean> ->
-                    LemuroidButtonForeground(pressed = pressed, label = button.label)
-                }
-            }.toPersistentMap()
+            buttons
+                .associate { button ->
+                    Id.Key(button.keyCode) to @Composable { pressed: State<Boolean> ->
+                        LemuroidButtonForeground(pressed = pressed, label = button.label)
+                    }
+                }.toPersistentMap()
         }
     LemuroidControlFaceButtons(
         primaryAnchors = anchors,
@@ -63,18 +72,22 @@ fun PadKitScope.LemuroidSixButtons(
     )
 }
 
-internal class SixButtonsGeometry(rotationInDegrees: Float) {
+internal class SixButtonsGeometry(
+    rotationInDegrees: Float,
+) {
     private val rawCenters: List<Offset> =
-        (listOf(-1, 0, 1).map { Offset(it * SPACING, -ROW_OFFSET - it * RISE) } +
-            listOf(-1, 0, 1).map { Offset(it * SPACING, ROW_OFFSET - it * RISE) })
-            .map { it.rotate(rotationInDegrees) }
+        (
+            listOf(-1, 0, 1).map { Offset(it * SPACING, -ROW_OFFSET - it * RISE) } +
+                listOf(-1, 0, 1).map { Offset(it * SPACING, ROW_OFFSET - it * RISE) }
+        ).map { it.rotate(rotationInDegrees) }
 
     /**
      * Rotated (Edit controls), the grid's corners reach further out: then the whole grid, buttons
      * included, is scaled down so it still fits inside the control.
      */
     private val fit: Float =
-        rawCenters.maxOf { maxOf(kotlin.math.abs(it.x), kotlin.math.abs(it.y)) + BUTTON_SIZE / 2f }
+        rawCenters
+            .maxOf { maxOf(kotlin.math.abs(it.x), kotlin.math.abs(it.y)) + BUTTON_SIZE / 2f }
             .let { extent -> if (extent > 0.5f) 0.5f / extent else 1f }
 
     /** Diameter of each button, as a fraction of the control. */

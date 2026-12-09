@@ -19,12 +19,12 @@
 
 package com.swordfish.lemuroid.lib.game
 
-import com.swordfish.lemuroid.lib.core.NativeLibraries
 import android.content.Context
 import android.os.Build
 import com.swordfish.lemuroid.lib.bios.BiosManager
 import com.swordfish.lemuroid.lib.core.CoreVariable
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
+import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.LemuroidLibrary
@@ -57,7 +57,9 @@ class GameLoader(
 
         object LoadingGame : LoadingState()
 
-        class Ready(val gameData: GameData) : LoadingState()
+        class Ready(
+            val gameData: GameData,
+        ) : LoadingState()
     }
 
     fun load(
@@ -114,7 +116,8 @@ class GameLoader(
                     }.getOrElse { throw GameLoaderException(GameLoaderError.Saves) }
 
                 val coreVariables =
-                    coreVariablesManager.getOptionsForCore(system.id, systemCoreConfig, game.fileName)
+                    coreVariablesManager
+                        .getOptionsForCore(system.id, systemCoreConfig, game.fileName)
                         .toTypedArray()
 
                 val systemDirectory = directoriesManager.getSystemDirectory()
@@ -145,9 +148,11 @@ class GameLoader(
 
     private fun isArchitectureSupported(systemCoreConfig: SystemCoreConfig): Boolean {
         val supportedOnlyArchitectures = systemCoreConfig.supportedOnlyArchitectures ?: return true
-        return Build.SUPPORTED_ABIS.toSet().intersect(supportedOnlyArchitectures).isNotEmpty()
+        return Build.SUPPORTED_ABIS
+            .toSet()
+            .intersect(supportedOnlyArchitectures)
+            .isNotEmpty()
     }
-
 
     @Suppress("ArrayInDataClass")
     data class GameData(

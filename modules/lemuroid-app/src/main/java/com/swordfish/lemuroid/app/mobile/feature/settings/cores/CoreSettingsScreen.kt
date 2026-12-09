@@ -27,7 +27,8 @@ fun CoreSettingsScreen(modifier: Modifier = Modifier) {
     // Lemuroid-S: sorted by the consoles each core runs: "Arcade (FBNeo)", "GB, GBC (Gambatte)"...
     val cores =
         remember(context) {
-            GameSystem.all()
+            GameSystem
+                .all()
                 .flatMap { it.systemCoreConfigs }
                 .filter { it.exposedSettings.isNotEmpty() || it.exposedAdvancedSettings.isNotEmpty() }
                 .map { it.coreID }
@@ -60,7 +61,8 @@ private fun coreTitle(
     coreID: CoreID,
 ): String {
     val systems =
-        GameSystem.all()
+        GameSystem
+            .all()
             .filter { system -> system.systemCoreConfigs.any { it.coreID == coreID } }
             .map { context.getString(it.shortTitleResId) }
             .sorted()

@@ -58,8 +58,7 @@ fun KeypadOverlay(
                             val y = viewport.center.y - origin.y - placeable.height / 2f
                             placeable.place(x.roundToInt(), y.roundToInt())
                         }
-                    }
-                    .background(theme.level1Fill, RoundedCornerShape(KEY_SIZE / 2 + PANEL_PADDING))
+                    }.background(theme.level1Fill, RoundedCornerShape(KEY_SIZE / 2 + PANEL_PADDING))
                     .padding(PANEL_PADDING),
             verticalArrangement = Arrangement.spacedBy(KEY_SPACING),
         ) {

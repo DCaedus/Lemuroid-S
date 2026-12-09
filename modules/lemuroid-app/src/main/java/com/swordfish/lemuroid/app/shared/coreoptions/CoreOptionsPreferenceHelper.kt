@@ -84,13 +84,12 @@ object CoreOptionsPreferenceHelper {
         context: Context,
         it: LemuroidCoreOption,
         systemID: String,
-    ): Preference {
-        return if (it.getEntriesValues().toSet() == BOOLEAN_SET) {
+    ): Preference =
+        if (it.getEntriesValues().toSet() == BOOLEAN_SET) {
             buildSwitchPreference(context, it, systemID)
         } else {
             buildListPreference(context, it, systemID)
         }
-    }
 
     private fun buildListPreference(
         context: Context,
@@ -135,7 +134,9 @@ object CoreOptionsPreferenceHelper {
         preference.title = context.getString(R.string.core_settings_controller, (port + 1).toString())
         // Lemuroid-S: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
         val automatic = ControllerConfigsManager.supportsAutomatic(port, controllerConfigs)
-        val names = (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) + controllerConfigs.map { it.name }
+        val names =
+            (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) +
+                controllerConfigs.map { it.name }
         val labels =
             (if (automatic) listOf(context.getString(R.string.controller_automatic)) else emptyList()) +
                 controllerConfigs.map { context.getString(it.displayName) }

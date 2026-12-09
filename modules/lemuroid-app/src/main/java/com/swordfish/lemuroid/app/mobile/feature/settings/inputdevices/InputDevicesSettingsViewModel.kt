@@ -1,8 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices
 
-import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.flatMapLatest
 import android.content.Context
 import android.view.InputDevice
 import androidx.lifecycle.ViewModel
@@ -13,10 +10,13 @@ import com.swordfish.lemuroid.app.shared.input.InputKey
 import com.swordfish.lemuroid.app.shared.input.RetroKey
 import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
+import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
 import com.swordfish.lemuroid.common.kotlin.reverseLookup
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -30,9 +30,8 @@ class InputDevicesSettingsViewModel(
         val appContext: Context,
         val inputDeviceManager: InputDeviceManager,
     ) : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return InputDevicesSettingsViewModel(appContext, inputDeviceManager) as T
-        }
+        override fun <T : ViewModel> create(modelClass: Class<T>): T =
+            InputDevicesSettingsViewModel(appContext, inputDeviceManager) as T
     }
 
     data class DeviceView(
@@ -102,21 +101,20 @@ class InputDevicesSettingsViewModel(
             ) { it.toList() }
         }
 
-    private fun getEnabledDevicesViews(context: Context): Flow<List<DeviceView>> {
-        return inputDeviceManager.getDistinctGamePadsObservable()
+    private fun getEnabledDevicesViews(context: Context): Flow<List<DeviceView>> =
+        inputDeviceManager
+            .getDistinctGamePadsObservable()
             .map { devices -> devices.map { buildDeviceView(context, it) } }
-    }
 
     private fun buildDeviceView(
         context: Context,
         device: InputDevice,
-    ): DeviceView {
-        return DeviceView(
+    ): DeviceView =
+        DeviceView(
             device.name,
             InputDeviceManager.computeEnabledGamePadPreference(device),
             device.getLemuroidInputDevice().isEnabledByDefault(context),
         )
-    }
 
     private fun getDevicesBindingViews(): Flow<Map<InputDevice, BindingsView>> {
         val devicesFlow = inputDeviceManager.getEnabledInputsObservable()

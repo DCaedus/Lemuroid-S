@@ -1,67 +1,58 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
-import androidx.compose.foundation.lazy.items
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.runtime.derivedStateOf
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.gestures.scrollBy
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.IconButton
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.IntOffset
-import kotlin.math.roundToInt
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -71,11 +62,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,14 +77,19 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.cheats.Cheat
 import com.swordfish.lemuroid.app.shared.cheats.CheatFileImport
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
@@ -103,6 +101,7 @@ import com.swordfish.lemuroid.lib.storage.LowStorage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 
 /**
  * Lemuroid-S: the in-game Cheats page. A warning, then one switch per cheat (a cheat with several code
@@ -142,12 +141,20 @@ fun GameMenuCheatsScreen(
         failed = false
         cheats = null
         val known = CheatSession.cheats(game.id)
-        val result = if (known.isNotEmpty()) CheatStore.Result.Found(known) else withContext(Dispatchers.IO) { store.load(game) }
+        val result =
+            if (known.isNotEmpty()) {
+                CheatStore.Result.Found(known)
+            } else {
+                withContext(Dispatchers.IO) {
+                    store.load(game)
+                }
+            }
         when (result) {
             is CheatStore.Result.Found -> {
                 CheatSession.setCheats(game.id, result.cheats)
                 cheats = result.cheats
             }
+
             CheatStore.Result.DownloadFailed -> {
                 noStorage = withContext(Dispatchers.IO) { LowStorage.isLow(context) }
                 failed = true
@@ -177,7 +184,12 @@ fun GameMenuCheatsScreen(
                 val result =
                     withContext(Dispatchers.IO) {
                         runCatching {
-                            val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
+                            val text =
+                                context.contentResolver
+                                    .openInputStream(
+                                        uri,
+                                    )?.use { it.readBytes().toString(Charsets.UTF_8) }
+                                    .orEmpty()
                             val imported = CheatFileImport.parse(text)
                             if (imported.isEmpty()) null else store.importCheats(game, imported, current)
                         }.getOrNull()
@@ -186,7 +198,12 @@ fun GameMenuCheatsScreen(
                     Toast.makeText(context, R.string.cheats_import_none, Toast.LENGTH_LONG).show()
                 } else {
                     update(result.first)
-                    Toast.makeText(context, context.getString(R.string.cheats_imported, result.second), Toast.LENGTH_SHORT).show()
+                    Toast
+                        .makeText(
+                            context,
+                            context.getString(R.string.cheats_imported, result.second),
+                            Toast.LENGTH_SHORT,
+                        ).show()
                 }
             }
         }
@@ -198,14 +215,20 @@ fun GameMenuCheatsScreen(
                 val done =
                     withContext(Dispatchers.IO) {
                         runCatching {
-                            context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(store.export(current)) } != null
+                            context.contentResolver
+                                .openOutputStream(
+                                    uri,
+                                    "wt",
+                                )?.use { it.write(store.export(current)) } !=
+                                null
                         }.getOrDefault(false)
                     }
-                Toast.makeText(
-                    context,
-                    if (done) R.string.cheats_exported else R.string.cheats_export_failed,
-                    Toast.LENGTH_SHORT,
-                ).show()
+                Toast
+                    .makeText(
+                        context,
+                        if (done) R.string.cheats_exported else R.string.cheats_export_failed,
+                        Toast.LENGTH_SHORT,
+                    ).show()
             }
         }
 
@@ -227,7 +250,8 @@ fun GameMenuCheatsScreen(
                     val chosen = selectedCheats
                     selection = null
                     scope.launch {
-                        val updated = withContext(Dispatchers.IO) { store.setPinned(game, chosen, pinned, loadedCheats) }
+                        val updated =
+                            withContext(Dispatchers.IO) { store.setPinned(game, chosen, pinned, loadedCheats) }
                         update(updated)
                     }
                 },
@@ -248,7 +272,11 @@ fun GameMenuCheatsScreen(
                         R.string.cheats_section_database to loaded.orEmpty().filter { !it.custom },
                     ).map { (title, list) ->
                         // Each row's list key, made once (index too: two cheats can share a name and code).
-                        title to list.sortedByDescending { it.pinned }.mapIndexed { index, cheat -> "$title-$index-${cheat.key}" to cheat }
+                        title to
+                            list.sortedByDescending { it.pinned }.mapIndexed { index, cheat ->
+                                "$title-$index-${cheat.key}" to
+                                    cheat
+                            }
                     }
                 }
             LazyColumn(
@@ -258,23 +286,49 @@ fun GameMenuCheatsScreen(
                 item(key = "warning") { CheatsWarning() }
 
                 when {
-                    loaded == null -> item(key = "state") {
-                        Box(modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp), contentAlignment = Alignment.Center) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
-                                Text(stringResource(R.string.cheats_loading), style = MaterialTheme.typography.bodyMedium)
+                    loaded == null -> {
+                        item(key = "state") {
+                            Box(
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                                    Text(
+                                        stringResource(R.string.cheats_loading),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
                             }
                         }
                     }
-                    failed -> item(key = "state") {
-                        Column {
-                            Message(stringResource(if (noStorage) R.string.storage_full_cheats else R.string.cheats_download_failed))
-                            TextButton(modifier = Modifier.padding(horizontal = 8.dp), onClick = { attempt++ }) {
-                                Text(stringResource(R.string.cheats_retry))
+
+                    failed -> {
+                        item(key = "state") {
+                            Column {
+                                Message(
+                                    stringResource(
+                                        if (noStorage) {
+                                            R.string.storage_full_cheats
+                                        } else {
+                                            R.string.cheats_download_failed
+                                        },
+                                    ),
+                                )
+                                TextButton(modifier = Modifier.padding(horizontal = 8.dp), onClick = { attempt++ }) {
+                                    Text(stringResource(R.string.cheats_retry))
+                                }
                             }
                         }
                     }
-                    loaded.isEmpty() -> item(key = "state") { Message(stringResource(R.string.cheats_none)) }
+
+                    loaded.isEmpty() -> {
+                        item(key = "state") { Message(stringResource(R.string.cheats_none)) }
+                    }
+
                     else -> {
                         sections.forEach { (title, list) ->
                             if (list.isEmpty()) return@forEach
@@ -291,13 +345,24 @@ fun GameMenuCheatsScreen(
                                         onCheatsChanged()
                                     },
                                     onSelect = { on ->
-                                        val updated = (selection ?: emptySet()).let { if (on) it + cheat.id else it - cheat.id }
+                                        val updated =
+                                            (selection ?: emptySet()).let {
+                                                if (on) {
+                                                    it + cheat.id
+                                                } else {
+                                                    it -
+                                                        cheat.id
+                                                }
+                                            }
                                         // Unselecting the last one leaves select mode.
                                         selection = updated.ifEmpty { null }
                                     },
                                     onPin = { pinned ->
                                         scope.launch {
-                                            val updated = withContext(Dispatchers.IO) { store.setPinned(game, listOf(cheat), pinned, loaded) }
+                                            val updated =
+                                                withContext(
+                                                    Dispatchers.IO,
+                                                ) { store.setPinned(game, listOf(cheat), pinned, loaded) }
                                             update(updated)
                                         }
                                     },
@@ -310,87 +375,109 @@ fun GameMenuCheatsScreen(
                     }
                 }
 
-                item(key = "footer") { Column {
-                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                // Lemuroid-S: two rows of buttons: files, then adding and restoring cheats.
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    ButtonRow {
-                        GridButton(
-                            text = stringResource(R.string.cheats_import),
-                            enabled = cheats != null,
-                            onClick = { importLauncher.launch(arrayOf("*/*")) },
-                        )
-                        GridButton(
-                            text = stringResource(R.string.cheats_export),
-                            enabled = !cheats.isNullOrEmpty(),
-                            onClick = { exportLauncher.launch(store.exportFileName(game)) },
-                        )
-                    }
-                    ButtonRow {
-                        GridButton(
-                            text = stringResource(R.string.cheats_add),
-                            enabled = cheats != null,
-                            onClick = { showAdd = true },
-                        )
-                        GridButton(
-                            text = stringResource(R.string.cheats_restore),
-                            enabled = cheats != null && hasDatabase && !restoring,
+                item(key = "footer") {
+                    Column {
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                        // Lemuroid-S: two rows of buttons: files, then adding and restoring cheats.
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            ButtonRow {
+                                GridButton(
+                                    text = stringResource(R.string.cheats_import),
+                                    enabled = cheats != null,
+                                    onClick = { importLauncher.launch(arrayOf("*/*")) },
+                                )
+                                GridButton(
+                                    text = stringResource(R.string.cheats_export),
+                                    enabled = !cheats.isNullOrEmpty(),
+                                    onClick = { exportLauncher.launch(store.exportFileName(game)) },
+                                )
+                            }
+                            ButtonRow {
+                                GridButton(
+                                    text = stringResource(R.string.cheats_add),
+                                    enabled = cheats != null,
+                                    onClick = { showAdd = true },
+                                )
+                                GridButton(
+                                    text = stringResource(R.string.cheats_restore),
+                                    enabled = cheats != null && hasDatabase && !restoring,
+                                    onClick = {
+                                        val current = cheats ?: emptyList()
+                                        restoring = true
+                                        scope.launch {
+                                            val result =
+                                                withContext(Dispatchers.IO) { store.restoreDatabase(game, current) }
+                                            restoring = false
+                                            when {
+                                                result == null -> {
+                                                    val full = withContext(Dispatchers.IO) { LowStorage.isLow(context) }
+                                                    Toast
+                                                        .makeText(
+                                                            context,
+                                                            if (full) {
+                                                                R.string.storage_full_cheats
+                                                            } else {
+                                                                R.string.cheats_download_failed
+                                                            },
+                                                            Toast.LENGTH_LONG,
+                                                        ).show()
+                                                }
+
+                                                result.second == 0 -> {
+                                                    Toast
+                                                        .makeText(
+                                                            context,
+                                                            R.string.cheats_restore_none,
+                                                            Toast.LENGTH_SHORT,
+                                                        ).show()
+                                                }
+
+                                                else -> {
+                                                    update(result.first)
+                                                    Toast
+                                                        .makeText(
+                                                            context,
+                                                            context.getString(R.string.cheats_restored, result.second),
+                                                            Toast.LENGTH_SHORT,
+                                                        ).show()
+                                                }
+                                            }
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                        // Lemuroid-S: more cheats on GameHacking.org: the game's page there, found by the ROM's CRC32
+                        // (or with a search for discs), where its cheats can be downloaded and imported.
+                        TextButton(
+                            modifier = Modifier.padding(horizontal = 8.dp),
                             onClick = {
-                                val current = cheats ?: emptyList()
-                                restoring = true
                                 scope.launch {
-                                    val result = withContext(Dispatchers.IO) { store.restoreDatabase(game, current) }
-                                    restoring = false
-                                    when {
-                                        result == null -> {
-                                            val full = withContext(Dispatchers.IO) { LowStorage.isLow(context) }
-                                            Toast.makeText(
-                                                context,
-                                                if (full) R.string.storage_full_cheats else R.string.cheats_download_failed,
-                                                Toast.LENGTH_LONG,
-                                            ).show()
-                                        }
-                                        result.second == 0 ->
-                                            Toast.makeText(context, R.string.cheats_restore_none, Toast.LENGTH_SHORT).show()
-                                        else -> {
-                                            update(result.first)
-                                            Toast.makeText(
-                                                context,
-                                                context.getString(R.string.cheats_restored, result.second),
-                                                Toast.LENGTH_SHORT,
-                                            ).show()
-                                        }
-                                    }
+                                    val crc =
+                                        withContext(Dispatchers.IO) { GameCrc.of(context.applicationContext, game) }
+                                    openGameHacking(context, game, systemName, crc)
                                 }
                             },
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.size(8.dp))
+                            Text(stringResource(R.string.cheats_find_online))
+                        }
+                        Text(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            text = stringResource(R.string.cheats_credit),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
-                // Lemuroid-S: more cheats on GameHacking.org: the game's page there, found by the ROM's CRC32
-                // (or with a search for discs), where its cheats can be downloaded and imported.
-                TextButton(
-                    modifier = Modifier.padding(horizontal = 8.dp),
-                    onClick = {
-                        scope.launch {
-                            val crc = withContext(Dispatchers.IO) { GameCrc.of(context.applicationContext, game) }
-                            openGameHacking(context, game, systemName, crc)
-                        }
-                    },
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.size(8.dp))
-                    Text(stringResource(R.string.cheats_find_online))
-                }
-                Text(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    text = stringResource(R.string.cheats_credit),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                } }
             }
             VerticalScrollbar(listState)
         }
@@ -524,8 +611,7 @@ private fun CheatRow(
                             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                             if (selected != null) onSelect(!selected) else menuOpen = true
                         },
-                    )
-                    .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+                    ).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (selected != null) {
@@ -558,39 +644,41 @@ private fun CheatRow(
             Switch(checked = enabled, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
         }
         // Only composed while open: an idle menu in each of thousands of rows slows scrolling.
-        if (menuOpen) DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(if (cheat.pinned) R.string.cheats_unpin else R.string.cheats_pin)) },
-                leadingIcon = { Icon(PushPinIcon, contentDescription = null) },
-                onClick = {
-                    menuOpen = false
-                    onPin(!cheat.pinned)
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.cheats_select)) },
-                leadingIcon = { Icon(Icons.Filled.Checklist, contentDescription = null) },
-                onClick = {
-                    menuOpen = false
-                    onStartSelection()
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.cheats_edit)) },
-                leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
-                onClick = {
-                    menuOpen = false
-                    onEdit()
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.cheats_delete)) },
-                leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
-                onClick = {
-                    menuOpen = false
-                    onDelete()
-                },
-            )
+        if (menuOpen) {
+            DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(if (cheat.pinned) R.string.cheats_unpin else R.string.cheats_pin)) },
+                    leadingIcon = { Icon(PushPinIcon, contentDescription = null) },
+                    onClick = {
+                        menuOpen = false
+                        onPin(!cheat.pinned)
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.cheats_select)) },
+                    leadingIcon = { Icon(Icons.Filled.Checklist, contentDescription = null) },
+                    onClick = {
+                        menuOpen = false
+                        onStartSelection()
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.cheats_edit)) },
+                    leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
+                    onClick = {
+                        menuOpen = false
+                        onEdit()
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.cheats_delete)) },
+                    leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
+                    onClick = {
+                        menuOpen = false
+                        onDelete()
+                    },
+                )
+            }
         }
     }
 }
@@ -622,7 +710,9 @@ private fun SelectionBar(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            IconButton(onClick = onSelectAll) { Icon(Icons.Filled.SelectAll, stringResource(R.string.cheats_select_all)) }
+            IconButton(
+                onClick = onSelectAll,
+            ) { Icon(Icons.Filled.SelectAll, stringResource(R.string.cheats_select_all)) }
             IconButton(onClick = { onPin(!allPinned) }, enabled = count > 0) {
                 Icon(PushPinIcon, stringResource(if (allPinned) R.string.cheats_unpin else R.string.cheats_pin))
             }
@@ -685,11 +775,20 @@ private fun BoxScope.VerticalScrollbar(listState: LazyListState) {
     val current = geometry ?: return
     val minThumb = with(density) { 40.dp.toPx() }
     val trackPx = track.toFloat()
-    val thumb = (trackPx * current.viewport / (current.viewport + current.maxValue)).coerceIn(minThumb.coerceAtMost(trackPx), trackPx)
+    val thumb =
+        (trackPx * current.viewport / (current.viewport + current.maxValue)).coerceIn(
+            minThumb.coerceAtMost(trackPx),
+            trackPx,
+        )
     val travel = (trackPx - thumb).coerceAtLeast(1f)
     val pixelsPerTravel by rememberUpdatedState(current.maxValue / travel)
     Box(
-        modifier = Modifier.align(Alignment.TopEnd).fillMaxHeight().width(16.dp).onSizeChanged { track = it.height },
+        modifier =
+            Modifier
+                .align(Alignment.TopEnd)
+                .fillMaxHeight()
+                .width(16.dp)
+                .onSizeChanged { track = it.height },
     ) {
         Box(
             modifier =
@@ -699,8 +798,7 @@ private fun BoxScope.VerticalScrollbar(listState: LazyListState) {
                             (listState.firstVisibleItemIndex * current.average + listState.firstVisibleItemScrollOffset)
                                 .coerceIn(0f, current.maxValue)
                         IntOffset(0, (travel * value / current.maxValue).roundToInt())
-                    }
-                    .fillMaxWidth()
+                    }.fillMaxWidth()
                     .height(with(density) { thumb.toDp() })
                     .pointerInput(listState) {
                         detectVerticalDragGestures(
@@ -730,11 +828,16 @@ private fun BoxScope.VerticalScrollbar(listState: LazyListState) {
 }
 
 /** Row height (average of those on screen), visible height and how far the list scrolls, in pixels. */
-private data class ScrollbarGeometry(val average: Float, val viewport: Float, val maxValue: Float)
+private data class ScrollbarGeometry(
+    val average: Float,
+    val viewport: Float,
+    val maxValue: Float,
+)
 
 /** Material's "push pin" (not in the core icons set). */
 private val PushPinIcon: ImageVector by lazy {
-    ImageVector.Builder("PushPin", 24.dp, 24.dp, 24f, 24f)
+    ImageVector
+        .Builder("PushPin", 24.dp, 24.dp, 24f, 24f)
         .addPath(
             pathData =
                 addPathNodes(
@@ -785,7 +888,15 @@ private fun CheatDialog(
                 onClick = {
                     val cheat = Cheat(name.trim().ifEmpty { joinedCode }, joinedCode, custom = true)
                     // An edited cheat keeps its section and pin.
-                    onAdd(if (initial != null) initial.copy(description = cheat.description, code = cheat.code) else cheat)
+                    onAdd(
+                        if (initial !=
+                            null
+                        ) {
+                            initial.copy(description = cheat.description, code = cheat.code)
+                        } else {
+                            cheat
+                        },
+                    )
                 },
             ) { Text(stringResource(R.string.ok)) }
         },

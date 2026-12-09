@@ -68,7 +68,9 @@ private fun ControllersOptions(
         visibleControllers.forEach { (port, controllerConfigs) ->
             // Lemuroid-S: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
             val automatic = ControllerConfigsManager.supportsAutomatic(port, controllerConfigs!!)
-            val names = (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) + controllerConfigs.map { it.name }
+            val names =
+                (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) +
+                    controllerConfigs.map { it.name }
             val automaticLabel = stringResource(R.string.controller_automatic)
             LemuroidSettingsList(
                 title = { Text(text = context.getString(R.string.core_settings_controller, (port + 1).toString())) },

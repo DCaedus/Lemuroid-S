@@ -25,25 +25,20 @@ class ShortcutBindingUpdater(
 
     private var firstKeyCodeInCombo: Int? = null
 
-    fun getTitle(context: Context): String {
-        return context.getString(R.string.shortcut_binding_update_title, extras.shortcutType.displayName(context))
-    }
+    fun getTitle(context: Context): String =
+        context.getString(R.string.shortcut_binding_update_title, extras.shortcutType.displayName(context))
 
-    fun getMessage(context: Context): String {
-        return context.getString(R.string.shortcut_binding_update_description, extras.device.name)
-    }
+    fun getMessage(context: Context): String =
+        context.getString(R.string.shortcut_binding_update_description, extras.device.name)
 
-    fun handleKeyEvent(event: KeyEvent): Boolean {
-        return when (event.action) {
+    fun handleKeyEvent(event: KeyEvent): Boolean =
+        when (event.action) {
             KeyEvent.ACTION_DOWN -> onKeyDown(event)
             KeyEvent.ACTION_UP -> onKeyUp(event)
             else -> false
         }
-    }
 
-    private fun onKeyDown(event: KeyEvent): Boolean {
-        return isTargetedDevice(event.device)
-    }
+    private fun onKeyDown(event: KeyEvent): Boolean = isTargetedDevice(event.device)
 
     private fun onKeyUp(event: KeyEvent): Boolean {
         if (!isTargetedDevice(event.device)) return false
@@ -85,9 +80,7 @@ class ShortcutBindingUpdater(
     /** Stops waiting for a second button (e.g. the screen was closed). */
     fun cancel() = handler.removeCallbacks(saveSingleKey)
 
-    private fun isTargetedDevice(device: InputDevice?): Boolean {
-        return device != null && extras.device.name == device.name
-    }
+    private fun isTargetedDevice(device: InputDevice?): Boolean = device != null && extras.device.name == device.name
 
     private fun parseExtras(intent: Intent): IntentExtras {
         val device =
@@ -101,7 +94,10 @@ class ShortcutBindingUpdater(
         return IntentExtras(device, GameShortcutType.valueOf(shortcutType))
     }
 
-    data class IntentExtras(val device: InputDevice, val shortcutType: GameShortcutType)
+    data class IntentExtras(
+        val device: InputDevice,
+        val shortcutType: GameShortcutType,
+    )
 
     companion object {
         const val REQUEST_DEVICE = "REQUEST_DEVICE"

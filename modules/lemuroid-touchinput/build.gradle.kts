@@ -11,7 +11,6 @@ android {
     buildFeatures {
         compose = true
     }
-
 }
 
 dependencies {
@@ -36,7 +35,6 @@ dependencies {
     api(deps.libs.collectionsImmutable)
 
     implementation(kotlin(deps.libs.kotlin.stdlib))
-
 }
 
 // Lemuroid-S: padkit's layouts use Kotlin context receivers.

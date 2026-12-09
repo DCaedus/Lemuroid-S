@@ -1,10 +1,9 @@
 package com.swordfish.lemuroid.app.mobile.feature.home
 
-import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,6 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameCard
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGrid
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidLayout
@@ -53,10 +53,10 @@ fun HomeScreen(
             Lifecycle.Event.ON_RESUME -> {
                 viewModel.updatePermissions(applicationContext)
             }
+
             else -> { }
         }
     }
-
 
     val state = viewModel.getViewStates().collectAsState()
 
@@ -91,38 +91,38 @@ private fun HomeScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(vertical = HOME_VERTICAL_PADDING),
         ) {
-        HomeRow(
-            stringResource(id = R.string.recent),
-            state.recentGames,
-            cardWidth,
-            textSize,
-            onGameClicked,
-            onGameLongClick,
-        )
-        HomeRow(
-            stringResource(id = R.string.home_frequently_played),
-            state.frequentGames,
-            cardWidth,
-            textSize,
-            onGameClicked,
-            onGameLongClick,
-        )
-        HomeRow(
-            stringResource(id = R.string.favorites),
-            state.favoritesGames,
-            cardWidth,
-            textSize,
-            onGameClicked,
-            onGameLongClick,
-        )
-        HomeRow(
-            stringResource(id = R.string.discover),
-            state.discoveryGames,
-            cardWidth,
-            textSize,
-            onGameClicked,
-            onGameLongClick,
-        )
+            HomeRow(
+                stringResource(id = R.string.recent),
+                state.recentGames,
+                cardWidth,
+                textSize,
+                onGameClicked,
+                onGameLongClick,
+            )
+            HomeRow(
+                stringResource(id = R.string.home_frequently_played),
+                state.frequentGames,
+                cardWidth,
+                textSize,
+                onGameClicked,
+                onGameLongClick,
+            )
+            HomeRow(
+                stringResource(id = R.string.favorites),
+                state.favoritesGames,
+                cardWidth,
+                textSize,
+                onGameClicked,
+                onGameLongClick,
+            )
+            HomeRow(
+                stringResource(id = R.string.discover),
+                state.discoveryGames,
+                cardWidth,
+                textSize,
+                onGameClicked,
+                onGameLongClick,
+            )
         }
     }
 }
@@ -140,7 +140,9 @@ private fun homeCardWidth(
     if (rows == 0) return MAX_CARD_WIDTH
     val fontScale = LocalDensity.current.fontScale
     // Row title, the space around the cards and the card's two lines of text.
-    val rowExtra = ROW_PADDING * 2 + CARD_TEXT_PADDING * 2 + (ROW_TITLE_SP + textSize.titleLineHeight + textSize.subtitleLineHeight).dp * fontScale
+    val rowExtra =
+        ROW_PADDING * 2 + CARD_TEXT_PADDING * 2 +
+            (ROW_TITLE_SP + textSize.titleLineHeight + textSize.subtitleLineHeight).dp * fontScale
     val perRow = (availableHeight - HOME_VERTICAL_PADDING * 2) / rows
     return (perRow - rowExtra).coerceIn(MIN_CARD_WIDTH, MAX_CARD_WIDTH)
 }
@@ -171,33 +173,33 @@ private fun HomeRow(
         enter = fadeIn(tween(SCREEN_FADE_MS)),
         exit = fadeOut(tween(SCREEN_FADE_MS)),
     ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(start = 12.dp, end = 12.dp),
-        )
-        LazyRow(
-            modifier =
-                Modifier
-                    .fillMaxWidth(),
-            horizontalArrangement = LemuroidGrid.arrangement(textSize == LemuroidTextSize.TILE_SMALL),
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = ROW_PADDING),
-        ) {
-            items(games.size, key = { games[it].id }) { index ->
-                val game = games[index]
-                LemuroidGameCard(
-                    modifier =
-                        Modifier
-                            .width(cardWidth)
-                            .animateItem(),
-                    game = game,
-                    textSize = textSize,
-                    onClick = { onGameClicked(game) },
-                    onLongClick = { onGameLongClick(game) },
-                )
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.padding(start = 12.dp, end = 12.dp),
+            )
+            LazyRow(
+                modifier =
+                    Modifier
+                        .fillMaxWidth(),
+                horizontalArrangement = LemuroidGrid.arrangement(textSize == LemuroidTextSize.TILE_SMALL),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = ROW_PADDING),
+            ) {
+                items(games.size, key = { games[it].id }) { index ->
+                    val game = games[index]
+                    LemuroidGameCard(
+                        modifier =
+                            Modifier
+                                .width(cardWidth)
+                                .animateItem(),
+                        game = game,
+                        textSize = textSize,
+                        onClick = { onGameClicked(game) },
+                        onLongClick = { onGameLongClick(game) },
+                    )
+                }
             }
         }
-    }
     }
 }

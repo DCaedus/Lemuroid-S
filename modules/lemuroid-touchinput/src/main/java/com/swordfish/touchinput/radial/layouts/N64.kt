@@ -19,6 +19,7 @@ import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
+
 @Composable
 fun PadKitScope.N64Left(
     modifier: Modifier = Modifier,
@@ -82,4 +83,3 @@ fun PadKitScope.N64Right(
         },
     )
 }
-

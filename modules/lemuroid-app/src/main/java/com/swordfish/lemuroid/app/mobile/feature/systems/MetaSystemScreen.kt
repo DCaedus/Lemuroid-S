@@ -9,9 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidEmptyView
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGrid
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidLayout
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidSystemCard
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidSystemListRow
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidLayout
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidTextSize
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidViewMode
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
@@ -68,7 +68,14 @@ private fun MetaSystemsScreen(
             LemuroidSystemCard(
                 modifier = Modifier.animateItem(),
                 system = system,
-                textSize = if (layout == LemuroidLayout.TILES_SMALL) LemuroidTextSize.TILE_SMALL else LemuroidTextSize.TILE,
+                textSize =
+                    if (layout ==
+                        LemuroidLayout.TILES_SMALL
+                    ) {
+                        LemuroidTextSize.TILE_SMALL
+                    } else {
+                        LemuroidTextSize.TILE
+                    },
                 onClick = { onSystemClicked(system) },
             )
         }

@@ -1,8 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.material3.Button
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -30,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,8 +36,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -187,110 +187,111 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
     )
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-    CompositionLocalProvider(LocalShowDoneSetupCards provides reviewing) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .safeDrawingPadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
+        CompositionLocalProvider(LocalShowDoneSetupCards provides reviewing) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .safeDrawingPadding()
+                        .verticalScroll(rememberScrollState())
+                        .padding(vertical = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.first_launch_setup_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                Text(
-                    text = stringResource(R.string.first_launch_setup_message),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.first_launch_setup_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+                    Text(
+                        text = stringResource(R.string.first_launch_setup_message),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
 
-            SetupCard(
-                titleId = R.string.settings_title_downloads_wifi_only,
-                messageId = R.string.setup_data_saver_message,
-                actionId = R.string.data_saver_turn_on,
-                done = status.dataSaver,
-                onAction = {
-                    DownloadSettings.choose(context, wifiOnly = true)
-                    refresh()
-                },
-                secondaryActionId = R.string.data_saver_turn_off,
-                onSecondaryAction = {
-                    DownloadSettings.choose(context, wifiOnly = false)
-                    refresh()
-                },
-            )
-            SetupCard(
-                titleId = R.string.main_folder_card_title,
-                messageId = R.string.main_folder_card_message,
-                actionId = R.string.main_folder_card_action,
-                done = status.mainFolder,
-                onAction = mainFolderPicker,
-            )
-            SetupCard(
-                titleId = R.string.home_empty_title,
-                messageId = R.string.home_empty_message,
-                actionId = R.string.home_roms_main_action,
-                done = status.romsFolder,
-                enabled = status.mainFolder,
-                onAction = {
-                    scope.launch {
-                        useMainRomsFolder(context)
-                        refresh()
-                    }
-                },
-                secondaryActionId = R.string.folder_option_custom,
-                onSecondaryAction = { StorageFrameworkPickerLauncher.pickFolder(context) },
-            )
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 SetupCard(
-                    titleId = R.string.home_notification_title,
-                    messageId = R.string.home_notification_message,
-                    actionId = R.string.home_notification_action,
-                    done = status.notifications,
-                    enabled = !status.notifications,
-                    onAction = { permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
+                    titleId = R.string.settings_title_downloads_wifi_only,
+                    messageId = R.string.setup_data_saver_message,
+                    actionId = R.string.data_saver_turn_on,
+                    done = status.dataSaver,
+                    onAction = {
+                        DownloadSettings.choose(context, wifiOnly = true)
+                        refresh()
+                    },
+                    secondaryActionId = R.string.data_saver_turn_off,
+                    onSecondaryAction = {
+                        DownloadSettings.choose(context, wifiOnly = false)
+                        refresh()
+                    },
                 )
-            }
-            SetupCard(
-                titleId = R.string.home_microphone_title,
-                messageId = R.string.setup_microphone_message,
-                actionId = R.string.home_microphone_action,
-                done = status.microphone || microphoneSkipped,
-                onAction = { microphoneLauncher.launch(Manifest.permission.RECORD_AUDIO) },
-                secondaryActionId = R.string.first_launch_setup_not_now,
-                onSecondaryAction = { microphoneSkipped = true },
-            )
-            SetupCard(
-                titleId = R.string.home_import_saves_title,
-                messageId = R.string.home_import_saves_message,
-                actionId = R.string.home_import_saves_action,
-                done = importStarted || importSkipped,
-                enabled = status.mainFolder,
-                onAction = { showImportDialog = true },
-                secondaryActionId = R.string.first_launch_setup_not_now,
-                onSecondaryAction = { importSkipped = true },
-            )
-            if (reviewing) {
-                Button(
-                    modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp),
-                    onClick = onDone,
-                ) { Text(stringResource(R.string.first_launch_setup_step_done)) }
+                SetupCard(
+                    titleId = R.string.main_folder_card_title,
+                    messageId = R.string.main_folder_card_message,
+                    actionId = R.string.main_folder_card_action,
+                    done = status.mainFolder,
+                    onAction = mainFolderPicker,
+                )
+                SetupCard(
+                    titleId = R.string.home_empty_title,
+                    messageId = R.string.home_empty_message,
+                    actionId = R.string.home_roms_main_action,
+                    done = status.romsFolder,
+                    enabled = status.mainFolder,
+                    onAction = {
+                        scope.launch {
+                            useMainRomsFolder(context)
+                            refresh()
+                        }
+                    },
+                    secondaryActionId = R.string.folder_option_custom,
+                    onSecondaryAction = { StorageFrameworkPickerLauncher.pickFolder(context) },
+                )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    SetupCard(
+                        titleId = R.string.home_notification_title,
+                        messageId = R.string.home_notification_message,
+                        actionId = R.string.home_notification_action,
+                        done = status.notifications,
+                        enabled = !status.notifications,
+                        onAction = { permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
+                    )
+                }
+                SetupCard(
+                    titleId = R.string.home_microphone_title,
+                    messageId = R.string.setup_microphone_message,
+                    actionId = R.string.home_microphone_action,
+                    done = status.microphone || microphoneSkipped,
+                    onAction = { microphoneLauncher.launch(Manifest.permission.RECORD_AUDIO) },
+                    secondaryActionId = R.string.first_launch_setup_not_now,
+                    onSecondaryAction = { microphoneSkipped = true },
+                )
+                SetupCard(
+                    titleId = R.string.home_import_saves_title,
+                    messageId = R.string.home_import_saves_message,
+                    actionId = R.string.home_import_saves_action,
+                    done = importStarted || importSkipped,
+                    enabled = status.mainFolder,
+                    onAction = { showImportDialog = true },
+                    secondaryActionId = R.string.first_launch_setup_not_now,
+                    onSecondaryAction = { importSkipped = true },
+                )
+                if (reviewing) {
+                    Button(
+                        modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp),
+                        onClick = onDone,
+                    ) { Text(stringResource(R.string.first_launch_setup_step_done)) }
+                }
             }
         }
-    }
     }
 
     // Lemuroid-S: on first launch there's no Done button: the setup closes by itself once every card
     // is done or dismissed. Opened again from Settings, everything is done already: Done closes it.
-    val allDone = status.dataSaver && status.mainFolder && status.romsFolder && status.notifications &&
-        (status.microphone || microphoneSkipped) && (importStarted || importSkipped)
+    val allDone =
+        status.dataSaver && status.mainFolder && status.romsFolder && status.notifications &&
+            (status.microphone || microphoneSkipped) && (importStarted || importSkipped)
     LaunchedEffect(allDone, reviewing) {
         if (allDone && !reviewing) {
             delay(CARD_FADE_MS.toLong())
@@ -317,12 +318,22 @@ private fun SetupCard(
 ) {
     // Lemuroid-S: a card goes away once its step is done (but stays, marked done, when the setup is
     // opened again from Settings).
-    AnimatedVisibility(visible = !done || LocalShowDoneSetupCards.current, enter = fadeIn() + expandVertically(),
+    AnimatedVisibility(
+        visible = !done || LocalShowDoneSetupCards.current,
+        enter = fadeIn() + expandVertically(),
         exit = fadeOut(tween(CARD_FADE_MS)) + shrinkVertically(tween(CARD_FADE_MS)),
     ) {
         SetupCardContent(
-            titleId, messageId, actionId, done, enabled, onAction, secondaryActionId, onSecondaryAction,
-            tertiaryActionId, onTertiaryAction,
+            titleId,
+            messageId,
+            actionId,
+            done,
+            enabled,
+            onAction,
+            secondaryActionId,
+            onSecondaryAction,
+            tertiaryActionId,
+            onTertiaryAction,
         )
     }
 }

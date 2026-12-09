@@ -1,12 +1,11 @@
 package com.swordfish.lemuroid.app.tv.setup
 
-import com.swordfish.lemuroid.app.shared.library.DownloadSettings
-import androidx.activity.compose.BackHandler
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +32,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetupScreen
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
@@ -86,15 +86,24 @@ class TVSetupActivity : ComponentActivity() {
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Text(text = stringResource(R.string.tv_setup_title), style = MaterialTheme.typography.headlineSmall)
-                Text(text = stringResource(R.string.tv_setup_app_folder_message), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = stringResource(R.string.tv_setup_app_folder_message),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
                 Text(
                     text = romsFolder.absolutePath + "/<" + stringResource(R.string.tv_setup_console_folder) + ">",
                     style = MaterialTheme.typography.bodyLarge,
                     fontFamily = FontFamily.Monospace,
                 )
-                Text(text = stringResource(R.string.tv_setup_app_folder_how), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = stringResource(R.string.tv_setup_app_folder_how),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 if (canBrowse) {
-                    Text(text = stringResource(R.string.tv_setup_browse_message), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = stringResource(R.string.tv_setup_browse_message),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Button(

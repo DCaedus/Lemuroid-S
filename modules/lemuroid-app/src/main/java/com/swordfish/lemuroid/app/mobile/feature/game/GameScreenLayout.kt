@@ -19,16 +19,15 @@ object GameScreenLayout {
         isLandscape: Boolean,
         allowTouchOverlay: Boolean,
         pictureOverlap: Dp = 0.dp,
-    ): ConstraintSet {
-        return when {
+    ): ConstraintSet =
+        when {
             !isLandscape -> buildConstraintSetPortrait()
             allowTouchOverlay -> buildConstraintSetLandscape()
             else -> buildConstraintSetLandscapeNoOverlay(pictureOverlap)
         }
-    }
 
-    private fun buildConstraintSetPortrait(): ConstraintSet {
-        return ConstraintSet {
+    private fun buildConstraintSetPortrait(): ConstraintSet =
+        ConstraintSet {
             val gameView = createRefFor(CONSTRAINTS_GAME_VIEW)
             val leftPad = createRefFor(CONSTRAINTS_LEFT_PAD)
             val rightPad = createRefFor(CONSTRAINTS_RIGHT_PAD)
@@ -79,10 +78,9 @@ object GameScreenLayout {
                 bottom.linkTo(gameView.bottom)
             }
         }
-    }
 
-    private fun buildConstraintSetLandscape(): ConstraintSet {
-        return ConstraintSet {
+    private fun buildConstraintSetLandscape(): ConstraintSet =
+        ConstraintSet {
             val gameView = createRefFor(CONSTRAINTS_GAME_VIEW)
             val leftPad = createRefFor(CONSTRAINTS_LEFT_PAD)
             val rightPad = createRefFor(CONSTRAINTS_RIGHT_PAD)
@@ -123,14 +121,13 @@ object GameScreenLayout {
                 bottom.linkTo(gameView.bottom)
             }
         }
-    }
 
     /**
      * Lemuroid-S: the game between the two sides of the controls, reaching [pictureOverlap] under
      * each side's inner edge (DS and 3DS: their wide pictures get bigger, the controls cover a bit).
      */
-    private fun buildConstraintSetLandscapeNoOverlay(pictureOverlap: Dp): ConstraintSet {
-        return ConstraintSet {
+    private fun buildConstraintSetLandscapeNoOverlay(pictureOverlap: Dp): ConstraintSet =
+        ConstraintSet {
             val gameView = createRefFor(CONSTRAINTS_GAME_VIEW)
             val leftPad = createRefFor(CONSTRAINTS_LEFT_PAD)
             val rightPad = createRefFor(CONSTRAINTS_RIGHT_PAD)
@@ -191,5 +188,4 @@ object GameScreenLayout {
                 height = Dimension.fillToConstraints
             }
         }
-    }
 }

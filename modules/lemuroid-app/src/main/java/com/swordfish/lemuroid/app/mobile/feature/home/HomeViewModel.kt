@@ -4,10 +4,6 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
-import java.util.TimeZone
-import kotlin.math.ln
-import kotlin.math.pow
-import kotlin.random.Random
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -28,6 +24,10 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import java.util.TimeZone
+import kotlin.math.ln
+import kotlin.math.pow
+import kotlin.random.Random
 
 @OptIn(FlowPreview::class)
 class HomeViewModel(
@@ -50,9 +50,7 @@ class HomeViewModel(
         val appContext: Context,
         val retrogradeDb: RetrogradeDatabase,
     ) : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return HomeViewModel(appContext, retrogradeDb) as T
-        }
+        override fun <T : ViewModel> create(modelClass: Class<T>): T = HomeViewModel(appContext, retrogradeDb) as T
     }
 
     data class UIState(
@@ -69,9 +67,7 @@ class HomeViewModel(
     private val uiStates = MutableStateFlow(UIState())
 
     // Lemuroid-S: a StateFlow, so the screen starts from the rows already loaded (no empty frame).
-    fun getViewStates(): StateFlow<UIState> {
-        return uiStates
-    }
+    fun getViewStates(): StateFlow<UIState> = uiStates
 
     fun changeLocalStorageFolder(context: Context) {
         StorageFrameworkPickerLauncher.pickFolder(context)
@@ -182,5 +178,4 @@ class HomeViewModel(
 
     private fun favoritesGames(retrogradeDb: RetrogradeDatabase) =
         retrogradeDb.gameDao().selectFirstFavorites(CAROUSEL_MAX_ITEMS)
-
 }

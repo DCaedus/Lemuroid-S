@@ -1,42 +1,43 @@
 package com.swordfish.touchinput.radial.layouts
 
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onPlaced
-import kotlin.math.abs
-import kotlin.math.roundToInt
-import kotlin.math.PI
-import kotlin.math.sin
-import androidx.compose.ui.unit.Constraints
-import com.swordfish.touchinput.radial.layouts.shared.FunctionButtonMenu
-import com.swordfish.touchinput.radial.layouts.shared.FunctionButtonsSpeed
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.Layout
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.setValue
-import kotlin.math.ceil
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.foundation.layout.Box
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
+import com.swordfish.touchinput.radial.layouts.shared.FunctionButtonMenu
+import com.swordfish.touchinput.radial.layouts.shared.FunctionButtonsSpeed
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import gg.padkit.PadKitScope
 import gg.padkit.layouts.radial.LayoutRadial
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
 @Composable
 fun PadKitScope.BaseLayoutLeft(
     modifier: Modifier = Modifier,
@@ -48,15 +49,18 @@ fun PadKitScope.BaseLayoutLeft(
 ) {
     SharedSizeLayoutRadial(
         side = DialSizeGroup.Side.LEFT,
-        outerWidth = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX + LocalLemuroidPadTheme.current.padding * 2,
-        outerHeight = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY + LocalLemuroidPadTheme.current.padding * 2,
+        outerWidth =
+            TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX +
+                LocalLemuroidPadTheme.current.padding * 2,
+        outerHeight =
+            TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY +
+                LocalLemuroidPadTheme.current.padding * 2,
         modifier =
             modifier
                 .absolutePadding(
                     left = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX,
                     bottom = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY,
-                )
-                .padding(LocalLemuroidPadTheme.current.padding),
+                ).padding(LocalLemuroidPadTheme.current.padding),
         primaryDial = primaryDial,
         secondaryDials = secondaryDials,
         functionButtons = functionButtons,
@@ -78,15 +82,18 @@ fun PadKitScope.BaseLayoutRight(
 ) {
     SharedSizeLayoutRadial(
         side = DialSizeGroup.Side.RIGHT,
-        outerWidth = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX + LocalLemuroidPadTheme.current.padding * 2,
-        outerHeight = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY + LocalLemuroidPadTheme.current.padding * 2,
+        outerWidth =
+            TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX +
+                LocalLemuroidPadTheme.current.padding * 2,
+        outerHeight =
+            TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY +
+                LocalLemuroidPadTheme.current.padding * 2,
         modifier =
             modifier
                 .absolutePadding(
                     right = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX,
                     bottom = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY,
-                )
-                .padding(LocalLemuroidPadTheme.current.padding),
+                ).padding(LocalLemuroidPadTheme.current.padding),
         primaryDial = primaryDial,
         secondaryDials = secondaryDials,
         functionButtons = functionButtons,
@@ -245,10 +252,13 @@ private fun PadKitScope.SharedSizeLayoutRadial(
                                     primarySize[0] = constraints.maxWidth
                                     val placeable = measurable.measure(constraints)
                                     layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-                                }
-                                .onGloballyPositioned { dial ->
+                                }.onGloballyPositioned { dial ->
                                     val radial = radialCoordinates[0] ?: return@onGloballyPositioned
-                                    if (group == null || !radial.isAttached || dial.size.height <= 0) return@onGloballyPositioned
+                                    if (group == null || !radial.isAttached ||
+                                        dial.size.height <= 0
+                                    ) {
+                                        return@onGloballyPositioned
+                                    }
                                     val top = radial.localPositionOf(dial, Offset.Zero).y
                                     val belowCenter = radial.size.height - (top + dial.size.height / 2f)
                                     group.reportBelow(side, belowCenter / dial.size.height)
@@ -286,8 +296,14 @@ private fun PadKitScope.SharedSizeLayoutRadial(
         val perDial = heightPerDial[0]
         val radialMaxHeight =
             when {
-                !constraints.hasBoundedHeight -> Constraints.Infinity
-                perDial <= 0f -> constraints.maxHeight
+                !constraints.hasBoundedHeight -> {
+                    Constraints.Infinity
+                }
+
+                perDial <= 0f -> {
+                    constraints.maxHeight
+                }
+
                 else -> {
                     val below = (group?.extraBelowPx(side, DIAL_RATIO_UNIT) ?: 0) / DIAL_RATIO_UNIT.toFloat()
                     val dialFit = (constraints.maxHeight - rowHeight).coerceAtLeast(0) / (perDial + below)
@@ -315,7 +331,8 @@ private fun PadKitScope.SharedSizeLayoutRadial(
             val fit =
                 minOf(
                     constraints.maxWidth * dial / placeable.width.coerceAtLeast(1),
-                    (constraints.maxHeight - rowHeight).coerceAtLeast(0) * dial / (placeable.height + extra).coerceAtLeast(1),
+                    (constraints.maxHeight - rowHeight).coerceAtLeast(0) * dial /
+                        (placeable.height + extra).coerceAtLeast(1),
                 )
             group.report(side, fit)
 
@@ -326,9 +343,12 @@ private fun PadKitScope.SharedSizeLayoutRadial(
 
             // The room this side needs with the dial and the function buttons at their smallest.
             val floorRow = minFunctionButtonPx
-            val floorRowWidth = buttons.size * floorRow + (floorRow * FUNCTION_BUTTON_GAP).roundToInt() * (buttons.size - 1).coerceAtLeast(0)
+            val floorRowWidth =
+                buttons.size * floorRow +
+                    (floorRow * FUNCTION_BUTTON_GAP).roundToInt() * (buttons.size - 1).coerceAtLeast(0)
             val floorWidth = maxOf(ceil(placeable.width * minDialPx / dial.toFloat()).toInt(), floorRowWidth)
-            val floorHeight = ceil((placeable.height + extra) * minDialPx / dial.toFloat()).toInt() + functionRow.heightPx(floorRow)
+            val floorHeight =
+                ceil((placeable.height + extra) * minDialPx / dial.toFloat()).toInt() + functionRow.heightPx(floorRow)
             group.reportFloor(side, floorWidth + outerWidthPx, floorHeight + outerHeightPx)
         }
 

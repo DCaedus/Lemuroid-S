@@ -11,7 +11,7 @@ package com.swordfish.lemuroid.app.shared.cheats
  */
 object CheatFileImport {
     fun parse(text: String): List<Cheat> {
-        val cleaned = text.removePrefix("﻿")
+        val cleaned = text.removePrefix("")
         if (CHT_MARKER.containsMatchIn(cleaned)) return ChtFile.parse(cleaned)
         return parseMgba(cleaned)
     }
@@ -32,12 +32,18 @@ object CheatFileImport {
         for (raw in text.lineSequence()) {
             val line = raw.trim()
             when {
-                line.isEmpty() || line.startsWith("!") -> continue
+                line.isEmpty() || line.startsWith("!") -> {
+                    continue
+                }
+
                 line.startsWith("#") -> {
                     flush()
                     name = line.removePrefix("#").trim()
                 }
-                else -> lines.add(line)
+
+                else -> {
+                    lines.add(line)
+                }
             }
         }
         flush()

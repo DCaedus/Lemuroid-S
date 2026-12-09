@@ -27,8 +27,8 @@ import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
 import com.swordfish.lemuroid.app.tv.settings.TVSettingsActivity
-import com.swordfish.lemuroid.app.tv.shared.GamePresenter
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
+import com.swordfish.lemuroid.app.tv.shared.GamePresenter
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.common.coroutines.launchOnState
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
@@ -60,7 +60,10 @@ class TVHomeFragment : BrowseSupportFragment() {
         onItemViewClickedListener =
             OnItemViewClickedListener { _, item, _, _ ->
                 when (item) {
-                    is Game -> gameInteractor.onGamePlay(item)
+                    is Game -> {
+                        gameInteractor.onGamePlay(item)
+                    }
+
                     is MetaSystemInfo -> {
                         val action =
                             TVHomeFragmentDirections.actionNavigationSystemsToNavigationGames(
@@ -68,23 +71,38 @@ class TVHomeFragment : BrowseSupportFragment() {
                             )
                         findNavController().navigate(action)
                     }
+
                     is TVSetting -> {
                         when (item.type) {
-                            TVSettingType.STOP_RESCAN ->
+                            TVSettingType.STOP_RESCAN -> {
                                 LibraryIndexScheduler.cancelLibrarySync(
                                     requireContext().applicationContext,
                                 )
-                            TVSettingType.RESCAN ->
+                            }
+
+                            TVSettingType.RESCAN -> {
                                 LibraryIndexScheduler.scheduleLibrarySync(
                                     requireContext().applicationContext,
                                 )
-                            TVSettingType.CHOOSE_DIRECTORY -> launchFolderPicker()
-                            TVSettingType.SETTINGS -> launchTVSettings()
-                            TVSettingType.SHOW_ALL_FAVORITES -> launchFavorites()
-                            TVSettingType.SAVE_SYNC ->
+                            }
+
+                            TVSettingType.CHOOSE_DIRECTORY -> {
+                                launchFolderPicker()
+                            }
+
+                            TVSettingType.SETTINGS -> {
+                                launchTVSettings()
+                            }
+
+                            TVSettingType.SHOW_ALL_FAVORITES -> {
+                                launchFavorites()
+                            }
+
+                            TVSettingType.SAVE_SYNC -> {
                                 SaveSyncWork.enqueueManualWork(
                                     requireContext().applicationContext,
                                 )
+                            }
                         }
                     }
                 }
@@ -112,7 +130,8 @@ class TVHomeFragment : BrowseSupportFragment() {
         val homeViewModel = ViewModelProvider(this, factory)[TVHomeViewModel::class.java]
 
         launchOnState(Lifecycle.State.RESUMED) {
-            homeViewModel.getViewStates()
+            homeViewModel
+                .getViewStates()
                 .collect { update(it) }
         }
     }
@@ -218,8 +237,8 @@ class TVHomeFragment : BrowseSupportFragment() {
     private fun buildSettingsRowItems(
         indexInProgress: Boolean,
         scanInProgress: Boolean,
-    ): List<TVSetting> {
-        return mutableListOf<TVSetting>().apply {
+    ): List<TVSetting> =
+        mutableListOf<TVSetting>().apply {
             if (saveSyncManager.isSupported() && saveSyncManager.isConfigured()) {
                 add(TVSetting(TVSettingType.SAVE_SYNC, !indexInProgress))
             }
@@ -232,13 +251,14 @@ class TVHomeFragment : BrowseSupportFragment() {
             add(TVSetting(TVSettingType.CHOOSE_DIRECTORY, !indexInProgress))
             add(TVSetting(TVSettingType.SETTINGS, !indexInProgress))
         }
-    }
 
     private fun launchFolderPicker() {
         when {
             TVHelper.isSAFSupported(requireContext()) -> StorageFrameworkPickerLauncher.pickFolder(requireContext())
+
             // Lemuroid-S: Android 10 and older can still browse storage with the storage permission.
             Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q -> TVFolderPickerLauncher.pickFolder(requireContext())
+
             // No folder picker: games go in the app's own folder.
             else -> TVSetupActivity.showAppFolder(requireContext())
         }
@@ -263,32 +283,38 @@ class TVHomeFragment : BrowseSupportFragment() {
                 override fun areContentsTheSame(
                     oldItem: Any,
                     newItem: Any,
-                ): Boolean {
-                    return when {
+                ): Boolean =
+                    when {
                         (oldItem is Game && newItem is Game) -> {
                             LEANBACK_GAME_DIFF_CALLBACK.areContentsTheSame(oldItem, newItem)
                         }
+
                         (oldItem is TVSetting && newItem is TVSetting) -> {
                             LEANBACK_SETTING_DIFF_CALLBACK.areContentsTheSame(oldItem, newItem)
                         }
-                        else -> false
+
+                        else -> {
+                            false
+                        }
                     }
-                }
 
                 override fun areItemsTheSame(
                     oldItem: Any,
                     newItem: Any,
-                ): Boolean {
-                    return when {
+                ): Boolean =
+                    when {
                         (oldItem is Game && newItem is Game) -> {
                             LEANBACK_GAME_DIFF_CALLBACK.areItemsTheSame(oldItem, newItem)
                         }
+
                         (oldItem is TVSetting && newItem is TVSetting) -> {
                             LEANBACK_SETTING_DIFF_CALLBACK.areItemsTheSame(oldItem, newItem)
                         }
-                        else -> false
+
+                        else -> {
+                            false
+                        }
                     }
-                }
             }
 
         val LEANBACK_GAME_DIFF_CALLBACK =
@@ -296,16 +322,12 @@ class TVHomeFragment : BrowseSupportFragment() {
                 override fun areContentsTheSame(
                     oldItem: Game,
                     newItem: Game,
-                ): Boolean {
-                    return oldItem == newItem
-                }
+                ): Boolean = oldItem == newItem
 
                 override fun areItemsTheSame(
                     oldItem: Game,
                     newItem: Game,
-                ): Boolean {
-                    return oldItem.id == newItem.id
-                }
+                ): Boolean = oldItem.id == newItem.id
             }
 
         val LEANBACK_SYSTEM_DIFF_CALLBACK =
@@ -313,16 +335,12 @@ class TVHomeFragment : BrowseSupportFragment() {
                 override fun areContentsTheSame(
                     oldInfo: MetaSystemInfo,
                     newInfo: MetaSystemInfo,
-                ): Boolean {
-                    return oldInfo == newInfo
-                }
+                ): Boolean = oldInfo == newInfo
 
                 override fun areItemsTheSame(
                     oldInfo: MetaSystemInfo,
                     newInfo: MetaSystemInfo,
-                ): Boolean {
-                    return oldInfo.metaSystem.name == newInfo.metaSystem.name
-                }
+                ): Boolean = oldInfo.metaSystem.name == newInfo.metaSystem.name
             }
 
         val LEANBACK_SETTING_DIFF_CALLBACK =
@@ -330,16 +348,12 @@ class TVHomeFragment : BrowseSupportFragment() {
                 override fun areContentsTheSame(
                     oldItem: TVSetting,
                     newItem: TVSetting,
-                ): Boolean {
-                    return oldItem == newItem
-                }
+                ): Boolean = oldItem == newItem
 
                 override fun areItemsTheSame(
                     oldItem: TVSetting,
                     newItem: TVSetting,
-                ): Boolean {
-                    return oldItem.type == newItem.type
-                }
+                ): Boolean = oldItem.type == newItem.type
             }
     }
 

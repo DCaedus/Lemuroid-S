@@ -76,7 +76,8 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
             }
         }
 
-        sharedPreferences.edit()
+        sharedPreferences
+            .edit()
             .putString(PPSSPP_ASSETS_VERSION_KEY, PPSSPP_ASSETS_VERSION)
             .commit()
     }
@@ -94,11 +95,10 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
             !directoryExists || !hasCurrentVersion
         }
 
-    private suspend fun getAssetsDirectory(directoriesManager: DirectoriesManager): File {
-        return withContext(Dispatchers.IO) {
+    private suspend fun getAssetsDirectory(directoriesManager: DirectoriesManager): File =
+        withContext(Dispatchers.IO) {
             File(directoriesManager.getSystemDirectory(), PPSSPP_ASSETS_FOLDER_NAME)
         }
-    }
 
     companion object {
         const val PPSSPP_ASSETS_VERSION = CoresRelease.VERSION

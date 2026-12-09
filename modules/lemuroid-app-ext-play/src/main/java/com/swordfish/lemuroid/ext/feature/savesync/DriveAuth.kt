@@ -70,7 +70,8 @@ object DriveAuth {
         email: String? = accountEmail(context),
     ): Task<AuthorizationResult> {
         val request =
-            AuthorizationRequest.Builder()
+            AuthorizationRequest
+                .Builder()
                 .setRequestedScopes(listOf(driveScope, Scope(EMAIL_SCOPE)))
                 .apply { if (email != null) setAccount(Account(email, ACCOUNT_TYPE)) }
                 .build()
@@ -100,7 +101,8 @@ object DriveAuth {
         }.onSuccess { token ->
             // Signed in before the email was known: find it out now, for Settings.
             if (token != null && email == null) fetchAndStoreEmail(context, token)
-        }.onFailure { Timber.e(it, "Could not get a Google Drive access token") }.getOrNull()
+        }.onFailure { Timber.e(it, "Could not get a Google Drive access token") }
+            .getOrNull()
     }
 
     /** Tells Play services to drop a cached [token] (e.g. after Drive rejected it). */
@@ -117,7 +119,8 @@ object DriveAuth {
         preferences(context).edit().remove(PREF_ACCOUNT_EMAIL).apply()
         if (email == null) return Tasks.forResult(null)
         val request =
-            RevokeAccessRequest.builder()
+            RevokeAccessRequest
+                .builder()
                 .setAccount(Account(email, ACCOUNT_TYPE))
                 .setScopes(listOf(driveScope))
                 .build()

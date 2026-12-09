@@ -25,7 +25,9 @@ import com.google.api.client.http.HttpRequestInitializer
 import com.google.api.client.json.gson.GsonFactory
 import com.google.api.services.drive.Drive
 
-class DriveFactory(private val context: Context) {
+class DriveFactory(
+    private val context: Context,
+) {
     /** A Drive client for the connected account, or null if Drive access isn't granted. Blocks. */
     fun create(): Drive? {
         val token = DriveAuth.accessToken(context) ?: return null
@@ -42,7 +44,8 @@ class DriveFactory(private val context: Context) {
                 }
             }
 
-        return Drive.Builder(httpTransport, jsonFactory, authorization)
+        return Drive
+            .Builder(httpTransport, jsonFactory, authorization)
             .setApplicationName("app.dcxzero.lemuroids")
             .build()
     }

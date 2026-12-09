@@ -66,9 +66,8 @@ class LocalStorageProvider(
         runCatching { if (directory.isDirectory && directory.list().isNullOrEmpty()) directory.delete() }
     }
 
-    override fun getStorageFile(baseStorageFile: BaseStorageFile): StorageFile? {
-        return DocumentFileParser.parseDocumentFile(context, baseStorageFile)
-    }
+    override fun getStorageFile(baseStorageFile: BaseStorageFile): StorageFile? =
+        DocumentFileParser.parseDocumentFile(context, baseStorageFile)
 
     private fun getExternalFolder(): File? {
         val prefString = context.getString(R.string.pref_key_legacy_external_folder)
@@ -83,7 +82,8 @@ class LocalStorageProvider(
             while (directories.isNotEmpty()) {
                 val directory = directories.removeAt(0)
                 val groups =
-                    directory.listFiles()
+                    directory
+                        .listFiles()
                         ?.filterNot { it.name.startsWith(".") }
                         ?.groupBy { it.isDirectory } ?: mapOf()
 
@@ -121,7 +121,5 @@ class LocalStorageProvider(
         )
     }
 
-    override fun getInputStream(uri: Uri): InputStream {
-        return File(uri.path).inputStream()
-    }
+    override fun getInputStream(uri: Uri): InputStream = File(uri.path).inputStream()
 }

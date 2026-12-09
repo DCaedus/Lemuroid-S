@@ -5,7 +5,11 @@ package com.swordfish.lemuroid.app.shared.covers
  * [libretroFolder]: the server's and RetroArch's folder name. [folderName]: Lemuroid-S's own folder
  * name, Lemuroid-S/covers/<system>/<folderName>.
  */
-enum class ArtworkType(val prefValue: String, val libretroFolder: String, val folderName: String) {
+enum class ArtworkType(
+    val prefValue: String,
+    val libretroFolder: String,
+    val folderName: String,
+) {
     BOX_ART("boxart", "Named_Boxarts", "boxarts"),
     SCREENSHOT("snap", "Named_Snaps", "screenshots"),
     TITLE_SCREEN("title", "Named_Titles", "titles"),

@@ -53,9 +53,7 @@ class GameInteractor(
         }
     }
 
-    fun supportShortcuts(): Boolean {
-        return shortcutsGenerator.supportShortcuts()
-    }
+    fun supportShortcuts(): Boolean = shortcutsGenerator.supportShortcuts()
 
     fun onSetCustomName(
         game: Game,
@@ -116,5 +114,4 @@ class GameInteractor(
         activity.activity().displayToast(R.string.game_interactor_notification_permission_required)
         return false
     }
-
 }

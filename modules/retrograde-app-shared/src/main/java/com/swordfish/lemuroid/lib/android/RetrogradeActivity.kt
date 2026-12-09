@@ -28,7 +28,9 @@ import dagger.android.HasAndroidInjector
 import javax.inject.Inject
 
 /** Activity with Dagger injection; its fragments get injected through [androidInjector]. */
-abstract class RetrogradeActivity : FragmentActivity(), HasAndroidInjector {
+abstract class RetrogradeActivity :
+    FragmentActivity(),
+    HasAndroidInjector {
     @Inject
     lateinit var androidInjector: DispatchingAndroidInjector<Any>
 

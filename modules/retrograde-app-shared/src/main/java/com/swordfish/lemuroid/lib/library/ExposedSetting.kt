@@ -32,7 +32,10 @@ data class ExposedSetting(
      */
     val appValues: Set<String> = emptySet(),
 ) : Serializable {
-    data class Value(val key: String, val titleId: Int) : Serializable
+    data class Value(
+        val key: String,
+        val titleId: Int,
+    ) : Serializable
 
     val isPerGame: Boolean get() = GAME in key
 

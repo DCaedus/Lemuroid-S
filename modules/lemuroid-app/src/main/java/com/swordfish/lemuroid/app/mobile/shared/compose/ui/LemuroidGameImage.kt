@@ -58,7 +58,8 @@ fun LemuroidCoverImage(
     val painter =
         rememberAsyncImagePainter(
             model =
-                ImageRequest.Builder(context)
+                ImageRequest
+                    .Builder(context)
                     .data(coverData)
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
                     .build(),
@@ -70,10 +71,18 @@ fun LemuroidCoverImage(
     val alpha = remember(coverData) { Animatable(if (loaded) 1f else 0f) }
     LaunchedEffect(state) {
         when {
-            state !is AsyncImagePainter.State.Success -> alpha.snapTo(0f)
-            state.result.request.parameters.value<Boolean>(CoverFallbackInterceptor.PARAM_DOWNLOADED) == true ->
+            state !is AsyncImagePainter.State.Success -> {
+                alpha.snapTo(0f)
+            }
+
+            state.result.request.parameters
+                .value<Boolean>(CoverFallbackInterceptor.PARAM_DOWNLOADED) == true -> {
                 alpha.animateTo(1f, tween(SCREEN_FADE_MS))
-            else -> alpha.snapTo(1f)
+            }
+
+            else -> {
+                alpha.snapTo(1f)
+            }
         }
     }
 

@@ -91,152 +91,175 @@ enum class TouchControllerID {
     )
 
     companion object {
-        fun getConfig(id: TouchControllerID): Config {
-            return when (id) {
-                GB ->
+        fun getConfig(id: TouchControllerID): Config =
+            when (id) {
+                GB -> {
                     Config(
                         { modifier, settings -> GBLeft(modifier, settings) },
                         { modifier, settings -> GBRight(modifier, settings) },
                     )
+                }
 
-                NES ->
+                NES -> {
                     Config(
                         { modifier, settings -> NESLeft(modifier, settings) },
                         { modifier, settings -> NESRight(modifier, settings) },
                     )
+                }
 
-                MELONDS ->
+                MELONDS -> {
                     Config(
                         { modifier, settings -> MelonDSLeft(modifier, settings) },
                         { modifier, settings -> MelonDSRight(modifier, settings) },
                     )
+                }
 
-                PSX ->
+                PSX -> {
                     Config(
                         { modifier, settings -> PSXLeft(modifier, settings) },
                         { modifier, settings -> PSXRight(modifier, settings) },
                     )
+                }
 
-                PSX_DUALSHOCK ->
+                PSX_DUALSHOCK -> {
                     Config(
                         { modifier, settings -> PSXDualShockLeft(modifier, settings) },
                         { modifier, settings -> PSXDualShockRight(modifier, settings) },
                     )
+                }
 
-                N64 ->
+                N64 -> {
                     Config(
                         { modifier, settings -> N64Left(modifier, settings) },
                         { modifier, settings -> N64Right(modifier, settings) },
                     )
+                }
 
-                PSP ->
+                PSP -> {
                     Config(
                         { modifier, settings -> PSPLeft(modifier, settings) },
                         { modifier, settings -> PSPRight(modifier, settings) },
                     )
+                }
 
-                SNES ->
+                SNES -> {
                     Config(
                         { modifier, settings -> SNESLeft(modifier, settings) },
                         { modifier, settings -> SNESRight(modifier, settings) },
                     )
+                }
 
-                GBA ->
+                GBA -> {
                     Config(
                         { modifier, settings -> GBALeft(modifier, settings) },
                         { modifier, settings -> GBARight(modifier, settings) },
                     )
+                }
 
-                GENESIS_3 ->
+                GENESIS_3 -> {
                     Config(
                         { modifier, settings -> Genesis3Left(modifier, settings) },
                         { modifier, settings -> Genesis3Right(modifier, settings) },
                     )
+                }
 
-                GENESIS_6 ->
+                GENESIS_6 -> {
                     Config(
                         { modifier, settings -> Genesis6Left(modifier, settings) },
                         { modifier, settings -> Genesis6Right(modifier, settings) },
                     )
+                }
 
-                ATARI2600 ->
+                ATARI2600 -> {
                     Config(
                         { modifier, settings -> Atari2600Left(modifier, settings) },
                         { modifier, settings -> Atari2600Right(modifier, settings) },
                     )
+                }
 
-                SMS ->
+                SMS -> {
                     Config(
                         { modifier, settings -> SMSLeft(modifier, settings) },
                         { modifier, settings -> SMSRight(modifier, settings) },
                     )
+                }
 
-                GG ->
+                GG -> {
                     Config(
                         { modifier, settings -> GGLeft(modifier, settings) },
                         { modifier, settings -> GGRight(modifier, settings) },
                     )
+                }
 
-                ARCADE_4 ->
+                ARCADE_4 -> {
                     Config(
                         { modifier, settings -> Arcade4Left(modifier, settings) },
                         { modifier, settings -> Arcade4Right(modifier, settings) },
                     )
+                }
 
-                ARCADE_6 ->
+                ARCADE_6 -> {
                     Config(
                         { modifier, settings -> Arcade6Left(modifier, settings) },
                         { modifier, settings -> Arcade6Right(modifier, settings) },
                     )
+                }
 
-                LYNX ->
+                LYNX -> {
                     Config(
                         { modifier, settings -> LynxLeft(modifier, settings) },
                         { modifier, settings -> LynxRight(modifier, settings) },
                     )
+                }
 
-                ATARI7800 ->
+                ATARI7800 -> {
                     Config(
                         { modifier, settings -> Atari7800Left(modifier, settings) },
                         { modifier, settings -> Atari7800Right(modifier, settings) },
                     )
+                }
 
-                PCE ->
+                PCE -> {
                     Config(
                         { modifier, settings -> PCELeft(modifier, settings) },
                         { modifier, settings -> PCERight(modifier, settings) },
                     )
+                }
 
-                NGP ->
+                NGP -> {
                     Config(
                         { modifier, settings -> NGPLeft(modifier, settings) },
                         { modifier, settings -> NGPRight(modifier, settings) },
                     )
+                }
 
-                DOS ->
+                DOS -> {
                     Config(
                         { modifier, settings -> DOSLeft(modifier, settings) },
                         { modifier, settings -> DOSRight(modifier, settings) },
                     )
+                }
 
-                WS_LANDSCAPE ->
+                WS_LANDSCAPE -> {
                     Config(
                         { modifier, settings -> WSLandscapeLeft(modifier, settings) },
                         { modifier, settings -> WSLandscapeRight(modifier, settings) },
                     )
+                }
 
-                WS_PORTRAIT ->
+                WS_PORTRAIT -> {
                     Config(
                         { modifier, settings -> WSPortraitLeft(modifier, settings) },
                         { modifier, settings -> WSPortraitRight(modifier, settings) },
                     )
+                }
 
-                NINTENDO_3DS ->
+                NINTENDO_3DS -> {
                     Config(
                         { modifier, settings -> Nintendo3DSLeft(modifier, settings) },
                         { modifier, settings -> Nintendo3DSRight(modifier, settings) },
                     )
+                }
             }
-        }
     }
 }

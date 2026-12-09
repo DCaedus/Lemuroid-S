@@ -12,7 +12,9 @@ import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 
-class SaveSyncPreferences(private val saveSyncManager: SaveSyncManager) {
+class SaveSyncPreferences(
+    private val saveSyncManager: SaveSyncManager,
+) {
     fun addSaveSyncPreferences(preferenceScreen: PreferenceScreen) {
         val context = preferenceScreen.context
 
@@ -98,7 +100,8 @@ class SaveSyncPreferences(private val saveSyncManager: SaveSyncManager) {
             dependency = keySyncEnabled(context)
             isEnabled = saveSyncManager.isConfigured() && !syncInProgress
             entries =
-                GameSystem.visibleCores()
+                GameSystem
+                    .visibleCores()
                     .map { saveSyncManager.getDisplayNameForCore(context, it) }
                     .toTypedArray()
             entryValues = GameSystem.visibleCores().map { it.coreName }.toTypedArray()
@@ -116,11 +119,15 @@ class SaveSyncPreferences(private val saveSyncManager: SaveSyncManager) {
                 handleSaveSyncConfigure(activity)
                 true
             }
+
             keyForceSync(context) -> {
                 handleSaveSyncRefresh(context)
                 true
             }
-            else -> false
+
+            else -> {
+                false
+            }
         }
     }
 

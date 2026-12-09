@@ -10,8 +10,14 @@ import android.os.ParcelFileDescriptor
  */
 sealed class RomFiles {
     /** [archiveEntry]: when the only file is a zip holding a single ROM, that ROM's name in the zip. */
-    data class Virtual(val files: List<Entry>, val archiveEntry: String? = null) : RomFiles() {
-        data class Entry(val filePath: String, val fd: ParcelFileDescriptor)
+    data class Virtual(
+        val files: List<Entry>,
+        val archiveEntry: String? = null,
+    ) : RomFiles() {
+        data class Entry(
+            val filePath: String,
+            val fd: ParcelFileDescriptor,
+        )
     }
 
     companion object {

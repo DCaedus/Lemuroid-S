@@ -2,8 +2,8 @@ package com.swordfish.lemuroid.app.shared.game
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
 import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -32,7 +32,9 @@ import javax.inject.Inject
  * complete.
  */
 @OptIn(FlowPreview::class)
-class ExternalGameLauncherActivity : ImmersiveActivity(), GameLaunchHost {
+class ExternalGameLauncherActivity :
+    ImmersiveActivity(),
+    GameLaunchHost {
     @Inject
     lateinit var retrogradeDatabase: RetrogradeDatabase
 
@@ -76,7 +78,6 @@ class ExternalGameLauncherActivity : ImmersiveActivity(), GameLaunchHost {
     }
 
     private suspend fun loadGame(gameId: Int) {
-
         val game =
             retrogradeDatabase.gameDao().selectById(gameId)
                 ?: throw IllegalArgumentException("Game not found: $gameId")

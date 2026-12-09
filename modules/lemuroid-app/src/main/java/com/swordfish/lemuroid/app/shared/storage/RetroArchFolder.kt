@@ -25,7 +25,8 @@ object RetroArchFolder {
     /** The remembered folder, if Lemuroid-S still has permission to read it. */
     fun savedFolder(context: Context): Uri? {
         val value =
-            SharedPreferencesHelper.getSharedPreferences(context)
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
                 .getString(context.getString(R.string.pref_key_retroarch_folder), null) ?: return null
         val uri = Uri.parse(value)
         val stillAllowed = context.contentResolver.persistedUriPermissions.any { it.uri == uri && it.isReadPermission }
@@ -37,7 +38,9 @@ object RetroArchFolder {
         uri: Uri,
     ) {
         runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-        SharedPreferencesHelper.getSharedPreferences(context).edit()
+        SharedPreferencesHelper
+            .getSharedPreferences(context)
+            .edit()
             .putString(context.getString(R.string.pref_key_retroarch_folder), uri.toString())
             .apply()
     }

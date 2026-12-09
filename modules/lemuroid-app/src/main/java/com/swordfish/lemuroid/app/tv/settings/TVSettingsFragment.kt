@@ -1,13 +1,11 @@
 package com.swordfish.lemuroid.app.tv.settings
 
-import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
-import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import android.os.Bundle
+import android.provider.Settings
 import android.view.InputDevice
 import android.view.View
 import androidx.leanback.preference.LeanbackPreferenceFragmentCompat
@@ -16,21 +14,23 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceScreen
+import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsCache
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsPreferenceHelper
-import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
-import com.swordfish.lemuroid.ext.feature.update.AppUpdater
-import com.swordfish.lemuroid.lib.library.GameSystem
-import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
+import com.swordfish.lemuroid.app.shared.library.DownloadSettings
+import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.settings.SaveSyncPreferences
 import com.swordfish.lemuroid.app.shared.settings.SettingsInteractor
+import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.common.coroutines.launchOnState
 import com.swordfish.lemuroid.common.coroutines.safeCollect
 import com.swordfish.lemuroid.common.kotlin.NTuple2
+import com.swordfish.lemuroid.ext.feature.update.AppUpdater
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import dagger.android.support.AndroidSupportInjection
@@ -86,7 +86,8 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
         }
 
         launchOnState(Lifecycle.State.RESUMED) {
-            inputDeviceManager.getEnabledInputsObservable()
+            inputDeviceManager
+                .getEnabledInputsObservable()
                 .distinctUntilChanged()
                 .collect { refreshGamePadBindingsScreen(it) }
         }
@@ -130,7 +131,8 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
         // Lemuroid-S: turning "Autosave on exit" on explains how it interacts with imported saves.
         findPreference<Preference>(getString(R.string.pref_key_autosave))?.setOnPreferenceChangeListener { _, value ->
             if (value == true) {
-                android.app.AlertDialog.Builder(requireContext())
+                android.app.AlertDialog
+                    .Builder(requireContext())
                     .setTitle(R.string.settings_title_enable_autosave)
                     .setMessage(R.string.autosave_import_warning)
                     .setPositiveButton(R.string.ok, null)
@@ -168,7 +170,8 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
     private fun addCoreSettings(screen: PreferenceScreen) {
         val context = screen.context
         screen.removeAll()
-        GameSystem.all()
+        GameSystem
+            .all()
             .flatMap { it.systemCoreConfigs }
             .filter { it.exposedSettings.isNotEmpty() || it.exposedAdvancedSettings.isNotEmpty() }
             .map { it.coreID }
@@ -176,7 +179,8 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
             .sortedBy { it.coreDisplayName.lowercase() }
             .forEach { coreID ->
                 val systems =
-                    GameSystem.all()
+                    GameSystem
+                        .all()
                         .filter { system -> system.systemCoreConfigs.any { it.coreID == coreID } }
                         .joinToString(", ") { getString(it.shortTitleResId) }
                 val category = PreferenceCategory(context)
@@ -195,7 +199,9 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
                     )
                 } else {
                     options.forEach {
-                        category.addPreference(CoreOptionsPreferenceHelper.buildPreference(context, it, coreID.coreName))
+                        category.addPreference(
+                            CoreOptionsPreferenceHelper.buildPreference(context, it, coreID.coreName),
+                        )
                     }
                 }
             }
@@ -206,21 +212,17 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
         refreshSaveSyncScreen()
     }
 
-    private fun getGamePadPreferenceScreen(): PreferenceScreen? {
-        return findPreference(resources.getString(R.string.pref_key_open_gamepad_settings))
-    }
+    private fun getGamePadPreferenceScreen(): PreferenceScreen? =
+        findPreference(resources.getString(R.string.pref_key_open_gamepad_settings))
 
-    private fun getSaveSyncScreen(): PreferenceScreen? {
-        return findPreference(resources.getString(R.string.pref_key_open_save_sync_settings))
-    }
+    private fun getSaveSyncScreen(): PreferenceScreen? =
+        findPreference(resources.getString(R.string.pref_key_open_save_sync_settings))
 
-    private fun getBiosInfoPreferenceScreen(): PreferenceScreen? {
-        return findPreference(resources.getString(R.string.pref_key_display_bios_info))
-    }
+    private fun getBiosInfoPreferenceScreen(): PreferenceScreen? =
+        findPreference(resources.getString(R.string.pref_key_display_bios_info))
 
-    private fun getAdvancedSettingsPreferenceScreen(): PreferenceScreen? {
-        return findPreference(resources.getString(R.string.pref_key_advanced_settings))
-    }
+    private fun getAdvancedSettingsPreferenceScreen(): PreferenceScreen? =
+        findPreference(resources.getString(R.string.pref_key_advanced_settings))
 
     private fun addGamePadBindingsScreen(
         gamePads: List<InputDevice>,
@@ -259,14 +261,25 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
         }
 
         when (preference.key) {
-            getString(R.string.pref_key_reset_gamepad_bindings) ->
+            getString(R.string.pref_key_reset_gamepad_bindings) -> {
                 lifecycleScope.launch {
                     handleResetGamePadBindings()
                 }
-            getString(R.string.pref_key_reset_settings) -> handleResetSettings()
-            getString(R.string.pref_key_tv_first_launch_setup) -> TVSetupActivity.start(requireContext())
-            getString(R.string.pref_key_tv_check_updates) -> AppUpdateRequests.manualCheck.tryEmit(Unit)
-            getString(R.string.pref_key_tv_language) ->
+            }
+
+            getString(R.string.pref_key_reset_settings) -> {
+                handleResetSettings()
+            }
+
+            getString(R.string.pref_key_tv_first_launch_setup) -> {
+                TVSetupActivity.start(requireContext())
+            }
+
+            getString(R.string.pref_key_tv_check_updates) -> {
+                AppUpdateRequests.manualCheck.tryEmit(Unit)
+            }
+
+            getString(R.string.pref_key_tv_language) -> {
                 runCatching {
                     startActivity(
                         Intent(
@@ -275,6 +288,7 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
                         ),
                     )
                 }
+            }
         }
         return super.onPreferenceTreeClick(preference)
     }

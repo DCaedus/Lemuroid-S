@@ -37,14 +37,16 @@ object RomsFolder {
     /** True once a ROMs folder (Lemuroid-S/ROMS or a custom one) has been chosen. */
     fun isSet(context: Context): Boolean {
         @Suppress("DEPRECATION")
-        return SharedPreferencesHelper.getLegacySharedPreferences(context)
+        return SharedPreferencesHelper
+            .getLegacySharedPreferences(context)
             .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null) != null
     }
 
     /** True if the ROMs folder is Lemuroid-S/ROMS (the default) rather than a custom folder. */
     fun isMainLocation(context: Context): Boolean {
         val location =
-            SharedPreferencesHelper.getSharedPreferences(context)
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
                 .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_roms_location), null)
         return location == LOCATION_MAIN
     }
@@ -61,7 +63,8 @@ object RomsFolder {
     private fun romsDocumentFolder(context: Context): DocumentFolder? {
         @Suppress("DEPRECATION")
         val folderUri =
-            SharedPreferencesHelper.getLegacySharedPreferences(context)
+            SharedPreferencesHelper
+                .getLegacySharedPreferences(context)
                 .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null)
                 ?.let { Uri.parse(it) } ?: return null
         return runCatching {
@@ -86,12 +89,14 @@ object RomsFolder {
      */
     fun createMissingSystemFolders(context: Context) {
         val location =
-            SharedPreferencesHelper.getSharedPreferences(context)
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
                 .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_roms_location), null)
 
         @Suppress("DEPRECATION")
         val folderUri =
-            SharedPreferencesHelper.getLegacySharedPreferences(context)
+            SharedPreferencesHelper
+                .getLegacySharedPreferences(context)
                 .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null)
                 ?.let { Uri.parse(it) } ?: return
         val documentUri =
@@ -117,12 +122,13 @@ object RomsFolder {
         location: String,
     ) {
         @Suppress("DEPRECATION")
-        SharedPreferencesHelper.getLegacySharedPreferences(context).edit()
+        SharedPreferencesHelper
+            .getLegacySharedPreferences(context)
+            .edit()
             .putString(
                 context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder),
                 folderUri.toString(),
-            )
-            .apply()
+            ).apply()
         setLocation(context, location)
         LibraryIndexScheduler.scheduleLibrarySync(context.applicationContext)
     }
@@ -131,7 +137,9 @@ object RomsFolder {
         context: Context,
         location: String,
     ) {
-        SharedPreferencesHelper.getSharedPreferences(context).edit()
+        SharedPreferencesHelper
+            .getSharedPreferences(context)
+            .edit()
             .putString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_roms_location), location)
             .apply()
     }

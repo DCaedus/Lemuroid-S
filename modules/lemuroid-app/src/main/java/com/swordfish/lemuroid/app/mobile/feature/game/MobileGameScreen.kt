@@ -1,10 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.feature.game
 
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.widthIn
-import com.swordfish.touchinput.radial.layouts.LocalDialSizeGroup
-import com.swordfish.touchinput.radial.layouts.DialSizeGroup
-import androidx.compose.ui.platform.LocalConfiguration
 import android.content.res.Configuration
 import android.graphics.RectF
 import android.os.SystemClock
@@ -18,10 +13,12 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
@@ -53,6 +50,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -67,14 +65,16 @@ import com.swordfish.lemuroid.app.shared.settings.HapticFeedbackMode
 import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LemuroidPadTheme
+import com.swordfish.touchinput.radial.LocalButtonRemaps
 import com.swordfish.touchinput.radial.LocalFastForwardActive
 import com.swordfish.touchinput.radial.LocalFastForwardButtonEnabled
 import com.swordfish.touchinput.radial.LocalKeypadButtonEnabled
 import com.swordfish.touchinput.radial.LocalKeypadShown
+import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
 import com.swordfish.touchinput.radial.LocalTurboButtonEnabled
 import com.swordfish.touchinput.radial.LocalTurboKeys
-import com.swordfish.touchinput.radial.LocalButtonRemaps
-import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
+import com.swordfish.touchinput.radial.layouts.DialSizeGroup
+import com.swordfish.touchinput.radial.layouts.LocalDialSizeGroup
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.GlassSurface
@@ -255,7 +255,9 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                             if (isLandscape && currentControllerConfig.allowTouchOverlay && isWideScreen) {
                                 Modifier.widthIn(max = maxOf(sideRoom + LANDSCAPE_PAD_OVERLAP, floorWidth))
                             } else if (isLandscape && sideMaxFraction != null) {
-                                Modifier.widthIn(max = maxOf(maxWidth * sideMaxFraction, MIN_LANDSCAPE_SIDE_WIDTH, floorWidth))
+                                Modifier.widthIn(
+                                    max = maxOf(maxWidth * sideMaxFraction, MIN_LANDSCAPE_SIDE_WIDTH, floorWidth),
+                                )
                             } else if (!isLandscape) {
                                 // Lemuroid-S: on short phones the game keeps at least about half the
                                 // screen; the controls get smaller instead, down to their smallest sizes.
@@ -368,7 +370,11 @@ private fun MenuEditTouchControls(
                         .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                MenuEditTouchControlRow(Icons.Default.OpenInFull, stringResource(com.swordfish.lemuroid.R.string.touch_edit_size), 0f) {
+                MenuEditTouchControlRow(
+                    Icons.Default.OpenInFull,
+                    stringResource(com.swordfish.lemuroid.R.string.touch_edit_size),
+                    0f,
+                ) {
                     Slider(
                         value = touchControllerSettings.scale,
                         onValueChange = {
@@ -378,7 +384,11 @@ private fun MenuEditTouchControls(
                         },
                     )
                 }
-                MenuEditTouchControlRow(Icons.Default.Height, stringResource(com.swordfish.lemuroid.R.string.touch_edit_margin_x), 90f) {
+                MenuEditTouchControlRow(
+                    Icons.Default.Height,
+                    stringResource(com.swordfish.lemuroid.R.string.touch_edit_margin_x),
+                    90f,
+                ) {
                     Slider(
                         value = touchControllerSettings.marginX,
                         onValueChange = {
@@ -388,7 +398,11 @@ private fun MenuEditTouchControls(
                         },
                     )
                 }
-                MenuEditTouchControlRow(Icons.Default.Height, stringResource(com.swordfish.lemuroid.R.string.touch_edit_margin_y), 0f) {
+                MenuEditTouchControlRow(
+                    Icons.Default.Height,
+                    stringResource(com.swordfish.lemuroid.R.string.touch_edit_margin_y),
+                    0f,
+                ) {
                     Slider(
                         value = touchControllerSettings.marginY,
                         onValueChange = {
@@ -399,7 +413,11 @@ private fun MenuEditTouchControls(
                     )
                 }
                 if (controllerConfig.allowTouchRotation) {
-                    MenuEditTouchControlRow(Icons.Default.RotateLeft, stringResource(com.swordfish.lemuroid.R.string.touch_edit_rotation), 0f) {
+                    MenuEditTouchControlRow(
+                        Icons.Default.RotateLeft,
+                        stringResource(com.swordfish.lemuroid.R.string.touch_edit_rotation),
+                        0f,
+                    ) {
                         Slider(
                             value = touchControllerSettings.rotation,
                             onValueChange = {
@@ -495,8 +513,10 @@ private fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
             style = MaterialTheme.typography.labelSmall,
             modifier =
                 Modifier
-                    .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.6f))
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                    .background(
+                        androidx.compose.ui.graphics.Color.Black
+                            .copy(alpha = 0.6f),
+                    ).padding(horizontal = 6.dp, vertical = 2.dp),
         )
     }
 }

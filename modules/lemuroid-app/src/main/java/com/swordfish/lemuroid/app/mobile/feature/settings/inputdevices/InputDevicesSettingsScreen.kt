@@ -1,11 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices
 
-import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
-import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.LemuroidInputDeviceGamePad
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import android.content.Context
 import android.content.Intent
 import android.view.InputDevice
@@ -14,6 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -23,8 +21,10 @@ import com.swordfish.lemuroid.app.mobile.feature.input.GamePadShortcutBindingAct
 import com.swordfish.lemuroid.app.shared.input.InputBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.InputKey
 import com.swordfish.lemuroid.app.shared.input.ShortcutBindingUpdater
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.LemuroidInputDeviceGamePad
 import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
+import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
@@ -106,7 +106,11 @@ private fun DisconnectedDeviceCategory(
                 Text(
                     text =
                         stringResource(
-                            if (expanded) R.string.settings_gamepad_hide_buttons else R.string.settings_gamepad_show_buttons,
+                            if (expanded) {
+                                R.string.settings_gamepad_hide_buttons
+                            } else {
+                                R.string.settings_gamepad_show_buttons
+                            },
                         ),
                 )
             },
@@ -117,8 +121,14 @@ private fun DisconnectedDeviceCategory(
                 val keys = device.keys
                 val value =
                     when {
-                        keys == null -> default
-                        else -> keys[retroKey]?.takeIf { it.keyCode != KeyEvent.KEYCODE_UNKNOWN }?.displayName() ?: notSet
+                        keys == null -> {
+                            default
+                        }
+
+                        else -> {
+                            keys[retroKey]?.takeIf { it.keyCode != KeyEvent.KEYCODE_UNKNOWN }?.displayName()
+                                ?: notSet
+                        }
                     }
                 LemuroidSettingsMenuLink(
                     enabled = false,

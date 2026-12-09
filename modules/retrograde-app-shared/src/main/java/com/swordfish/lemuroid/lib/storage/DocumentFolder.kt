@@ -73,16 +73,26 @@ class DocumentFolder(
                     ?: children.values.firstOrNull { it.isDirectory && it.name.equals(name, ignoreCase = true) }
             val folderUri =
                 when {
-                    existing != null && existing.isDirectory -> existing.uri
-                    existing != null -> return null
-                    !create -> return null
-                    else ->
+                    existing != null && existing.isDirectory -> {
+                        existing.uri
+                    }
+
+                    existing != null -> {
+                        return null
+                    }
+
+                    !create -> {
+                        return null
+                    }
+
+                    else -> {
                         DocumentsContract.createDocument(
                             contentResolver,
                             uri,
                             DocumentsContract.Document.MIME_TYPE_DIR,
                             name,
                         ) ?: return null
+                    }
                 }
             knownFolders[key] = folderUri
             return DocumentFolder(contentResolver, folderUri)
@@ -104,9 +114,7 @@ class DocumentFolder(
         return current
     }
 
-    fun read(child: Child): ByteArray? {
-        return contentResolver.openInputStream(child.uri)?.use { it.readBytes() }
-    }
+    fun read(child: Child): ByteArray? = contentResolver.openInputStream(child.uri)?.use { it.readBytes() }
 
     fun read(name: String): ByteArray? = children()[name]?.let { read(it) }
 
@@ -163,9 +171,10 @@ class DocumentFolder(
         return runCatching { write(newName, data, null) }.isSuccess
     }
 
-    fun deleteFile(fileUri: Uri): Boolean {
-        return runCatching { DocumentsContract.deleteDocument(contentResolver, fileUri) }.getOrDefault(false)
-    }
+    fun deleteFile(fileUri: Uri): Boolean =
+        runCatching {
+            DocumentsContract.deleteDocument(contentResolver, fileUri)
+        }.getOrDefault(false)
 
     companion object {
         const val MIME_TYPE_BINARY = "application/octet-stream"

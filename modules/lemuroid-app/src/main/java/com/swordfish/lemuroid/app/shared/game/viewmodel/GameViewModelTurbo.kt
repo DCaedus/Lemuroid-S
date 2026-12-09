@@ -18,7 +18,10 @@ class GameViewModelTurbo(
     private val retroGameView: GameViewModelRetroGameView,
     private val scope: CoroutineScope,
 ) {
-    private data class PortKey(val port: Int, val keyCode: Int)
+    private data class PortKey(
+        val port: Int,
+        val keyCode: Int,
+    )
 
     private val turboHeld = mutableSetOf<Int>()
     private val turboKeys = MutableStateFlow<Map<Int, Set<Int>>>(emptyMap())

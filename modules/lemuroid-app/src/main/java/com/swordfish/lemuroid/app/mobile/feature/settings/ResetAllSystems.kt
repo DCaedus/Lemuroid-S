@@ -47,8 +47,12 @@ fun resetPreferencesWithPrefix(
     context: android.content.Context,
     prefix: String,
 ) {
-    val preferences = com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper.getSharedPreferences(context)
+    val preferences =
+        com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+            .getSharedPreferences(context)
     val editor = preferences.edit()
-    preferences.all.keys.filter { it.startsWith(prefix) }.forEach { editor.remove(it) }
+    preferences.all.keys
+        .filter { it.startsWith(prefix) }
+        .forEach { editor.remove(it) }
     editor.apply()
 }
