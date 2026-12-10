@@ -160,6 +160,7 @@ import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 import com.swordfish.lemuroid.app.tv.home.TVHomeViewModel
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
@@ -457,15 +458,17 @@ private fun SectionPage(
     actions: TVActions,
     onOpenSystem: (String?) -> Unit,
 ) {
+    // Favorites stay loaded while switching pages, so coming back to them shows the games at once.
+    val scope = rememberCoroutineScope()
+    val favorites =
+        remember { buildFlowPaging(PAGE_SIZE, scope) { retrogradeDb.gameDao().selectFavorites() } }
     when (section) {
         TVSection.HOME -> {
             HomeScreen(home, callbacks, actions)
         }
 
         TVSection.FAVORITES -> {
-            val scope = rememberCoroutineScope()
-            val games =
-                remember { buildFlowPaging(PAGE_SIZE, scope) { retrogradeDb.gameDao().selectFavorites() } }
+            val games = favorites
             GamesPage(stringResource(R.string.favorites), TVLayoutKey.FAVORITES, games, callbacks)
         }
 
@@ -474,7 +477,6 @@ private fun SectionPage(
             if (system == null) {
                 SystemsScreen(home.metaSystems) { onOpenSystem(it.name) }
             } else {
-                val scope = rememberCoroutineScope()
                 val games =
                     remember(system) {
                         val ids = system.systemIDs.map { it.dbname }
@@ -1178,6 +1180,7 @@ private fun GamesList(
     firstGame: FocusRequester,
 ) {
     val context = LocalContext.current
+    val lowEnd = remember { TVHelper.isLowEndTV(context) }
     var focusedGame by remember { mutableStateOf<Game?>(null) }
     val shown = focusedGame ?: if (games.itemCount > 0) games.peek(0) else null
 
@@ -1224,9 +1227,13 @@ private fun GamesList(
                             .background(MaterialTheme.colorScheme.surfaceVariant, COVER_SHAPE)
                             .clip(COVER_SHAPE),
                 ) {
-                    // A short crossfade between covers while moving through the list.
-                    Crossfade(targetState = game, animationSpec = tween(COVER_CROSSFADE_MS), label = "cover") {
-                        LemuroidCoverImage(modifier = Modifier.fillMaxSize(), game = it)
+                    // A short crossfade between covers while moving through the list (not on low-end TVs).
+                    if (lowEnd) {
+                        LemuroidCoverImage(modifier = Modifier.fillMaxSize(), game = game)
+                    } else {
+                        Crossfade(targetState = game, animationSpec = tween(COVER_CROSSFADE_MS), label = "cover") {
+                            LemuroidCoverImage(modifier = Modifier.fillMaxSize(), game = it)
+                        }
                     }
                 }
                 Text(
@@ -1252,9 +1259,10 @@ private fun PrefetchCovers(
     lastVisible: () -> Int,
 ) {
     val context = LocalContext.current
+    val count = remember { if (TVHelper.isLowEndTV(context)) LOW_END_PREFETCH_AHEAD else PREFETCH_AHEAD }
     LaunchedEffect(games) {
         snapshotFlow(lastVisible).distinctUntilChanged().collect { last ->
-            val ahead = (last + 1..last + PREFETCH_AHEAD).filter { it < games.itemCount }
+            val ahead = (last + 1..last + count).filter { it < games.itemCount }
             CoverMemory.prefetch(context.applicationContext, ahead.mapNotNull { games.peek(it) })
         }
     }
@@ -1817,4 +1825,5 @@ private const val SECTION_SWITCH_DELAY_MS = 150L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
 private const val PREFETCH_AHEAD = 12
+private const val LOW_END_PREFETCH_AHEAD = 6
 private const val COVER_CROSSFADE_MS = 150

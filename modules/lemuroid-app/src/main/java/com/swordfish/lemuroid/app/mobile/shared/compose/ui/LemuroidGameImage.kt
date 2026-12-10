@@ -28,6 +28,7 @@ import com.swordfish.lemuroid.app.shared.covers.CoverFallbackInterceptor
 import com.swordfish.lemuroid.app.shared.covers.CoverMemory
 import com.swordfish.lemuroid.app.shared.covers.CoverStore
 import com.swordfish.lemuroid.app.shared.covers.CoverUtils
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.delay
 
@@ -73,8 +74,12 @@ fun LemuroidCoverImage(
                     .Builder(context)
                     .data(coverData)
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
-                    .apply { if (isTV) size(CoverMemory.TV_COVER_SIZE_PX) }
-                    .build(),
+                    .apply {
+                        if (isTV) {
+                            size(CoverMemory.tvCoverSizePx(context))
+                            allowRgb565(TVHelper.isLowEndTV(context))
+                        }
+                    }.build(),
             contentScale = ContentScale.Crop,
         )
 

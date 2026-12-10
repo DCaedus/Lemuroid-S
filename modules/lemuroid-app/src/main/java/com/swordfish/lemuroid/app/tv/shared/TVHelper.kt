@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.tv.shared
 
+import android.app.ActivityManager
 import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
@@ -47,6 +48,19 @@ object TVHelper {
             uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
             noTouch
     }
+
+    @Volatile
+    private var lowEndTV: Boolean? = null
+
+    /**
+     * Lemuroid-S: TVs on Android 8.1 or older, or that the system marks as low on memory: the TV UI
+     * loads smaller, lighter covers, fewer of them ahead, and skips the list's cover crossfade.
+     */
+    fun isLowEndTV(context: Context): Boolean =
+        lowEndTV ?: run {
+            val lowRam = context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
+            (isTV(context) && (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || lowRam)).also { lowEndTV = it }
+        }
 
     /** Lemuroid-S: "Choose ROMs folder" on a TV: the best picker this TV has. */
     fun launchRomsFolderPicker(context: Context) {

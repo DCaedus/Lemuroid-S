@@ -6,6 +6,7 @@ import android.util.LruCache
 import coil.imageLoader
 import coil.memory.MemoryCache
 import coil.request.ImageRequest
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 
 /**
@@ -48,7 +49,8 @@ object CoverMemory {
                 ImageRequest
                     .Builder(context)
                     .data(data)
-                    .size(TV_COVER_SIZE_PX)
+                    .size(tvCoverSizePx(context))
+                    .allowRgb565(TVHelper.isLowEndTV(context))
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
                     .listener(onSuccess = { _, result -> remember(data, result.memoryCacheKey) })
                     .build()
@@ -58,6 +60,14 @@ object CoverMemory {
 
     private const val KEYS_KEPT = 1000
 
-    /** The size covers are loaded at on TV (and ahead of time), big enough for the list's big cover. */
-    const val TV_COVER_SIZE_PX = 384
+    /**
+     * The size covers are loaded at on TV (and ahead of time), big enough for the list's big cover.
+     * Low-end TVs load them smaller, and without transparency (half the memory each), so more of them
+     * stay in memory while scrolling.
+     */
+    fun tvCoverSizePx(context: Context): Int =
+        if (TVHelper.isLowEndTV(context)) LOW_END_TV_COVER_SIZE_PX else TV_COVER_SIZE_PX
+
+    private const val TV_COVER_SIZE_PX = 384
+    private const val LOW_END_TV_COVER_SIZE_PX = 256
 }
