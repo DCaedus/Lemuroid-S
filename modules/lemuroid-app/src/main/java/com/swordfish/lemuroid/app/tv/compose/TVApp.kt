@@ -1823,7 +1823,7 @@ private fun GameOptionsDialog(
 
 private const val PAGE_SIZE = 30
 private const val START_FOCUS_DELAY_MS = 100L
-private const val SECTION_SWITCH_DELAY_MS = 100L
+private const val SECTION_SWITCH_DELAY_MS = 150L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
 private const val PREFETCH_AHEAD = 12
