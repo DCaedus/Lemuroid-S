@@ -403,7 +403,7 @@ $SYSTEMS.
     <string name="settings_gamepad_forget">Bu kumandayı unut</string>
     <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
-    <string name="video_filter_warning">Orta düzeyde performans etkisi: video filtreleri her karede çalışır ve bazıları diğerlerinden daha ağırdır. Özellikle TV\'lerde ve eski cihazlarda oyunları yavaşlatabilir.</string>
+    <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri, özellikle televizyonlarda ve eski cihazlarda oyunları yavaşlatabilir.\nBazı filtreler diğerlerinden daha ağırdır.</string>
     <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>

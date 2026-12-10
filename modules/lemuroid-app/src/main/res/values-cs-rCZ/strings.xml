@@ -401,7 +401,7 @@
     <string name="settings_gamepad_forget">Zapomenout tento ovladač</string>
     <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheaty</string>
-    <string name="video_filter_warning">Střední dopad na výkon: video filtry se použijí na každý snímek a některé jsou náročnější než jiné. Mohou hry zpomalit, hlavně na televizích a starších zařízeních.</string>
+    <string name="video_filter_warning">Mírný dopad na výkon\nVideo filtry mohou hry zpomalit, zejména na televizorech a starších zařízeních.\nNěkteré filtry jsou náročnější než jiné.</string>
     <string name="cheats_warning">Cheaty mohou poškodit tvé uložené hry. Před zapnutím cheatu si ulož stav hry.</string>
     <string name="cheats_loading">Hledám cheaty…</string>
     <string name="cheats_none">Pro tuto hru nebyly nalezeny žádné cheaty. Můžeš přidat vlastní.</string>

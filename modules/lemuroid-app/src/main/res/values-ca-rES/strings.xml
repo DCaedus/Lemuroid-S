@@ -383,7 +383,7 @@
     <string name="settings_gamepad_forget">Oblida aquest comandament</string>
     <string name="about_credits_icons">Icones dels sistemes: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucs</string>
-    <string name="video_filter_warning">Impacte moderat en el rendiment: els filtres de vídeo s\'apliquen a cada fotograma i alguns són més pesats que altres. Poden fer que els jocs vagin més lents, sobretot en televisors i dispositius antics.</string>
+    <string name="video_filter_warning">Impacte moderat en el rendiment\nEls filtres de vídeo poden alentir els jocs, sobretot en televisors i dispositius antics.\nAlguns filtres són més pesants que d\'altres.</string>
     <string name="cheats_warning">Els trucs poden malmetre les teves partides desades. Crea un desament ràpid abans d\'activar-ne un.</string>
     <string name="cheats_loading">Cercant trucs…</string>
     <string name="cheats_none">No s\'han trobat trucs per a aquest joc. Pots afegir-ne de teus.</string>

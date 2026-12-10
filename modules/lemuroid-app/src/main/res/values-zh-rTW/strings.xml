@@ -399,7 +399,7 @@
     <string name="settings_gamepad_forget">忘記這個控制器</string>
     <string name="about_credits_icons">系統圖示：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
-    <string name="video_filter_warning">中等效能影響：影像濾鏡會處理每一個畫格，有些比其他的更耗資源。可能會讓遊戲變慢，在電視和較舊的裝置上尤其明顯。</string>
+    <string name="video_filter_warning">對效能有中等影響\n影像濾鏡可能會讓遊戲執行變慢，在電視和較舊的裝置上尤其明顯。\n有些濾鏡比其他濾鏡更耗費效能。</string>
     <string name="cheats_warning">金手指可能損壞你的存檔。開啟前請先儲存即時存檔。</string>
     <string name="cheats_loading">正在尋找金手指…</string>
     <string name="cheats_none">找不到此遊戲的金手指。你可以自行新增。</string>

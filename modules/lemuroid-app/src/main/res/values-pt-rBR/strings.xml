@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Esquecer este controle</string>
     <string name="about_credits_icons">Ícones dos sistemas: Retrosystem (libretro), CC BY 4.0 do RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trapaças</string>
-    <string name="video_filter_warning">Impacto moderado no desempenho: os filtros de vídeo atuam em cada quadro e alguns são mais pesados que outros. Podem deixar os jogos mais lentos, principalmente em TVs e aparelhos mais antigos.</string>
+    <string name="video_filter_warning">Impacto moderado no desempenho\nOs filtros de vídeo podem deixar os jogos mais lentos, especialmente em TVs e dispositivos mais antigos.\nAlguns filtros são mais pesados que outros.</string>
     <string name="cheats_warning">Trapaças podem corromper seus saves. Crie um save state antes de ativar uma.</string>
     <string name="cheats_loading">Procurando trapaças…</string>
     <string name="cheats_none">Nenhuma trapaça encontrada para este jogo. Você pode adicionar as suas.</string>

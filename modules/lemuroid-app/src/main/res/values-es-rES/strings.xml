@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Olvidar este mando</string>
     <string name="about_credits_icons">Iconos de sistemas: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucos</string>
-    <string name="video_filter_warning">Impacto moderado en el rendimiento: los filtros de vídeo se aplican a cada fotograma y algunos son más pesados que otros. Pueden hacer que los juegos vayan más lentos, sobre todo en televisores y dispositivos antiguos.</string>
+    <string name="video_filter_warning">Impacto moderado en el rendimiento\nLos filtros de vídeo pueden ralentizar los juegos, sobre todo en televisores y dispositivos antiguos.\nAlgunos filtros son más pesados que otros.</string>
     <string name="cheats_warning">Los trucos pueden dañar tus partidas guardadas. Crea un guardado rápido antes de activar uno.</string>
     <string name="cheats_loading">Buscando trucos…</string>
     <string name="cheats_none">No se encontraron trucos para este juego. Puedes añadir los tuyos.</string>

@@ -398,7 +398,7 @@
     <string name="settings_gamepad_forget">Unohda tämä ohjain</string>
     <string name="about_credits_icons">Järjestelmäkuvakkeet: RetroArchin Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Huijauskoodit</string>
-    <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn: videosuodattimet käsittelevät jokaisen kuvan, ja jotkin ovat raskaampia kuin toiset. Ne voivat hidastaa pelejä, etenkin televisioissa ja vanhemmissa laitteissa.</string>
+    <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn\nVideosuodattimet voivat hidastaa pelejä, etenkin televisioissa ja vanhemmissa laitteissa.\nJotkin suodattimet ovat raskaampia kuin toiset.</string>
     <string name="cheats_warning">Huijauskoodit voivat vioittaa tallennuksiasi. Tee tilan tallennus ennen kuin otat koodin käyttöön.</string>
     <string name="cheats_loading">Etsitään huijauskoodeja…</string>
     <string name="cheats_none">Tälle pelille ei löytynyt huijauskoodeja. Voit lisätä omia.</string>

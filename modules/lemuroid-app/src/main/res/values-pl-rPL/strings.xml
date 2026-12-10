@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Zapomnij ten kontroler</string>
     <string name="about_credits_icons">Ikony systemów: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kody</string>
-    <string name="video_filter_warning">Umiarkowany wpływ na wydajność: filtry wideo działają na każdą klatkę, a niektóre są cięższe od innych. Mogą spowolnić gry, zwłaszcza na telewizorach i starszych urządzeniach.</string>
+    <string name="video_filter_warning">Umiarkowany wpływ na wydajność\nFiltry wideo mogą spowalniać gry, zwłaszcza na telewizorach i starszych urządzeniach.\nNiektóre filtry są bardziej wymagające niż inne.</string>
     <string name="cheats_warning">Kody mogą uszkodzić twoje zapisy gry. Zrób zapis stanu przed włączeniem kodu.</string>
     <string name="cheats_loading">Szukanie kodów…</string>
     <string name="cheats_none">Nie znaleziono kodów do tej gry. Możesz dodać własne.</string>

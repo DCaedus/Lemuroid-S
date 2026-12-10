@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">忘记此控制器</string>
     <string name="about_credits_icons">系统图标：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
-    <string name="video_filter_warning">中等性能影响：视频滤镜会处理每一帧，有些比其他的更耗资源。可能会使游戏变慢，在电视和较旧的设备上尤其明显。</string>
+    <string name="video_filter_warning">对性能有中等影响\n视频滤镜可能会让游戏运行变慢，在电视和较旧的设备上尤其明显。\n有些滤镜比其他滤镜更耗费性能。</string>
     <string name="cheats_warning">金手指可能损坏你的存档。开启前请先保存即时存档。</string>
     <string name="cheats_loading">正在查找金手指…</string>
     <string name="cheats_none">未找到此游戏的金手指。你可以自己添加。</string>

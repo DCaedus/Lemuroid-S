@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Glöm den här handkontrollen</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Fusk</string>
-    <string name="video_filter_warning">Måttlig påverkan på prestandan: videofilter arbetar på varje bildruta och vissa är tyngre än andra. De kan göra spel långsammare, särskilt på tv-apparater och äldre enheter.</string>
+    <string name="video_filter_warning">Måttlig påverkan på prestandan\nVideofilter kan göra att spel går långsammare, särskilt på tv-apparater och äldre enheter.\nVissa filter är tyngre än andra.</string>
     <string name="cheats_warning">Fusk kan förstöra dina sparfiler. Gör en snabbsparning innan du slår på ett.</string>
     <string name="cheats_loading">Letar efter fusk…</string>
     <string name="cheats_none">Inget fusk hittades för det här spelet. Du kan lägga till egna.</string>
