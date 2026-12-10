@@ -36,6 +36,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorScheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.wallpaperColorsSupported
 import com.swordfish.lemuroid.app.shared.covers.ArtworkType
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
@@ -229,6 +230,8 @@ private fun FastForwardSettings(navController: NavController) {
                 },
             )
         }
+        // The on-screen button: TVs have no touch controls.
+        if (rememberIsTV()) return@LemuroidCardSettingsGroup
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_fast_forward_button, true),
             title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button)) },
@@ -328,21 +331,25 @@ internal fun ArtworkTypeSetting() {
 
 @Composable
 private fun InputSettings(navController: NavController) {
+    // Lemuroid-S: TVs have no touch controls, vibration or tilt sensor.
+    val isTV = rememberIsTV()
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_input)) },
     ) {
-        LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_haptic_feedback_mode,
-                    "press",
-                    stringListResource(R.array.pref_key_haptic_feedback_mode_values),
-                ),
-            title = {
-                Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
-            },
-            items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
-        )
+        if (!isTV) {
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_haptic_feedback_mode,
+                        "press",
+                        stringListResource(R.array.pref_key_haptic_feedback_mode_values),
+                    ),
+                title = {
+                    Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
+                },
+                items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
+            )
+        }
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
             subtitle = {
@@ -357,6 +364,7 @@ private fun InputSettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_enable_rumble)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_rumble)) },
         )
+        if (isTV) return@LemuroidCardSettingsGroup
         LemuroidSettingsSwitch(
             enabled = rumbleEnabled.value,
             state = booleanPreferenceState(R.string.pref_key_enable_device_rumble, false),
@@ -417,16 +425,20 @@ private fun InterfaceSettings() {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_interface)) },
     ) {
-        LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_start_screen,
-                    "home",
-                    stringListResource(R.array.pref_key_start_screen_values),
-                ),
-            title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
-            items = stringListResource(R.array.pref_key_start_screen_display_names),
-        )
+        // Lemuroid-S: the TV interface always opens on Home and has no portrait mode.
+        val isTV = rememberIsTV()
+        if (!isTV) {
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_start_screen,
+                        "home",
+                        stringListResource(R.array.pref_key_start_screen_values),
+                    ),
+                title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
+                items = stringListResource(R.array.pref_key_start_screen_display_names),
+            )
+        }
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_open_last_game, false),
             title = { Text(text = stringResource(id = R.string.settings_title_open_last_game)) },
@@ -450,11 +462,13 @@ private fun InterfaceSettings() {
             title = { Text(text = stringResource(id = R.string.settings_title_pure_black)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_pure_black)) },
         )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
-            title = { Text(text = stringResource(id = R.string.settings_title_menus_portrait)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_menus_portrait)) },
-        )
+        if (!isTV) {
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
+                title = { Text(text = stringResource(id = R.string.settings_title_menus_portrait)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_menus_portrait)) },
+            )
+        }
         // Lemuroid-S: Android 13+ lets each app have its own language; this opens that page.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val context = LocalContext.current
@@ -550,21 +564,25 @@ private fun DisplaySettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
             items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
         )
-        LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_game_orientation,
-                    OrientationSettings.SYSTEM,
-                    stringListResource(R.array.pref_key_game_orientation_values),
-                ),
-            title = { Text(text = stringResource(id = R.string.settings_title_game_orientation)) },
-            items = stringListResource(R.array.pref_key_game_orientation_display_names),
-        )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
-            title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
-        )
+        // Lemuroid-S: a TV doesn't rotate and has no system bars to hide.
+        val isTV = rememberIsTV()
+        if (!isTV) {
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_game_orientation,
+                        OrientationSettings.SYSTEM,
+                        stringListResource(R.array.pref_key_game_orientation_values),
+                    ),
+                title = { Text(text = stringResource(id = R.string.settings_title_game_orientation)) },
+                items = stringListResource(R.array.pref_key_game_orientation_display_names),
+            )
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
+                title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
+            )
+        }
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_half_frame_rate, false),
             title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },

@@ -54,17 +54,28 @@ fun LemuroidSettingsPage(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(top = 12.dp, bottom = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    // Lemuroid-S: on a TV's wide screen the settings stay a readable column in the middle.
+    val isTV =
+        com.swordfish.lemuroid.app.mobile.shared.compose.ui
+            .rememberIsTV()
+    Box(
+        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+        contentAlignment = Alignment.TopCenter,
     ) {
-        content()
+        Column(
+            modifier =
+                Modifier
+                    .then(if (isTV) Modifier.widthIn(max = TV_SETTINGS_MAX_WIDTH) else Modifier)
+                    .fillMaxWidth()
+                    .padding(top = 12.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            content()
+        }
     }
 }
+
+private val TV_SETTINGS_MAX_WIDTH = 880.dp
 
 /**
  * Lemuroid-S: when set (the in-game menu), every settings row has this height, whether it shows a

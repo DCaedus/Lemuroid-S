@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.MainActivity
@@ -44,7 +45,10 @@ import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import dagger.Provides
 import dagger.android.ContributesAndroidInjector
 import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @OptIn(DelicateCoroutinesApi::class)
@@ -103,6 +107,23 @@ class MainTVActivity :
         // Lemuroid-S: first launch on a TV opens the TV setup.
         if (savedInstanceState == null && !FirstLaunchSetup.isDone(applicationContext)) {
             TVSetupActivity.start(this)
+        }
+        if (savedInstanceState == null) openLastGameIfAsked()
+    }
+
+    /** Lemuroid-S: "Open last game on start" (Settings > Interface), as on phones. */
+    private fun openLastGameIfAsked() {
+        if (intent?.action != Intent.ACTION_MAIN) return
+        if (!FirstLaunchSetup.isDone(applicationContext)) return
+        val enabled =
+            com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+                .getSharedPreferences(applicationContext)
+                .getBoolean(getString(R.string.pref_key_open_last_game), false)
+        if (!enabled) return
+        lifecycleScope.launch {
+            val game =
+                withContext(Dispatchers.IO) { retrogradeDb.gameDao().asyncSelectFirstRecents(1).firstOrNull() }
+            if (game != null) gameInteractor.onGamePlay(game)
         }
     }
 

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
@@ -20,8 +21,15 @@ object OrientationSettings {
     private fun preferences(context: Context): SharedPreferences =
         SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
 
-    /** Orientation for the game screen. */
+    /** Orientation for the game screen. TVs keep their own (they don't rotate). */
     fun gameOrientation(context: Context): Int =
+        if (TVHelper.isTV(context)) {
+            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        } else {
+            phoneGameOrientation(context)
+        }
+
+    private fun phoneGameOrientation(context: Context): Int =
         when (preferences(context).getString(context.getString(R.string.pref_key_game_orientation), SYSTEM)) {
             PORTRAIT -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             LANDSCAPE -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
@@ -31,7 +39,9 @@ object OrientationSettings {
 
     /** Orientation for the app's menus: portrait if "Menus always in portrait" is on. */
     fun menuOrientation(context: Context): Int =
-        if (preferences(context).getBoolean(context.getString(R.string.pref_key_menus_portrait), true)) {
+        if (!TVHelper.isTV(context) &&
+            preferences(context).getBoolean(context.getString(R.string.pref_key_menus_portrait), true)
+        ) {
             ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         } else {
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED

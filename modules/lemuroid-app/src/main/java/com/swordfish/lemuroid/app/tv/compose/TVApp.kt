@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -64,6 +65,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -174,7 +176,20 @@ private val HOME_CARD_WIDTH = 150.dp
 private val LARGE_CARD_WIDTH = 180.dp
 private val SMALL_CARD_WIDTH = 120.dp
 private val COVER_SHAPE = RoundedCornerShape(12.dp)
-private const val FOCUSED_SCALE = 1.06f
+
+/** The standard Compose for TV zoom for focused cards; drawn on top, the other cards don't move. */
+private const val FOCUSED_SCALE = 1.1f
+
+/** Where the focus goes: the side menu, the first game at start, the console just closed. */
+private class TVFocus {
+    val menu = FocusRequester()
+    val startCard = FocusRequester()
+    var menuHasFocus by mutableStateOf(false)
+    var startDone by mutableStateOf(false)
+    var returnToSystem by mutableStateOf<String?>(null)
+}
+
+private val LocalTVFocus = staticCompositionLocalOf { TVFocus() }
 
 @Composable
 fun TVApp(
@@ -252,32 +267,47 @@ private fun TVContent(
     var openSystem by rememberSaveable { mutableStateOf<String?>(null) }
     var optionsFor by remember { mutableStateOf<Game?>(null) }
 
-    BackHandler(enabled = openSystem != null) { openSystem = null }
-    BackHandler(enabled = openSystem == null && section != TVSection.HOME) { section = TVSection.HOME }
+    val focus = remember { TVFocus() }
+
+    // Back: closes a console's games (back to its tile), then goes to the side menu, then Home, then
+    // leaves the app, as TV apps do. Later handlers take precedence.
+    BackHandler(enabled = openSystem == null && focus.menuHasFocus && section != TVSection.HOME) {
+        section = TVSection.HOME
+    }
+    BackHandler(enabled = openSystem == null && !focus.menuHasFocus) {
+        runCatching { focus.menu.requestFocus() }
+    }
+    BackHandler(enabled = openSystem != null) {
+        focus.returnToSystem = openSystem
+        openSystem = null
+    }
 
     val callbacks =
         remember(actions) { GameCallbacks({ actions.gameInteractor.onGamePlay(it) }, { optionsFor = it }) }
 
-    Box(modifier = Modifier.fillMaxSize().softCornerLight()) {
-        SideMenu(
-            selected = section,
-            onSelected = {
-                if (it != section) openSystem = null
-                section = it
-            },
-        ) {
-            Box(modifier = Modifier.fillMaxSize().padding(start = CLOSED_MENU_WIDTH)) {
-                SectionPage(section, openSystem, home, retrogradeDb, callbacks, actions) { openSystem = it }
-                if (isBusy || home.scanInProgress) {
-                    Row(
-                        modifier = Modifier.align(Alignment.TopEnd).padding(24.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (home.scanInProgress) {
-                            Text(stringResource(R.string.tv_scanning), style = MaterialTheme.typography.labelLarge)
+    CompositionLocalProvider(LocalTVFocus provides focus) {
+        Box(modifier = Modifier.fillMaxSize().softCornerLight()) {
+            SideMenu(
+                selected = section,
+                onSelected = {
+                    focus.startDone = true
+                    if (it != section) openSystem = null
+                    section = it
+                },
+            ) {
+                Box(modifier = Modifier.fillMaxSize().padding(start = CLOSED_MENU_WIDTH)) {
+                    SectionPage(section, openSystem, home, retrogradeDb, callbacks, actions) { openSystem = it }
+                    if (isBusy || home.scanInProgress) {
+                        Row(
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (home.scanInProgress) {
+                                Text(stringResource(R.string.tv_scanning), style = MaterialTheme.typography.labelLarge)
+                            }
+                            M3ProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                         }
-                        M3ProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     }
                 }
             }
@@ -359,8 +389,8 @@ private fun SideMenu(
     onSelected: (TVSection) -> Unit,
     content: @Composable () -> Unit,
 ) {
-    val firstFocus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { firstFocus.requestFocus() } }
+    val focus = LocalTVFocus.current
+    LaunchedEffect(Unit) { runCatching { focus.menu.requestFocus() } }
 
     // Only while moving up and down the menu: when the focus lands here for another reason (a page
     // changing under it), nothing switches.
@@ -377,12 +407,15 @@ private fun SideMenu(
                         .fillMaxHeight()
                         .background(if (open) colors.surface else colors.surface.copy(alpha = 0.35f))
                         .padding(horizontal = 12.dp, vertical = 32.dp)
-                        .onFocusChanged { if (!it.hasFocus) browsing = false }
-                        .onPreviewKeyEvent { event ->
+                        .onFocusChanged {
+                            focus.menuHasFocus = it.hasFocus
+                            if (!it.hasFocus) browsing = false
+                        }.onPreviewKeyEvent { event ->
                             if (event.type == KeyEventType.KeyDown &&
                                 (event.key == Key.DirectionUp || event.key == Key.DirectionDown)
                             ) {
                                 browsing = true
+                                focus.startDone = true
                             }
                             false
                         }.focusRestorer(),
@@ -411,7 +444,7 @@ private fun SideMenu(
                         selected = item == selected,
                         onClick = { onSelected(item) },
                         leadingContent = { Icon(item.icon, contentDescription = null) },
-                        modifier = if (item == selected) Modifier.focusRequester(firstFocus) else Modifier,
+                        modifier = if (item == selected) Modifier.focusRequester(focus.menu) else Modifier,
                         colors =
                             NavigationDrawerItemDefaults.colors(
                                 contentColor = colors.onSurface,
@@ -439,16 +472,34 @@ private fun HomeScreen(
     actions: TVActions,
     onSystem: (MetaSystemID) -> Unit,
 ) {
+    // At start the first game (or console) takes the focus, so the page is in view, not the open menu.
+    val focus = LocalTVFocus.current
+    val firstRow =
+        when {
+            home.recentGames.isNotEmpty() -> "recents"
+            home.favoritesGames.isNotEmpty() -> "favorites"
+            home.metaSystems.isNotEmpty() -> "systems"
+            else -> null
+        }
+    LaunchedEffect(firstRow) {
+        if (firstRow != null && !focus.startDone) {
+            delay(START_FOCUS_DELAY_MS) // the row's first card is laid out by then
+            if (!focus.startDone && focus.menuHasFocus) runCatching { focus.startCard.requestFocus() }
+        }
+        if (firstRow != null) focus.startDone = true
+    }
+
+    fun first(row: String) = if (row == firstRow) Modifier.focusRequester(focus.startCard) else Modifier
     LazyColumn(
         modifier = Modifier.fillMaxSize().focusRestorer(),
         contentPadding = PaddingValues(vertical = 28.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         if (home.recentGames.isNotEmpty()) {
-            item("recents") { GameRow(R.string.tv_home_section_recents, home.recentGames, callbacks) }
+            item("recents") { GameRow(R.string.tv_home_section_recents, home.recentGames, callbacks, first("recents")) }
         }
         if (home.favoritesGames.isNotEmpty()) {
-            item("favorites") { GameRow(R.string.favorites, home.favoritesGames, callbacks) }
+            item("favorites") { GameRow(R.string.favorites, home.favoritesGames, callbacks, first("favorites")) }
         }
         if (home.metaSystems.isNotEmpty()) {
             item("systems") {
@@ -458,8 +509,12 @@ private fun HomeScreen(
                         contentPadding = ROW_PADDING,
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
-                        items(home.metaSystems, key = { it.metaSystem.name }) { system ->
-                            SystemCard(system, HOME_CARD_WIDTH) { onSystem(system.metaSystem) }
+                        itemsIndexed(home.metaSystems, key = { _, it -> it.metaSystem.name }) { index, system ->
+                            SystemCard(
+                                system,
+                                HOME_CARD_WIDTH,
+                                if (index == 0) first("systems") else Modifier,
+                            ) { onSystem(system.metaSystem) }
                         }
                     }
                 }
@@ -497,6 +552,7 @@ private fun GameRow(
     title: Int,
     games: List<Game>,
     callbacks: GameCallbacks,
+    firstModifier: Modifier = Modifier,
 ) {
     RowSection(title) {
         LazyRow(
@@ -504,7 +560,9 @@ private fun GameRow(
             contentPadding = ROW_PADDING,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            items(games, key = { it.id }) { game -> GameCard(game, HOME_CARD_WIDTH, callbacks) }
+            itemsIndexed(games, key = { _, it -> it.id }) { index, game ->
+                GameCard(game, HOME_CARD_WIDTH, callbacks, if (index == 0) firstModifier else Modifier)
+            }
         }
     }
 }
@@ -557,7 +615,7 @@ private fun FocusTile(
     val colors = MaterialTheme.colorScheme
     Column(
         modifier = Modifier.width(width).onMenuKey(onLongClick),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Card(
             onClick = onClick,
@@ -570,6 +628,8 @@ private fun FocusTile(
                 CardDefaults.border(
                     focusedBorder = Border(BorderStroke(3.dp, colors.primary), shape = COVER_SHAPE),
                 ),
+            // Glow off for now (a decision for later; tv-material only draws it on Android 9+).
+            glow = CardDefaults.glow(),
             interactionSource = interaction,
         ) {
             artwork(Modifier.fillMaxSize())
@@ -851,8 +911,8 @@ private fun GamesList(
     firstGame: FocusRequester,
 ) {
     val context = LocalContext.current
-    var shown by remember { mutableStateOf<Game?>(null) }
-    if (shown == null && games.itemCount > 0) shown = games.peek(0)
+    var focusedGame by remember { mutableStateOf<Game?>(null) }
+    val shown = focusedGame ?: if (games.itemCount > 0) games.peek(0) else null
 
     Row(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -864,7 +924,7 @@ private fun GamesList(
                 val game = games[index] ?: return@items
                 val interaction = remember { MutableInteractionSource() }
                 val focused by interaction.collectIsFocusedAsState()
-                LaunchedEffect(focused) { if (focused) shown = game }
+                LaunchedEffect(focused) { if (focused) focusedGame = game }
                 TVListRow(
                     headline = game.displayName(),
                     supporting = systemName(context, game),
@@ -919,6 +979,7 @@ private fun SystemsScreen(
     systems: List<MetaSystemInfo>,
     onSystem: (MetaSystemID) -> Unit,
 ) {
+    val focus = LocalTVFocus.current
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
             text = stringResource(R.string.title_systems),
@@ -933,7 +994,20 @@ private fun SystemsScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             items(systems, key = { it.metaSystem.name }) { system ->
-                SystemCard(system, LARGE_CARD_WIDTH) { onSystem(system.metaSystem) }
+                // Back from a console's games puts the focus back on its tile.
+                val returning = focus.returnToSystem == system.metaSystem.name
+                val requester = remember { FocusRequester() }
+                if (returning) {
+                    LaunchedEffect(Unit) {
+                        runCatching { requester.requestFocus() }
+                        focus.returnToSystem = null
+                    }
+                }
+                SystemCard(
+                    system,
+                    LARGE_CARD_WIDTH,
+                    if (returning) Modifier.focusRequester(requester) else Modifier,
+                ) { onSystem(system.metaSystem) }
             }
         }
     }
@@ -1124,3 +1198,4 @@ private fun GameOptionsDialog(
 
 private const val PAGE_SIZE = 30
 private const val SECTION_SWITCH_DELAY_MS = 350L
+private const val START_FOCUS_DELAY_MS = 100L

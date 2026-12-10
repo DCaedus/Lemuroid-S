@@ -43,6 +43,7 @@ import com.alorma.compose.settings.storage.memory.rememberMemoryIntSettingState
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.tilt.TiltConfigurationMenuEntry
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
@@ -323,106 +324,10 @@ fun GameMenuHomeScreen(
             },
         )
 
-        // Screen orientation for all games; portrait/landscape work even with auto-rotate locked.
-        val orientationContext = LocalContext.current
-        val orientationKey = stringResource(id = R.string.pref_key_game_orientation)
-        val orientationValues = stringListResource(R.array.pref_key_game_orientation_values)
-        LemuroidSettingsList(
-            title = { Text(text = stringResource(id = R.string.game_menu_orientation)) },
-            items = stringListResource(R.array.pref_key_game_orientation_display_names),
-            // Lemuroid-S: no value under/next to the title, which doesn't fit the one-line menu row.
-            useSelectedValueAsSubtitle = false,
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.ScreenRotation,
-                    contentDescription = stringResource(id = R.string.game_menu_orientation),
-                )
-            },
-            state = indexPreferenceState(orientationKey, orientationValues.first(), orientationValues),
-            onItemSelected = { index, _ ->
-                SharedPreferencesHelper
-                    .getSharedPreferences(orientationContext)
-                    .edit()
-                    .putString(orientationKey, orientationValues[index])
-                    .apply()
-                onSetting { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
-            },
-        )
-
-        MenuGroupDivider()
-
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.game_menu_edit_touch_controls)) },
-            icon = {
-                Icon(
-                    painterResource(R.drawable.ic_menu_controls),
-                    contentDescription = stringResource(id = R.string.game_menu_edit_touch_controls),
-                )
-            },
-            onClick = {
-                onResult { putExtra(GameMenuContract.RESULT_EDIT_TOUCH_CONTROLS, true) }
-            },
-        )
-
-        // Lemuroid-S: the on-screen turbo button for this console (Settings > Turbo button per system).
-        val turboContext = LocalContext.current
-        LemuroidSettingsSwitch(
-            title = { Text(text = stringResource(id = R.string.settings_title_turbo_button)) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.Bolt,
-                    contentDescription = stringResource(id = R.string.settings_title_turbo_button),
-                )
-            },
-            state =
-                rememberMemoryBooleanSettingState(
-                    remember { SettingsManager.turboButtonShown(turboContext, gameMenuRequest.game.systemId) },
-                ),
-            onCheckedChange = { shown ->
-                SharedPreferencesHelper
-                    .getSharedPreferences(turboContext)
-                    .edit()
-                    .putString(
-                        SettingsManager.turboButtonSystemKey(turboContext, gameMenuRequest.game.systemId),
-                        if (shown) {
-                            SettingsManager.FAST_FORWARD_BUTTON_SHOW
-                        } else {
-                            SettingsManager.FAST_FORWARD_BUTTON_HIDE
-                        },
-                    ).apply()
-                onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
-            },
-        )
-
-        if (gameMenuRequest.allTiltConfigurations.isNotEmpty()) {
-            val tiltConfigurationEntries =
-                gameMenuRequest.allTiltConfigurations
-                    .map { TiltConfigurationMenuEntry.fromTiltConfiguration(it) }
-
-            val selectedIndex =
-                gameMenuRequest.allTiltConfigurations
-                    .indexOf(gameMenuRequest.currentTiltConfiguration)
-
-            LemuroidSettingsList(
-                title = { Text(text = stringResource(id = R.string.game_menu_tilt_sensor)) },
-                items = tiltConfigurationEntries.map { stringResource(it.descriptionId) },
-                useSelectedValueAsSubtitle = false,
-                icon = {
-                    Icon(
-                        imageVector = Icons.Default.Sensors,
-                        contentDescription = stringResource(id = R.string.game_menu_tilt_sensor),
-                    )
-                },
-                state = rememberMemoryIntSettingState(selectedIndex),
-                onItemSelected = { index, _ ->
-                    onSetting {
-                        putExtra(
-                            GameMenuContract.RESULT_CHANGE_TILT_CONFIG,
-                            tiltConfigurationEntries[index].configuration,
-                        )
-                    }
-                },
-            )
+        // Lemuroid-S: TVs don't rotate and have no touch controls or tilt sensor.
+        val isTV = rememberIsTV()
+        if (!isTV) {
+            PhoneOnlyItems(gameMenuRequest, onResult, onSetting)
         }
 
         // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
@@ -528,4 +433,114 @@ private fun VolumeDialog(
             TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
         },
     )
+}
+
+/** Lemuroid-S: rotation, touch controls, the on-screen turbo button and tilt: phones only. */
+@Composable
+private fun PhoneOnlyItems(
+    gameMenuRequest: GameMenuActivity.GameMenuRequest,
+    onResult: KFunction1<Intent.() -> Unit, Unit>,
+    onSetting: KFunction1<Intent.() -> Unit, Unit>,
+) {
+    // Screen orientation for all games; portrait/landscape work even with auto-rotate locked.
+    val orientationContext = LocalContext.current
+    val orientationKey = stringResource(id = R.string.pref_key_game_orientation)
+    val orientationValues = stringListResource(R.array.pref_key_game_orientation_values)
+    LemuroidSettingsList(
+        title = { Text(text = stringResource(id = R.string.game_menu_orientation)) },
+        items = stringListResource(R.array.pref_key_game_orientation_display_names),
+        // Lemuroid-S: no value under/next to the title, which doesn't fit the one-line menu row.
+        useSelectedValueAsSubtitle = false,
+        icon = {
+            Icon(
+                imageVector = Icons.Filled.ScreenRotation,
+                contentDescription = stringResource(id = R.string.game_menu_orientation),
+            )
+        },
+        state = indexPreferenceState(orientationKey, orientationValues.first(), orientationValues),
+        onItemSelected = { index, _ ->
+            SharedPreferencesHelper
+                .getSharedPreferences(orientationContext)
+                .edit()
+                .putString(orientationKey, orientationValues[index])
+                .apply()
+            onSetting { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
+        },
+    )
+
+    MenuGroupDivider()
+
+    LemuroidSettingsMenuLink(
+        title = { Text(text = stringResource(id = R.string.game_menu_edit_touch_controls)) },
+        icon = {
+            Icon(
+                painterResource(R.drawable.ic_menu_controls),
+                contentDescription = stringResource(id = R.string.game_menu_edit_touch_controls),
+            )
+        },
+        onClick = {
+            onResult { putExtra(GameMenuContract.RESULT_EDIT_TOUCH_CONTROLS, true) }
+        },
+    )
+
+    // Lemuroid-S: the on-screen turbo button for this console (Settings > Turbo button per system).
+    val turboContext = LocalContext.current
+    LemuroidSettingsSwitch(
+        title = { Text(text = stringResource(id = R.string.settings_title_turbo_button)) },
+        icon = {
+            Icon(
+                imageVector = Icons.Filled.Bolt,
+                contentDescription = stringResource(id = R.string.settings_title_turbo_button),
+            )
+        },
+        state =
+            rememberMemoryBooleanSettingState(
+                remember { SettingsManager.turboButtonShown(turboContext, gameMenuRequest.game.systemId) },
+            ),
+        onCheckedChange = { shown ->
+            SharedPreferencesHelper
+                .getSharedPreferences(turboContext)
+                .edit()
+                .putString(
+                    SettingsManager.turboButtonSystemKey(turboContext, gameMenuRequest.game.systemId),
+                    if (shown) {
+                        SettingsManager.FAST_FORWARD_BUTTON_SHOW
+                    } else {
+                        SettingsManager.FAST_FORWARD_BUTTON_HIDE
+                    },
+                ).apply()
+            onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
+        },
+    )
+
+    if (gameMenuRequest.allTiltConfigurations.isNotEmpty()) {
+        val tiltConfigurationEntries =
+            gameMenuRequest.allTiltConfigurations
+                .map { TiltConfigurationMenuEntry.fromTiltConfiguration(it) }
+
+        val selectedIndex =
+            gameMenuRequest.allTiltConfigurations
+                .indexOf(gameMenuRequest.currentTiltConfiguration)
+
+        LemuroidSettingsList(
+            title = { Text(text = stringResource(id = R.string.game_menu_tilt_sensor)) },
+            items = tiltConfigurationEntries.map { stringResource(it.descriptionId) },
+            useSelectedValueAsSubtitle = false,
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Sensors,
+                    contentDescription = stringResource(id = R.string.game_menu_tilt_sensor),
+                )
+            },
+            state = rememberMemoryIntSettingState(selectedIndex),
+            onItemSelected = { index, _ ->
+                onSetting {
+                    putExtra(
+                        GameMenuContract.RESULT_CHANGE_TILT_CONFIG,
+                        tiltConfigurationEntries[index].configuration,
+                    )
+                }
+            },
+        )
+    }
 }
