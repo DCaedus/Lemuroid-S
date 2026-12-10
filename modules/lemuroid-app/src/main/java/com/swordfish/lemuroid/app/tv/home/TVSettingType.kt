@@ -12,4 +12,5 @@ enum class TVSettingType(
     CHOOSE_DIRECTORY(R.drawable.ic_folder_white_64dp, R.string.directory),
     SETTINGS(R.drawable.ic_settings_white_64dp, R.string.settings),
     SAVE_SYNC(R.drawable.ic_cloud_sync_64dp, R.string.save_sync),
+    NEW_INTERFACE(R.drawable.ic_more_games, R.string.tv_new_interface),
 }

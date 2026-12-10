@@ -556,7 +556,7 @@ private const val START_SCREEN_SYSTEMS = "systems"
  * no battery. Pure black mode keeps a plain black background.
  */
 @Composable
-private fun Modifier.softCornerLight(): Modifier {
+internal fun Modifier.softCornerLight(): Modifier {
     val colors = MaterialTheme.colorScheme
     val background = colors.background
     val light = colors.primaryContainer

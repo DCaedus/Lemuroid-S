@@ -5,6 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
+import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
+import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
+import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
+import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 object TVHelper {
     fun isSAFSupported(context: Context): Boolean {
@@ -42,4 +47,34 @@ object TVHelper {
             uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
             noTouch
     }
+
+    /** Lemuroid-S: "Choose ROMs folder" on a TV: the best picker this TV has. */
+    fun launchRomsFolderPicker(context: Context) {
+        when {
+            isSAFSupported(context) -> StorageFrameworkPickerLauncher.pickFolder(context)
+
+            // Android 10 and older can still browse storage with the storage permission.
+            Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q -> TVFolderPickerLauncher.pickFolder(context)
+
+            // No folder picker: games go in the app's own folder.
+            else -> TVSetupActivity.showAppFolder(context)
+        }
+    }
+
+    /** Lemuroid-S: whether the TV uses the new (Compose) interface instead of the classic one. */
+    fun useNewInterface(context: Context): Boolean =
+        SharedPreferencesHelper.getSharedPreferences(context).getBoolean(PREF_NEW_INTERFACE, true)
+
+    fun setNewInterface(
+        context: Context,
+        enabled: Boolean,
+    ) {
+        SharedPreferencesHelper
+            .getSharedPreferences(context)
+            .edit()
+            .putBoolean(PREF_NEW_INTERFACE, enabled)
+            .apply()
+    }
+
+    private const val PREF_NEW_INTERFACE = "pref_key_tv_new_interface"
 }

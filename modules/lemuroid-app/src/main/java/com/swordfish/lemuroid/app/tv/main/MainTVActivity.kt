@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -22,10 +23,13 @@ import com.swordfish.lemuroid.app.shared.game.GameLauncher
 import com.swordfish.lemuroid.app.shared.main.BusyActivity
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
 import com.swordfish.lemuroid.app.tv.channel.ChannelUpdateWork
+import com.swordfish.lemuroid.app.tv.compose.TVActions
+import com.swordfish.lemuroid.app.tv.compose.TVApp
 import com.swordfish.lemuroid.app.tv.favorites.TVFavoritesFragment
 import com.swordfish.lemuroid.app.tv.games.TVGamesFragment
 import com.swordfish.lemuroid.app.tv.home.TVHomeFragment
 import com.swordfish.lemuroid.app.tv.search.TVSearchFragment
+import com.swordfish.lemuroid.app.tv.settings.TVSettingsActivity
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
@@ -51,6 +55,12 @@ class MainTVActivity :
     @Inject
     lateinit var gameLaunchTaskHandler: GameLaunchTaskHandler
 
+    @Inject
+    lateinit var gameInteractor: GameInteractor
+
+    @Inject
+    lateinit var retrogradeDb: RetrogradeDatabase
+
     var mainViewModel: MainTVViewModel? = null
 
     override fun activity(): Activity = this
@@ -59,14 +69,31 @@ class MainTVActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_tv_main)
 
         val factory = MainTVViewModel.Factory(applicationContext)
-        mainViewModel = ViewModelProvider(this, factory).get(MainTVViewModel::class.java)
+        val viewModel = ViewModelProvider(this, factory).get(MainTVViewModel::class.java)
+        mainViewModel = viewModel
 
-        launchOnState(Lifecycle.State.CREATED) {
-            mainViewModel?.inProgress?.safeCollect {
-                findViewById<View>(R.id.tv_loading).isVisible = it
+        // Lemuroid-S: the new (Compose) TV interface, or the classic Leanback one (see TVHelper).
+        if (TVHelper.useNewInterface(this)) {
+            val actions =
+                TVActions(
+                    appContext = applicationContext,
+                    gameInteractor = gameInteractor,
+                    openSettings = { startActivity(Intent(this, TVSettingsActivity::class.java)) },
+                    chooseRomsFolder = { TVHelper.launchRomsFolderPicker(this) },
+                    useClassicInterface = {
+                        TVHelper.setNewInterface(this, false)
+                        recreate()
+                    },
+                )
+            setContent { TVApp(retrogradeDb, actions, viewModel.inProgress) }
+        } else {
+            setContentView(R.layout.activity_tv_main)
+            launchOnState(Lifecycle.State.CREATED) {
+                viewModel.inProgress.safeCollect {
+                    findViewById<View>(R.id.tv_loading).isVisible = it
+                }
             }
         }
 

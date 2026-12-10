@@ -313,6 +313,15 @@
     <string name="tv_folder_storage_secondary">Secondary storage %1$s</string>
     <string name="tv_folder_storage_title">Choose storage</string>
 
+    <string name="tv_new_interface">New TV interface</string>
+    <string name="tv_classic_interface">Classic TV interface</string>
+    <string name="tv_classic_interface_message">Go back to the previous TV interface. You can switch again from its Settings row.</string>
+    <string name="tv_scanning">Looking for games…</string>
+    <string name="tv_all_settings">All settings</string>
+    <string name="tv_choose_roms_folder">Choose ROMs folder</string>
+    <string name="tv_library_empty">No games yet. Choose your ROMs folder or scan again.</string>
+    <string name="tv_games_count">%1$d games</string>
+    <string name="tv_search_hint">Search games</string>
     <string name="tv_home_section_favorites">Favorites</string>
     <string name="tv_home_section_recents">Recent</string>
     <string name="tv_home_section_systems">Systems</string>

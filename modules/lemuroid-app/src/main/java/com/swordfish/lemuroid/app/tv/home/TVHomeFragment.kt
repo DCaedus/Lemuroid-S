@@ -2,7 +2,6 @@ package com.swordfish.lemuroid.app.tv.home
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -23,11 +22,8 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
-import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
-import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
 import com.swordfish.lemuroid.app.tv.settings.TVSettingsActivity
-import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.GamePresenter
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.common.coroutines.launchOnState
@@ -96,6 +92,11 @@ class TVHomeFragment : BrowseSupportFragment() {
 
                             TVSettingType.SHOW_ALL_FAVORITES -> {
                                 launchFavorites()
+                            }
+
+                            TVSettingType.NEW_INTERFACE -> {
+                                TVHelper.setNewInterface(requireContext(), true)
+                                activity?.recreate()
                             }
 
                             TVSettingType.SAVE_SYNC -> {
@@ -250,19 +251,10 @@ class TVHomeFragment : BrowseSupportFragment() {
 
             add(TVSetting(TVSettingType.CHOOSE_DIRECTORY, !indexInProgress))
             add(TVSetting(TVSettingType.SETTINGS, !indexInProgress))
+            add(TVSetting(TVSettingType.NEW_INTERFACE, true))
         }
 
-    private fun launchFolderPicker() {
-        when {
-            TVHelper.isSAFSupported(requireContext()) -> StorageFrameworkPickerLauncher.pickFolder(requireContext())
-
-            // Lemuroid-S: Android 10 and older can still browse storage with the storage permission.
-            Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q -> TVFolderPickerLauncher.pickFolder(requireContext())
-
-            // No folder picker: games go in the app's own folder.
-            else -> TVSetupActivity.showAppFolder(requireContext())
-        }
-    }
+    private fun launchFolderPicker() = TVHelper.launchRomsFolderPicker(requireContext())
 
     private fun launchTVSettings() {
         startActivity(Intent(requireContext(), TVSettingsActivity::class.java))
