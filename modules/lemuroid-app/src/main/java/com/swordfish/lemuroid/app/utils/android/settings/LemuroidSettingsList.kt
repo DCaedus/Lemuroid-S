@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alorma.compose.settings.storage.base.SettingValueState
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -157,6 +158,8 @@ fun LemuroidSettingsList(
 
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
+    // Lemuroid-S: on TV the rows get some room inside, so the focus outline stays clear of the radio buttons.
+    val tvRowPadding = if (rememberIsTV()) Modifier.padding(horizontal = 12.dp) else Modifier
     val onSelected: (Int, Boolean) -> Unit = { selectedIndex, updateState ->
         coroutineScope.launch {
             if (updateState) state.value = selectedIndex
@@ -194,7 +197,7 @@ fun LemuroidSettingsList(
                                         onSelected(index, !isSelected)
                                         onItemSelected?.invoke(index, items[index])
                                     },
-                                ),
+                                ).then(tvRowPadding),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(

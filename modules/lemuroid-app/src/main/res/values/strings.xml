@@ -318,6 +318,8 @@
     <string name="tv_classic_interface_message">Go back to the previous TV interface. You can switch again from its Settings row.</string>
     <string name="tv_scanning">Looking for games…</string>
     <string name="tv_all_settings">All settings</string>
+    <string name="tv_exit_title">Exit Lemuroid-S?</string>
+    <string name="tv_exit">Exit</string>
     <string name="tv_choose_roms_folder">Choose ROMs folder</string>
     <string name="tv_library_empty">No games yet. Choose your ROMs folder or scan again.</string>
     <string name="tv_games_count">%1$d games</string>

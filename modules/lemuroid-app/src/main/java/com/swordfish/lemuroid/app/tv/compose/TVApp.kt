@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.tv.compose
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -95,14 +96,15 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -203,6 +205,7 @@ private enum class TVSection(
 /** The layout button's page: pages of games or consoles have one. */
 private fun TVSection.layoutKey(openSystem: String?): TVLayoutKey? =
     when (this) {
+        TVSection.HOME -> TVLayoutKey.HOME
         TVSection.FAVORITES -> TVLayoutKey.FAVORITES
         TVSection.SYSTEMS -> if (openSystem == null) TVLayoutKey.SYSTEMS else TVLayoutKey.SYSTEM_GAMES
         TVSection.SEARCH -> TVLayoutKey.SEARCH
@@ -227,6 +230,7 @@ private class GameCallbacks(
 /** The closed side menu: the icons' width plus its padding; the pages start after it. */
 private val CLOSED_MENU_WIDTH = NavigationDrawerItemDefaults.CollapsedDrawerItemWidth + 24.dp
 private val HOME_CARD_WIDTH = 150.dp
+private val HOME_SMALL_CARD_WIDTH = 110.dp
 private val LARGE_CARD_WIDTH = 180.dp
 private val SMALL_CARD_WIDTH = 120.dp
 private val COVER_SHAPE = RoundedCornerShape(12.dp)
@@ -236,7 +240,13 @@ private const val FOCUSED_SCALE = 1.1f
 
 /** Where the focus goes: the side menu, the first game at start, the console just closed. */
 private class TVFocus {
-    val menu = FocusRequester()
+    val menuItems = TVSection.entries.associateWith { FocusRequester() }
+    var selected = TVSection.HOME
+
+    fun focusMenu() {
+        runCatching { menuItems.getValue(selected).requestFocus() }
+    }
+
     val startCard = FocusRequester()
     var menuHasFocus by mutableStateOf(false)
     var startDone by mutableStateOf(false)
@@ -317,19 +327,20 @@ private fun TVContent(
     val home by homeViewModel.getViewStates().collectAsState(TVHomeViewModel.HomeViewState())
     val isBusy by busy.collectAsState(false)
 
-    var section by rememberSaveable { mutableStateOf(TVSection.HOME) }
+    var section by rememberSaveable { mutableStateOf(startSection(context)) }
+    var confirmExit by remember { mutableStateOf(false) }
     var openSystem by rememberSaveable { mutableStateOf<String?>(null) }
     var optionsFor by remember { mutableStateOf<Game?>(null) }
 
     val focus = remember { TVFocus() }
 
-    // Back: closes a console's games (back to its tile), then goes to the side menu, then Home, then
-    // leaves the app, as TV apps do. Later handlers take precedence.
-    BackHandler(enabled = openSystem == null && focus.menuHasFocus && section != TVSection.HOME) {
-        section = TVSection.HOME
+    // Back: closes a console's games (back to its tile), then goes to the side menu, then asks before
+    // leaving the app. Later handlers take precedence.
+    BackHandler(enabled = openSystem == null && focus.menuHasFocus) {
+        confirmExit = true
     }
     BackHandler(enabled = openSystem == null && !focus.menuHasFocus) {
-        runCatching { focus.menu.requestFocus() }
+        focus.focusMenu()
     }
     BackHandler(enabled = openSystem != null) {
         focus.returnToSystem = openSystem
@@ -380,6 +391,46 @@ private fun TVContent(
     optionsFor?.let { game ->
         GameOptionsDialog(game, actions.gameInteractor) { optionsFor = null }
     }
+    if (confirmExit) {
+        ExitDialog(onExit = { (context as? Activity)?.finish() }) { confirmExit = false }
+    }
+}
+
+/** The Start screen setting (Home, Favorites or Systems). */
+private fun startSection(context: Context): TVSection {
+    val value =
+        SharedPreferencesHelper
+            .getSharedPreferences(context.applicationContext)
+            .getString(context.getString(R.string.pref_key_start_screen), "home")
+    return when (value) {
+        "favorites" -> TVSection.FAVORITES
+        "systems" -> TVSection.SYSTEMS
+        else -> TVSection.HOME
+    }
+}
+
+@Composable
+private fun ExitDialog(
+    onExit: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val exitButton = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        delay(START_FOCUS_DELAY_MS)
+        runCatching { exitButton.requestFocus() }
+    }
+    M3AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { M3Text(stringResource(R.string.tv_exit_title)) },
+        confirmButton = {
+            M3TextButton(onClick = onExit, modifier = Modifier.focusRequester(exitButton)) {
+                M3Text(stringResource(R.string.tv_exit))
+            }
+        },
+        dismissButton = {
+            M3TextButton(onClick = onDismiss) { M3Text(stringResource(android.R.string.cancel)) }
+        },
+    )
 }
 
 @Composable
@@ -467,7 +518,15 @@ private fun SideMenu(
             }
         }
     }
-    LaunchedEffect(Unit) { runCatching { focus.menu.requestFocus() } }
+    focus.selected = selected
+    LaunchedEffect(Unit) {
+        focus.focusMenu()
+        // Another start screen (Settings): its page takes the focus, as Home's first game does.
+        if (selected != TVSection.HOME) {
+            focus.startDone = true
+            focusPage()
+        }
+    }
 
     // Only while moving up and down the menu: when the focus lands here for another reason (a page
     // changing under it), nothing switches.
@@ -498,21 +557,13 @@ private fun SideMenu(
                         }.focusRestorer(),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
+                // The app icon, centred above the menu's icons.
                 Row(
-                    modifier = Modifier.height(48.dp).padding(start = 4.dp),
+                    modifier = Modifier.height(48.dp).padding(start = APP_ICON_START),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Box(
-                        modifier = Modifier.size(32.dp).background(colors.primary, CircleShape).padding(3.dp),
-                    ) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_lemuroid_tiny),
-                            contentDescription = null,
-                            modifier = Modifier.fillMaxSize(),
-                            colorFilter = ColorFilter.tint(colors.onPrimary),
-                        )
-                    }
+                    AppIcon(APP_ICON_SIZE)
                     if (open) {
                         Text(
                             text = stringResource(R.string.lemuroid_name),
@@ -538,7 +589,7 @@ private fun SideMenu(
                             focusPage()
                         },
                         leadingContent = { Icon(item.icon, contentDescription = null) },
-                        modifier = if (item == selected) Modifier.focusRequester(focus.menu) else Modifier,
+                        modifier = Modifier.focusRequester(focus.menuItems.getValue(item)),
                         colors =
                             NavigationDrawerItemDefaults.colors(
                                 contentColor = colors.onSurface,
@@ -562,6 +613,30 @@ private fun SideMenu(
         content = content,
     )
 }
+
+/** The launcher icon (its background and Lemuroid on top), round. */
+@Composable
+private fun AppIcon(size: Dp) {
+    Box(modifier = Modifier.size(size).clip(CircleShape)) {
+        Image(
+            painter = painterResource(R.mipmap.lemuroid_launcher_background),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+        )
+        // An adaptive icon's foreground is drawn 1.5 times bigger than the part a launcher shows.
+        Image(
+            painter = painterResource(R.drawable.lemuroid_launcher_foreground),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize().graphicsLayer(scaleX = 1.5f, scaleY = 1.5f),
+        )
+    }
+}
+
+private val APP_ICON_SIZE = 32.dp
+
+/** Half a menu item (where its icon is centred) less half the app icon. */
+private val APP_ICON_START = NavigationDrawerItemDefaults.CollapsedDrawerItemWidth / 2 - APP_ICON_SIZE / 2
 
 @Composable
 private fun NavigationDrawerScope.LayoutMenuItem(key: TVLayoutKey) {
@@ -609,16 +684,22 @@ private fun HomeScreen(
     }
 
     fun first(row: String) = if (row == firstRow) Modifier.focusRequester(focus.startCard) else Modifier
+    val cardWidth =
+        if (rememberTVLayout(TVLayoutKey.HOME) == LemuroidLayout.TILES_SMALL) HOME_SMALL_CARD_WIDTH else HOME_CARD_WIDTH
     LazyColumn(
         modifier = Modifier.fillMaxSize().focusRestorer(),
         contentPadding = PaddingValues(vertical = 28.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         if (home.recentGames.isNotEmpty()) {
-            item("recents") { GameRow(R.string.tv_home_section_recents, home.recentGames, callbacks, first("recents")) }
+            item(
+                "recents",
+            ) { GameRow(R.string.tv_home_section_recents, home.recentGames, cardWidth, callbacks, first("recents")) }
         }
         if (home.favoritesGames.isNotEmpty()) {
-            item("favorites") { GameRow(R.string.favorites, home.favoritesGames, callbacks, first("favorites")) }
+            item(
+                "favorites",
+            ) { GameRow(R.string.favorites, home.favoritesGames, cardWidth, callbacks, first("favorites")) }
         }
         if (home.metaSystems.isNotEmpty()) {
             item("systems") {
@@ -631,7 +712,7 @@ private fun HomeScreen(
                         itemsIndexed(home.metaSystems, key = { _, it -> it.metaSystem.name }) { index, system ->
                             SystemCard(
                                 system,
-                                HOME_CARD_WIDTH,
+                                cardWidth,
                                 if (index == 0) first("systems") else Modifier,
                             ) { onSystem(system.metaSystem) }
                         }
@@ -670,6 +751,7 @@ private val ROW_PADDING = PaddingValues(horizontal = 32.dp, vertical = 10.dp)
 private fun GameRow(
     title: Int,
     games: List<Game>,
+    cardWidth: Dp,
     callbacks: GameCallbacks,
     firstModifier: Modifier = Modifier,
 ) {
@@ -680,7 +762,7 @@ private fun GameRow(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             itemsIndexed(games, key = { _, it -> it.id }) { index, game ->
-                GameCard(game, HOME_CARD_WIDTH, callbacks, if (index == 0) firstModifier else Modifier)
+                GameCard(game, cardWidth, callbacks, if (index == 0) firstModifier else Modifier)
             }
         }
     }
@@ -863,6 +945,7 @@ private fun TVListRow(
     enabled: Boolean = true,
     leading: (@Composable BoxScope.() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    below: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     ListItem(
@@ -872,7 +955,7 @@ private fun TVListRow(
         enabled = enabled,
         modifier = modifier.onMenuKey(onLongClick),
         headlineContent = { Text(headline, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        supportingContent = supporting?.let { { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis) } },
+        supportingContent = supporting?.let { { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis) } } ?: below,
         leadingContent = leading ?: icon?.let { { Icon(it, contentDescription = null) } },
         trailingContent = trailing,
         shape = ListItemDefaults.shape(RoundedCornerShape(10.dp)),
@@ -890,9 +973,11 @@ private fun TVListRow(
 private enum class TVLayoutKey(
     val preferenceKey: String,
     val default: LemuroidLayout,
+    val tilesOnly: Boolean = false,
 ) {
+    HOME("tv_view_layout_home", LemuroidLayout.TILES_LARGE, tilesOnly = true),
     FAVORITES("tv_view_layout_favorites", LemuroidLayout.TILES_LARGE),
-    SYSTEMS("tv_view_layout_systems", LemuroidLayout.TILES_LARGE),
+    SYSTEMS("tv_view_layout_systems", LemuroidLayout.TILES_LARGE, tilesOnly = true),
     SYSTEM_GAMES("tv_view_layout_system_games", LemuroidLayout.TILES_LARGE),
     SEARCH("tv_view_layout_search", LemuroidLayout.LIST),
 }
@@ -903,7 +988,9 @@ private fun rememberTVLayout(key: TVLayoutKey): LemuroidLayout {
     val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context.applicationContext) }
 
     fun read(prefs: SharedPreferences) =
-        prefs.getString(key.preferenceKey, null)?.let { name -> LemuroidLayout.entries.firstOrNull { it.name == name } }
+        prefs
+            .getString(key.preferenceKey, null)
+            ?.let { name -> key.layouts().firstOrNull { it.name == name } }
             ?: key.default
     var layout by remember(key) { mutableStateOf(read(preferences)) }
     DisposableEffect(key) {
@@ -917,12 +1004,15 @@ private fun rememberTVLayout(key: TVLayoutKey): LemuroidLayout {
     return layout
 }
 
+private fun TVLayoutKey.layouts(): List<LemuroidLayout> =
+    if (tilesOnly) listOf(LemuroidLayout.TILES_LARGE, LemuroidLayout.TILES_SMALL) else LemuroidLayout.entries
+
 private fun nextTVLayout(
     context: Context,
     key: TVLayoutKey,
     current: LemuroidLayout,
 ) {
-    val layouts = LemuroidLayout.entries
+    val layouts = key.layouts()
     val next = layouts[(layouts.indexOf(current) + 1) % layouts.size]
     SharedPreferencesHelper.getSharedPreferences(context.applicationContext).edit {
         putString(key.preferenceKey, next.name)
@@ -1149,10 +1239,6 @@ private fun SystemsScreen(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.padding(start = 32.dp, top = 28.dp, bottom = 4.dp),
         )
-        if (layout == LemuroidLayout.LIST) {
-            SystemsList(systems, onSystem)
-            return@Column
-        }
         val width = if (layout == LemuroidLayout.TILES_SMALL) SMALL_CARD_WIDTH else LARGE_CARD_WIDTH
         LazyVerticalGrid(
             columns = GridCells.Adaptive(width + 16.dp),
@@ -1163,56 +1249,6 @@ private fun SystemsScreen(
         ) {
             items(systems, key = { it.metaSystem.name }) { system ->
                 SystemCard(system, width, returnFocusModifier(system)) { onSystem(system.metaSystem) }
-            }
-        }
-    }
-}
-
-/** The consoles as a list, with the focused console's picture big on the right. */
-@OptIn(ExperimentalComposeUiApi::class)
-@Composable
-private fun SystemsList(
-    systems: List<MetaSystemInfo>,
-    onSystem: (MetaSystemID) -> Unit,
-) {
-    val context = LocalContext.current
-    var focused by remember { mutableStateOf<MetaSystemInfo?>(null) }
-    val shown = focused ?: systems.firstOrNull()
-    Row(modifier = Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.weight(1f).fillMaxHeight().focusRestorer(),
-            contentPadding = PaddingValues(start = 24.dp, end = 16.dp, top = 8.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            items(systems, key = { it.metaSystem.name }) { system ->
-                val interaction = remember { MutableInteractionSource() }
-                val isFocused by interaction.collectIsFocusedAsState()
-                LaunchedEffect(isFocused) { if (isFocused) focused = system }
-                TVListRow(
-                    headline = system.getName(context),
-                    supporting = stringResource(R.string.tv_games_count, system.count),
-                    onClick = { onSystem(system.metaSystem) },
-                    modifier = returnFocusModifier(system),
-                    interactionSource = interaction,
-                )
-            }
-        }
-        Box(
-            modifier = Modifier.weight(0.8f).fillMaxHeight().padding(end = 32.dp, top = 8.dp, bottom = 32.dp),
-        ) {
-            if (shown != null) {
-                Crossfade(targetState = shown, animationSpec = tween(COVER_CROSSFADE_MS), label = "system") {
-                    Image(
-                        painter = painterResource(it.metaSystem.imageResId),
-                        contentDescription = null,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .aspectRatio(1f)
-                                .background(MaterialTheme.colorScheme.surfaceVariant, COVER_SHAPE)
-                                .padding(32.dp),
-                    )
-                }
             }
         }
     }
@@ -1316,6 +1352,21 @@ private fun SettingsScreen(
         }
 
         settingsCategory(R.string.settings_category_interface)
+        item("start") {
+            val state =
+                indexPreferenceState(
+                    R.string.pref_key_start_screen,
+                    "home",
+                    stringListResource(R.array.pref_key_start_screen_values),
+                )
+            ChoiceRow(
+                stringResource(R.string.settings_title_start_screen),
+                stringListResource(R.array.pref_key_start_screen_display_names),
+                state.value,
+                Icons.Filled.Home,
+                { choice = it },
+            ) { state.value = it }
+        }
         item("theme") { ThemeRow { choice = it } }
         item("color") { ThemeColorRow { choice = it } }
         item("black") {
@@ -1364,21 +1415,7 @@ private fun SettingsScreen(
         }
 
         settingsCategory(R.string.settings_category_sound)
-        item("volume") {
-            val state =
-                intPreferenceState(
-                    stringResource(R.string.pref_key_game_volume),
-                    SettingsManager.DEFAULT_GAME_VOLUME_STEPS,
-                )
-            val levels = (0..SettingsManager.DEFAULT_GAME_VOLUME_STEPS).map { "${it * 10}%" }
-            ChoiceRow(
-                stringResource(R.string.settings_title_volume),
-                levels,
-                state.value.coerceIn(levels.indices),
-                Icons.AutoMirrored.Filled.VolumeUp,
-                { choice = it },
-            ) { state.value = it }
-        }
+        item("volume") { VolumeRow() }
 
         settingsCategory(R.string.settings_category_input)
         item("mapping") {
@@ -1479,6 +1516,51 @@ private fun ChoiceRow(
     )
 }
 
+/** Volume as a slider: Left and Right change it while the row has the focus. */
+@Composable
+private fun VolumeRow() {
+    val max = SettingsManager.DEFAULT_GAME_VOLUME_STEPS
+    val state = intPreferenceState(stringResource(R.string.pref_key_game_volume), max)
+    val value = state.value.coerceIn(0, max)
+    TVListRow(
+        stringResource(R.string.settings_title_volume),
+        onClick = {},
+        modifier =
+            Modifier.onPreviewKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                when (event.key) {
+                    Key.DirectionLeft -> state.value = (value - 1).coerceAtLeast(0)
+                    Key.DirectionRight -> state.value = (value + 1).coerceAtMost(max)
+                    else -> return@onPreviewKeyEvent false
+                }
+                true
+            },
+        icon = Icons.AutoMirrored.Filled.VolumeUp,
+        below = {
+            val content = TVLocalContentColor.current
+            Row(
+                modifier = Modifier.padding(top = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(modifier = Modifier.weight(1f).height(6.dp).background(content.copy(alpha = 0.3f), CircleShape)) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth(value / max.toFloat())
+                                .fillMaxHeight()
+                                .background(content, CircleShape),
+                    )
+                }
+                Text(
+                    stringResource(R.string.settings_description_fast_forward_volume, value * 10),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
+        },
+    )
+}
+
 @Composable
 private fun SwitchRow(
     key: Int,
@@ -1488,14 +1570,20 @@ private fun SwitchRow(
     enabled: Boolean = true,
 ) {
     val state = booleanPreferenceState(key, false)
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val colors = MaterialTheme.colorScheme
     TVListRow(
         stringResource(title),
         { state.value = !state.value },
         supporting = stringResource(description),
         icon = icon,
         enabled = enabled,
+        interactionSource = interaction,
         trailing = {
-            // Drawn in the row's text colour, so it shows on the focused (theme colour) row too.
+            // On the focused row (in the theme colour) the switch's colours swap, so it stays clear.
+            val track = if (focused) colors.onPrimary else colors.primary
+            val thumb = if (focused) colors.primary else colors.onPrimary
             val content = TVLocalContentColor.current
             M3Switch(
                 checked = state.value,
@@ -1503,8 +1591,9 @@ private fun SwitchRow(
                 enabled = enabled,
                 colors =
                     SwitchDefaults.colors(
-                        checkedTrackColor = content,
-                        checkedThumbColor = MaterialTheme.colorScheme.surface,
+                        checkedTrackColor = track,
+                        checkedThumbColor = thumb,
+                        checkedBorderColor = track,
                         uncheckedTrackColor = Color.Transparent,
                         uncheckedBorderColor = content,
                         uncheckedThumbColor = content,
@@ -1675,7 +1764,7 @@ private fun GameOptionsDialog(
 }
 
 private const val PAGE_SIZE = 30
-private const val SECTION_SWITCH_DELAY_MS = 350L
+private const val SECTION_SWITCH_DELAY_MS = 150L
 private const val START_FOCUS_DELAY_MS = 100L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8

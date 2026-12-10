@@ -425,20 +425,18 @@ private fun InterfaceSettings() {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_interface)) },
     ) {
-        // Lemuroid-S: the TV interface always opens on Home and has no portrait mode.
+        // Lemuroid-S: the TV interface has no portrait mode.
         val isTV = rememberIsTV()
-        if (!isTV) {
-            LemuroidSettingsList(
-                state =
-                    indexPreferenceState(
-                        R.string.pref_key_start_screen,
-                        "home",
-                        stringListResource(R.array.pref_key_start_screen_values),
-                    ),
-                title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
-                items = stringListResource(R.array.pref_key_start_screen_display_names),
-            )
-        }
+        LemuroidSettingsList(
+            state =
+                indexPreferenceState(
+                    R.string.pref_key_start_screen,
+                    "home",
+                    stringListResource(R.array.pref_key_start_screen_values),
+                ),
+            title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
+            items = stringListResource(R.array.pref_key_start_screen_display_names),
+        )
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_open_last_game, false),
             title = { Text(text = stringResource(id = R.string.settings_title_open_last_game)) },

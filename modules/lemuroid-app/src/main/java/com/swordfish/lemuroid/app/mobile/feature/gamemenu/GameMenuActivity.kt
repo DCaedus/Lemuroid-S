@@ -13,6 +13,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -50,6 +51,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -64,6 +68,7 @@ import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesV
 import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.shared.game.GameSystemBars
@@ -81,6 +86,7 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
+import kotlinx.coroutines.delay
 import java.security.InvalidParameterException
 import javax.inject.Inject
 
@@ -231,10 +237,20 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         navController.navigate(GameMenuRoute.CHOICE.route)
                     },
                 ) {
+                    // Lemuroid-S: with a remote or a controller, each page's first row takes the focus.
+                    val isTV = rememberIsTV()
+                    val pageFocus = remember { FocusRequester() }
+                    if (isTV) {
+                        LaunchedEffect(navBackStackEntry.value) {
+                            delay(SCREEN_FADE_MS.toLong() + PAGE_FOCUS_EXTRA_MS)
+                            runCatching { pageFocus.requestFocus() }
+                        }
+                    }
                     NavHost(
                         modifier =
                             Modifier
-                                .fillMaxSize(),
+                                .fillMaxSize()
+                                .then(if (isTV) Modifier.focusRequester(pageFocus).focusGroup() else Modifier),
                         navController = navController,
                         startDestination = GameMenuRoute.HOME.route,
                         enterTransition = { fadeIn(tween(SCREEN_FADE_MS)) },
@@ -331,7 +347,8 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         .background(
                             androidx.compose.ui.graphics.Color.Black
                                 .copy(alpha = SCRIM_ALPHA),
-                        ).clickable(
+                        ).focusProperties { canFocus = false } // D-pad focus stays in the menu
+                        .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = { onResult { } },
@@ -430,6 +447,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     private companion object {
         const val MENU_ALPHA = 0.85f
         const val SCRIM_ALPHA = 0.70f
+        const val PAGE_FOCUS_EXTRA_MS = 50L
         const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
         const val STATE_PENDING_RESULT = "pending_result"
         val MENU_ROW_HEIGHT = 56.dp
