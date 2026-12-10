@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -43,8 +44,11 @@ fun InputDevicesSettingsScreen(
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         EnabledDeviceCategory(state)
+        // Lemuroid-S: with more than one controller, each one's buttons start hidden (every time the
+        // page opens), so all of them fit on screen.
+        val collapsible = state.bindings.size + state.disconnected.size > 1
         state.bindings.forEach { (device, bindings) ->
-            DeviceBindingCategory(device, bindings)
+            DeviceBindingCategory(device, bindings, collapsible)
         }
         state.disconnected.forEach { device ->
             DisconnectedDeviceCategory(device, onForget = { viewModel.forgetController(device.descriptor) })
@@ -57,11 +61,21 @@ fun InputDevicesSettingsScreen(
 private fun DeviceBindingCategory(
     device: InputDevice,
     bindings: InputDevicesSettingsViewModel.BindingsView,
+    collapsible: Boolean,
 ) {
     val context = LocalContext.current
     val customizableKeys = device.getLemuroidInputDevice().getCustomizableKeys()
+    var expanded by remember(device.descriptor) { mutableStateOf(false) }
 
     LemuroidCardSettingsGroup(title = { Text(text = device.name) }) {
+        if (collapsible) {
+            val label = if (expanded) R.string.settings_gamepad_hide_buttons else R.string.settings_gamepad_show_buttons
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(label)) },
+                onClick = { expanded = !expanded },
+            )
+            if (!expanded) return@LemuroidCardSettingsGroup
+        }
         customizableKeys.forEach { retroKey ->
             val inputKey = bindings.keys[retroKey] ?: InputKey(KeyEvent.KEYCODE_UNKNOWN)
 

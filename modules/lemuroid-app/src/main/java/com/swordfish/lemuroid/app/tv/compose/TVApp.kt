@@ -461,7 +461,7 @@ private fun SectionPage(
 ) {
     when (section) {
         TVSection.HOME -> {
-            HomeScreen(home, callbacks, actions) { onOpenSystem(it.name) }
+            HomeScreen(home, callbacks, actions)
         }
 
         TVSection.FAVORITES -> {
@@ -549,6 +549,9 @@ private fun SideMenu(
 
     // The item the focus was on, in the menu (none when it just arrived): only moves inside switch.
     var lastMenuItem by remember { mutableStateOf<TVSection?>(null) }
+
+    // Up or Down pressed in the menu: the focus moving next is the user's, whatever came before.
+    var movingInMenu by remember { mutableStateOf(false) }
     val currentSelected by rememberUpdatedState(selected)
     val currentOnSelected by rememberUpdatedState(onSelected)
     LaunchedEffect(focusedItem) {
@@ -575,7 +578,15 @@ private fun SideMenu(
                             if (!it.hasFocus) {
                                 focusedItem = null
                                 lastMenuItem = null
+                                movingInMenu = false
                             }
+                        }.onPreviewKeyEvent { event ->
+                            if (event.type == KeyEventType.KeyDown &&
+                                (event.key == Key.DirectionUp || event.key == Key.DirectionDown)
+                            ) {
+                                movingInMenu = true
+                            }
+                            false
                         }.focusRestorer(focus.menuItems.getValue(selected)),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -608,7 +619,7 @@ private fun SideMenu(
                                 .focusRequester(focus.menuItems.getValue(item))
                                 .onFocusChanged {
                                     if (it.isFocused) {
-                                        if (lastMenuItem != null) focusedItem = item
+                                        if (lastMenuItem != null || movingInMenu) focusedItem = item
                                         lastMenuItem = item
                                     }
                                 },
@@ -681,15 +692,13 @@ private fun HomeScreen(
     home: TVHomeViewModel.HomeViewState,
     callbacks: GameCallbacks,
     actions: TVActions,
-    onSystem: (MetaSystemID) -> Unit,
 ) {
-    // At start the first game (or console) takes the focus, so the page is in view, not the open menu.
+    // At start the first game takes the focus, so the page is in view, not the open menu.
     val focus = LocalTVFocus.current
     val firstRow =
         when {
             home.recentGames.isNotEmpty() -> "recents"
             home.favoritesGames.isNotEmpty() -> "favorites"
-            home.metaSystems.isNotEmpty() -> "systems"
             else -> null
         }
     LaunchedEffect(firstRow) {
@@ -744,23 +753,14 @@ private fun HomeScreen(
                 )
             }
         }
-        if (home.metaSystems.isNotEmpty()) {
-            item("systems") {
-                RowSection(R.string.title_systems, viewButton("systems")) {
-                    LazyRow(
-                        modifier = Modifier.focusRestorer(),
-                        contentPadding = ROW_PADDING,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        itemsIndexed(home.metaSystems, key = { _, it -> it.metaSystem.name }) { index, system ->
-                            SystemCard(
-                                system,
-                                cardWidth,
-                                if (index == 0) first("systems") else Modifier,
-                            ) { onSystem(system.metaSystem) }
-                        }
-                    }
-                }
+        if (firstRow == null && home.metaSystems.isNotEmpty()) {
+            item("nothing") {
+                Text(
+                    stringResource(R.string.tv_home_nothing_yet),
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
         if (home.metaSystems.isEmpty() && !home.scanInProgress && !home.indexInProgress) {
