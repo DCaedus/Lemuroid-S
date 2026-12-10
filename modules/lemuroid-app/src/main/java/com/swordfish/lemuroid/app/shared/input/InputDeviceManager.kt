@@ -7,6 +7,7 @@ import android.view.InputDevice
 import android.view.KeyEvent
 import androidx.core.content.edit
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.LemuroidInputDeviceRemote
 import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
 import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
@@ -55,10 +56,12 @@ class InputDeviceManager(
 
     fun getGamePadsPortMapperObservable(): Flow<(InputDevice?) -> Int?> {
         return getEnabledInputsObservable().map { gamePads ->
+            // Lemuroid-S: a TV remote always plays as player 1 and takes no controller's place.
+            val (remotes, others) = gamePads.partition { it.getLemuroidInputDevice() is LemuroidInputDeviceRemote }
             val portMappings =
-                gamePads
+                others
                     .mapIndexed { index, inputDevice -> inputDevice.id to index }
-                    .toMap()
+                    .toMap() + remotes.associate { it.id to 0 }
             return@map { inputDevice -> portMappings[inputDevice?.id] }
         }
     }

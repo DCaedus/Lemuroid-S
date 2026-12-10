@@ -48,7 +48,7 @@ object CoverMemory {
                 ImageRequest
                     .Builder(context)
                     .data(data)
-                    .size(PREFETCH_SIZE_PX)
+                    .size(TV_COVER_SIZE_PX)
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
                     .listener(onSuccess = { _, result -> remember(data, result.memoryCacheKey) })
                     .build()
@@ -57,5 +57,7 @@ object CoverMemory {
     }
 
     private const val KEYS_KEPT = 1000
-    private const val PREFETCH_SIZE_PX = 360
+
+    /** The size covers are loaded at on TV (and ahead of time), big enough for the list's big cover. */
+    const val TV_COVER_SIZE_PX = 384
 }

@@ -63,6 +63,9 @@ fun LemuroidCoverImage(
     val coversVersion by CoverStore.version.collectAsState()
     val coverData = remember(game, coversVersion) { CoverUtils.coverData(context, game) }
     val inMemory = remember(coverData) { CoverMemory.cached(context, coverData)?.asImageBitmap() }
+    // Lemuroid-S: on TV every cover is loaded at one size, the one CoverMemory.prefetch loads ahead,
+    // so a cover is decoded once and found in memory when it scrolls into view.
+    val isTV = rememberIsTV()
     val painter =
         rememberAsyncImagePainter(
             model =
@@ -70,6 +73,7 @@ fun LemuroidCoverImage(
                     .Builder(context)
                     .data(coverData)
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
+                    .apply { if (isTV) size(CoverMemory.TV_COVER_SIZE_PX) }
                     .build(),
             contentScale = ContentScale.Crop,
         )

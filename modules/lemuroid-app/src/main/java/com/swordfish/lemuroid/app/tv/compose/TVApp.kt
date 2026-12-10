@@ -129,7 +129,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.ModalNavigationDrawer
 import androidx.tv.material3.NavigationDrawerItem
 import androidx.tv.material3.NavigationDrawerItemDefaults
-import androidx.tv.material3.NavigationDrawerScope
 import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import com.swordfish.lemuroid.R
@@ -201,16 +200,6 @@ private enum class TVSection(
     SEARCH(Icons.Filled.Search, R.string.title_search),
     SETTINGS(Icons.Filled.Settings, R.string.title_settings),
 }
-
-/** The layout button's page: pages of games or consoles have one. */
-private fun TVSection.layoutKey(openSystem: String?): TVLayoutKey? =
-    when (this) {
-        TVSection.HOME -> TVLayoutKey.HOME
-        TVSection.FAVORITES -> TVLayoutKey.FAVORITES
-        TVSection.SYSTEMS -> if (openSystem == null) TVLayoutKey.SYSTEMS else TVLayoutKey.SYSTEM_GAMES
-        TVSection.SEARCH -> TVLayoutKey.SEARCH
-        else -> null
-    }
 
 /** What the TV screens need from the activity. */
 class TVActions(
@@ -354,7 +343,6 @@ private fun TVContent(
         Box(modifier = Modifier.fillMaxSize().softCornerLight()) {
             SideMenu(
                 selected = section,
-                layoutKey = section.layoutKey(openSystem),
                 onSelected = { item, clicked ->
                     focus.startDone = true
                     // Systems chosen again from a console's games goes back to the consoles.
@@ -500,7 +488,6 @@ private fun SectionPage(
 @Composable
 private fun SideMenu(
     selected: TVSection,
-    layoutKey: TVLayoutKey?,
     onSelected: (TVSection, Boolean) -> Unit,
     content: @Composable () -> Unit,
 ) {
@@ -603,11 +590,6 @@ private fun SideMenu(
                         Text(stringResource(item.label), maxLines = 1)
                     }
                 }
-                // The page's view (large tiles, small tiles, list), apart at the bottom.
-                if (layoutKey != null) {
-                    Spacer(Modifier.weight(1f))
-                    LayoutMenuItem(layoutKey)
-                }
             }
         },
         content = content,
@@ -638,24 +620,12 @@ private val APP_ICON_SIZE = 32.dp
 /** Half a menu item (where its icon is centred) less half the app icon. */
 private val APP_ICON_START = NavigationDrawerItemDefaults.CollapsedDrawerItemWidth / 2 - APP_ICON_SIZE / 2
 
+/** The page's view (large tiles, small tiles, list), in its header at the top right. */
 @Composable
-private fun NavigationDrawerScope.LayoutMenuItem(key: TVLayoutKey) {
+private fun ViewButton(key: TVLayoutKey) {
     val context = LocalContext.current
     val layout = rememberTVLayout(key)
-    val colors = MaterialTheme.colorScheme
-    NavigationDrawerItem(
-        selected = false,
-        onClick = { nextTVLayout(context, key, layout) },
-        leadingContent = { Icon(layout.icon, contentDescription = null) },
-        colors =
-            NavigationDrawerItemDefaults.colors(
-                contentColor = colors.onSurfaceVariant,
-                focusedContainerColor = colors.primary,
-                focusedContentColor = colors.onPrimary,
-            ),
-    ) {
-        Text(stringResource(layout.labelId), maxLines = 1)
-    }
+    ActionButton(stringResource(layout.labelId), icon = layout.icon) { nextTVLayout(context, key, layout) }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -684,6 +654,14 @@ private fun HomeScreen(
     }
 
     fun first(row: String) = if (row == firstRow) Modifier.focusRequester(focus.startCard) else Modifier
+
+    // The view button sits beside the first row's title.
+    fun viewButton(row: String): (@Composable () -> Unit)? =
+        if (row == firstRow) {
+            { ViewButton(TVLayoutKey.HOME) }
+        } else {
+            null
+        }
     val cardWidth =
         if (rememberTVLayout(TVLayoutKey.HOME) == LemuroidLayout.TILES_SMALL) HOME_SMALL_CARD_WIDTH else HOME_CARD_WIDTH
     LazyColumn(
@@ -694,16 +672,34 @@ private fun HomeScreen(
         if (home.recentGames.isNotEmpty()) {
             item(
                 "recents",
-            ) { GameRow(R.string.tv_home_section_recents, home.recentGames, cardWidth, callbacks, first("recents")) }
+            ) {
+                GameRow(
+                    R.string.tv_home_section_recents,
+                    home.recentGames,
+                    cardWidth,
+                    callbacks,
+                    first("recents"),
+                    viewButton("recents"),
+                )
+            }
         }
         if (home.favoritesGames.isNotEmpty()) {
             item(
                 "favorites",
-            ) { GameRow(R.string.favorites, home.favoritesGames, cardWidth, callbacks, first("favorites")) }
+            ) {
+                GameRow(
+                    R.string.favorites,
+                    home.favoritesGames,
+                    cardWidth,
+                    callbacks,
+                    first("favorites"),
+                    viewButton("favorites"),
+                )
+            }
         }
         if (home.metaSystems.isNotEmpty()) {
             item("systems") {
-                RowSection(R.string.title_systems) {
+                RowSection(R.string.title_systems, viewButton("systems")) {
                     LazyRow(
                         modifier = Modifier.focusRestorer(),
                         contentPadding = ROW_PADDING,
@@ -754,8 +750,9 @@ private fun GameRow(
     cardWidth: Dp,
     callbacks: GameCallbacks,
     firstModifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
-    RowSection(title) {
+    RowSection(title, trailing) {
         LazyRow(
             modifier = Modifier.focusRestorer(),
             contentPadding = ROW_PADDING,
@@ -771,14 +768,21 @@ private fun GameRow(
 @Composable
 private fun RowSection(
     title: Int,
+    trailing: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = stringResource(title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 32.dp),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
+            trailing?.invoke()
+        }
         content()
     }
 }
@@ -1024,7 +1028,7 @@ private fun systemName(
     game: Game,
 ): String = runCatching { context.getString(GameSystem.findById(game.systemId).titleResId) }.getOrDefault("")
 
-/** A page of games: a header, then the games in the chosen layout (the side menu's view button). */
+/** A page of games: a header (title and view button), then the games in the chosen layout. */
 @Composable
 private fun GamesPage(
     title: String,
@@ -1065,6 +1069,7 @@ private fun GamesPage(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            ViewButton(layoutKey)
         }
         if (games.itemCount == 0) {
             Text(
@@ -1234,11 +1239,17 @@ private fun SystemsScreen(
 ) {
     val layout = rememberTVLayout(TVLayoutKey.SYSTEMS)
     Column(modifier = Modifier.fillMaxSize()) {
-        Text(
-            text = stringResource(R.string.title_systems),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(start = 32.dp, top = 28.dp, bottom = 4.dp),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 32.dp, end = 32.dp, top = 28.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.title_systems),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.weight(1f),
+            )
+            ViewButton(TVLayoutKey.SYSTEMS)
+        }
         val width = if (layout == LemuroidLayout.TILES_SMALL) SMALL_CARD_WIDTH else LARGE_CARD_WIDTH
         LazyVerticalGrid(
             columns = GridCells.Adaptive(width + 16.dp),

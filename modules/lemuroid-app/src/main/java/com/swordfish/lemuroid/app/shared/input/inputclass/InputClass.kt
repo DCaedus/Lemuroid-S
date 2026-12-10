@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.shared.input.inputclass
 
 import android.view.InputDevice
 import com.swordfish.lemuroid.app.shared.input.InputKey
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.LemuroidInputDeviceRemote
 
 interface InputClass {
     fun getInputKeys(): Set<InputKey>
@@ -13,6 +14,7 @@ fun InputDevice?.getInputClass(): InputClass =
     when {
         this == null -> InputClassUnknown
         (sources and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD -> InputClassGamePad
+        LemuroidInputDeviceRemote.isRemote(this) -> InputClassRemote
         (sources and InputDevice.SOURCE_KEYBOARD) == InputDevice.SOURCE_KEYBOARD -> InputClassKeyboard
         else -> InputClassUnknown
     }

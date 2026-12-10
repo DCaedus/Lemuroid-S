@@ -22,6 +22,7 @@ fun InputDevice?.getLemuroidInputDevice(): LemuroidInputDevice =
     when {
         this == null -> LemuroidInputDeviceUnknown
         (sources and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD -> LemuroidInputDeviceGamePad(this)
+        LemuroidInputDeviceRemote.isRemote(this) -> LemuroidInputDeviceRemote(this)
         (sources and InputDevice.SOURCE_KEYBOARD) == InputDevice.SOURCE_KEYBOARD -> LemuroidInputDeviceKeyboard(this)
         else -> LemuroidInputDeviceUnknown
     }
