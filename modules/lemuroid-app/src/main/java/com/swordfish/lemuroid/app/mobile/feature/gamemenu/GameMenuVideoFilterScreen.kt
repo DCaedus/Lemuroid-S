@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
@@ -77,6 +78,11 @@ fun GameMenuVideoFilterScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
     ) {
+        // Lemuroid-S: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
+        WarningBox(
+            text = stringResource(R.string.video_filter_warning),
+            modifier = Modifier.padding(16.dp),
+        )
         Row(
             modifier =
                 Modifier

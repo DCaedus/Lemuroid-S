@@ -402,6 +402,7 @@
     <string name="settings_gamepad_forget">Glem denne kontrolleren</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Juksekoder</string>
+    <string name="video_filter_warning">Moderat påvirkning på ytelsen: videofiltre jobber på hvert bilde, og noen er tyngre enn andre. De kan gjøre spill tregere, særlig på TV-er og eldre enheter.</string>
     <string name="cheats_warning">Juksekoder kan ødelegge lagrede spill. Lag en hurtiglagring før du slår på en.</string>
     <string name="cheats_loading">Ser etter juksekoder…</string>
     <string name="cheats_none">Fant ingen juksekoder for dette spillet. Du kan legge til dine egne.</string>
@@ -470,7 +471,7 @@
     <string name="video_filter_resolution_message">Videofiltrene Auto (CRT, LCD) og HD er laget for den opprinnelige oppløsningen og ser ikke bra ut ved høyere. Velg filter for %1$s.\nDu kan når som helst endre det under Videofilter.</string>
     <string name="video_filter_resolution_message_chosen">Videofilteret %1$s er laget for den opprinnelige oppløsningen og ser kanskje ikke bra ut ved høyere. Bytt filter for %2$s, eller behold det.\nDu kan når som helst endre det under Videofilter.</string>
     <string name="video_filter_keep">Behold</string>
-    <string name="settings_title_app_color">Appfarge</string>
+    <string name="settings_title_app_color">Temafarge</string>
     <string name="app_color_default">Standard</string>
     <string name="app_color_wallpaper">Bakgrunn</string>
     <string name="app_color_wallpaper_vivid">Bakgrunn (livlig)</string>

@@ -93,8 +93,16 @@ class GameViewModelRetroGameView(
     /** Lemuroid-S: the DS's or 3DS's screens layout setting as chosen ("auto": follows the orientation). */
     private var screensLayoutChoice = ExposedSetting.SCREENS_LAYOUT_AUTO
 
+    // TVs are always wide (some report no orientation): "Automatic" puts the screens side by side.
+    private val isTV by lazy {
+        com.swordfish.lemuroid.app.tv.shared.TVHelper
+            .isTV(appContext)
+    }
+
     private fun isLandscape(): Boolean =
-        landscape ?: (appContext.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
+        isTV ||
+            landscape
+                ?: (appContext.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
 
     private fun screensLayoutKey(): String? =
         when (systemCoreConfig.coreID) {
@@ -162,7 +170,7 @@ class GameViewModelRetroGameView(
 
     /** Lemuroid-S: called when the screen turns; switches the DS's screens layout. */
     fun onScreenOrientationChanged(isLandscape: Boolean) {
-        if (landscape == isLandscape) return
+        if (isTV || landscape == isLandscape) return
         landscape = isLandscape
         if (screensLayoutKey() == null || screensLayoutChoice != ExposedSetting.SCREENS_LAYOUT_AUTO) return
         updateCoreVariables(withScreenLayout(emptyList(), isLandscape))

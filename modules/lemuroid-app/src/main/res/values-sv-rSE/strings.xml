@@ -402,6 +402,7 @@
     <string name="settings_gamepad_forget">Glöm den här handkontrollen</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Fusk</string>
+    <string name="video_filter_warning">Måttlig påverkan på prestandan: videofilter arbetar på varje bildruta och vissa är tyngre än andra. De kan göra spel långsammare, särskilt på tv-apparater och äldre enheter.</string>
     <string name="cheats_warning">Fusk kan förstöra dina sparfiler. Gör en snabbsparning innan du slår på ett.</string>
     <string name="cheats_loading">Letar efter fusk…</string>
     <string name="cheats_none">Inget fusk hittades för det här spelet. Du kan lägga till egna.</string>
@@ -470,7 +471,7 @@
     <string name="video_filter_resolution_message">Videofiltren Auto (CRT, LCD) och HD är gjorda för originalupplösningen och ser inte bra ut i högre upplösningar. Välj filter för %1$s.\nDu kan ändra det när som helst under Videofilter.</string>
     <string name="video_filter_resolution_message_chosen">Videofiltret %1$s är gjort för originalupplösningen och kanske inte ser bra ut i högre upplösningar. Byt filter för %2$s eller behåll det.\nDu kan ändra det när som helst under Videofilter.</string>
     <string name="video_filter_keep">Behåll</string>
-    <string name="settings_title_app_color">Appfärg</string>
+    <string name="settings_title_app_color">Temafärg</string>
     <string name="app_color_default">Standard</string>
     <string name="app_color_wallpaper">Bakgrund</string>
     <string name="app_color_wallpaper_vivid">Bakgrund (livfull)</string>

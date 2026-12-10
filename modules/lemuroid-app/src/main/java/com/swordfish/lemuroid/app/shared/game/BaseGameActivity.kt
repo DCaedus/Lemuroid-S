@@ -89,7 +89,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     @Inject
     lateinit var sharedPreferences: Lazy<SharedPreferences>
 
-    private lateinit var baseGameScreenViewModel: BaseGameScreenViewModel
+    protected lateinit var baseGameScreenViewModel: BaseGameScreenViewModel
 
     private val startGameTime = System.currentTimeMillis()
     private var finishTriggered = false
@@ -185,7 +185,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             this,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    baseGameScreenViewModel.requestFinish()
+                    onBackInGame()
                 }
             },
         )
@@ -195,6 +195,11 @@ abstract class BaseGameActivity : ImmersiveActivity() {
 
     @Composable
     abstract fun GameScreen(viewModel: BaseGameScreenViewModel)
+
+    /** What Back does while playing: phones close the game; TVs open the menu instead. */
+    protected open fun onBackInGame() {
+        baseGameScreenViewModel.requestFinish()
+    }
 
     private fun initialiseFlows() {
         launchOnState(Lifecycle.State.CREATED) {

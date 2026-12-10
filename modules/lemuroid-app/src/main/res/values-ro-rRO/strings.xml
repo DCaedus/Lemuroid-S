@@ -390,6 +390,7 @@
     <string name="settings_gamepad_forget">Uită acest controller</string>
     <string name="about_credits_icons">Pictogramele sistemelor: Retrosystem (libretro), CC BY 4.0 din RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucuri</string>
+    <string name="video_filter_warning">Impact moderat asupra performanței: filtrele video lucrează pe fiecare cadru, iar unele sunt mai solicitante decât altele. Pot încetini jocurile, mai ales pe televizoare și dispozitive mai vechi.</string>
     <string name="cheats_warning">Trucurile pot corupe salvările. Fă o salvare de stare înainte să activezi unul.</string>
     <string name="cheats_loading">Se caută trucuri…</string>
     <string name="cheats_none">Nu s-au găsit trucuri pentru acest joc. Poți adăuga propriile trucuri.</string>
@@ -458,7 +459,7 @@
     <string name="video_filter_resolution_message">Filtrele video Automat (CRT, LCD) și HD sunt făcute pentru rezoluția originală și nu arată bine la rezoluții mai mari. Alege filtrul pentru %1$s.\nÎl poți schimba oricând din Filtru video.</string>
     <string name="video_filter_resolution_message_chosen">Filtrul video %1$s este făcut pentru rezoluția originală și s-ar putea să nu arate bine la rezoluții mai mari. Schimbă filtrul pentru %2$s sau păstrează-l.\nÎl poți schimba oricând din Filtru video.</string>
     <string name="video_filter_keep">Păstrează</string>
-    <string name="settings_title_app_color">Culoarea aplicației</string>
+    <string name="settings_title_app_color">Culoarea temei</string>
     <string name="app_color_default">Implicit</string>
     <string name="app_color_wallpaper">Imagine de fundal</string>
     <string name="app_color_wallpaper_vivid">Imagine de fundal (intens)</string>

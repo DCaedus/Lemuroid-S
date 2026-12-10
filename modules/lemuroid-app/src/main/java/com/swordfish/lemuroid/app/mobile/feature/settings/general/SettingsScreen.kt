@@ -554,16 +554,19 @@ private fun DisplaySettings(navController: NavController) {
             subtitle = { Text(text = stringResource(id = R.string.settings_description_video_filter_per_system)) },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_VIDEO_FILTER) },
         )
-        LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_viewport_alignment,
-                    "center",
-                    stringListResource(R.array.pref_key_viewport_alignment_values).toList(),
-                ),
-            title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
-            items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
-        )
+        // Lemuroid-S: on a TV the game is centred, filling the screen.
+        if (!rememberIsTV()) {
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_viewport_alignment,
+                        "center",
+                        stringListResource(R.array.pref_key_viewport_alignment_values).toList(),
+                    ),
+                title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
+                items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
+            )
+        }
         // Lemuroid-S: a TV doesn't rotate and has no system bars to hide.
         val isTV = rememberIsTV()
         if (!isTV) {

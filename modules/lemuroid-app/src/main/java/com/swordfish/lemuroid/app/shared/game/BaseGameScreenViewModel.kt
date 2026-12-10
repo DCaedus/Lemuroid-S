@@ -174,6 +174,12 @@ class BaseGameScreenViewModel(
 
     fun getSideEffects(): Flow<GameViewModelSideEffects.UiEffect> = sideEffects.getUiEffects()
 
+    /** Lemuroid-S: opens the in-game menu (TV: Back and the Menu key). */
+    fun showMenu() {
+        if (loadingState.value) return
+        sideEffects.showMenu(tilt, inputs)
+    }
+
     fun getTiltConfiguration(): Flow<TiltConfiguration> = tilt.getTiltConfiguration()
 
     fun getSimulatedTiltEvents(): Flow<InputState> = tilt.getSimulatedTiltEvents()

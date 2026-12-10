@@ -402,6 +402,7 @@
     <string name="settings_gamepad_forget">Dimentica questo controller</string>
     <string name="about_credits_icons">Icone dei sistemi: Retrosystem (libretro), CC BY 4.0 di RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucchi</string>
+    <string name="video_filter_warning">Impatto moderato sulle prestazioni: i filtri video lavorano su ogni fotogramma e alcuni sono più pesanti di altri. Possono rallentare i giochi, soprattutto su TV e dispositivi meno recenti.</string>
     <string name="cheats_warning">I trucchi possono danneggiare i tuoi salvataggi. Crea uno stato di salvataggio prima di attivarne uno.</string>
     <string name="cheats_loading">Ricerca dei trucchi…</string>
     <string name="cheats_none">Nessun trucco trovato per questo gioco. Puoi aggiungerne di tuoi.</string>
@@ -470,7 +471,7 @@
     <string name="video_filter_resolution_message">I filtri video Automatico (CRT, LCD) e HD sono pensati per la risoluzione originale e non rendono bene a risoluzioni più alte. Scegli il filtro per %1$s.\nPuoi cambiarlo quando vuoi in Filtro video.</string>
     <string name="video_filter_resolution_message_chosen">Il filtro video %1$s è pensato per la risoluzione originale e potrebbe non rendere bene a risoluzioni più alte. Cambia il filtro per %2$s o mantienilo.\nPuoi cambiarlo quando vuoi in Filtro video.</string>
     <string name="video_filter_keep">Mantieni</string>
-    <string name="settings_title_app_color">Colore dell\'app</string>
+    <string name="settings_title_app_color">Colore del tema</string>
     <string name="app_color_default">Predefinito</string>
     <string name="app_color_wallpaper">Sfondo</string>
     <string name="app_color_wallpaper_vivid">Sfondo (vivace)</string>

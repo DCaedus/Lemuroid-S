@@ -402,6 +402,7 @@
     <string name="settings_gamepad_forget">Забыть этот контроллер</string>
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 из RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Читы</string>
+    <string name="video_filter_warning">Умеренное влияние на производительность: видеофильтры обрабатывают каждый кадр, и некоторые тяжелее других. Они могут замедлить игры, особенно на телевизорах и старых устройствах.</string>
     <string name="cheats_warning">Читы могут повредить ваши сохранения. Перед включением чита сделайте сохранение состояния.</string>
     <string name="cheats_loading">Поиск читов…</string>
     <string name="cheats_none">Для этой игры читы не найдены. Вы можете добавить свои.</string>
@@ -470,7 +471,7 @@
     <string name="video_filter_resolution_message">Видеофильтры «Автоматически» (CRT, LCD) и HD рассчитаны на исходное разрешение и плохо выглядят при более высоком. Выберите фильтр для %1$s.\nЕго можно изменить в любой момент в разделе «Видеофильтр».</string>
     <string name="video_filter_resolution_message_chosen">Видеофильтр «%1$s» рассчитан на исходное разрешение и может плохо выглядеть при более высоком. Смените фильтр для %2$s или оставьте его.\nЕго можно изменить в любой момент в разделе «Видеофильтр».</string>
     <string name="video_filter_keep">Оставить</string>
-    <string name="settings_title_app_color">Цвет приложения</string>
+    <string name="settings_title_app_color">Цвет темы</string>
     <string name="app_color_default">По умолчанию</string>
     <string name="app_color_wallpaper">Обои</string>
     <string name="app_color_wallpaper_vivid">Обои (ярче)</string>

@@ -402,6 +402,7 @@
     <string name="settings_gamepad_forget">Zapomnij ten kontroler</string>
     <string name="about_credits_icons">Ikony systemów: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kody</string>
+    <string name="video_filter_warning">Umiarkowany wpływ na wydajność: filtry wideo działają na każdą klatkę, a niektóre są cięższe od innych. Mogą spowolnić gry, zwłaszcza na telewizorach i starszych urządzeniach.</string>
     <string name="cheats_warning">Kody mogą uszkodzić twoje zapisy gry. Zrób zapis stanu przed włączeniem kodu.</string>
     <string name="cheats_loading">Szukanie kodów…</string>
     <string name="cheats_none">Nie znaleziono kodów do tej gry. Możesz dodać własne.</string>
@@ -470,7 +471,7 @@
     <string name="video_filter_resolution_message">Filtry wideo Automatyczny (CRT, LCD) i HD są przeznaczone do oryginalnej rozdzielczości i nie wyglądają dobrze przy wyższej. Wybierz filtr dla %1$s.\nMożesz go zmienić w każdej chwili w Filtrze wideo.</string>
     <string name="video_filter_resolution_message_chosen">Filtr wideo %1$s jest przeznaczony do oryginalnej rozdzielczości i może nie wyglądać dobrze przy wyższej. Zmień filtr dla %2$s lub go zachowaj.\nMożesz go zmienić w każdej chwili w Filtrze wideo.</string>
     <string name="video_filter_keep">Zachowaj</string>
-    <string name="settings_title_app_color">Kolor aplikacji</string>
+    <string name="settings_title_app_color">Kolor motywu</string>
     <string name="app_color_default">Domyślny</string>
     <string name="app_color_wallpaper">Tapeta</string>
     <string name="app_color_wallpaper_vivid">Tapeta (żywe)</string>

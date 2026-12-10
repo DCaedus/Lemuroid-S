@@ -53,21 +53,28 @@ private class FocusHighlightNode(
     override fun ContentDrawScope.draw() {
         drawContent()
         if (focusCount == 0) return
-        val radius = CornerRadius(12f * density)
-        drawRoundRect(color.copy(alpha = FILL_ALPHA), cornerRadius = radius)
-        val stroke = 3f * density
-        drawRoundRect(
-            color,
-            topLeft =
-                androidx.compose.ui.geometry
-                    .Offset(stroke / 2, stroke / 2),
-            size =
-                androidx.compose.ui.geometry
-                    .Size(size.width - stroke, size.height - stroke),
-            cornerRadius = radius,
-            style = Stroke(stroke),
-        )
+        // Drawn a little inside the row, so a card's rounded corners don't cut it and it stays clear
+        // of the row's icons and texts.
+        val stroke = STROKE_DP * density
+        val insetX = INSET_X_DP * density + stroke / 2
+        val insetY = INSET_Y_DP * density + stroke / 2
+        val width = size.width - 2 * insetX
+        val height = size.height - 2 * insetY
+        if (width <= 0f || height <= 0f) return
+        val radius = CornerRadius(RADIUS_DP * density)
+        val topLeft =
+            androidx.compose.ui.geometry
+                .Offset(insetX, insetY)
+        val box =
+            androidx.compose.ui.geometry
+                .Size(width, height)
+        drawRoundRect(color.copy(alpha = FILL_ALPHA), topLeft = topLeft, size = box, cornerRadius = radius)
+        drawRoundRect(color, topLeft = topLeft, size = box, cornerRadius = radius, style = Stroke(stroke))
     }
 }
 
+private const val STROKE_DP = 3f
+private const val INSET_X_DP = 4f
+private const val INSET_Y_DP = 2f
+private const val RADIUS_DP = 12f
 private const val FILL_ALPHA = 0.16f

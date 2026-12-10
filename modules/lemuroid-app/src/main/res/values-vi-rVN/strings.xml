@@ -400,6 +400,7 @@
     <string name="settings_gamepad_forget">Quên tay cầm này</string>
     <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Mã gian lận</string>
+    <string name="video_filter_warning">Ảnh hưởng hiệu năng ở mức vừa: bộ lọc video xử lý mọi khung hình và một số nặng hơn các bộ lọc khác. Chúng có thể làm trò chơi chạy chậm hơn, nhất là trên TV và thiết bị cũ.</string>
     <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu. Hãy lưu trạng thái trước khi bật mã.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>
@@ -468,7 +469,7 @@
     <string name="video_filter_resolution_message">Bộ lọc video Tự động (CRT, LCD) và HD được làm cho độ phân giải gốc và không đẹp ở độ phân giải cao hơn. Chọn bộ lọc cho %1$s.\nBạn có thể đổi bất cứ lúc nào trong Bộ lọc video.</string>
     <string name="video_filter_resolution_message_chosen">Bộ lọc video %1$s được làm cho độ phân giải gốc và có thể không đẹp ở độ phân giải cao hơn. Đổi bộ lọc cho %2$s hoặc giữ nguyên.\nBạn có thể đổi bất cứ lúc nào trong Bộ lọc video.</string>
     <string name="video_filter_keep">Giữ</string>
-    <string name="settings_title_app_color">Màu ứng dụng</string>
+    <string name="settings_title_app_color">Màu giao diện</string>
     <string name="app_color_default">Mặc định</string>
     <string name="app_color_wallpaper">Hình nền</string>
     <string name="app_color_wallpaper_vivid">Hình nền (rực rỡ)</string>

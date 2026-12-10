@@ -402,6 +402,7 @@
     <string name="settings_gamepad_forget">Διαγραφή αυτού του χειριστηρίου</string>
     <string name="about_credits_icons">Εικονίδια συστημάτων: Retrosystem (libretro), CC BY 4.0 του RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Κωδικοί</string>
+    <string name="video_filter_warning">Μέτρια επίδραση στην απόδοση: τα φίλτρα βίντεο εφαρμόζονται σε κάθε καρέ και κάποια είναι βαρύτερα από άλλα. Μπορεί να κάνουν τα παιχνίδια πιο αργά, ειδικά σε τηλεοράσεις και παλαιότερες συσκευές.</string>
     <string name="cheats_warning">Οι κωδικοί μπορεί να καταστρέψουν τις αποθηκεύσεις σας. Κάντε αποθήκευση κατάστασης πριν ενεργοποιήσετε κάποιον.</string>
     <string name="cheats_loading">Αναζήτηση κωδικών…</string>
     <string name="cheats_none">Δεν βρέθηκαν κωδικοί για αυτό το παιχνίδι. Μπορείτε να προσθέσετε δικούς σας.</string>
@@ -470,7 +471,7 @@
     <string name="video_filter_resolution_message">Τα φίλτρα βίντεο Αυτόματο (CRT, LCD) και HD είναι φτιαγμένα για την αρχική ανάλυση και δεν φαίνονται καλά σε υψηλότερες. Επιλέξτε το φίλτρο για %1$s.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
     <string name="video_filter_resolution_message_chosen">Το φίλτρο βίντεο %1$s είναι φτιαγμένο για την αρχική ανάλυση και ίσως δεν φαίνεται καλά σε υψηλότερες. Αλλάξτε το φίλτρο για %2$s ή κρατήστε το.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
     <string name="video_filter_keep">Διατήρηση</string>
-    <string name="settings_title_app_color">Χρώμα εφαρμογής</string>
+    <string name="settings_title_app_color">Χρώμα θέματος</string>
     <string name="app_color_default">Προεπιλογή</string>
     <string name="app_color_wallpaper">Ταπετσαρία</string>
     <string name="app_color_wallpaper_vivid">Ταπετσαρία (έντονο)</string>

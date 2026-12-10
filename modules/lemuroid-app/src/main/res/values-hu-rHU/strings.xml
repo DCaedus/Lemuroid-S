@@ -383,6 +383,7 @@
     <string name="settings_gamepad_forget">Kontroller elfelejtése</string>
     <string name="about_credits_icons">Rendszerikonok: a RetroArch Retrosystem (libretro), CC BY 4.0 témája · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Csalások</string>
+    <string name="video_filter_warning">Mérsékelt hatás a teljesítményre: a videószűrők minden képkockán dolgoznak, és egyesek nehezebbek a többinél. Lelassíthatják a játékokat, főleg tévéken és régebbi eszközökön.</string>
     <string name="cheats_warning">A csalások tönkretehetik a mentéseidet. Bekapcsolás előtt készíts állapotmentést.</string>
     <string name="cheats_loading">Csalások keresése…</string>
     <string name="cheats_none">Ehhez a játékhoz nem található csalás. Hozzáadhatod a sajátjaidat.</string>
@@ -451,7 +452,7 @@
     <string name="video_filter_resolution_message">Az Automatikus (CRT, LCD) és a HD videószűrő az eredeti felbontáshoz készült, nagyobb felbontáson nem néz ki jól. Válaszd ki a szűrőt ehhez: %1$s.\nBármikor módosíthatod a Videószűrőben.</string>
     <string name="video_filter_resolution_message_chosen">A(z) %1$s videószűrő az eredeti felbontáshoz készült, és nagyobb felbontáson nem biztos, hogy jól néz ki. Válts szűrőt ehhez: %2$s, vagy tartsd meg.\nBármikor módosíthatod a Videószűrőben.</string>
     <string name="video_filter_keep">Megtartás</string>
-    <string name="settings_title_app_color">Alkalmazás színe</string>
+    <string name="settings_title_app_color">Téma színe</string>
     <string name="app_color_default">Alapértelmezett</string>
     <string name="app_color_wallpaper">Háttérkép</string>
     <string name="app_color_wallpaper_vivid">Háttérkép (élénk)</string>

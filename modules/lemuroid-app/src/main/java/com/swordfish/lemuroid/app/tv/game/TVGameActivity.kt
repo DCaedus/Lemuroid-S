@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.tv.game
 
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.Lifecycle
 import com.swordfish.lemuroid.R
@@ -18,6 +19,26 @@ class TVGameActivity : BaseGameActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initializeFlows()
+    }
+
+    // Lemuroid-S: on a TV, Back (remote or controller) opens the in-game menu instead of closing the
+    // game straight away; the menu has Quit.
+    override fun onBackInGame() {
+        baseGameScreenViewModel.showMenu()
+    }
+
+    // The remote's Menu key and a controller's Home/Mode button open the in-game menu, unless the game
+    // uses that button.
+    override fun onKeyUp(
+        keyCode: Int,
+        event: KeyEvent,
+    ): Boolean {
+        if (super.onKeyUp(keyCode, event)) return true
+        if (keyCode == KeyEvent.KEYCODE_MENU || keyCode == KeyEvent.KEYCODE_BUTTON_MODE) {
+            baseGameScreenViewModel.showMenu()
+            return true
+        }
+        return false
     }
 
     @Composable

@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.videofilter
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,10 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.ResetAllSystemsButton
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.feature.settings.resetPreferencesWithPrefix
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
@@ -48,6 +51,11 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
     val resetPrefix = stringResource(R.string.pref_key_shader_filter_system_prefix)
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
+        // Lemuroid-S: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
+        WarningBox(
+            text = stringResource(R.string.video_filter_warning),
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_title_video_filter_per_system)) },
         ) {

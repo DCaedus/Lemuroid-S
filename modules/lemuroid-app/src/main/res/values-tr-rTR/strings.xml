@@ -403,6 +403,7 @@ $SYSTEMS.
     <string name="settings_gamepad_forget">Bu kumandayı unut</string>
     <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
+    <string name="video_filter_warning">Orta düzeyde performans etkisi: video filtreleri her karede çalışır ve bazıları diğerlerinden daha ağırdır. Özellikle TV\'lerde ve eski cihazlarda oyunları yavaşlatabilir.</string>
     <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>
@@ -471,7 +472,7 @@ $SYSTEMS.
     <string name="video_filter_resolution_message">Otomatik (CRT, LCD) ve HD video filtreleri orijinal çözünürlük için yapılmıştır ve daha yüksek çözünürlüklerde iyi görünmez. %1$s için filtreyi seçin.\nİstediğiniz zaman Video filtresi\'nden değiştirebilirsiniz.</string>
     <string name="video_filter_resolution_message_chosen">%1$s video filtresi orijinal çözünürlük için yapılmıştır ve daha yüksek çözünürlüklerde iyi görünmeyebilir. %2$s için filtreyi değiştirin veya koruyun.\nİstediğiniz zaman Video filtresi\'nden değiştirebilirsiniz.</string>
     <string name="video_filter_keep">Koru</string>
-    <string name="settings_title_app_color">Uygulama rengi</string>
+    <string name="settings_title_app_color">Tema rengi</string>
     <string name="app_color_default">Varsayılan</string>
     <string name="app_color_wallpaper">Duvar kağıdı</string>
     <string name="app_color_wallpaper_vivid">Duvar kağıdı (canlı)</string>

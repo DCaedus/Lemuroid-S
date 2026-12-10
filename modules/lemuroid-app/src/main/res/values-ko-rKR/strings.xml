@@ -402,6 +402,7 @@
     <string name="settings_gamepad_forget">이 컨트롤러 삭제</string>
     <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">치트</string>
+    <string name="video_filter_warning">성능에 보통 수준의 영향: 비디오 필터는 매 프레임에 적용되며 일부는 다른 것보다 무겁습니다. 특히 TV와 오래된 기기에서 게임이 느려질 수 있습니다.</string>
     <string name="cheats_warning">치트는 저장 데이터를 손상시킬 수 있습니다. 치트를 켜기 전에 상태를 저장하세요.</string>
     <string name="cheats_loading">치트 찾는 중…</string>
     <string name="cheats_none">이 게임의 치트를 찾지 못했습니다. 직접 추가할 수 있습니다.</string>
@@ -470,7 +471,7 @@
     <string name="video_filter_resolution_message">자동(CRT, LCD) 및 HD 비디오 필터는 원래 해상도용이라 더 높은 해상도에서는 보기 좋지 않습니다. %1$s의 필터를 선택하세요.\n비디오 필터에서 언제든지 바꿀 수 있습니다.</string>
     <string name="video_filter_resolution_message_chosen">%1$s 비디오 필터는 원래 해상도용이라 더 높은 해상도에서는 보기 좋지 않을 수 있습니다. %2$s의 필터를 바꾸거나 그대로 두세요.\n비디오 필터에서 언제든지 바꿀 수 있습니다.</string>
     <string name="video_filter_keep">유지</string>
-    <string name="settings_title_app_color">앱 색상</string>
+    <string name="settings_title_app_color">테마 색상</string>
     <string name="app_color_default">기본값</string>
     <string name="app_color_wallpaper">배경화면</string>
     <string name="app_color_wallpaper_vivid">배경화면(선명하게)</string>

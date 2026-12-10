@@ -209,7 +209,10 @@ class MainActivity :
     }
 
     private fun startScreenRoute(): MainRoute {
-        if (tvSettings) return MainRoute.SETTINGS
+        if (tvSettings) {
+            val route = intent?.getStringExtra(EXTRA_TV_ROUTE)
+            return MainRoute.entries.firstOrNull { it.name == route } ?: MainRoute.SETTINGS
+        }
         val value =
             SharedPreferencesHelper
                 .getSharedPreferences(applicationContext)
@@ -527,10 +530,21 @@ class MainActivity :
 
     companion object {
         private const val EXTRA_TV_SETTINGS = "tv_settings"
+        private const val EXTRA_TV_ROUTE = "tv_route"
 
-        /** Lemuroid-S: the phone settings screens, for the TV interface (D-pad friendly in Compose). */
-        fun startTVSettings(context: android.content.Context) {
-            context.startActivity(Intent(context, MainActivity::class.java).putExtra(EXTRA_TV_SETTINGS, true))
+        /**
+         * Lemuroid-S: the phone settings screens, for the TV interface (D-pad friendly in Compose), on
+         * the main settings page or on one of its pages ([route]).
+         */
+        fun startTVSettings(
+            context: android.content.Context,
+            route: MainRoute? = null,
+        ) {
+            val intent =
+                Intent(context, MainActivity::class.java)
+                    .putExtra(EXTRA_TV_SETTINGS, true)
+                    .putExtra(EXTRA_TV_ROUTE, route?.name)
+            context.startActivity(intent)
         }
     }
 

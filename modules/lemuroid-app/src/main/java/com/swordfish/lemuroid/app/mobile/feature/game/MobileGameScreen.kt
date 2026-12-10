@@ -481,7 +481,7 @@ private fun MenuEditTouchControlRow(
  * framerate). Updated once a second. Settings > New test settings > Show framerate.
  */
 @Composable
-private fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
+internal fun FramerateCounter(viewModel: BaseGameScreenViewModel) {
     var text by remember { mutableStateOf("") }
     val format = stringResource(com.swordfish.lemuroid.R.string.framerate_overlay)
 

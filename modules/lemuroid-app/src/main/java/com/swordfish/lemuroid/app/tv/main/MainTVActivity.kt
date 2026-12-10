@@ -42,6 +42,7 @@ import com.swordfish.lemuroid.lib.injection.PerActivity
 import com.swordfish.lemuroid.lib.injection.PerFragment
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import dagger.Provides
 import dagger.android.ContributesAndroidInjector
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -65,6 +66,9 @@ class MainTVActivity :
     @Inject
     lateinit var retrogradeDb: RetrogradeDatabase
 
+    @Inject
+    lateinit var saveSyncManager: SaveSyncManager
+
     var mainViewModel: MainTVViewModel? = null
 
     override fun activity(): Activity = this
@@ -84,7 +88,8 @@ class MainTVActivity :
                 TVActions(
                     appContext = applicationContext,
                     gameInteractor = gameInteractor,
-                    openSettings = { MainActivity.startTVSettings(this) },
+                    openSettings = { MainActivity.startTVSettings(this, it) },
+                    saveSyncManager = saveSyncManager,
                     chooseRomsFolder = { TVHelper.launchRomsFolderPicker(this) },
                     useClassicInterface = {
                         TVHelper.setNewInterface(this, false)
