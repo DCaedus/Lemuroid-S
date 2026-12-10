@@ -82,6 +82,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -515,9 +516,18 @@ private fun SideMenu(
         }
     }
 
-    // Only while moving up and down the menu: when the focus lands here for another reason (a page
-    // changing under it), nothing switches.
-    var browsing by remember { mutableStateOf(false) }
+    // The page follows the focus while it moves through the menu. Coming back to the menu, the focus
+    // returns to the current page's item, so entering it switches nothing.
+    var focusedItem by remember { mutableStateOf<TVSection?>(null) }
+    val currentSelected by rememberUpdatedState(selected)
+    val currentOnSelected by rememberUpdatedState(onSelected)
+    LaunchedEffect(focusedItem) {
+        val target = focusedItem ?: return@LaunchedEffect
+        if (target == currentSelected) return@LaunchedEffect
+        delay(SECTION_SWITCH_DELAY_MS)
+        focus.startDone = true
+        currentOnSelected(target, false)
+    }
     val colors = MaterialTheme.colorScheme
 
     ModalNavigationDrawer(
@@ -532,16 +542,8 @@ private fun SideMenu(
                         .padding(horizontal = 12.dp, vertical = 32.dp)
                         .onFocusChanged {
                             focus.menuHasFocus = it.hasFocus
-                            if (!it.hasFocus) browsing = false
-                        }.onPreviewKeyEvent { event ->
-                            if (event.type == KeyEventType.KeyDown &&
-                                (event.key == Key.DirectionUp || event.key == Key.DirectionDown)
-                            ) {
-                                browsing = true
-                                focus.startDone = true
-                            }
-                            false
-                        }.focusRestorer(),
+                            if (!it.hasFocus) focusedItem = null
+                        }.focusRestorer(focus.menuItems.getValue(selected)),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 // The app icon, centred above the menu's icons.
@@ -561,14 +563,6 @@ private fun SideMenu(
                     }
                 }
                 TVSection.entries.forEach { item ->
-                    val interaction = remember { MutableInteractionSource() }
-                    val isFocused by interaction.collectIsFocusedAsState()
-                    LaunchedEffect(isFocused, browsing) {
-                        if (isFocused && browsing && item != selected) {
-                            delay(SECTION_SWITCH_DELAY_MS)
-                            onSelected(item, false)
-                        }
-                    }
                     NavigationDrawerItem(
                         selected = item == selected,
                         onClick = {
@@ -576,7 +570,10 @@ private fun SideMenu(
                             focusPage()
                         },
                         leadingContent = { Icon(item.icon, contentDescription = null) },
-                        modifier = Modifier.focusRequester(focus.menuItems.getValue(item)),
+                        modifier =
+                            Modifier
+                                .focusRequester(focus.menuItems.getValue(item))
+                                .onFocusChanged { if (it.isFocused) focusedItem = item },
                         colors =
                             NavigationDrawerItemDefaults.colors(
                                 contentColor = colors.onSurface,
@@ -585,7 +582,6 @@ private fun SideMenu(
                                 selectedContainerColor = colors.primaryContainer,
                                 selectedContentColor = colors.onPrimaryContainer,
                             ),
-                        interactionSource = interaction,
                     ) {
                         Text(stringResource(item.label), maxLines = 1)
                     }
