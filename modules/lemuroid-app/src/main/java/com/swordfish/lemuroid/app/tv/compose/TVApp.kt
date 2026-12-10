@@ -14,6 +14,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -243,6 +244,19 @@ private class TVFocus {
     var menuHasFocus by mutableStateOf(false)
     var startDone by mutableStateOf(false)
     var returnToSystem by mutableStateOf<String?>(null)
+
+    /**
+     * While a page is replaced under the focus (a console's games opening or closing), the page area
+     * holds the focus until the new page's first item takes it; otherwise Android would hand it to
+     * the side menu, which would open (and switch pages).
+     */
+    val page = FocusRequester()
+    var holdingPage by mutableStateOf(false)
+
+    fun holdPageFocus() {
+        holdingPage = true
+        runCatching { page.requestFocus() }
+    }
 }
 
 private val LocalTVFocus = staticCompositionLocalOf { TVFocus() }
@@ -335,6 +349,7 @@ private fun TVContent(
         focus.focusMenu()
     }
     BackHandler(enabled = openSystem != null) {
+        focus.holdPageFocus()
         focus.returnToSystem = openSystem
         openSystem = null
     }
@@ -356,9 +371,19 @@ private fun TVContent(
                     section = item
                 },
             ) {
-                Box(modifier = Modifier.fillMaxSize().padding(start = CLOSED_MENU_WIDTH)) {
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(start = CLOSED_MENU_WIDTH)
+                            .onFocusChanged { if (!it.isFocused) focus.holdingPage = false }
+                            .focusProperties { canFocus = focus.holdingPage }
+                            .focusRequester(focus.page)
+                            .focusable(),
+                ) {
                     SectionPage(section, openSystem, home, retrogradeDb, callbacks, actions) { system ->
                         // A console opened from Home shows its games in Systems.
+                        if (!focus.menuHasFocus) focus.holdPageFocus()
                         openSystem = system
                         if (system != null) section = TVSection.SYSTEMS
                     }
@@ -518,15 +543,17 @@ private fun SideMenu(
         }
     }
 
-    // The page follows the focus while it moves through the menu. Coming back to the menu, the focus
-    // returns to the current page's item, so entering it switches nothing.
+    // The page follows the focus at once while it moves through the menu (a page is only composed,
+    // its covers load in the background). The focus arriving in the menu switches nothing.
     var focusedItem by remember { mutableStateOf<TVSection?>(null) }
+
+    // The item the focus was on, in the menu (none when it just arrived): only moves inside switch.
+    var lastMenuItem by remember { mutableStateOf<TVSection?>(null) }
     val currentSelected by rememberUpdatedState(selected)
     val currentOnSelected by rememberUpdatedState(onSelected)
     LaunchedEffect(focusedItem) {
         val target = focusedItem ?: return@LaunchedEffect
         if (target == currentSelected) return@LaunchedEffect
-        delay(SECTION_SWITCH_DELAY_MS)
         focus.startDone = true
         currentOnSelected(target, false)
     }
@@ -544,7 +571,10 @@ private fun SideMenu(
                         .padding(vertical = 32.dp)
                         .onFocusChanged {
                             focus.menuHasFocus = it.hasFocus
-                            if (!it.hasFocus) focusedItem = null
+                            if (!it.hasFocus) {
+                                focusedItem = null
+                                lastMenuItem = null
+                            }
                         }.focusRestorer(focus.menuItems.getValue(selected)),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -575,7 +605,12 @@ private fun SideMenu(
                         modifier =
                             Modifier
                                 .focusRequester(focus.menuItems.getValue(item))
-                                .onFocusChanged { if (it.isFocused) focusedItem = item },
+                                .onFocusChanged {
+                                    if (it.isFocused) {
+                                        if (lastMenuItem != null) focusedItem = item
+                                        lastMenuItem = item
+                                    }
+                                },
                         // Square bars across the whole menu, without zoom.
                         shape = NavigationDrawerItemDefaults.shape(RectangleShape),
                         scale = NavigationDrawerItemDefaults.scale(focusedScale = 1f),
@@ -584,8 +619,9 @@ private fun SideMenu(
                                 contentColor = colors.onSurface,
                                 focusedContainerColor = colors.primary,
                                 focusedContentColor = colors.onPrimary,
-                                selectedContainerColor = colors.primaryContainer,
-                                selectedContentColor = colors.onPrimaryContainer,
+                                // The current page is only marked while the menu is open.
+                                selectedContainerColor = if (open) colors.primaryContainer else Color.Transparent,
+                                selectedContentColor = if (open) colors.onPrimaryContainer else colors.onSurface,
                             ),
                     ) {
                         Text(stringResource(item.label), maxLines = 1)
@@ -1785,7 +1821,6 @@ private fun GameOptionsDialog(
 }
 
 private const val PAGE_SIZE = 30
-private const val SECTION_SWITCH_DELAY_MS = 150L
 private const val START_FOCUS_DELAY_MS = 100L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
