@@ -543,8 +543,8 @@ private fun SideMenu(
         }
     }
 
-    // The page follows the focus at once while it moves through the menu (a page is only composed,
-    // its covers load in the background). The focus arriving in the menu switches nothing.
+    // The page follows the focus while it moves through the menu, after a short pause so moving fast
+    // through it doesn't build every page on the way. The focus arriving in the menu switches nothing.
     var focusedItem by remember { mutableStateOf<TVSection?>(null) }
 
     // The item the focus was on, in the menu (none when it just arrived): only moves inside switch.
@@ -554,6 +554,7 @@ private fun SideMenu(
     LaunchedEffect(focusedItem) {
         val target = focusedItem ?: return@LaunchedEffect
         if (target == currentSelected) return@LaunchedEffect
+        delay(SECTION_SWITCH_DELAY_MS)
         focus.startDone = true
         currentOnSelected(target, false)
     }
@@ -1822,6 +1823,7 @@ private fun GameOptionsDialog(
 
 private const val PAGE_SIZE = 30
 private const val START_FOCUS_DELAY_MS = 100L
+private const val SECTION_SWITCH_DELAY_MS = 100L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
 private const val PREFETCH_AHEAD = 12
