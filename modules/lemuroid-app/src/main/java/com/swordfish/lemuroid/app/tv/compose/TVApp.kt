@@ -93,6 +93,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
@@ -616,12 +617,21 @@ private val APP_ICON_SIZE = 32.dp
 /** Half a menu item (where its icon is centred) less half the app icon. */
 private val APP_ICON_START = NavigationDrawerItemDefaults.CollapsedDrawerItemWidth / 2 - APP_ICON_SIZE / 2
 
-/** The page's view (large tiles, small tiles, list), in its header at the top right. */
+/**
+ * The page's view (large tiles, small tiles, list), in its header at the top right. It never takes the
+ * focus straight from the side menu (it sits level with the menu's first items): entering a page goes
+ * to its content, and the button is reached with Up from there.
+ */
 @Composable
 private fun ViewButton(key: TVLayoutKey) {
     val context = LocalContext.current
+    val focus = LocalTVFocus.current
     val layout = rememberTVLayout(key)
-    ActionButton(stringResource(layout.labelId), icon = layout.icon) { nextTVLayout(context, key, layout) }
+    ActionButton(
+        stringResource(layout.labelId),
+        modifier = Modifier.focusProperties { canFocus = !focus.menuHasFocus },
+        icon = layout.icon,
+    ) { nextTVLayout(context, key, layout) }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
