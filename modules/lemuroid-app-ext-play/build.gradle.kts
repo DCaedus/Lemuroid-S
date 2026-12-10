@@ -22,7 +22,6 @@ dependencies {
     implementation(deps.libs.play.coroutine)
     implementation(deps.libs.androidx.lifecycle.commonJava8)
 
-    implementation(deps.libs.androidx.leanback.leanback)
     implementation(deps.libs.androidx.appcompat.constraintLayout)
     implementation(deps.libs.material)
 

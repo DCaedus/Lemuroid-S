@@ -266,12 +266,17 @@ fun TVApp(
     actions: TVActions,
     busy: Flow<Boolean>,
 ) {
-    // TVs are dark unless the light theme is chosen ("Follow system" is usually light on a TV).
+    TVAppTheme {
+        TVContent(retrogradeDb, actions, busy)
+    }
+}
+
+/** The TV interface's theme: the app's theme (dark unless the light theme is chosen) for TV components. */
+@Composable
+fun TVAppTheme(content: @Composable () -> Unit) {
     val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
     AppTheme(darkTheme = themeChoice != THEME_LIGHT) {
-        TVTheme {
-            TVContent(retrogradeDb, actions, busy)
-        }
+        TVTheme(content)
     }
 }
 
@@ -985,7 +990,7 @@ private fun ActionButton(
 
 /** A row of a list (games, settings, game options): the theme colour when focused. */
 @Composable
-private fun TVListRow(
+internal fun TVListRow(
     headline: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

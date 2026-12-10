@@ -1,4 +1,0 @@
-<resources>
-    <color name="leanback_background">@color/surface_elevation_0dp</color>
-    <color name="leanback_foreground">@color/surface_elevation_3dp</color>
-</resources>

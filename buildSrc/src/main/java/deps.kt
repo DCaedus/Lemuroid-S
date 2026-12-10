@@ -18,7 +18,6 @@ object deps {
         const val work            = "2.12.0"
         const val navigation      = "2.10.2"
         const val lifecycle       = "2.11.1"
-        const val leanback        = "1.2.0"
         const val googleApiClient = "2.9.3"
         const val paging          = "3.5.3"
         const val room            = "2.8.5"
@@ -43,7 +42,6 @@ object deps {
                 const val constraintLayout = "androidx.constraintlayout:constraintlayout:2.2.2"
             }
             object leanback {
-                const val leanback = "androidx.leanback:leanback:${versions.leanback}"
                 const val tvMaterial = "androidx.tv:tv-material:1.1.0"
                 const val tvProvider = "androidx.tvprovider:tvprovider:1.1.0"
             }

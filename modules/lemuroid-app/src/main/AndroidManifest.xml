@@ -107,11 +107,11 @@
             android:name="com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher"
             android:theme="@style/LemuroidMaterialTheme.Invisible" />
 
-        <!-- Leanback activities -->
+        <!-- TV activities -->
         <activity
             android:name=".app.tv.main.MainTVActivity"
             android:exported="true"
-            android:theme="@style/LemuroidLeanbackTheme">
+            android:theme="@style/LemuroidMaterialTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -129,7 +129,7 @@
 
         <activity
             android:name=".app.tv.folderpicker.TVFolderPickerActivity"
-            android:theme="@style/Theme.Leanback.GuidedStep" />
+            android:theme="@style/LemuroidMaterialTheme" />
         <activity android:name=".app.tv.folderpicker.TVFolderPickerLauncher" />
         <activity
             android:name=".app.tv.setup.TVSetupActivity"
