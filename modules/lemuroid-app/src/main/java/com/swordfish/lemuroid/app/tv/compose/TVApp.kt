@@ -1,8 +1,12 @@
 package com.swordfish.lemuroid.app.tv.compose
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
+import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,7 +34,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
@@ -82,6 +88,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
 import com.swordfish.lemuroid.app.mobile.feature.main.softCornerLight
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidCoverImage
@@ -876,13 +883,39 @@ private fun GameOptionsDialog(
     gameInteractor: GameInteractor,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
+    var renaming by remember { mutableStateOf(false) }
+    val coverPicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            if (uri != null) {
+                runCatching {
+                    context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                gameInteractor.onSetCustomCoverUri(game, uri.toString())
+                onDismiss()
+            }
+        }
+    if (renaming) {
+        CustomNameDialog(
+            initialName = game.fileName,
+            onDismiss = { renaming = false },
+            onConfirm = { name ->
+                gameInteractor.onSetCustomName(game, name)
+                onDismiss()
+            },
+        )
+        return
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(game.displayName(), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             val firstAction = remember { FocusRequester() }
             LaunchedEffect(Unit) { runCatching { firstAction.requestFocus() } }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 ActionChip(stringResource(R.string.game_context_menu_resume), Modifier.focusRequester(firstAction)) {
                     gameInteractor.onGamePlay(game)
                     onDismiss()
@@ -900,6 +933,32 @@ private fun GameOptionsDialog(
                 ActionChip(stringResource(favoriteText)) {
                     gameInteractor.onFavoriteToggle(game, !game.isFavorite)
                     onDismiss()
+                }
+                if (game.customName != null) {
+                    ActionChip(stringResource(R.string.game_context_menu_remove_custom_name)) {
+                        gameInteractor.onClearCustomName(game)
+                        onDismiss()
+                    }
+                } else {
+                    ActionChip(stringResource(R.string.game_context_menu_add_custom_name)) { renaming = true }
+                }
+                if (game.customCoverUri != null) {
+                    ActionChip(stringResource(R.string.game_context_menu_remove_custom_artwork)) {
+                        gameInteractor.onClearCustomCoverUri(game)
+                        onDismiss()
+                    }
+                } else {
+                    ActionChip(stringResource(R.string.game_context_menu_add_custom_artwork)) {
+                        runCatching { coverPicker.launch("image/*") }
+                            .onFailure {
+                                android.widget.Toast
+                                    .makeText(
+                                        context,
+                                        R.string.tv_no_file_picker,
+                                        android.widget.Toast.LENGTH_LONG,
+                                    ).show()
+                            }
+                    }
                 }
             }
         },

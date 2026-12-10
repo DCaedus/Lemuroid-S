@@ -145,6 +145,8 @@ class MainActivity :
 
     private val reviewManager = ReviewManager()
 
+    private var tvSettings = false
+
     private val mainViewModel: MainViewModel by viewModels {
         MainViewModel.Factory(applicationContext, saveSyncManager)
     }
@@ -154,7 +156,9 @@ class MainActivity :
         super.onCreate(savedInstanceState)
         // Lemuroid-S: TVs whose launcher only lists phone apps (plain Android on a TV) open this
         // screen: switch to the TV interface, which works with a remote or a controller.
-        if (TVHelper.isTV(applicationContext)) {
+        // On TV, MainTVActivity opens this screen for the full settings (EXTRA_TV_SETTINGS).
+        tvSettings = intent?.getBooleanExtra(EXTRA_TV_SETTINGS, false) == true
+        if (TVHelper.isTV(applicationContext) && !tvSettings) {
             startActivity(Intent(this, MainTVActivity::class.java))
             finish()
             return
@@ -165,7 +169,7 @@ class MainActivity :
             reviewManager.initialize(applicationContext)
         }
 
-        if (savedInstanceState == null) openLastGameIfAsked()
+        if (savedInstanceState == null && !tvSettings) openLastGameIfAsked()
 
         setContent {
             val navController = rememberNavController()
@@ -179,7 +183,7 @@ class MainActivity :
                         FirstLaunchSetupLayer {
                             MainScreen(navController)
                         }
-                        AppUpdateDialogs()
+                        if (!tvSettings) AppUpdateDialogs()
                     }
                 }
             }
@@ -205,6 +209,7 @@ class MainActivity :
     }
 
     private fun startScreenRoute(): MainRoute {
+        if (tvSettings) return MainRoute.SETTINGS
         val value =
             SharedPreferencesHelper
                 .getSharedPreferences(applicationContext)
@@ -517,6 +522,15 @@ class MainActivity :
                 resultCode,
                 data,
             )
+        }
+    }
+
+    companion object {
+        private const val EXTRA_TV_SETTINGS = "tv_settings"
+
+        /** Lemuroid-S: the phone settings screens, for the TV interface (D-pad friendly in Compose). */
+        fun startTVSettings(context: android.content.Context) {
+            context.startActivity(Intent(context, MainActivity::class.java).putExtra(EXTRA_TV_SETTINGS, true))
         }
     }
 

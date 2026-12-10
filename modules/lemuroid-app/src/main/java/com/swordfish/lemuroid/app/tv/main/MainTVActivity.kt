@@ -15,6 +15,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
+import com.swordfish.lemuroid.app.mobile.feature.main.MainActivity
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
@@ -29,7 +30,6 @@ import com.swordfish.lemuroid.app.tv.favorites.TVFavoritesFragment
 import com.swordfish.lemuroid.app.tv.games.TVGamesFragment
 import com.swordfish.lemuroid.app.tv.home.TVHomeFragment
 import com.swordfish.lemuroid.app.tv.search.TVSearchFragment
-import com.swordfish.lemuroid.app.tv.settings.TVSettingsActivity
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
@@ -80,7 +80,7 @@ class MainTVActivity :
                 TVActions(
                     appContext = applicationContext,
                     gameInteractor = gameInteractor,
-                    openSettings = { startActivity(Intent(this, TVSettingsActivity::class.java)) },
+                    openSettings = { MainActivity.startTVSettings(this) },
                     chooseRomsFolder = { TVHelper.launchRomsFolderPicker(this) },
                     useClassicInterface = {
                         TVHelper.setNewInterface(this, false)

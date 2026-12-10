@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -156,7 +157,18 @@ private fun AppColors(
             LocalPureBlack provides (pureBlack && darkTheme),
             LocalDarkTheme provides darkTheme,
         ) {
-            content()
+            // Lemuroid-S: a clear focus highlight for the D-pad on TVs.
+            val isTV =
+                remember {
+                    com.swordfish.lemuroid.app.tv.shared.TVHelper
+                        .isTV(context)
+                }
+            if (isTV) {
+                val highlight = FocusHighlightIndication(MaterialTheme.colorScheme.primary)
+                CompositionLocalProvider(LocalIndication provides highlight, content = content)
+            } else {
+                content()
+            }
         }
     }
 }

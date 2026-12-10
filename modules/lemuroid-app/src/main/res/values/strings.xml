@@ -321,6 +321,7 @@
     <string name="tv_choose_roms_folder">Choose ROMs folder</string>
     <string name="tv_library_empty">No games yet. Choose your ROMs folder or scan again.</string>
     <string name="tv_games_count">%1$d games</string>
+    <string name="tv_no_file_picker">This TV has no file picker for images</string>
     <string name="tv_search_hint">Search games</string>
     <string name="tv_home_section_favorites">Favorites</string>
     <string name="tv_home_section_recents">Recent</string>
