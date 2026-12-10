@@ -72,7 +72,6 @@ import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.ViewQuilt
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -211,7 +210,6 @@ class TVActions(
     val gameInteractor: GameInteractor,
     val openSettings: (MainRoute?) -> Unit,
     val chooseRomsFolder: () -> Unit,
-    val useClassicInterface: () -> Unit,
     val saveSyncManager: SaveSyncManager,
 )
 
@@ -1490,14 +1488,6 @@ private fun SettingsScreen(
                 stringResource(R.string.settings_title_about),
                 { actions.openSettings(MainRoute.SETTINGS_ABOUT) },
                 icon = Icons.Filled.Info,
-            )
-        }
-        item("classic") {
-            TVListRow(
-                stringResource(R.string.tv_classic_interface),
-                actions.useClassicInterface,
-                supporting = stringResource(R.string.tv_classic_interface_message),
-                icon = Icons.Filled.ViewQuilt,
             )
         }
     }

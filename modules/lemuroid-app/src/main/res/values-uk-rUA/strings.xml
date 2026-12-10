@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">Налаштування якості HD-режиму</string>
     <string name="settings_title_immersive_mode">Режим занурення</string>
     <string name="settings_description_immersive_mode">Інтелектуальний фон на основі візуальних ефектів</string>
-    <string name="settings_title_gamepad_settings">Призначення кнопок контролера</string>
+    <string name="settings_title_gamepad_settings">Фізичні контролери</string>
     <string name="settings_description_gamepad_settings">Налаштування зовнішніх ґеймпадів та клавіатур</string>
     <string name="settings_retropad_button_name">Ретро кнопка %1$s</string>
     <string name="settings_gamepad_category_enabled">Активні пристрої</string>

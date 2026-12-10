@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">Προσαρμογή της ποιότητας της HD λειτουργίας</string>
     <string name="settings_title_immersive_mode">Immersive λειτουργία</string>
     <string name="settings_description_immersive_mode">Δυναμικά χρωματίζει το φόντο που βασίζεται σε οπτικά παιχνίδια</string>
-    <string name="settings_title_gamepad_settings">Αντιστοίχιση κουμπιών χειριστηρίου</string>
+    <string name="settings_title_gamepad_settings">Φυσικά χειριστήρια</string>
     <string name="settings_description_gamepad_settings">Ρύθμιση εξωτερικών gamepads και πληκτρολογίων</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Ενεργοποιημένες συσκευές</string>

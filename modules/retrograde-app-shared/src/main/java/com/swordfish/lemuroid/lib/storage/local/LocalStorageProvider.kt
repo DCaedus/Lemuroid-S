@@ -23,7 +23,6 @@ import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import androidx.core.net.toUri
-import androidx.leanback.preference.LeanbackPreferenceFragment
 import com.swordfish.lemuroid.common.kotlin.isZipped
 import com.swordfish.lemuroid.lib.R
 import com.swordfish.lemuroid.lib.library.db.entity.DataFile
@@ -48,8 +47,6 @@ class LocalStorageProvider(
     override val name: String = context.getString(R.string.local_storage)
 
     override val uriSchemes = listOf("file")
-
-    override val prefsFragmentClass: Class<LeanbackPreferenceFragment>? = null
 
     override val enabledByDefault = true
 

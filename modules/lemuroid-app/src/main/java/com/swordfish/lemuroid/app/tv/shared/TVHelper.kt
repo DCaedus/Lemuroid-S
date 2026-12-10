@@ -60,21 +60,4 @@ object TVHelper {
             else -> TVSetupActivity.showAppFolder(context)
         }
     }
-
-    /** Lemuroid-S: whether the TV uses the new (Compose) interface instead of the classic one. */
-    fun useNewInterface(context: Context): Boolean =
-        SharedPreferencesHelper.getSharedPreferences(context).getBoolean(PREF_NEW_INTERFACE, true)
-
-    fun setNewInterface(
-        context: Context,
-        enabled: Boolean,
-    ) {
-        SharedPreferencesHelper
-            .getSharedPreferences(context)
-            .edit()
-            .putBoolean(PREF_NEW_INTERFACE, enabled)
-            .apply()
-    }
-
-    private const val PREF_NEW_INTERFACE = "pref_key_tv_new_interface"
 }

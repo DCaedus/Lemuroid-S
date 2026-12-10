@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">Ajuster la qualité du mode HD</string>
     <string name="settings_title_immersive_mode">Mode immersif</string>
     <string name="settings_description_immersive_mode">Couleurs dynamiquement l\'arrière-plan en fonction des visuels du jeu</string>
-    <string name="settings_title_gamepad_settings">Attribution des boutons de la manette</string>
+    <string name="settings_title_gamepad_settings">Manettes physiques</string>
     <string name="settings_description_gamepad_settings">Configurer les manettes et claviers externes</string>
     <string name="settings_retropad_button_name">RétroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Périphériques activés</string>

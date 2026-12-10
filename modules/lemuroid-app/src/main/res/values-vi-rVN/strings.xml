@@ -29,7 +29,7 @@
     <string name="settings_title_tilt_sensitivity">Độ nhạy cảm biến nghiêng</string>
     <string name="settings_title_hd_quality">Chất lượng chế độ HD</string>
     <string name="settings_description_hd_quality">Điều chỉnh chất lượng của chế độ HD</string>
-    <string name="settings_title_gamepad_settings">Gán nút tay cầm</string>
+    <string name="settings_title_gamepad_settings">Tay cầm vật lý</string>
     <string name="settings_description_gamepad_settings">Thiết lập gamepad và bàn phím bên ngoài</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Thiết bị đã bật</string>

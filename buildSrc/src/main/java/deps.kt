@@ -44,8 +44,6 @@ object deps {
             }
             object leanback {
                 const val leanback = "androidx.leanback:leanback:${versions.leanback}"
-                const val leanbackPreference = "androidx.leanback:leanback-preference:${versions.leanback}"
-                const val leanbackPaging = "androidx.leanback:leanback-paging:1.1.0"
                 const val tvMaterial = "androidx.tv:tv-material:1.1.0"
                 const val tvProvider = "androidx.tvprovider:tvprovider:1.1.0"
             }

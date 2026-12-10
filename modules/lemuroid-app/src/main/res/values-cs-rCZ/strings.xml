@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">Uprav kvalitu režimu HD</string>
     <string name="settings_title_immersive_mode">Pohlcující režim</string>
     <string name="settings_description_immersive_mode">Dynamicky barví pozadí na základě herních vizuálů</string>
-    <string name="settings_title_gamepad_settings">Mapování tlačítek ovladače</string>
+    <string name="settings_title_gamepad_settings">Fyzické ovladače</string>
     <string name="settings_description_gamepad_settings">Konfigurovat externí gamepady a klávesnice</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Povolená zařízení</string>

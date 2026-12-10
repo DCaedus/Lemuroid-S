@@ -39,7 +39,6 @@ import com.swordfish.lemuroid.app.shared.saves.SavesImporter
 import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.app.tv.channel.ChannelHandler
-import com.swordfish.lemuroid.app.tv.settings.BiosPreferences
 import com.swordfish.lemuroid.ext.feature.core.CoreUpdaterImpl
 import com.swordfish.lemuroid.ext.feature.review.ReviewManager
 import com.swordfish.lemuroid.ext.feature.savesync.SaveSyncManagerImpl
@@ -323,11 +322,6 @@ abstract class LemuroidApplicationModule {
         @PerApp
         @JvmStatic
         fun biosManager(directoriesManager: DirectoriesManager) = BiosManager(directoriesManager)
-
-        @Provides
-        @PerApp
-        @JvmStatic
-        fun biosPreferences(biosManager: BiosManager) = BiosPreferences(biosManager)
 
         @Provides
         @PerApp

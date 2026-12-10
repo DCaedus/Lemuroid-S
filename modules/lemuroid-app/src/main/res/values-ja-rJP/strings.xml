@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">HDモードの画質を調整する</string>
     <string name="settings_title_immersive_mode">没入モード</string>
     <string name="settings_description_immersive_mode">ゲームのビジュアルに基づいて背景を動的に色付けします</string>
-    <string name="settings_title_gamepad_settings">コントローラーのボタン割り当て</string>
+    <string name="settings_title_gamepad_settings">物理コントローラー</string>
     <string name="settings_description_gamepad_settings">外部のゲームパッドとキーボードを設定</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">有効なデバイス</string>

@@ -184,7 +184,7 @@
     <string name="settings_description_hd_quality">Stel die kwaliteit van HD-modus in</string>
     <string name="settings_title_immersive_mode">Meesleurende modus</string>
     <string name="settings_description_immersive_mode">Kleur die speletjie se agtergrond dinamies met die kleure op die skerm</string>
-    <string name="settings_title_gamepad_settings">Beheerder-knoppie-toewysing</string>
+    <string name="settings_title_gamepad_settings">Fisiese beheerders</string>
     <string name="settings_description_gamepad_settings">Stel eksterne beheerders en sleutelborde op</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Geaktiveerde toestelle</string>

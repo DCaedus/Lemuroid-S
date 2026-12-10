@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">调整高清模式的质量</string>
     <string name="settings_title_immersive_mode">沉浸模式</string>
     <string name="settings_description_immersive_mode">动态颜色基于游戏视觉背景</string>
-    <string name="settings_title_gamepad_settings">控制器按键映射</string>
+    <string name="settings_title_gamepad_settings">实体控制器</string>
     <string name="settings_description_gamepad_settings">配置外接手柄和键盘</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">已启用的设备</string>

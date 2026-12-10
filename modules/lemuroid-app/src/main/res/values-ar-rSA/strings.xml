@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">ضبط جودة الوضع عالي الدِّقَّة</string>
     <string name="settings_title_immersive_mode">وضع الغمار</string>
     <string name="settings_description_immersive_mode">تلوين الخلفية بشكل ديناميكي استناداً إلى مرئيات اللعبة</string>
-    <string name="settings_title_gamepad_settings">تعيين أزرار وحدة التحكم</string>
+    <string name="settings_title_gamepad_settings">وحدات التحكم الفعلية</string>
     <string name="settings_description_gamepad_settings">تهيئة أجهزة التحكم ولوحات المفاتيح</string>
     <string name="settings_retropad_button_name">لوحة قديمة %1$s</string>
     <string name="settings_gamepad_category_enabled">الأجهزة المفعلة</string>

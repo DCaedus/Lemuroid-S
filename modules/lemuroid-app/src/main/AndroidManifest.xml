@@ -126,9 +126,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".app.tv.settings.TVSettingsActivity"
-            android:theme="@style/LemuroidLeanbackPreferencesTheme" />
 
         <activity
             android:name=".app.tv.folderpicker.TVFolderPickerActivity"
@@ -138,9 +135,6 @@
             android:name=".app.tv.setup.TVSetupActivity"
             android:theme="@style/LemuroidMaterialTheme" />
 
-        <activity
-            android:name=".app.tv.input.TVGamePadBindingActivity"
-            android:theme="@style/Theme.Leanback.GuidedStep" />
 
         <activity
             android:name=".app.tv.game.TVGameActivity"
@@ -148,15 +142,7 @@
             android:process=":game"
             android:theme="@style/LemuroidMaterialTheme.Game" />
 
-        <activity
-            android:name=".app.tv.gamemenu.TVGameMenuActivity"
-            android:process=":game"
-            android:theme="@style/LemuroidLeanbackPreferencesTheme" />
 
-        <activity
-            android:name=".app.tv.input.TVGamePadShortcutBindingActivity"
-            android:process=":game"
-            android:theme="@style/LemuroidLeanbackPreferencesTheme" />
 
         <activity
             android:name=".app.shared.gamecrash.GameCrashActivity"

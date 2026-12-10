@@ -29,7 +29,7 @@
     <string name="settings_title_tilt_sensitivity">傾斜感應器敏感度</string>
     <string name="settings_title_hd_quality">高清質量模式</string>
     <string name="settings_description_hd_quality">調整高清模式的質量</string>
-    <string name="settings_title_gamepad_settings">控制器按鍵對應</string>
+    <string name="settings_title_gamepad_settings">實體控制器</string>
     <string name="settings_description_gamepad_settings">配置外接遊戲手把和鍵盤 </string>
     <string name="settings_retropad_button_name">%1$s 鍵</string>
     <string name="settings_gamepad_category_enabled">啟用的設備</string>

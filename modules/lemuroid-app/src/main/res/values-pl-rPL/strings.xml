@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">Dostosuj jakość trybu HD</string>
     <string name="settings_title_immersive_mode">Tryb pełnoekranowy</string>
     <string name="settings_description_immersive_mode">Dynamicznie koloryzuje tło na podstawie wizualizacji gry</string>
-    <string name="settings_title_gamepad_settings">Mapowanie przycisków kontrolera</string>
+    <string name="settings_title_gamepad_settings">Kontrolery fizyczne</string>
     <string name="settings_description_gamepad_settings">Konfiguruj zewnętrzne gamepady i klawiatury</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Aktywne urządzenia</string>

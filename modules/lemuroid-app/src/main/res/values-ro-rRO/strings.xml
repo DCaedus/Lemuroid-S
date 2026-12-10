@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">Reglaţi calitatea modului HD</string>
     <string name="settings_title_immersive_mode">Mod imersiv</string>
     <string name="settings_description_immersive_mode">Culoare dinamic fundalul bazat pe vizualizarea jocului</string>
-    <string name="settings_title_gamepad_settings">Maparea butoanelor controlerului</string>
+    <string name="settings_title_gamepad_settings">Controlere fizice</string>
     <string name="settings_description_gamepad_settings">Configurați gamepad-urile externe și tastaturile</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Dispozitive activate</string>

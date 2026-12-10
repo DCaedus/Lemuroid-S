@@ -31,7 +31,7 @@
     <string name="settings_description_hd_quality">Säädä HD-tilan laatua</string>
     <string name="settings_title_immersive_mode">Immersive mode</string>
     <string name="settings_description_immersive_mode">Dynaamisesti värittää pelin visuaalisiin kuviin perustuvan taustan</string>
-    <string name="settings_title_gamepad_settings">Ohjaimen painikkeiden määritys</string>
+    <string name="settings_title_gamepad_settings">Fyysiset ohjaimet</string>
     <string name="settings_description_gamepad_settings">Määritä ulkoiset peliohjaimet ja näppäimistöt</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Käytössä olevat laitteet</string>

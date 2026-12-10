@@ -32,7 +32,7 @@
     <string name="settings_title_viewport_alignment">Posizione dello schermo di gioco</string>
     <string name="settings_title_immersive_mode">Modalità immersiva</string>
     <string name="settings_description_immersive_mode">Colora dinamicamente lo sfondo in base alle immagini del gioco</string>
-    <string name="settings_title_gamepad_settings">Mappatura pulsanti del controller</string>
+    <string name="settings_title_gamepad_settings">Controller fisici</string>
     <string name="settings_description_gamepad_settings">Configura controller e tastiere collegati</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
     <string name="settings_gamepad_category_enabled">Dispositivi abilitati</string>

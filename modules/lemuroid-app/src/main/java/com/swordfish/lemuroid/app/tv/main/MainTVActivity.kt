@@ -6,12 +6,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.view.View
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.swordfish.lemuroid.R
@@ -27,24 +24,16 @@ import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
 import com.swordfish.lemuroid.app.tv.channel.ChannelUpdateWork
 import com.swordfish.lemuroid.app.tv.compose.TVActions
 import com.swordfish.lemuroid.app.tv.compose.TVApp
-import com.swordfish.lemuroid.app.tv.favorites.TVFavoritesFragment
-import com.swordfish.lemuroid.app.tv.games.TVGamesFragment
-import com.swordfish.lemuroid.app.tv.home.TVHomeFragment
-import com.swordfish.lemuroid.app.tv.search.TVSearchFragment
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.tv.shared.TVUpdateDialogs
-import com.swordfish.lemuroid.common.coroutines.launchOnState
-import com.swordfish.lemuroid.common.coroutines.safeCollect
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.lib.injection.PerActivity
-import com.swordfish.lemuroid.lib.injection.PerFragment
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import dagger.Provides
-import dagger.android.ContributesAndroidInjector
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -82,29 +71,16 @@ class MainTVActivity :
         val viewModel = ViewModelProvider(this, factory).get(MainTVViewModel::class.java)
         mainViewModel = viewModel
 
-        // Lemuroid-S: the new (Compose) TV interface, or the classic Leanback one (see TVHelper).
-        if (TVHelper.useNewInterface(this)) {
-            val actions =
-                TVActions(
-                    appContext = applicationContext,
-                    gameInteractor = gameInteractor,
-                    openSettings = { MainActivity.startTVSettings(this, it) },
-                    saveSyncManager = saveSyncManager,
-                    chooseRomsFolder = { TVHelper.launchRomsFolderPicker(this) },
-                    useClassicInterface = {
-                        TVHelper.setNewInterface(this, false)
-                        recreate()
-                    },
-                )
-            setContent { TVApp(retrogradeDb, actions, viewModel.inProgress) }
-        } else {
-            setContentView(R.layout.activity_tv_main)
-            launchOnState(Lifecycle.State.CREATED) {
-                viewModel.inProgress.safeCollect {
-                    findViewById<View>(R.id.tv_loading).isVisible = it
-                }
-            }
-        }
+        // Lemuroid-S: the TV interface, in Compose for TV (see TVApp).
+        val actions =
+            TVActions(
+                appContext = applicationContext,
+                gameInteractor = gameInteractor,
+                openSettings = { MainActivity.startTVSettings(this, it) },
+                saveSyncManager = saveSyncManager,
+                chooseRomsFolder = { TVHelper.launchRomsFolderPicker(this) },
+            )
+        setContent { TVApp(retrogradeDb, actions, viewModel.inProgress) }
 
         ensureLegacyStoragePermissionsIfNeeded()
         TVUpdateDialogs.attach(this)
@@ -174,22 +150,6 @@ class MainTVActivity :
 
     @dagger.Module
     abstract class Module {
-        @PerFragment
-        @ContributesAndroidInjector(modules = [TVHomeFragment.Module::class])
-        abstract fun tvHomeFragment(): TVHomeFragment
-
-        @PerFragment
-        @ContributesAndroidInjector(modules = [TVGamesFragment.Module::class])
-        abstract fun tvGamesFragment(): TVGamesFragment
-
-        @PerFragment
-        @ContributesAndroidInjector(modules = [TVSearchFragment.Module::class])
-        abstract fun tvSearchFragment(): TVSearchFragment
-
-        @PerFragment
-        @ContributesAndroidInjector(modules = [TVFavoritesFragment.Module::class])
-        abstract fun tvFavoritesFragment(): TVFavoritesFragment
-
         @dagger.Module
         companion object {
             @Provides

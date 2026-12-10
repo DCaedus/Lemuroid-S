@@ -160,7 +160,7 @@
     <string name="settings_title_immersive_mode">Immersive mode</string>
     <string name="settings_description_immersive_mode">Dynamically colors the game\'s background with its on-screen colors</string>
 
-    <string name="settings_title_gamepad_settings">Controller button mapping</string>
+    <string name="settings_title_gamepad_settings">Physical controllers</string>
     <string name="settings_description_gamepad_settings">Configure external gamepads and keyboards</string>
 
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
@@ -314,8 +314,6 @@
     <string name="tv_folder_storage_title">Choose storage</string>
 
     <string name="tv_new_interface">New TV interface</string>
-    <string name="tv_classic_interface">Classic TV interface</string>
-    <string name="tv_classic_interface_message">Go back to the previous TV interface. You can switch again from its Settings row.</string>
     <string name="tv_scanning">Looking for games…</string>
     <string name="tv_all_settings">All settings</string>
     <string name="tv_exit_title">Exit Lemuroid-S?</string>
