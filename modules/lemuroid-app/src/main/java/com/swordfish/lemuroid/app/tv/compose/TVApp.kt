@@ -98,6 +98,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -218,8 +219,8 @@ private class GameCallbacks(
     val onOptions: (Game) -> Unit,
 )
 
-/** The closed side menu: the icons' width plus its padding; the pages start after it. */
-private val CLOSED_MENU_WIDTH = NavigationDrawerItemDefaults.CollapsedDrawerItemWidth + 24.dp
+/** The closed side menu (its items fill it) plus a gap; the pages start after it. */
+private val CLOSED_MENU_WIDTH = NavigationDrawerItemDefaults.CollapsedDrawerItemWidth + 12.dp
 private val HOME_CARD_WIDTH = 150.dp
 private val HOME_SMALL_CARD_WIDTH = 110.dp
 private val LARGE_CARD_WIDTH = 180.dp
@@ -540,7 +541,7 @@ private fun SideMenu(
                     Modifier
                         .fillMaxHeight()
                         .background(if (open) colors.surface else colors.surface.copy(alpha = 0.35f))
-                        .padding(horizontal = 12.dp, vertical = 32.dp)
+                        .padding(vertical = 32.dp)
                         .onFocusChanged {
                             focus.menuHasFocus = it.hasFocus
                             if (!it.hasFocus) focusedItem = null
@@ -575,6 +576,9 @@ private fun SideMenu(
                             Modifier
                                 .focusRequester(focus.menuItems.getValue(item))
                                 .onFocusChanged { if (it.isFocused) focusedItem = item },
+                        // Square bars across the whole menu, without zoom.
+                        shape = NavigationDrawerItemDefaults.shape(RectangleShape),
+                        scale = NavigationDrawerItemDefaults.scale(focusedScale = 1f),
                         colors =
                             NavigationDrawerItemDefaults.colors(
                                 contentColor = colors.onSurface,
