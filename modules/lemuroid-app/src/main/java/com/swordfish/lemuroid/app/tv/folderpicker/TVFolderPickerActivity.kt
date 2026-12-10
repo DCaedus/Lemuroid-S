@@ -1,8 +1,10 @@
 package com.swordfish.lemuroid.app.tv.folderpicker
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -10,6 +12,7 @@ import android.os.storage.StorageManager
 import android.os.storage.StorageVolume
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +30,7 @@ import androidx.compose.material.icons.filled.Storage
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,6 +42,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.swordfish.lemuroid.R
@@ -53,11 +58,30 @@ import java.io.File
  * storage, USB drives...), then their folders; Back goes up a folder.
  */
 class TVFolderPickerActivity : BaseTVActivity() {
+    // Bumped when the storage permission is granted, so the lists are read again.
+    private var permissionVersion by mutableIntStateOf(0)
+
+    private val storagePermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) permissionVersion++ else finish()
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Browsing storage needs the storage permission (the main screen asks for it only on TVs
+        // without Android's folder picker).
+        val granted =
+            ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) ==
+                PackageManager.PERMISSION_GRANTED
+        if (!granted &&
+            Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q
+        ) {
+            storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
         setContent {
             TVAppTheme {
                 FolderPicker(
+                    permissionVersion = permissionVersion,
                     onChoose = { folder ->
                         setResult(
                             Activity.RESULT_OK,
@@ -83,6 +107,7 @@ private class PickerEntry(
 
 @Composable
 private fun FolderPicker(
+    permissionVersion: Int,
     onChoose: (File) -> Unit,
     onCancel: () -> Unit,
 ) {
@@ -96,7 +121,7 @@ private fun FolderPicker(
     }
 
     val entries =
-        remember(current) {
+        remember(current, permissionVersion) {
             if (current == null) {
                 storageVolumes(context)
             } else {
