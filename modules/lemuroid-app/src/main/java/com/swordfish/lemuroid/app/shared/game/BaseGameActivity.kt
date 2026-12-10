@@ -196,9 +196,16 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     @Composable
     abstract fun GameScreen(viewModel: BaseGameScreenViewModel)
 
-    /** What Back does while playing: phones close the game; TVs open the menu instead. */
-    protected open fun onBackInGame() {
-        baseGameScreenViewModel.requestFinish()
+    /**
+     * Lemuroid-S: Back while playing opens the in-game menu (which has Quit) instead of closing the
+     * game straight away; while the game is still loading, it leaves.
+     */
+    private fun onBackInGame() {
+        if (baseGameScreenViewModel.isLoading()) {
+            baseGameScreenViewModel.requestFinish()
+        } else {
+            baseGameScreenViewModel.showMenu()
+        }
     }
 
     private fun initialiseFlows() {

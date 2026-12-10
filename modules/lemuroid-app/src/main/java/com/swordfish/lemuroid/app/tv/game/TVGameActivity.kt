@@ -21,12 +21,6 @@ class TVGameActivity : BaseGameActivity() {
         initializeFlows()
     }
 
-    // Lemuroid-S: on a TV, Back (remote or controller) opens the in-game menu instead of closing the
-    // game straight away; the menu has Quit.
-    override fun onBackInGame() {
-        baseGameScreenViewModel.showMenu()
-    }
-
     // The remote's Menu key and a controller's Home/Mode button open the in-game menu, unless the game
     // uses that button.
     override fun onKeyUp(
