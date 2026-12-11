@@ -170,6 +170,7 @@
     <string name="select_roms_folder">בחירת תיקיית ROM</string>
     <string name="folder_option_main">תיקיית Lemuroid-S</string>
     <string name="folder_option_custom">בחירת תיקייה אחרת…</string>
+    <string name="roms_option_custom">תיקייה מותאמת אישית</string>
     <string name="roms_option_main">תיקיית Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="import_saves_confirm_title">ייבוא שמירות מאמולטורים אחרים</string>
     <string name="import_saves_confirm_warning">שמירות קיימות של Lemuroid-S עלולות להידרס.</string>

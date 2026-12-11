@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -114,6 +115,8 @@ fun LemuroidSettingsList(
     itemLeading: (@Composable (Int) -> Unit)? = null,
     /** Lemuroid-S: shown at the top of the dialog, above the choices (e.g. a warning). */
     dialogHeader: (@Composable () -> Unit)? = null,
+    /** Lemuroid-S: a second, smaller line under an item's name (e.g. the chosen folder). */
+    itemSubtitles: List<String?>? = null,
 ) {
     if (state.value >= items.size) {
         throw IndexOutOfBoundsException("Current value for $title list setting cannot be grater than items size")
@@ -123,7 +126,13 @@ fun LemuroidSettingsList(
 
     val safeSubtitle =
         if (state.value >= 0 && useSelectedValueAsSubtitle) {
-            { Text(text = items[state.value], maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            {
+                Text(
+                    text = itemSubtitles?.getOrNull(state.value) ?: items[state.value],
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         } else {
             subtitle
         }
@@ -195,7 +204,7 @@ fun LemuroidSettingsList(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .height(56.dp)
+                                .heightIn(min = 56.dp)
                                 .selectable(
                                     role = Role.RadioButton,
                                     selected = isSelected,
@@ -214,11 +223,18 @@ fun LemuroidSettingsList(
                             Spacer(modifier = Modifier.size(16.dp))
                             it(index)
                         }
-                        Text(
-                            text = item,
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.padding(start = 16.dp),
-                        )
+                        Column(modifier = Modifier.padding(start = 16.dp)) {
+                            Text(text = item, style = MaterialTheme.typography.bodyLarge)
+                            itemSubtitles?.getOrNull(index)?.let {
+                                Text(
+                                    text = it,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
                     }
                 }
             }

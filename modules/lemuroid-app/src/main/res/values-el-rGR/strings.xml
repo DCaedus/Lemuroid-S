@@ -223,6 +223,7 @@
     <string name="select_roms_folder">Επιλογή φακέλου ROM</string>
     <string name="folder_option_main">Φάκελος Lemuroid-S</string>
     <string name="folder_option_custom">Επιλογή άλλου φακέλου…</string>
+    <string name="roms_option_custom">Προσαρμοσμένος φάκελος</string>
     <string name="roms_option_main">Φάκελος Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="import_saves_confirm_title">Εισαγωγή αποθηκεύσεων από άλλους εξομοιωτές</string>
     <string name="import_saves_confirm_warning">Υπάρχουσες αποθηκεύσεις του Lemuroid-S μπορεί να αντικατασταθούν.</string>

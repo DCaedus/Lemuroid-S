@@ -217,6 +217,7 @@
     <string name="select_roms_folder">Valitse ROM-kansio</string>
     <string name="folder_option_main">Lemuroid-S-kansio</string>
     <string name="folder_option_custom">Valitse toinen kansio…</string>
+    <string name="roms_option_custom">Oma kansio</string>
     <string name="roms_option_main">Lemuroid-S-kansio (Lemuroid-S/ROMS)</string>
     <string name="import_saves_confirm_title">Tuo tallennuksia muista emulaattoreista</string>
     <string name="import_saves_confirm_warning">Lemuroid-S:n nykyiset tallennukset voidaan korvata.</string>

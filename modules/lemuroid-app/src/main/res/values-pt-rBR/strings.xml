@@ -223,6 +223,7 @@
     <string name="select_roms_folder">Selecionar pasta de ROMs</string>
     <string name="folder_option_main">Pasta Lemuroid-S</string>
     <string name="folder_option_custom">Escolher outra pasta…</string>
+    <string name="roms_option_custom">Pasta personalizada</string>
     <string name="roms_option_main">Pasta Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="import_saves_confirm_title">Importar saves de outros emuladores</string>
     <string name="import_saves_confirm_warning">Saves existentes do Lemuroid-S podem ser substituídos.</string>

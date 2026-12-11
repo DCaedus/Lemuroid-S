@@ -182,7 +182,7 @@ fun DownloadsScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            LemuroidCardSettingsGroup {
+            LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.downloads_action)) }) {
                 CheckRow(stringResource(R.string.downloads_covers), null, covers) { covers = !covers }
                 CheckRow(stringResource(R.string.downloads_cheats), null, cheats) { cheats = !cheats }
                 LemuroidSettingsMenuLink(

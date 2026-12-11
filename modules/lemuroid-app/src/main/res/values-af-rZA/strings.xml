@@ -60,6 +60,7 @@
     <string name="select_roms_folder">Kies ROM-vouer</string>
     <string name="folder_option_main">Lemuroid-S-vouer</string>
     <string name="folder_option_custom">Kies \'n ander vouer…</string>
+    <string name="roms_option_custom">Eie vouer</string>
     <string name="roms_option_main">Lemuroid-S-vouer (Lemuroid-S/ROMS)</string>
     <string name="import_saves_confirm_title">Voer gestoorde speletjies van ander emulators in</string>
     <string name="import_saves_confirm_warning">Bestaande gestoorde speletjies in Lemuroid-S kan oorskryf word.</string>

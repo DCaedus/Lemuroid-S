@@ -61,6 +61,8 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
         )
         LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.display_filter)) }) {
             SettingsRadioRows(state = globalState, items = filterNames)
+        }
+        LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.shader_filter_names_hd)) }) {
             // The HD mode quality is used (and can be changed) while HD mode is the chosen filter.
             LemuroidSettingsSlider(
                 enabled = filterValues.getOrNull(globalState.value) == SettingsManager.HD_FILTER,

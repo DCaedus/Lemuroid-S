@@ -228,6 +228,7 @@
     <string name="select_roms_folder">Seleziona la cartella delle ROM</string>
     <string name="folder_option_main">Cartella Lemuroid-S</string>
     <string name="folder_option_custom">Scegli un\'altra cartella…</string>
+    <string name="roms_option_custom">Cartella personalizzata</string>
     <string name="roms_option_main">Cartella Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="import_saves_confirm_title">Importa salvataggi da altri emulatori</string>
     <string name="import_saves_confirm_warning">I salvataggi esistenti di Lemuroid-S potrebbero essere sovrascritti.</string>

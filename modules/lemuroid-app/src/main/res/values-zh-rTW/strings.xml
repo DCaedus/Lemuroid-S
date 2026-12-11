@@ -208,6 +208,7 @@
     <string name="select_roms_folder">選擇 ROM 資料夾</string>
     <string name="folder_option_main">Lemuroid-S 資料夾</string>
     <string name="folder_option_custom">選擇其他資料夾…</string>
+    <string name="roms_option_custom">自訂資料夾</string>
     <string name="roms_option_main">Lemuroid-S 資料夾（Lemuroid-S/ROMS）</string>
     <string name="import_saves_confirm_title">從其他模擬器匯入存檔</string>
     <string name="import_saves_confirm_warning">現有的 Lemuroid-S 存檔可能會被覆寫。</string>

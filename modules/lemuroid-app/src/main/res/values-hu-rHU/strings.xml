@@ -92,6 +92,7 @@
     <string name="select_roms_folder">ROM-mappa kiválasztása</string>
     <string name="folder_option_main">Lemuroid-S mappa</string>
     <string name="folder_option_custom">Másik mappa választása…</string>
+    <string name="roms_option_custom">Egyéni mappa</string>
     <string name="roms_option_main">Lemuroid-S mappa (Lemuroid-S/ROMS)</string>
     <string name="import_saves_confirm_title">Mentések importálása más emulátorokból</string>
     <string name="import_saves_confirm_warning">A meglévő Lemuroid-S mentések felülíródhatnak.</string>

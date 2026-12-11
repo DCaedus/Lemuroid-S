@@ -136,11 +136,18 @@ fun RomsFolderSettings(
         )
 
     val isCustom = values.getOrNull(location.value) == RomsFolder.LOCATION_CUSTOM
+    val customName = currentCustomFolderName?.takeIf { isCustom }
     val items =
         listOf(
             stringResource(R.string.roms_option_main),
-            // The chosen folder's name; picking it again chooses another one.
-            currentCustomFolderName?.takeIf { isCustom } ?: stringResource(R.string.folder_option_custom),
+            // "Custom folder" over the chosen folder's name; picking it again chooses another one.
+            if (customName !=
+                null
+            ) {
+                stringResource(R.string.roms_option_custom)
+            } else {
+                stringResource(R.string.folder_option_custom)
+            },
         )
 
     LemuroidSettingsList(
@@ -148,6 +155,7 @@ fun RomsFolderSettings(
         state = location,
         title = { Text(text = stringResource(R.string.select_roms_folder)) },
         items = items,
+        itemSubtitles = listOf(null, customName),
         onItemSelected = { index, _ ->
             when (values[index]) {
                 RomsFolder.LOCATION_MAIN -> scope.launch { useMainRomsFolder(context) }
