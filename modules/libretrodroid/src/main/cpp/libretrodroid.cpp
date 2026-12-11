@@ -792,6 +792,9 @@ void LibretroDroid::step() {
 
         showNewPicture = stepStart - lastFastForwardPicture >= FAST_FORWARD_PICTURE_INTERVAL;
         if (showNewPicture) lastFastForwardPicture = stepStart;
+    } else {
+        // The next fast-forward measures its speed afresh (another scene, or another game).
+        fastForwardRunSeconds = 0.0;
     }
     const uint32_t picturesBefore = newPictures.load();
     keptSkippedPicture = false;
@@ -1022,12 +1025,15 @@ void LibretroDroid::resetCheat() {
     std::lock_guard<std::mutex> lock(coreLock);
 
     core->retro_cheat_reset();
+    cheatCodes.clear();
 }
 
 void LibretroDroid::setCheat(unsigned index, bool enabled, const std::string& code) {
     std::lock_guard<std::mutex> lock(coreLock);
 
-    core->retro_cheat_set(index, enabled, code.c_str());
+    auto& stored = cheatCodes[index];
+    stored = code;
+    core->retro_cheat_set(index, enabled, stored.c_str());
 }
 
 bool LibretroDroid::requiresVideoRefresh() const {

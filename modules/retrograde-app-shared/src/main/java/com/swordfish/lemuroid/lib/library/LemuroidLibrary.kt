@@ -38,9 +38,11 @@ import com.swordfish.lemuroid.lib.storage.StorageProvider
 import com.swordfish.lemuroid.lib.storage.StorageProviderRegistry
 import com.swordfish.lemuroid.lib.storage.local.DocumentFileParser
 import dagger.Lazy
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapConcat
@@ -103,7 +105,8 @@ class LemuroidLibrary(
                     val score =
                         byRomName[game.systemId to game.fileName.lowercase(Locale.US)]
                             ?: byName[game.systemId to game.title.lowercase(Locale.US)]
-                    if (score != game.score) retrogradedb.gameDao().updateScore(game.id, score)
+                    // No match keeps the score the scan found (e.g. by CRC for a renamed file).
+                    if (score != null && score != game.score) retrogradedb.gameDao().updateScore(game.id, score)
                 }
             }
         }
@@ -158,10 +161,14 @@ class LemuroidLibrary(
     private suspend fun indexProviders(startedAtMs: Long) {
         val gameMetadata = gameMetadataProvider.get()
         val enabledProviders = storageProviderRegistry.get().enabledProviders
+        // Lemuroid-S: a folder that couldn't be read is reported after the files that were found are
+        // added (otherwise the last batch would be dropped), and still stops the removal of games.
+        val listingErrors = mutableListOf<Throwable>()
         enabledProviders
             .asFlow()
-            .flatMapConcat { indexSingleProvider(it, startedAtMs, gameMetadata) }
+            .flatMapConcat { indexSingleProvider(it, startedAtMs, gameMetadata, listingErrors) }
             .collect()
+        listingErrors.firstOrNull()?.let { throw it }
     }
 
     @OptIn(FlowPreview::class)
@@ -169,10 +176,14 @@ class LemuroidLibrary(
         provider: StorageProvider,
         startedAtMs: Long,
         gameMetadata: GameMetadataProvider,
+        listingErrors: MutableList<Throwable>,
     ): Flow<Unit> =
         provider
             .listBaseStorageFiles()
-            .flatMapConcat { StorageFilesMerger.mergeDataFiles(provider, it).asFlow() }
+            .catch {
+                if (it is CancellationException) throw it
+                listingErrors.add(it)
+            }.flatMapConcat { StorageFilesMerger.mergeDataFiles(provider, it).asFlow() }
             .batchWithSizeAndTime(MAX_BUFFER_SIZE, MAX_TIME)
             .flatMapMerge { processBatch(it, provider, startedAtMs, gameMetadata) }
 

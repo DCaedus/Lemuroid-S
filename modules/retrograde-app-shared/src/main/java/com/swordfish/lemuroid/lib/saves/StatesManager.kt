@@ -135,6 +135,9 @@ class StatesManager(
                     val metadata =
                         it.read(metadataName(fileName))?.data?.let { data -> decodeMetadata(data) }
                             ?: SaveState.Metadata(0, statesVersion(game, coreName), coreName)
+                    // States are kept per system: one made by another core (e.g. after switching the
+                    // system's core) can't be loaded by this one, and some cores crash trying.
+                    if (metadata.coreName != null && metadata.coreName != coreName) return@safely null
                     SaveState(raw, metadata)
                 }
             }

@@ -68,6 +68,7 @@ void Environment::deinitialize() {
 
     rumbleStates.fill(libretrodroid::RumbleState {});
 
+    std::lock_guard<std::mutex> lock(joypadButtonsLock);
     joypadButtons.clear();
 }
 
@@ -243,6 +244,7 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
         case RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS: {
             LOGD("Called SET_INPUT_DESCRIPTORS");
             // Lemuroid-S: kept so the app can pick a layout for the game (arcade: 4 or 6 buttons).
+            std::lock_guard<std::mutex> lock(joypadButtonsLock);
             joypadButtons.clear();
             auto descriptors = static_cast<const struct retro_input_descriptor*>(data);
             for (auto d = descriptors; d != nullptr && d->description != nullptr; d++) {
@@ -493,7 +495,8 @@ const std::vector<std::vector<struct Controller>> &Environment::getControllers()
     return controllers;
 }
 
-const std::vector<unsigned> &Environment::getJoypadButtons() const {
+std::vector<unsigned> Environment::getJoypadButtons() const {
+    std::lock_guard<std::mutex> lock(joypadButtonsLock);
     return joypadButtons;
 }
 

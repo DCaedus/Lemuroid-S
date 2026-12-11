@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 #include <unordered_set>
+#include <unordered_map>
 #include <mutex>
 #include <memory>
 #include <optional>
@@ -214,6 +215,9 @@ private:
     bool dirtyVideo = false;
 
     std::mutex coreLock;
+
+    // Lemuroid-S: cheat codes stay alive while set (cores may keep the pointer they are given).
+    std::unordered_map<unsigned, std::string> cheatCodes;
 
     std::unique_ptr<Core> core;
     std::unique_ptr<Audio> audio;

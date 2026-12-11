@@ -159,7 +159,13 @@ class DocumentFolder(
             return
         }
         val tempUri = write(tempName, data, null)
-        deleteFile(existing.uri)
+        if (!deleteFile(existing.uri)) {
+            // The old file stays (a rename would get another name, e.g. "Game (1).srm", never read):
+            // write over it, then drop the temporary copy.
+            write(name, data, existing)
+            deleteFile(tempUri)
+            return
+        }
         val renamed = runCatching { DocumentsContract.renameDocument(contentResolver, tempUri, name) }.getOrNull()
         if (renamed == null) {
             // This storage can't rename files: write the file itself, then drop the temporary copy.

@@ -190,19 +190,23 @@ class GLRetroView(
 
     fun sendKeyEvent(action: Int, keyCode: Int, port: Int = 0) {
         val remap = buttonRemaps[port]
-        if (remap == null || !remap.containsKey(keyCode)) {
+        if (remap == null) {
             queueEvent { LibretroDroid.onKeyEvent(port, action, keyCode) }
             return
         }
-        val target = remap[keyCode] ?: return
-        // Two buttons can be remapped to the same one: it's pressed while either is held, and only
-        // released when both are (key repeats don't count twice).
+        // A button that isn't remapped presses itself (and is counted, since a remapped one can
+        // press it too).
+        val target = if (remap.containsKey(keyCode)) remap[keyCode] ?: return else keyCode
+        // Two buttons can press the same one: it's pressed while either is held, and only released
+        // when both are (key repeats don't count twice).
         synchronized(remappedHeld) {
             val holders = remappedHeld.getOrPut(port to target) { HashSet() }
             if (action == KeyEvent.ACTION_DOWN) {
                 if (!holders.add(keyCode) || holders.size > 1) return
             } else {
-                if (!holders.remove(keyCode) || holders.isNotEmpty()) return
+                // A release nobody tracked (pressed before the remaps changed) still lets go.
+                holders.remove(keyCode)
+                if (holders.isNotEmpty()) return
             }
         }
         queueEvent { LibretroDroid.onKeyEvent(port, action, target) }
