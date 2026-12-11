@@ -139,8 +139,9 @@ class ChannelHandler(
     }
 
     private suspend fun getChannelEntry(game: Game): ChannelEntry {
+        // A custom cover is served to the launcher by the app (it can't read the app's files).
         val artworkUrl =
-            game.customCoverUri
+            game.customCoverUri?.let { PlaceholderPosterProvider.customPosterUri(appContext, game, it)?.toString() }
                 ?: CoverUrls.candidates(appContext, game).firstOrNull { url ->
                     runCatching { thumbnailsApi.thumbnailExists(url).isSuccessful }.getOrDefault(false)
                 }

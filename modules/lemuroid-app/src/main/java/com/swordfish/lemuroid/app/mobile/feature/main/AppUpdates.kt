@@ -17,7 +17,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -29,15 +28,23 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 /** Lemuroid-S: asks the update dialog to check GitHub now (Settings > Check for updates). */
 object AppUpdateRequests {
     val manualCheck = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    // The dialogs' state and the download live with the app, not the screen: rotating the phone (or
+    // the screen being recreated) doesn't cancel a download.
+    internal var state by mutableStateOf<UpdateState>(UpdateState.Idle)
+    internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 }
 
-private sealed interface UpdateState {
+internal sealed interface UpdateState {
     data object Idle : UpdateState
 
     data class Available(
@@ -53,6 +60,12 @@ private sealed interface UpdateState {
         val release: AppUpdater.Release,
         val progress: Float?,
     ) : UpdateState
+
+    /** Downloaded ([apk] null: it failed): the screen in front opens the installer (or the release page). */
+    data class Downloaded(
+        val release: AppUpdater.Release,
+        val apk: java.io.File?,
+    ) : UpdateState
 }
 
 /**
@@ -66,8 +79,7 @@ fun AppUpdateDialogs() {
     val updater = remember { AppUpdater(context.applicationContext) }
     if (!updater.isSupported) return
 
-    val scope = rememberCoroutineScope()
-    var state by remember { mutableStateOf<UpdateState>(UpdateState.Idle) }
+    var state by AppUpdateRequests::state
 
     LaunchedEffect(Unit) {
         updater.checkIfDue()?.let { state = UpdateState.Available(it) }
@@ -91,19 +103,25 @@ fun AppUpdateDialogs() {
 
     fun startDownload(release: AppUpdater.Release) {
         state = UpdateState.Downloading(release, null)
-        scope.launch {
+        AppUpdateRequests.scope.launch {
             val apk =
                 updater.download(release) { progress ->
-                    state = UpdateState.Downloading(release, progress)
+                    AppUpdateRequests.state = UpdateState.Downloading(release, progress)
                 }
-            state = UpdateState.Idle
-            val installed =
-                apk != null &&
-                    runCatching { context.startActivity(updater.installIntent(apk)) }.isSuccess
-            if (!installed) {
-                Toast.makeText(context, R.string.update_download_failed, Toast.LENGTH_LONG).show()
-                openReleasePage(context, updater, release)
-            }
+            AppUpdateRequests.state = UpdateState.Downloaded(release, apk)
+        }
+    }
+
+    // Handled once, by the screen in front when the download ends (or the next one shown).
+    val downloaded = state as? UpdateState.Downloaded
+    LaunchedEffect(downloaded) {
+        if (downloaded == null || AppUpdateRequests.state != downloaded) return@LaunchedEffect
+        AppUpdateRequests.state = UpdateState.Idle
+        val apk = downloaded.apk
+        val installed = apk != null && runCatching { context.startActivity(updater.installIntent(apk)) }.isSuccess
+        if (!installed) {
+            Toast.makeText(context, R.string.update_download_failed, Toast.LENGTH_LONG).show()
+            openReleasePage(context, updater, downloaded.release)
         }
     }
 
@@ -176,7 +194,7 @@ fun AppUpdateDialogs() {
             )
         }
 
-        UpdateState.Idle -> {
+        UpdateState.Idle, is UpdateState.Downloaded -> {
             Unit
         }
     }

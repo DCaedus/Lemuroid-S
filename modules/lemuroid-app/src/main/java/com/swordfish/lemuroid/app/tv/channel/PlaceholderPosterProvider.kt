@@ -5,6 +5,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import com.swordfish.lemuroid.app.shared.covers.CoverUtils
@@ -62,21 +63,78 @@ class PlaceholderPosterProvider : ContentProvider() {
 
     companion object {
         private const val SIZE_PX = 512
-        private val FILE_NAME = Regex("""\d+\.png""")
+        private val FILE_NAME = Regex("""\d+(-c?[0-9a-f]+)?\.png""")
 
         private fun directory(context: Context) = File(context.filesDir, "tv-placeholders").apply { mkdirs() }
 
-        /** Draws (once) the placeholder poster for [game] and returns a uri the TV launcher can read. */
+        private fun uriOf(
+            context: Context,
+            file: File,
+        ): Uri = Uri.parse("content://${context.packageName}.placeholders/${file.name}")
+
+        /** [game]'s poster file named after [tag], with its older posters (other name, other cover) removed. */
+        private fun posterFile(
+            context: Context,
+            game: Game,
+            tag: String,
+            prefix: String = "",
+        ): File {
+            val file = File(directory(context), "${game.id}-$prefix${Integer.toHexString(tag.hashCode())}.png")
+            if (!file.exists()) {
+                directory(context)
+                    .listFiles { f -> f.name == "${game.id}.png" || f.name.startsWith("${game.id}-") }
+                    ?.forEach { it.delete() }
+            }
+            return file
+        }
+
+        /**
+         * Draws the placeholder poster for [game] (again when its name changes) and returns a uri the
+         * TV launcher can read.
+         */
         fun posterUri(
             context: Context,
             game: Game,
         ): Uri {
-            val file = File(directory(context), "${game.id}.png")
+            val file = posterFile(context, game, game.displayName())
             if (!file.exists()) {
                 val bitmap = CoverUtils.getFallbackDrawable(game).toBitmap(SIZE_PX, SIZE_PX)
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
-            return Uri.parse("content://${context.packageName}.placeholders/${file.name}")
+            return uriOf(context, file)
         }
+
+        /**
+         * Lemuroid-S: a custom cover (in the app's files, or a picked image only this app may read) as a
+         * poster the TV launcher can read. Null if the image can't be read.
+         */
+        fun customPosterUri(
+            context: Context,
+            game: Game,
+            coverUri: String,
+        ): Uri? =
+            runCatching {
+                val file = posterFile(context, game, coverUri, prefix = "c")
+                if (!file.exists()) {
+                    val source = Uri.parse(coverUri)
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    context.contentResolver
+                        .openInputStream(
+                            source,
+                        )?.use { BitmapFactory.decodeStream(it, null, bounds) }
+                    var sample = 1
+                    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= SIZE_PX) sample *= 2
+                    val bitmap =
+                        context.contentResolver.openInputStream(source)?.use {
+                            BitmapFactory.decodeStream(
+                                it,
+                                null,
+                                BitmapFactory.Options().apply { inSampleSize = sample },
+                            )
+                        } ?: return@runCatching null
+                    file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                }
+                uriOf(context, file)
+            }.getOrNull()
     }
 }

@@ -370,7 +370,8 @@ private fun TVContent(
     var section by rememberSaveable { mutableStateOf(startSection(context)) }
     var confirmExit by remember { mutableStateOf(false) }
     var openSystem by rememberSaveable { mutableStateOf<String?>(null) }
-    var optionsFor by remember { mutableStateOf<Game?>(null) }
+    // Kept when the app is closed in the background (e.g. while the cover picker is open).
+    var optionsFor by rememberSaveable { mutableStateOf<Game?>(null) }
 
     val focus = remember { TVFocus() }
 
