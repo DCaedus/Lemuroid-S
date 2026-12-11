@@ -479,6 +479,7 @@
     <string name="tv_search_hint">Cerca jocs</string>
     <plurals name="tv_games_count">
         <item quantity="one">%1$d joc</item>
+        <item quantity="many">%1$d jocs</item>
         <item quantity="other">%1$d jocs</item>
     </plurals>
 </resources>

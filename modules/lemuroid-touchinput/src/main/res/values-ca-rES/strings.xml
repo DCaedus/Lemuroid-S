@@ -2,4 +2,5 @@
 <resources>
     <string name="touch_customize_button_done">Fet</string>
     <string name="touch_customize_button_reset">Reinicia</string>
+    <string name="touch_customize_info">Arrossega i pessiga els controls per canviar-ne la posició i la mida</string>
 </resources>

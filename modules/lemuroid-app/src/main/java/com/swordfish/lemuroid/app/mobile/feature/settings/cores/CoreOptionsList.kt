@@ -82,7 +82,7 @@ fun CoreOptionsList(
 
     if (confirmResetAll) {
         ResetDialog(
-            message = context.getString(R.string.core_settings_reset_all_message, coreID.coreDisplayName),
+            message = stringResource(R.string.core_settings_reset_all_message, coreID.coreDisplayName),
             onDismiss = { confirmResetAll = false },
             onConfirm = {
                 confirmResetAll = false

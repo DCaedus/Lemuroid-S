@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>    <string name="touch_customize_button_done">Klaar</string>
     <string name="touch_customize_button_reset">Herstel</string>
+    <string name="touch_customize_info">Sleep en knyp die kontroles om posisie en grootte te verander</string>
 </resources>

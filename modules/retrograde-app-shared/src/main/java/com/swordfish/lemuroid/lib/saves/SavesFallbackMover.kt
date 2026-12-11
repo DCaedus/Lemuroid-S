@@ -35,7 +35,10 @@ class SavesFallbackMover(
                     gameDao
                         .selectByFileStem(stem)
                         .filter { it.fileName.substringBeforeLast(".") == stem }
-                        .forEach { savesManager.moveFallbackToFolder(it) }
+                        // Games of different systems can share a name: whose save it is can't be told,
+                        // so it stays until one of them is played (which then takes it).
+                        .singleOrNull()
+                        ?.let { savesManager.moveFallbackToFolder(it) }
                 }.onFailure { Timber.w(it, "Could not move save $stem") }
             }
 
@@ -57,7 +60,8 @@ class SavesFallbackMover(
                         gameDao
                             .selectByFileStem(stem)
                             .filter { it.fileName.substringBeforeLast(".") == stem }
-                            .forEach { statesManager.moveFallbackToFolder(it, coreFolder.name) }
+                            .singleOrNull()
+                            ?.let { statesManager.moveFallbackToFolder(it, coreFolder.name) }
                     }.onFailure { Timber.w(it, "Could not move states of $stem") }
                 }
             }

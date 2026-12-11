@@ -491,7 +491,6 @@
     <plurals name="tv_games_count">
         <item quantity="one">משחק אחד</item>
         <item quantity="two">%1$d משחקים</item>
-        <item quantity="many">%1$d משחקים</item>
         <item quantity="other">%1$d משחקים</item>
     </plurals>
 </resources>

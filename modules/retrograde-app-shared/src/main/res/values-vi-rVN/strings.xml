@@ -151,4 +151,21 @@
     <string name="value_resolution_native_480p">Gốc (480p)</string>
     <string name="setting_citra_shader_cache">Bộ nhớ đệm shader</string>
     <string name="setting_neocd_loadskip">Bỏ qua tải CD</string>
+    <string name="controller_dualshock">DualShock</string>
+    <string name="setting_mupen64plus_43screensize">Kích thước màn hình 4:3</string>
+    <string name="setting_mupen64plus_cpucore">Biên dịch động</string>
+    <string name="setting_ppsspp_cpu_core">Biên dịch động</string>
+    <string name="setting_ppsspp_internal_resolution">Độ phân giải</string>
+    <string name="setting_melonds_jit_enable">Biên dịch động</string>
+    <string name="setting_citra_resolution_factor">Tỷ lệ độ phân giải</string>
+    <string name="value_stella_filter_svideo">S-Video</string>
+    <string name="value_stella_filter_rgb">RGB</string>
+    <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
+    <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
+    <string name="value_mupen64plus_cpucore_dynamicrecompiler">Biên dịch động</string>
+    <string name="value_mupen64plus_cpucore_pureinterpreter">Trình thông dịch thuần</string>
+    <string name="value_mupen64plus_cpucore_cachedinterpreter">Trình thông dịch có bộ nhớ đệm</string>
+    <string name="value_ppsspp_cpu_core_jit">JIT</string>
+    <string name="value_ppsspp_cpu_core_irjit">IR JIT</string>
+    <string name="value_ppsspp_cpu_core_interpreter">Trình thông dịch</string>
 </resources>

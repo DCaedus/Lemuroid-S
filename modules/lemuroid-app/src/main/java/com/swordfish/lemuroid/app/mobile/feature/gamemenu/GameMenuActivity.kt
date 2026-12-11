@@ -2,6 +2,7 @@
 
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
@@ -391,6 +392,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     // press that opened the menu (from the game, or held into the menu) is not one.
     private var menuKeyPressed = false
 
+    @SuppressLint("RestrictedApi") // a false positive: overriding Activity.dispatchKeyEvent
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) menuKeyPressed = true

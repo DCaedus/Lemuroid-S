@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>    <string name="touch_customize_button_done">Kész</string>
     <string name="touch_customize_button_reset">Visszaállítás</string>
+    <string name="touch_customize_info">Húzd és csípd össze a vezérlőket a hely és a méret módosításához</string>
 </resources>

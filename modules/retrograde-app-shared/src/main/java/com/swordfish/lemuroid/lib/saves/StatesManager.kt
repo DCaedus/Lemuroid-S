@@ -206,12 +206,6 @@ class StatesManager(
         coreName: String,
     ): File = File(File(directoriesManager.getStatesDirectory(), coreName), fileName)
 
-    /** All state file names Lemuroid-S uses for [game] (auto save, slots, and their metadata). */
-    private fun allStateFileNames(game: Game): List<String> {
-        val states = listOf(getAutoSaveFileName(game)) + (0 until MAX_STATES).map { getSlotSaveFileName(game, it) }
-        return states.flatMap { listOf(it, metadataName(it)) }
-    }
-
     /**
      * Moves [game]'s states left in app storage into [folder] (unless the folder's copy is clearly newer),
      * then deletes them from app storage.
@@ -221,19 +215,29 @@ class StatesManager(
         coreName: String,
         folder: ExternalSavesStorage.SaveFolder,
     ) {
-        val files = allStateFileNames(game).map { getFallbackStateFile(it, coreName) }.filter { it.exists() }
-        if (files.isEmpty()) return
-        val folderTimes = folder.lastModifiedTimes()
-        for (file in files) {
-            val folderTime = folderTimes[file.name]
+        val states = (listOf(getAutoSaveFileName(game)) + (0 until MAX_STATES).map { getSlotSaveFileName(game, it) })
+        val folderTimes by lazy { folder.lastModifiedTimes() }
+        for (name in states) {
+            val file = getFallbackStateFile(name, coreName)
+            val metadataFile = getFallbackStateFile(metadataName(name), coreName)
+            if (!file.exists() && !metadataFile.exists()) continue
+            val folderTime = folderTimes[name]
             // The copy in app storage exists because a write to the folder failed: it wins unless the
-            // folder's copy is clearly newer.
+            // folder's copy is clearly newer. A state and its metadata move together, and the state is
+            // written in the folder's format (RetroArch's rzip).
             if (file.length() > 0 &&
                 (folderTime == null || folderTime <= file.lastModified() + SavesManager.SYNC_TOLERANCE_MS)
             ) {
-                folder.write(file.name, file.readBytes())
+                val raw = RetroArchStates.decode(file.readBytes())
+                if (raw != null) {
+                    val metadata =
+                        metadataFile.takeIf { it.exists() }?.readBytes()?.let { decodeMetadata(it) }
+                            ?: SaveState.Metadata(0, statesVersion(game, coreName), coreName)
+                    writeToFolder(folder, name, raw, metadata)
+                }
             }
             file.delete()
+            metadataFile.delete()
         }
     }
 

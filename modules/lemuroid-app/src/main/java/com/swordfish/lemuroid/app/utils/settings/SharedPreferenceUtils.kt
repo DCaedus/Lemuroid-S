@@ -3,6 +3,8 @@ package com.swordfish.lemuroid.app.utils.settings
 import android.content.SharedPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 
 fun SharedPreferences.safeGetInt(
     key: String,
@@ -46,11 +48,12 @@ internal fun FollowPreference(
     key: String,
     reload: () -> Unit,
 ) {
+    val currentReload by rememberUpdatedState(reload)
     DisposableEffect(preferences, key) {
         // Kept here: preferences hold their listeners weakly.
         val listener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, changed ->
-                if (changed == null || changed == key) reload()
+                if (changed == null || changed == key) currentReload()
             }
         preferences.registerOnSharedPreferenceChangeListener(listener)
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }

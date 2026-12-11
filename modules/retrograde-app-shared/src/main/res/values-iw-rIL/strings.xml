@@ -154,4 +154,18 @@
     <string name="value_resolution_native_480p">מקורית (480p)</string>
     <string name="setting_citra_shader_cache">מטמון הצללות</string>
     <string name="setting_neocd_loadskip">דילוג על טעינת התקליטור</string>
+    <string name="setting_mupen64plus_cpucore">מהדר דינמי</string>
+    <string name="setting_ppsspp_cpu_core">מהדר דינמי</string>
+    <string name="setting_melonds_jit_enable">מהדר דינמי</string>
+    <string name="setting_citra_resolution_factor">שינוי קנה מידה של רזולוציה</string>
+    <string name="value_stella_filter_svideo">S-Video</string>
+    <string name="value_stella_filter_rgb">RGB</string>
+    <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
+    <string name="value_genesis_plus_gx_blargg_ntsc_filter_rgb">RGB</string>
+    <string name="value_mupen64plus_cpucore_dynamicrecompiler">מהדר דינמי</string>
+    <string name="value_mupen64plus_cpucore_pureinterpreter">מפרש טהור</string>
+    <string name="value_mupen64plus_cpucore_cachedinterpreter">מפרש עם מטמון</string>
+    <string name="value_ppsspp_cpu_core_jit">JIT</string>
+    <string name="value_ppsspp_cpu_core_irjit">IR JIT</string>
+    <string name="value_ppsspp_cpu_core_interpreter">מפרש</string>
 </resources>

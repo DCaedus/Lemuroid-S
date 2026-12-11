@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.saves.SavesMoveWork
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
@@ -125,15 +126,25 @@ fun RomsFolderSettings(
     val values = stringListResource(R.array.pref_key_roms_location_values)
     // A ROMs folder picked before this option existed counts as a custom folder.
     val defaultLocation =
-        remember {
-            if (currentCustomFolderName != null) RomsFolder.LOCATION_CUSTOM else RomsFolder.LOCATION_MAIN
-        }
-    val location =
+        if (currentCustomFolderName != null) RomsFolder.LOCATION_CUSTOM else RomsFolder.LOCATION_MAIN
+    val storedLocation =
         indexPreferenceState(
             com.swordfish.lemuroid.lib.R.string.pref_key_roms_location,
             defaultLocation,
             values,
         )
+    // Only shows the stored choice: it is saved once the folder is in use (useMainRomsFolder, or
+    // RomsFolder.onCustomFolderPicked), so cancelling the folder picker keeps the previous folder.
+    val location =
+        remember(storedLocation) {
+            object : SettingValueState<Int> {
+                override var value: Int
+                    get() = storedLocation.value
+                    set(_) {}
+
+                override fun reset() {}
+            }
+        }
 
     val isCustom = values.getOrNull(location.value) == RomsFolder.LOCATION_CUSTOM
     val customName = currentCustomFolderName?.takeIf { isCustom }

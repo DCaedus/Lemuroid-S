@@ -575,7 +575,9 @@ private fun folderPath(
     val path =
         when (uri.scheme) {
             "content" -> {
-                val id = DocumentsContract.getTreeDocumentId(uri)
+                // Only the phone's storage provider has "volume:path" IDs.
+                if (uri.authority != "com.android.externalstorage.documents") return null
+                val id = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrNull() ?: return null
                 val volume = id.substringBefore(':')
                 val inVolume = id.substringAfter(':', "")
                 if (volume == "primary") inVolume else "${volumeName(context, volume)}/$inVolume"
@@ -587,7 +589,15 @@ private fun folderPath(
                 val other = Regex("^/storage/([^/]+)(/.*)?$").find(full)
                 when {
                     full.startsWith(internal) -> full.removePrefix(internal)
+
+                    full.startsWith("/storage/self/primary") -> full.removePrefix("/storage/self/primary")
+
+                    full.startsWith(
+                        "/storage/emulated/",
+                    ) -> full.removePrefix("/storage/emulated/").substringAfter('/', "")
+
                     other != null -> "${volumeName(context, other.groupValues[1])}${other.groupValues[2]}"
+
                     else -> full
                 }
             }
@@ -622,8 +632,8 @@ private fun RomsSettings(
     val currentDirectoryName =
         remember(state.currentDirectory) {
             runCatching {
-                folderPath(context, Uri.parse(currentDirectory))
-                    ?: MainFolder.displayName(context, Uri.parse(currentDirectory))
+                val uri = Uri.parse(currentDirectory)
+                runCatching { folderPath(context, uri) }.getOrNull() ?: MainFolder.displayName(context, uri)
             }.getOrNull()
         }
 

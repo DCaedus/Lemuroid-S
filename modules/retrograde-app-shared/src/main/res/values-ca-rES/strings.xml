@@ -156,4 +156,16 @@
     <string name="value_resolution_native_480p">Nativa (480p)</string>
     <string name="setting_citra_shader_cache">Memòria cau de shaders</string>
     <string name="setting_neocd_loadskip">Omet la càrrega del CD</string>
+    <string name="setting_mupen64plus_43screensize">Mida de pantalla 4:3</string>
+    <string name="setting_mupen64plus_cpucore">Recompilador dinàmic</string>
+    <string name="setting_ppsspp_cpu_core">Recompilador dinàmic</string>
+    <string name="setting_melonds_jit_enable">Recompilador dinàmic</string>
+    <string name="setting_citra_resolution_factor">Escalat de resolució</string>
+    <string name="value_stella_filter_svideo">S-Video</string>
+    <string name="value_genesis_plus_gx_blargg_ntsc_filter_svideo">S-Video</string>
+    <string name="value_mupen64plus_cpucore_dynamicrecompiler">Recompilador dinàmic</string>
+    <string name="value_mupen64plus_cpucore_pureinterpreter">Intèrpret pur</string>
+    <string name="value_mupen64plus_cpucore_cachedinterpreter">Intèrpret amb memòria cau</string>
+    <string name="value_ppsspp_cpu_core_irjit">IR JIT</string>
+    <string name="value_ppsspp_cpu_core_interpreter">Intèrpret</string>
 </resources>

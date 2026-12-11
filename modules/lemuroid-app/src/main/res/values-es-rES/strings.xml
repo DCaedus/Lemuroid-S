@@ -498,6 +498,7 @@
     <string name="tv_search_hint">Buscar juegos</string>
     <plurals name="tv_games_count">
         <item quantity="one">%1$d juego</item>
+        <item quantity="many">%1$d juegos</item>
         <item quantity="other">%1$d juegos</item>
     </plurals>
 </resources>
