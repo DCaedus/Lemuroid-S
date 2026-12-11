@@ -223,7 +223,7 @@
     <string name="folder_option_main">مجلد Lemuroid-S</string>
     <string name="folder_option_custom">اختر مجلدًا آخر…</string>
     <string name="roms_option_custom">مجلد مخصص</string>
-    <string name="roms_option_main">مجلد Lemuroid-S (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">مجلد Lemuroid-S</string>
     <string name="import_saves_confirm_title">استيراد ملفات الحفظ من محاكيات أخرى</string>
     <string name="import_saves_confirm_warning">قد تُستبدل ملفات حفظ Lemuroid-S الحالية.</string>
     <string name="import_saves_confirm_message">اختر مصدر الاستيراد:</string>

@@ -224,7 +224,7 @@
     <string name="folder_option_main">Lemuroid-S-mappen</string>
     <string name="folder_option_custom">Velg en annen mappe…</string>
     <string name="roms_option_custom">Egen mappe</string>
-    <string name="roms_option_main">Lemuroid-S-mappen (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Lemuroid-S-mappen</string>
     <string name="import_saves_confirm_title">Importer lagrede spill fra andre emulatorer</string>
     <string name="import_saves_confirm_warning">Eksisterende lagrede spill i Lemuroid-S kan bli overskrevet.</string>
     <string name="import_saves_confirm_message">Velg hvor du vil importere fra:</string>

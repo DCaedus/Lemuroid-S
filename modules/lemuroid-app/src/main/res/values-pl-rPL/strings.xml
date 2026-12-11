@@ -224,7 +224,7 @@
     <string name="folder_option_main">Folder Lemuroid-S</string>
     <string name="folder_option_custom">Wybierz inny folder…</string>
     <string name="roms_option_custom">Własny folder</string>
-    <string name="roms_option_main">Folder Lemuroid-S (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Folder Lemuroid-S</string>
     <string name="import_saves_confirm_title">Importuj zapisy z innych emulatorów</string>
     <string name="import_saves_confirm_warning">Istniejące zapisy Lemuroid-S mogą zostać nadpisane.</string>
     <string name="import_saves_confirm_message">Wybierz, skąd importować:</string>

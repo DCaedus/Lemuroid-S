@@ -224,7 +224,7 @@
     <string name="folder_option_main">Lemuroid-S 文件夹</string>
     <string name="folder_option_custom">选择其他文件夹…</string>
     <string name="roms_option_custom">自定义文件夹</string>
-    <string name="roms_option_main">Lemuroid-S 文件夹（Lemuroid-S/ROMS）</string>
+    <string name="roms_option_main">Lemuroid-S 文件夹</string>
     <string name="import_saves_confirm_title">从其他模拟器导入存档</string>
     <string name="import_saves_confirm_warning">现有的 Lemuroid-S 存档可能会被覆盖。</string>
     <string name="import_saves_confirm_message">选择导入来源：</string>

@@ -226,7 +226,7 @@
     <string name="folder_option_main">Папка Lemuroid-S</string>
     <string name="folder_option_custom">Выбрать другую папку…</string>
     <string name="roms_option_custom">Своя папка</string>
-    <string name="roms_option_main">Папка Lemuroid-S (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Папка Lemuroid-S</string>
     <string name="import_saves_confirm_title">Импорт сохранений из других эмуляторов</string>
     <string name="import_saves_confirm_warning">Существующие сохранения Lemuroid-S могут быть перезаписаны.</string>
     <string name="import_saves_confirm_message">Выберите, откуда импортировать:</string>

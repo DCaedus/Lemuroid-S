@@ -224,7 +224,7 @@
     <string name="folder_option_main">Pasta Lemuroid-S</string>
     <string name="folder_option_custom">Escolher outra pasta…</string>
     <string name="roms_option_custom">Pasta personalizada</string>
-    <string name="roms_option_main">Pasta Lemuroid-S (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Pasta Lemuroid-S</string>
     <string name="import_saves_confirm_title">Importar jogos guardados de outros emuladores</string>
     <string name="import_saves_confirm_warning">Os jogos guardados existentes do Lemuroid-S podem ser substituídos.</string>
     <string name="import_saves_confirm_message">Escolha de onde importar:</string>

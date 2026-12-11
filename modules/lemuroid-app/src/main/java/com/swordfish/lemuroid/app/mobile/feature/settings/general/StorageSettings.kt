@@ -155,7 +155,7 @@ fun RomsFolderSettings(
         state = location,
         title = { Text(text = stringResource(R.string.select_roms_folder)) },
         items = items,
-        itemSubtitles = listOf(null, customName),
+        itemSubtitles = listOf(MAIN_ROMS_PATH, customName),
         onItemSelected = { index, _ ->
             when (values[index]) {
                 RomsFolder.LOCATION_MAIN -> scope.launch { useMainRomsFolder(context) }
@@ -171,3 +171,6 @@ suspend fun useMainRomsFolder(context: Context) {
         Toast.makeText(context, R.string.main_folder_required, Toast.LENGTH_LONG).show()
     }
 }
+
+/** Where the Lemuroid-S ROMs folder is, shown under its name. */
+private const val MAIN_ROMS_PATH = "Lemuroid-S/ROMS"

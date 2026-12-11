@@ -225,7 +225,7 @@
     <string name="folder_option_main">Lemuroid-S フォルダ</string>
     <string name="folder_option_custom">別のフォルダを選択…</string>
     <string name="roms_option_custom">任意のフォルダ</string>
-    <string name="roms_option_main">Lemuroid-S フォルダ (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Lemuroid-S フォルダ</string>
     <string name="import_saves_confirm_title">他のエミュレーターからセーブデータをインポート</string>
     <string name="import_saves_confirm_warning">既存の Lemuroid-S のセーブデータが上書きされる場合があります。</string>
     <string name="import_saves_confirm_message">インポート元を選んでください:</string>

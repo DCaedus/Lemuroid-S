@@ -223,7 +223,7 @@
     <string name="folder_option_main">Složka Lemuroid-S</string>
     <string name="folder_option_custom">Vybrat jinou složku…</string>
     <string name="roms_option_custom">Vlastní složka</string>
-    <string name="roms_option_main">Složka Lemuroid-S (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Složka Lemuroid-S</string>
     <string name="import_saves_confirm_title">Importovat uložené hry z jiných emulátorů</string>
     <string name="import_saves_confirm_warning">Stávající uložené hry Lemuroid-S mohou být přepsány.</string>
     <string name="import_saves_confirm_message">Zvolte, odkud importovat:</string>

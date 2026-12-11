@@ -225,7 +225,7 @@
     <string name="folder_option_main">Lemuroid-S-mappen</string>
     <string name="folder_option_custom">Välj en annan mapp…</string>
     <string name="roms_option_custom">Egen mapp</string>
-    <string name="roms_option_main">Lemuroid-S-mappen (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Lemuroid-S-mappen</string>
     <string name="import_saves_confirm_title">Importera sparfiler från andra emulatorer</string>
     <string name="import_saves_confirm_warning">Befintliga sparfiler i Lemuroid-S kan skrivas över.</string>
     <string name="import_saves_confirm_message">Välj var du vill importera från:</string>

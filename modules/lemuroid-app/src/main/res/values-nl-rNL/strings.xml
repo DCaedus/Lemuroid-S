@@ -226,7 +226,7 @@
     <string name="folder_option_main">Lemuroid-S-map</string>
     <string name="folder_option_custom">Andere map kiezen…</string>
     <string name="roms_option_custom">Eigen map</string>
-    <string name="roms_option_main">Lemuroid-S-map (Lemuroid-S/ROMS)</string>
+    <string name="roms_option_main">Lemuroid-S-map</string>
     <string name="import_saves_confirm_title">Opslagbestanden van andere emulators importeren</string>
     <string name="import_saves_confirm_warning">Bestaande opslagbestanden van Lemuroid-S kunnen worden overschreven.</string>
     <string name="import_saves_confirm_message">Kies waarvandaan je wilt importeren:</string>
