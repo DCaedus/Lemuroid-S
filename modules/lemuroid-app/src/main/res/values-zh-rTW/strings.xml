@@ -226,7 +226,8 @@
     <string name="first_launch_setup_message">開始前先完成幾項設定。之後可以在「設定 > 進階設定」中再次開啟。</string>
     <string name="first_launch_setup_step_done">已完成</string>
     <string name="first_launch_setup_not_now">暫時不要</string>
-    <string name="shader_filter_names_hd">高畫質模式</string>
+    <string name="shader_filter_names_hd">高畫質模式（放大）</string>
+    <string name="hd_mode_title">高畫質模式</string>
     <string name="settings_description_tv_first_launch_setup">再次開啟設定精靈：Lemuroid-S 資料夾、ROM 資料夾和匯入存檔</string>
     <string name="tv_setup_title">在這台電視上使用 Lemuroid-S</string>
     <string name="tv_setup_app_folder_message">這台電視沒有資料夾選擇器，因此 Lemuroid-S 會使用自己的資料夾。請將遊戲複製到對應主機的資料夾：</string>

@@ -235,7 +235,8 @@
     <string name="first_launch_setup_message">Määritä muutama asia ennen aloittamista. Voit avata tämän uudelleen kohdasta Asetukset > Edistyneet asetukset.</string>
     <string name="first_launch_setup_step_done">Valmis</string>
     <string name="first_launch_setup_not_now">Ei nyt</string>
-    <string name="shader_filter_names_hd">HD-tila</string>
+    <string name="shader_filter_names_hd">HD-tila (Skaalaus)</string>
+    <string name="hd_mode_title">HD-tila</string>
     <string name="settings_description_tv_first_launch_setup">Avaa käyttöönoton uudelleen: Lemuroid-S-kansio, ROM-kansio ja tallennusten tuonti</string>
     <string name="tv_setup_title">Lemuroid-S tässä televisiossa</string>
     <string name="tv_setup_app_folder_message">Tässä televisiossa ei ole kansionvalitsinta, joten Lemuroid-S käyttää omaa kansiotaan. Kopioi pelisi kunkin konsolin kansioon:</string>

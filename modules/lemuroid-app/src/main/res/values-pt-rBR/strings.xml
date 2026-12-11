@@ -241,7 +241,8 @@
     <string name="first_launch_setup_message">Configure algumas coisas antes de começar. Você pode abrir isto de novo em Configurações > Configurações avançadas.</string>
     <string name="first_launch_setup_step_done">Concluído</string>
     <string name="first_launch_setup_not_now">Agora não</string>
-    <string name="shader_filter_names_hd">Modo HD</string>
+    <string name="shader_filter_names_hd">Modo HD (Upscaling)</string>
+    <string name="hd_mode_title">Modo HD</string>
     <string name="settings_description_tv_first_launch_setup">Abre a configuração de novo: pasta Lemuroid-S, pasta de ROMs e importar saves</string>
     <string name="tv_setup_title">Lemuroid-S nesta TV</string>
     <string name="tv_setup_app_folder_message">Esta TV não tem seletor de pastas, então o Lemuroid-S usa a própria pasta. Copie seus jogos para a pasta de cada console:</string>

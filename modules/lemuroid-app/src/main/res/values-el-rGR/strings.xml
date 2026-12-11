@@ -241,7 +241,8 @@
     <string name="first_launch_setup_message">Ρυθμίστε μερικά πράγματα πριν ξεκινήσετε. Μπορείτε να το ανοίξετε ξανά από Ρυθμίσεις > Σύνθετες ρυθμίσεις.</string>
     <string name="first_launch_setup_step_done">Ολοκληρώθηκε</string>
     <string name="first_launch_setup_not_now">Όχι τώρα</string>
-    <string name="shader_filter_names_hd">Λειτουργία HD</string>
+    <string name="shader_filter_names_hd">Λειτουργία HD (Αναβάθμιση ανάλυσης)</string>
+    <string name="hd_mode_title">Λειτουργία HD</string>
     <string name="settings_description_tv_first_launch_setup">Ανοίγει ξανά τη ρύθμιση: φάκελος Lemuroid-S, φάκελος ROM και εισαγωγή αποθηκεύσεων</string>
     <string name="tv_setup_title">Το Lemuroid-S σε αυτή την τηλεόραση</string>
     <string name="tv_setup_app_folder_message">Αυτή η τηλεόραση δεν έχει επιλογέα φακέλων, οπότε το Lemuroid-S χρησιμοποιεί δικό του φάκελο. Αντιγράψτε τα παιχνίδια σας στον φάκελο κάθε κονσόλας:</string>

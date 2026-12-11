@@ -188,7 +188,8 @@
     <string name="first_launch_setup_message">כדאי להגדיר כמה דברים לפני שמתחילים. אפשר לפתוח את זה שוב דרך הגדרות > הגדרות מתקדמות.</string>
     <string name="first_launch_setup_step_done">בוצע</string>
     <string name="first_launch_setup_not_now">לא עכשיו</string>
-    <string name="shader_filter_names_hd">מצב HD</string>
+    <string name="shader_filter_names_hd">מצב HD (הגדלת רזולוציה)</string>
+    <string name="hd_mode_title">מצב HD</string>
     <string name="settings_description_tv_first_launch_setup">פותח שוב את ההגדרה: תיקיית Lemuroid-S, תיקיית ROM וייבוא שמירות</string>
     <string name="tv_setup_title">Lemuroid-S בטלוויזיה הזו</string>
     <string name="tv_setup_app_folder_message">לטלוויזיה הזו אין בורר תיקיות, ולכן Lemuroid-S משתמש בתיקייה משלו. יש להעתיק את המשחקים לתיקייה של כל קונסולה:</string>

@@ -242,7 +242,8 @@
     <string name="first_launch_setup_message">Ställ in några saker innan du börjar. Du kan öppna detta igen under Inställningar > Avancerade inställningar.</string>
     <string name="first_launch_setup_step_done">Klart</string>
     <string name="first_launch_setup_not_now">Inte nu</string>
-    <string name="shader_filter_names_hd">HD-läge</string>
+    <string name="shader_filter_names_hd">HD-läge (Uppskalning)</string>
+    <string name="hd_mode_title">HD-läge</string>
     <string name="settings_description_tv_first_launch_setup">Öppnar konfigurationen igen: Lemuroid-S-mappen, ROM-mappen och import av sparfiler</string>
     <string name="tv_setup_title">Lemuroid-S på den här tv:n</string>
     <string name="tv_setup_app_folder_message">Den här tv:n saknar mappväljare, så Lemuroid-S använder sin egen mapp. Kopiera dina spel till mappen för varje konsol:</string>

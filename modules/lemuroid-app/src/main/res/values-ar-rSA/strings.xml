@@ -240,7 +240,8 @@
     <string name="first_launch_setup_message">اضبط بعض الأمور قبل أن تبدأ. يمكنك فتح هذا مرة أخرى من الإعدادات > إعدادات متقدمة.</string>
     <string name="first_launch_setup_step_done">تم</string>
     <string name="first_launch_setup_not_now">ليس الآن</string>
-    <string name="shader_filter_names_hd">وضع HD</string>
+    <string name="shader_filter_names_hd">وضع HD (رفع الدقة)</string>
+    <string name="hd_mode_title">وضع HD</string>
     <string name="settings_description_tv_first_launch_setup">يفتح الإعداد مرة أخرى: مجلد Lemuroid-S ومجلد ROM واستيراد ملفات الحفظ</string>
     <string name="tv_setup_title">Lemuroid-S على هذا التلفزيون</string>
     <string name="tv_setup_app_folder_message">لا يحتوي هذا التلفزيون على أداة لاختيار المجلدات، لذا يستخدم Lemuroid-S مجلده الخاص. انسخ ألعابك إلى مجلد كل جهاز:</string>

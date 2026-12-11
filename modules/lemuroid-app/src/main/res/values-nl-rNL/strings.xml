@@ -243,7 +243,8 @@
     <string name="first_launch_setup_message">Stel een paar dingen in voordat je begint. Je kunt dit later opnieuw openen via Instellingen > Geavanceerde instellingen.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Niet nu</string>
-    <string name="shader_filter_names_hd">HD-modus</string>
+    <string name="shader_filter_names_hd">HD-modus (Opschalen)</string>
+    <string name="hd_mode_title">HD-modus</string>
     <string name="settings_description_tv_first_launch_setup">Opent de installatie opnieuw: Lemuroid-S-map, ROM-map en opslagbestanden importeren</string>
     <string name="tv_setup_title">Lemuroid-S op deze tv</string>
     <string name="tv_setup_app_folder_message">Deze tv heeft geen mapkiezer, dus Lemuroid-S gebruikt een eigen map. Kopieer je games naar de map van elke console:</string>

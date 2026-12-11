@@ -242,7 +242,8 @@ $SYSTEMS.
     <string name="first_launch_setup_message">Başlamadan önce birkaç şeyi ayarlayın. Bunu daha sonra Ayarlar > Gelişmiş Ayarlar\'dan yeniden açabilirsiniz.</string>
     <string name="first_launch_setup_step_done">Tamamlandı</string>
     <string name="first_launch_setup_not_now">Şimdi değil</string>
-    <string name="shader_filter_names_hd">HD modu</string>
+    <string name="shader_filter_names_hd">HD modu (Ölçek büyütme)</string>
+    <string name="hd_mode_title">HD modu</string>
     <string name="settings_description_tv_first_launch_setup">Kurulumu yeniden açar: Lemuroid-S klasörü, ROM klasörü ve kayıtları içe aktarma</string>
     <string name="tv_setup_title">Bu TV\'de Lemuroid-S</string>
     <string name="tv_setup_app_folder_message">Bu TV\'de klasör seçici yok, bu yüzden Lemuroid-S kendi klasörünü kullanır. Oyunlarınızı her konsolun klasörüne kopyalayın:</string>

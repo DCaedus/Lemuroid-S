@@ -240,7 +240,8 @@
     <string name="first_launch_setup_message">Před začátkem nastavte pár věcí. Znovu to můžete otevřít v Nastavení > Pokročilé nastavení.</string>
     <string name="first_launch_setup_step_done">Hotovo</string>
     <string name="first_launch_setup_not_now">Teď ne</string>
-    <string name="shader_filter_names_hd">Režim HD</string>
+    <string name="shader_filter_names_hd">Režim HD (Zvětšení)</string>
+    <string name="hd_mode_title">Režim HD</string>
     <string name="settings_description_tv_first_launch_setup">Znovu otevře nastavení: složka Lemuroid-S, složka s ROMy a import uložených her</string>
     <string name="tv_setup_title">Lemuroid-S na této televizi</string>
     <string name="tv_setup_app_folder_message">Tato televize nemá výběr složek, proto Lemuroid-S používá vlastní složku. Zkopírujte hry do složky každé konzole:</string>
