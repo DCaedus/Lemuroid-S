@@ -159,7 +159,8 @@ class MainActivity :
         // On TV, MainTVActivity opens this screen for the full settings (EXTRA_TV_SETTINGS).
         tvSettings = intent?.getBooleanExtra(EXTRA_TV_SETTINGS, false) == true
         if (TVHelper.isTV(applicationContext) && !tvSettings) {
-            startActivity(Intent(this, MainTVActivity::class.java))
+            // The launcher's action goes along, so "Open last game on start" works there too.
+            startActivity(Intent(this, MainTVActivity::class.java).setAction(intent?.action))
             finish()
             return
         }

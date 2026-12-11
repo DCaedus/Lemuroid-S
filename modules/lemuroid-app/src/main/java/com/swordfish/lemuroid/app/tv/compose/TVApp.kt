@@ -260,8 +260,24 @@ private class TVFocus {
     val page = FocusRequester()
     var holdingPage by mutableStateOf(false)
 
+    /**
+     * The page area had the focus while holding it. Asking for the focus reports "not focused" once
+     * before it arrives, so the hold only ends when the focus leaves after having been there.
+     */
+    var pageHadFocus = false
+
+    fun onPageFocusChanged(focused: Boolean) {
+        if (focused) {
+            pageHadFocus = true
+        } else if (pageHadFocus) {
+            pageHadFocus = false
+            holdingPage = false
+        }
+    }
+
     fun holdPageFocus() {
         holdingPage = true
+        pageHadFocus = false
         runCatching { page.requestFocus() }
     }
 }
@@ -388,7 +404,7 @@ private fun TVContent(
                         Modifier
                             .fillMaxSize()
                             .padding(start = CLOSED_MENU_WIDTH)
-                            .onFocusChanged { if (!it.isFocused) focus.holdingPage = false }
+                            .onFocusChanged { focus.onPageFocusChanged(it.isFocused) }
                             .focusProperties { canFocus = focus.holdingPage }
                             .focusRequester(focus.page)
                             .focusable(),
@@ -1868,7 +1884,7 @@ private fun GameOptionsDialog(
 private const val PAGE_SIZE = 30
 private const val SEARCH_DEBOUNCE_MS = 300L
 private const val START_FOCUS_DELAY_MS = 100L
-private const val SECTION_SWITCH_DELAY_MS = 150L
+private const val SECTION_SWITCH_DELAY_MS = 60L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
 private const val PREFETCH_AHEAD = 12
