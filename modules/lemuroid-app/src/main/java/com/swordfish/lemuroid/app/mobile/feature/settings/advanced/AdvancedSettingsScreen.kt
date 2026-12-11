@@ -9,6 +9,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
@@ -16,6 +17,8 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.MainFolderSetting
+import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
@@ -43,6 +46,7 @@ private fun GeneralSettings(
     navController: NavController,
 ) {
     val factoryResetDialogState = remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_general)) },
@@ -56,7 +60,10 @@ private fun GeneralSettings(
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_first_launch_setup)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_first_launch_setup)) },
-            onClick = { FirstLaunchSetup.show() },
+            onClick = {
+                // On TV, the setup that fits the TV (it may have no folder picker).
+                if (TVHelper.isTV(context)) TVSetupActivity.start(context, review = true) else FirstLaunchSetup.show()
+            },
         )
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_reset_settings)) },

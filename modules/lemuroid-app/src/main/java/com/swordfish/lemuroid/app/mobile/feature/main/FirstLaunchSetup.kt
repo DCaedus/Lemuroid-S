@@ -150,7 +150,11 @@ private fun readStatus(context: Context) =
     )
 
 @Composable
-internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
+internal fun FirstLaunchSetupScreen(
+    onDone: () -> Unit,
+    // Lemuroid-S: the host's own Back (TV setup: finish with the default answers).
+    onBack: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf(readStatus(context)) }
@@ -190,7 +194,13 @@ internal fun FirstLaunchSetupScreen(onDone: () -> Unit) {
 
     // The setup layer covers the app: Back closes the app instead of acting on the screen below
     // (or just the setup, when it was opened again from Settings).
-    BackHandler { if (reviewing) onDone() else (context as? Activity)?.finishAffinity() }
+    BackHandler {
+        when {
+            onBack != null -> onBack()
+            reviewing -> onDone()
+            else -> (context as? Activity)?.finishAffinity()
+        }
+    }
 
     val mainFolderPicker = rememberMainFolderPicker(onChosen = refresh)
     val permissionLauncher =

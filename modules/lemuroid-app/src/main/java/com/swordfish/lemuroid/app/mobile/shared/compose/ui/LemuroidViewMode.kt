@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.edit
 import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.itemKey
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -113,7 +114,7 @@ fun LemuroidGamesCollection(
     val layout = mode.rememberLayout().value
     if (layout == LemuroidLayout.LIST) {
         LazyColumn(modifier = modifier.fillMaxSize(), contentPadding = LemuroidGrid.listPadding) {
-            items(games.itemCount, key = { games[it]?.id ?: it }) { index ->
+            items(games.itemCount, key = games.itemKey { it.id }) { index ->
                 val game = games[index] ?: return@items
                 LemuroidGameListRow(
                     modifier = Modifier.animateItem(),
@@ -135,7 +136,7 @@ fun LemuroidGamesCollection(
         horizontalArrangement = LemuroidGrid.arrangement(small),
         verticalArrangement = LemuroidGrid.arrangement(small),
     ) {
-        items(games.itemCount, key = { games[it]?.id ?: it }) { index ->
+        items(games.itemCount, key = games.itemKey { it.id }) { index ->
             val game = games[index] ?: return@items
             LemuroidGameCard(
                 modifier = Modifier.animateItem(),

@@ -43,6 +43,8 @@ class TVHomeViewModel(
         val metaSystems: List<MetaSystemInfo> = emptyList(),
         val indexInProgress: Boolean = false,
         val scanInProgress: Boolean = false,
+        // Lemuroid-S: false until the library was read once (the empty message waits for it).
+        val loaded: Boolean = false,
     )
 
     private val viewStates = MutableStateFlow(HomeViewState())
@@ -62,6 +64,7 @@ class TVHomeViewModel(
             metaSystems,
             indexInProgress,
             scanInProgress,
+            loaded = true,
         )
 
     init {

@@ -53,15 +53,16 @@ class TVSetupActivity : ComponentActivity() {
         setContent {
             // Leaving the setup early with Back: what it held back (library scan, downloads waiting
             // for the Data saver answer) goes ahead with the default answer instead of staying on hold.
-            BackHandler {
+            val leaveEarly = {
                 if (DownloadSettings.isChoicePending(applicationContext)) {
                     DownloadSettings.choose(applicationContext, DownloadSettings.wifiOnly(applicationContext))
                 }
                 done()
             }
+            BackHandler(onBack = leaveEarly)
             AppTheme(darkTheme = true) {
                 if (!appFolderOnly && TVHelper.isSAFSupported(this)) {
-                    FirstLaunchSetupScreen(onDone = { done() })
+                    FirstLaunchSetupScreen(onDone = { done() }, onBack = leaveEarly)
                 } else {
                     AppFolderScreen(onDone = { done() })
                 }

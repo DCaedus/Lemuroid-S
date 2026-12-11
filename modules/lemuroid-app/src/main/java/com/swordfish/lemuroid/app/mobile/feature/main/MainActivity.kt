@@ -192,7 +192,8 @@ class MainActivity :
                         FirstLaunchSetupLayer {
                             MainScreen(navController)
                         }
-                        if (!tvSettings) AppUpdateDialogs()
+                        // Also on TV's settings screen: "Check for updates" is answered by the screen in front.
+                        AppUpdateDialogs()
                     }
                 }
             }

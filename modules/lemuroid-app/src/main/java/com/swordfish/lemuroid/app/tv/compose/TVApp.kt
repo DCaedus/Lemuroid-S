@@ -793,7 +793,7 @@ private fun HomeScreen(
                 )
             }
         }
-        if (home.metaSystems.isEmpty() && !home.scanInProgress && !home.indexInProgress) {
+        if (home.loaded && home.metaSystems.isEmpty() && !home.scanInProgress && !home.indexInProgress) {
             item("empty") {
                 Column(
                     modifier = Modifier.padding(horizontal = 32.dp),
@@ -1654,10 +1654,26 @@ private fun VolumeRow() {
         modifier =
             Modifier.onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                // At either end the key moves on (Left reaches the side menu at 0).
+                val current = state.value.coerceIn(0, max)
                 when (event.key) {
-                    Key.DirectionLeft -> state.value = (value - 1).coerceAtLeast(0)
-                    Key.DirectionRight -> state.value = (value + 1).coerceAtMost(max)
-                    else -> return@onPreviewKeyEvent false
+                    Key.DirectionLeft -> {
+                        if (current > 0) state.value = current - 1 else return@onPreviewKeyEvent false
+                    }
+
+                    Key.DirectionRight -> {
+                        if (current <
+                            max
+                        ) {
+                            state.value = current + 1
+                        } else {
+                            return@onPreviewKeyEvent false
+                        }
+                    }
+
+                    else -> {
+                        return@onPreviewKeyEvent false
+                    }
                 }
                 true
             },
