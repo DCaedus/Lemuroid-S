@@ -79,7 +79,7 @@ fun LemuroidCoverImage(
                     .apply {
                         if (isTV) {
                             size(sizePx)
-                            allowRgb565(CoverMemory.tvLightCovers(context, tvBig))
+                            allowRgb565(CoverMemory.tvLightCovers(context))
                         }
                     }.build(),
             contentScale = ContentScale.Crop,

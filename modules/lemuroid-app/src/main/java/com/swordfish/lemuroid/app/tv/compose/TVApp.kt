@@ -552,15 +552,17 @@ private fun SideMenu(
     // The page follows the focus while it moves through the menu, after a short pause so moving fast
     // through it doesn't build every page on the way. Only Up and Down in the menu switch: the switch
     // happens when the key is let go, on the item the focus is then on (the focus arriving in the
-    // menu, from the page or on start, switches nothing).
+    // menu, from the page or on start, switches nothing). The menu reports losing the focus for an
+    // instant while it moves from item to item, so nothing here is reset on that.
     var menuFocusItem by remember { mutableStateOf<TVSection?>(null) }
     var switchTo by remember { mutableStateOf<TVSection?>(null) }
+    var switchRequest by remember { mutableIntStateOf(0) }
     val currentSelected by rememberUpdatedState(selected)
     val currentOnSelected by rememberUpdatedState(onSelected)
-    LaunchedEffect(switchTo) {
+    LaunchedEffect(switchRequest) {
         val target = switchTo ?: return@LaunchedEffect
-        if (target == currentSelected) return@LaunchedEffect
         delay(SECTION_SWITCH_DELAY_MS)
+        if (target == currentSelected || !focus.menuHasFocus || menuFocusItem != target) return@LaunchedEffect
         focus.startDone = true
         currentOnSelected(target, false)
     }
@@ -576,17 +578,13 @@ private fun SideMenu(
                         .fillMaxHeight()
                         .background(if (open) colors.surface else colors.surface.copy(alpha = 0.35f))
                         .padding(vertical = 32.dp)
-                        .onFocusChanged {
-                            focus.menuHasFocus = it.hasFocus
-                            if (!it.hasFocus) {
-                                menuFocusItem = null
-                                switchTo = null
-                            }
-                        }.onPreviewKeyEvent { event ->
+                        .onFocusChanged { focus.menuHasFocus = it.hasFocus }
+                        .onPreviewKeyEvent { event ->
                             if (event.type == KeyEventType.KeyUp &&
                                 (event.key == Key.DirectionUp || event.key == Key.DirectionDown)
                             ) {
                                 switchTo = menuFocusItem
+                                switchRequest++
                             }
                             false
                         }.focusRestorer(focus.menuItems.getValue(selected)),
@@ -621,11 +619,9 @@ private fun SideMenu(
                                 .focusRequester(focus.menuItems.getValue(item))
                                 .onFocusChanged {
                                     if (it.isFocused) {
-                                        // Also when the focus moves from item to item (if a key
-                                        // release goes missing).
-                                        val from = menuFocusItem
                                         menuFocusItem = item
-                                        if (from != null && from != item) switchTo = item
+                                    } else if (menuFocusItem == item) {
+                                        menuFocusItem = null
                                     }
                                 },
                         // Square bars across the whole menu, without zoom.

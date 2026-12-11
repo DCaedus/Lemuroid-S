@@ -58,7 +58,7 @@ object CoverMemory {
                     .Builder(context)
                     .data(data)
                     .size(sizePx)
-                    .allowRgb565(tvLightCovers(context, big))
+                    .allowRgb565(tvLightCovers(context))
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
                     .listener(onSuccess = { _, result -> remember(data, sizePx, result.memoryCacheKey) })
                     .build()
@@ -82,11 +82,8 @@ object CoverMemory {
             else -> TV_COVER_SIZE_PX
         }
 
-    /** Low-end TVs keep tiles in 16-bit colour (half the memory); the big cover keeps full colour. */
-    fun tvLightCovers(
-        context: Context,
-        big: Boolean = false,
-    ): Boolean = !big && TVHelper.isLowEndTV(context)
+    /** Low-end TVs keep covers in 16-bit colour (half the memory each). */
+    fun tvLightCovers(context: Context): Boolean = TVHelper.isLowEndTV(context)
 
     private const val TV_COVER_SIZE_PX = 384
     private const val LOW_END_TV_COVER_SIZE_PX = 256
