@@ -15,10 +15,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
@@ -118,27 +124,22 @@ fun LemuroidCoverImage(
     }
 
     Box(modifier = modifier) {
-        if (alpha.value < 1f) {
-            when {
-                inMemory != null -> {
-                    Image(
-                        bitmap = inMemory,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-
-                showFallback -> {
-                    Image(
-                        painter = fallbackPainter,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-            }
-        }
+        // Until the loader answers: the artwork already in memory, or the generic tile. On phones a
+        // copy in memory may have been loaded smaller (a list thumbnail); it's only drawn if it's big
+        // enough for this spot (checked while drawing, so the first frame still gets it), otherwise
+        // the generic tile shows for a moment instead of a blurry cover.
+        Box(
+            modifier =
+                Modifier.fillMaxSize().drawBehind {
+                    if (alpha.value >= 1f) return@drawBehind
+                    val bitmap = inMemory
+                    if (bitmap != null && (isTV || bigEnough(bitmap, size))) {
+                        drawCropped(bitmap)
+                    } else if (showFallback) {
+                        with(fallbackPainter) { draw(size) }
+                    }
+                },
+        )
         Image(
             painter = painter,
             contentDescription = game.displayName(),
@@ -147,6 +148,28 @@ fun LemuroidCoverImage(
         )
     }
 }
+
+/** At most a slight enlargement: more than that and the copy in memory would look blurry. */
+private fun bigEnough(
+    bitmap: ImageBitmap,
+    size: Size,
+): Boolean = size.width <= bitmap.width * MAX_MEMORY_UPSCALE && size.height <= bitmap.height * MAX_MEMORY_UPSCALE
+
+/** Draws [bitmap] filling the area, cropped like ContentScale.Crop. */
+private fun DrawScope.drawCropped(bitmap: ImageBitmap) {
+    if (size.width <= 0f || size.height <= 0f) return
+    val scale = maxOf(size.width / bitmap.width, size.height / bitmap.height)
+    val srcWidth = (size.width / scale).toInt().coerceIn(1, bitmap.width)
+    val srcHeight = (size.height / scale).toInt().coerceIn(1, bitmap.height)
+    drawImage(
+        image = bitmap,
+        srcOffset = IntOffset((bitmap.width - srcWidth) / 2, (bitmap.height - srcHeight) / 2),
+        srcSize = IntSize(srcWidth, srcHeight),
+        dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+    )
+}
+
+private const val MAX_MEMORY_UPSCALE = 1.15f
 
 /** How long stored artwork may take before the generic tile shows instead. */
 private const val FALLBACK_DELAY_MS = 150L
