@@ -653,9 +653,17 @@ private fun SideMenu(
                                 contentColor = colors.onSurface,
                                 focusedContainerColor = colors.primary,
                                 focusedContentColor = colors.onPrimary,
-                                // The current page is only marked while the menu is open.
-                                selectedContainerColor = if (open) colors.primaryContainer else Color.Transparent,
-                                selectedContentColor = if (open) colors.onPrimaryContainer else colors.onSurface,
+                                // The current page stays marked while the menu is closed: a light tint
+                                // and its icon in the theme color.
+                                selectedContainerColor =
+                                    if (open) {
+                                        colors.primaryContainer
+                                    } else {
+                                        colors.primary.copy(
+                                            alpha = CLOSED_SELECTED_ALPHA,
+                                        )
+                                    },
+                                selectedContentColor = if (open) colors.onPrimaryContainer else colors.primary,
                             ),
                     ) {
                         Text(stringResource(item.label), maxLines = 1)
@@ -1884,6 +1892,9 @@ private fun GameOptionsDialog(
 private const val PAGE_SIZE = 30
 private const val SEARCH_DEBOUNCE_MS = 300L
 private const val START_FOCUS_DELAY_MS = 100L
+
+/** How strongly the closed side menu tints the current page's item. */
+private const val CLOSED_SELECTED_ALPHA = 0.2f
 private const val SECTION_SWITCH_DELAY_MS = 60L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
