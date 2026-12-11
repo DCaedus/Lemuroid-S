@@ -68,6 +68,7 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.videofilter.VideoFilte
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsScreen
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsViewModel
+import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppNightMode
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
@@ -160,7 +161,14 @@ class MainActivity :
         tvSettings = intent?.getBooleanExtra(EXTRA_TV_SETTINGS, false) == true
         if (TVHelper.isTV(applicationContext) && !tvSettings) {
             // The launcher's action goes along, so "Open last game on start" works there too.
-            startActivity(Intent(this, MainTVActivity::class.java).setAction(intent?.action))
+            startActivity(
+                Intent(this, MainTVActivity::class.java)
+                    .setAction(intent?.action)
+                    .putExtra(
+                        NotificationsManager.EXTRA_FROM_NOTIFICATION,
+                        intent?.getBooleanExtra(NotificationsManager.EXTRA_FROM_NOTIFICATION, false) == true,
+                    ),
+            )
             finish()
             return
         }
@@ -197,6 +205,7 @@ class MainActivity :
      */
     private fun openLastGameIfAsked() {
         if (intent?.action != Intent.ACTION_MAIN) return
+        if (intent?.getBooleanExtra(NotificationsManager.EXTRA_FROM_NOTIFICATION, false) == true) return
         if (!FirstLaunchSetup.isDone(applicationContext)) return
         val enabled =
             SharedPreferencesHelper

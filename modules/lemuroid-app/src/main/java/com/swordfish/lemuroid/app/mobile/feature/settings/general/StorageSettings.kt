@@ -141,9 +141,7 @@ fun RomsFolderSettings(
         listOf(
             stringResource(R.string.roms_option_main),
             // "Custom folder" over the chosen folder's name; picking it again chooses another one.
-            if (customName !=
-                null
-            ) {
+            if (isCustom) {
                 stringResource(R.string.roms_option_custom)
             } else {
                 stringResource(R.string.folder_option_custom)

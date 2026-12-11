@@ -18,7 +18,7 @@ fun rememberSafePreferenceIndexSettingState(
     defaultValue: String,
     preferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(LocalContext.current),
 ): SafeIndexPreferenceSettingValueState =
-    remember {
+    remember(preferences, key, values, defaultValue) {
         SafeIndexPreferenceSettingValueState(preferences, key, values, defaultValue)
     }.also { FollowPreference(preferences, key, it::reload) }
 

@@ -117,7 +117,7 @@ private fun CoreOptionRow(
     val values = option.getEntriesValues()
     // Two choices, one of them "disabled" (Genesis "low-pass"): a switch, stored as the core's value.
     val onIndex = values.indexOfFirst { it != "disabled" }
-    val onOff = values.size == 2 && "disabled" in values && values.toSet() != CoreOptionsPreferenceHelper.BOOLEAN_SET
+    val onOff = option.getKey() in ON_OFF_OPTIONS && values.size == 2 && "disabled" in values
     if (description == null && values.toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
         val booleanState = booleanPreferenceState(key, default == "enabled")
         state = booleanState
@@ -178,6 +178,9 @@ private fun CoreOptionRow(
         )
     }
 }
+
+/** Options with two values, "disabled" and another that plainly means on, shown as a switch. */
+private val ON_OFF_OPTIONS = setOf("genesis_plus_gx_audio_filter")
 
 /** A two-choice setting as on/off: on is [onIndex], off the other one. */
 private class OnOffState(

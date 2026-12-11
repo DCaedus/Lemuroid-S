@@ -118,6 +118,8 @@ class NotificationsManager(
         createDefaultNotificationChannel()
         val openApp =
             applicationContext.packageManager.getLaunchIntentForPackage(applicationContext.packageName)?.let {
+                // Lemuroid-S: opening the app from a notification never starts the last game.
+                it.putExtra(EXTRA_FROM_NOTIFICATION, true)
                 PendingIntent.getActivity(applicationContext, id, it, PendingIntent.FLAG_IMMUTABLE)
             }
         val notification =
@@ -230,6 +232,8 @@ class NotificationsManager(
     }
 
     companion object {
+        /** Lemuroid-S: set on the intent of a notification's tap ("Open last game on start" skips it). */
+        const val EXTRA_FROM_NOTIFICATION = "from_notification"
         const val DEFAULT_CHANNEL_ID = "DEFAULT_CHANNEL_ID"
 
         const val LIBRARY_INDEXING_NOTIFICATION_ID = 1

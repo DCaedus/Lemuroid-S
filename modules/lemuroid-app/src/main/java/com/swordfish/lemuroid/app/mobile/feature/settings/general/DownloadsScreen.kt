@@ -159,6 +159,8 @@ fun DownloadsScreen(
     var covers by remember { mutableStateOf(true) }
     var cheats by remember { mutableStateOf(true) }
     var wifiOnly by remember { mutableStateOf(DownloadSettings.wifiOnly(context)) }
+    // Once started, the page is leaving: a second tap would start again and leave Settings too.
+    var started by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         val loaded = runCatching { downloads.choices() }.getOrDefault(emptyList())
@@ -213,8 +215,9 @@ fun DownloadsScreen(
         HorizontalDivider()
         Button(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-            enabled = covers || cheats || selectedCores.isNotEmpty(),
+            enabled = !started && (covers || cheats || selectedCores.isNotEmpty()),
             onClick = {
+                started = true
                 downloads.start(selectedCores.toList(), covers, cheats, wifiOnly)
                 Toast.makeText(context, R.string.downloads_started, Toast.LENGTH_LONG).show()
                 onStarted()

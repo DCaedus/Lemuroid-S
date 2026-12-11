@@ -15,6 +15,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.MainActivity
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
+import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.GameLaunchHost
@@ -95,6 +96,7 @@ class MainTVActivity :
     /** Lemuroid-S: "Open last game on start" (Settings > Interface), as on phones. */
     private fun openLastGameIfAsked() {
         if (intent?.action != Intent.ACTION_MAIN) return
+        if (intent?.getBooleanExtra(NotificationsManager.EXTRA_FROM_NOTIFICATION, false) == true) return
         if (!FirstLaunchSetup.isDone(applicationContext)) return
         val enabled =
             com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper

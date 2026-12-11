@@ -17,7 +17,7 @@ fun rememberSafePreferenceIntSettingState(
     defaultValue: Int,
     preferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(LocalContext.current),
 ): SafeIntPreferenceSettingValueState =
-    remember {
+    remember(preferences, key, defaultValue) {
         SafeIntPreferenceSettingValueState(
             preferences = preferences,
             key = key,

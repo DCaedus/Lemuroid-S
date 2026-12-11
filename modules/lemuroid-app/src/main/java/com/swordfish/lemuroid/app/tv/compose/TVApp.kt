@@ -266,10 +266,14 @@ private class TVFocus {
      */
     var pageHadFocus = false
 
-    fun onPageFocusChanged(focused: Boolean) {
+    fun onPageFocusChanged(
+        focused: Boolean,
+        hasFocus: Boolean,
+    ) {
         if (focused) {
             pageHadFocus = true
-        } else if (pageHadFocus) {
+        } else if (pageHadFocus || hasFocus) {
+            // Left after holding it, or an item in the page took the focus: the hold is over.
             pageHadFocus = false
             holdingPage = false
         }
@@ -278,7 +282,8 @@ private class TVFocus {
     fun holdPageFocus() {
         holdingPage = true
         pageHadFocus = false
-        runCatching { page.requestFocus() }
+        // If the page can't take it, nothing is held (the page area must not stay focusable).
+        if (runCatching { page.requestFocus() }.getOrDefault(false) != true) holdingPage = false
     }
 }
 
@@ -404,7 +409,7 @@ private fun TVContent(
                         Modifier
                             .fillMaxSize()
                             .padding(start = CLOSED_MENU_WIDTH)
-                            .onFocusChanged { focus.onPageFocusChanged(it.isFocused) }
+                            .onFocusChanged { focus.onPageFocusChanged(it.isFocused, it.hasFocus) }
                             .focusProperties { canFocus = focus.holdingPage }
                             .focusRequester(focus.page)
                             .focusable(),

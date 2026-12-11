@@ -17,7 +17,7 @@ fun rememberSafePreferenceStringsSetSettingState(
     defaultValue: Set<String>,
     preferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(LocalContext.current),
 ): SafeStringsSetPreferenceSettingValueState =
-    remember {
+    remember(preferences, key, defaultValue) {
         SafeStringsSetPreferenceSettingValueState(preferences, key, defaultValue)
     }.also { FollowPreference(preferences, key, it::reload) }
 
