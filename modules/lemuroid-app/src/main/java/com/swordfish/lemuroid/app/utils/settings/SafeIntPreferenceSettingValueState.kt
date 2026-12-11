@@ -23,7 +23,7 @@ fun rememberSafePreferenceIntSettingState(
             key = key,
             defaultValue = defaultValue,
         )
-    }
+    }.also { FollowPreference(preferences, key, it::reload) }
 
 class SafeIntPreferenceSettingValueState(
     private val preferences: SharedPreferences,
@@ -38,6 +38,11 @@ class SafeIntPreferenceSettingValueState(
             preferences.edit { putInt(key, value) }
         }
         get() = _value
+
+    /** Lemuroid-S: reads the preference again (it was changed elsewhere, e.g. another screen). */
+    fun reload() {
+        _value = preferences.safeGetInt(key, defaultValue)
+    }
 
     override fun reset() {
         value = defaultValue

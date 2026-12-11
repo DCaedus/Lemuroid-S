@@ -23,7 +23,7 @@ fun rememberSafePreferenceBooleanSettingState(
             key = key,
             defaultValue = defaultValue,
         )
-    }
+    }.also { FollowPreference(preferences, key, it::reload) }
 
 class SafeBooleanPreferenceSettingValueState(
     private val preferences: SharedPreferences,
@@ -38,6 +38,11 @@ class SafeBooleanPreferenceSettingValueState(
             preferences.edit { putBoolean(key, value) }
         }
         get() = _value
+
+    /** Lemuroid-S: reads the preference again (it was changed elsewhere, e.g. another screen). */
+    fun reload() {
+        _value = preferences.safeGetBoolean(key, defaultValue)
+    }
 
     override fun reset() {
         value = defaultValue

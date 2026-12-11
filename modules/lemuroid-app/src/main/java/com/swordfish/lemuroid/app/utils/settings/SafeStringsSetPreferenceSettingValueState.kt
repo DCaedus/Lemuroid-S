@@ -19,7 +19,7 @@ fun rememberSafePreferenceStringsSetSettingState(
 ): SafeStringsSetPreferenceSettingValueState =
     remember {
         SafeStringsSetPreferenceSettingValueState(preferences, key, defaultValue)
-    }
+    }.also { FollowPreference(preferences, key, it::reload) }
 
 class SafeStringsSetPreferenceSettingValueState(
     private val preferences: SharedPreferences,
@@ -34,6 +34,11 @@ class SafeStringsSetPreferenceSettingValueState(
             preferences.edit { putStringSet(key, _value) }
         }
         get() = _value.toSet()
+
+    /** Lemuroid-S: reads the preference again (it was changed elsewhere, e.g. another screen). */
+    fun reload() {
+        _value = preferences.safeGetStringSet(key, defaultValue)!!
+    }
 
     override fun reset() {
         value = defaultValue

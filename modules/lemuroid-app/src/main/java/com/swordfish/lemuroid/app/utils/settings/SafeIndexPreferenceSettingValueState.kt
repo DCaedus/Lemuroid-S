@@ -20,7 +20,7 @@ fun rememberSafePreferenceIndexSettingState(
 ): SafeIndexPreferenceSettingValueState =
     remember {
         SafeIndexPreferenceSettingValueState(preferences, key, values, defaultValue)
-    }
+    }.also { FollowPreference(preferences, key, it::reload) }
 
 class SafeIndexPreferenceSettingValueState(
     private val preferences: SharedPreferences,
@@ -36,6 +36,11 @@ class SafeIndexPreferenceSettingValueState(
             preferences.edit { putString(key, _value) }
         }
         get() = values.indexOf(_value)
+
+    /** Lemuroid-S: reads the preference again (it was changed elsewhere, e.g. another screen). */
+    fun reload() {
+        _value = preferences.safeGetString(key, defaultValue)
+    }
 
     override fun reset() {
         value = values.indexOf(defaultValue)

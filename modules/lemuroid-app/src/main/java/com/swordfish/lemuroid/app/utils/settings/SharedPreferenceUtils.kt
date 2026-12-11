@@ -1,6 +1,8 @@
 package com.swordfish.lemuroid.app.utils.settings
 
 import android.content.SharedPreferences
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 
 fun SharedPreferences.safeGetInt(
     key: String,
@@ -32,4 +34,25 @@ fun SharedPreferences.safeGetStringSet(
 ): Set<String>? {
     val result = runCatching { getStringSet(key, defValue) }
     return result.getOrDefault(defValue)
+}
+
+/**
+ * Lemuroid-S: calls [reload] when [key] changes in [preferences] (or they are cleared), so a setting
+ * shown on a screen follows a change made on another one (e.g. the TV settings and "All settings").
+ */
+@Composable
+internal fun FollowPreference(
+    preferences: SharedPreferences,
+    key: String,
+    reload: () -> Unit,
+) {
+    DisposableEffect(preferences, key) {
+        // Kept here: preferences hold their listeners weakly.
+        val listener =
+            SharedPreferences.OnSharedPreferenceChangeListener { _, changed ->
+                if (changed == null || changed == key) reload()
+            }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
 }
