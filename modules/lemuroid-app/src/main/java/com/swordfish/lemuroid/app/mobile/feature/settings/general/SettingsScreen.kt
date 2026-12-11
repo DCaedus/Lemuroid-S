@@ -3,6 +3,8 @@ package com.swordfish.lemuroid.app.mobile.feature.settings.general
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -560,6 +562,31 @@ private fun DisplaySettings(navController: NavController) {
     }
 }
 
+/**
+ * Lemuroid-S: a folder's path as it is shown for Lemuroid-S/ROMS: "Games/ROMs" for a folder picked
+ * on the internal storage, "1234-5678/ROMs" on an SD card. Null if the location has no path.
+ */
+private fun folderPath(uri: Uri): String? {
+    val path =
+        when (uri.scheme) {
+            "content" -> {
+                val id = DocumentsContract.getTreeDocumentId(uri)
+                val volume = id.substringBefore(':')
+                val inVolume = id.substringAfter(':', "")
+                if (volume == "primary") inVolume else "$volume/$inVolume"
+            }
+
+            "file" -> {
+                uri.path?.removePrefix(Environment.getExternalStorageDirectory().path)
+            }
+
+            else -> {
+                null
+            }
+        }
+    return path?.trim('/')?.takeIf { it.isNotEmpty() }
+}
+
 @Composable
 private fun RomsSettings(
     state: SettingsViewModel.State,
@@ -572,7 +599,10 @@ private fun RomsSettings(
 
     val currentDirectoryName =
         remember(state.currentDirectory) {
-            runCatching { MainFolder.displayName(context, Uri.parse(currentDirectory)) }.getOrNull()
+            runCatching {
+                folderPath(Uri.parse(currentDirectory))
+                    ?: MainFolder.displayName(context, Uri.parse(currentDirectory))
+            }.getOrNull()
         }
 
     LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.settings_category_library)) }) {

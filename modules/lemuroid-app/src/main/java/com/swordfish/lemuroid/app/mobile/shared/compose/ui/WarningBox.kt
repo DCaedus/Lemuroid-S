@@ -27,8 +27,9 @@ fun WarningBox(
     modifier: Modifier = Modifier,
 ) {
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val background = if (dark) Color(0xFF4A1210) else Color(0xFFEF9A92)
-    val content = if (dark) Color(0xFFFFDAD6) else Color(0xFF3B0906)
+    // A deep, plain red in dark mode (a browner one looked orange).
+    val background = if (dark) Color(0xFF680A16) else Color(0xFFEF9A92)
+    val content = if (dark) Color(0xFFFFE3E6) else Color(0xFF3B0906)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
