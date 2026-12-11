@@ -226,7 +226,7 @@
     <string name="roms_option_main">Dossier Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Dossier personnalisé (%1$s)</string>
     <string name="import_saves_confirm_title">Importer les sauvegardes d’autres émulateurs</string>
-    <string name="import_saves_confirm_warning">ATTENTION : des sauvegardes Lemuroid-S existantes peuvent être remplacées.</string>
+    <string name="import_saves_confirm_warning">Des sauvegardes Lemuroid-S existantes peuvent être remplacées.</string>
     <string name="import_saves_confirm_message">Choisissez d’où importer :</string>
     <string name="import_source_retroarch_description">Appuyez sur « Utiliser ce dossier » dans le dossier de RetroArch.</string>
     <string name="import_source_folder">Dossier</string>
@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Oublier cette manette</string>
     <string name="about_credits_icons">Icônes des systèmes : Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Codes de triche</string>
-    <string name="video_filter_warning">Impact modéré sur les performances\nLes filtres vidéo peuvent ralentir les jeux, surtout sur les téléviseurs et les appareils anciens.\nCertains filtres sont plus lourds que d\'autres.</string>
+    <string name="video_filter_warning">Impact modéré sur les performances\nLes filtres vidéo peuvent ralentir les jeux sur les appareils moins puissants et les téléviseurs.\nCertains filtres sont plus lourds que d\'autres.</string>
     <string name="cheats_warning">Les codes de triche peuvent corrompre vos sauvegardes. Faites une sauvegarde d\'état avant d\'en activer un.</string>
     <string name="cheats_loading">Recherche de codes de triche…</string>
     <string name="cheats_none">Aucun code de triche trouvé pour ce jeu. Vous pouvez ajouter les vôtres.</string>

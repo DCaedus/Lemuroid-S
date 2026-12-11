@@ -214,7 +214,7 @@
     <string name="roms_option_main">Dosarul Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Dosar personalizat (%1$s)</string>
     <string name="import_saves_confirm_title">Importă salvări din alte emulatoare</string>
-    <string name="import_saves_confirm_warning">ATENȚIE: salvările existente din Lemuroid-S pot fi suprascrise.</string>
+    <string name="import_saves_confirm_warning">Salvările existente din Lemuroid-S pot fi suprascrise.</string>
     <string name="import_saves_confirm_message">Alege de unde să importi:</string>
     <string name="import_source_retroarch_description">Atinge „Folosește acest dosar” în dosarul RetroArch.</string>
     <string name="import_source_folder">Dosar</string>
@@ -390,7 +390,7 @@
     <string name="settings_gamepad_forget">Uită acest controller</string>
     <string name="about_credits_icons">Pictogramele sistemelor: Retrosystem (libretro), CC BY 4.0 din RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucuri</string>
-    <string name="video_filter_warning">Impact moderat asupra performanței\nFiltrele video pot încetini jocurile, mai ales pe televizoare și dispozitive mai vechi.\nUnele filtre sunt mai solicitante decât altele.</string>
+    <string name="video_filter_warning">Impact moderat asupra performanței\nFiltrele video pot încetini jocurile pe dispozitivele mai slabe și pe televizoare.\nUnele filtre sunt mai solicitante decât altele.</string>
     <string name="cheats_warning">Trucurile pot corupe salvările. Fă o salvare de stare înainte să activezi unul.</string>
     <string name="cheats_loading">Se caută trucuri…</string>
     <string name="cheats_none">Nu s-au găsit trucuri pentru acest joc. Poți adăuga propriile trucuri.</string>

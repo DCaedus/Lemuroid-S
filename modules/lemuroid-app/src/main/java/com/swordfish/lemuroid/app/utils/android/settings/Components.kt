@@ -344,7 +344,7 @@ fun LemuroidSettingsSlider(
 /** Lemuroid-S: a slim slider (thin track, round handle) instead of Material's thick one. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SlimSlider(
+fun SlimSlider(
     modifier: Modifier,
     value: Float,
     onValueChange: (Float) -> Unit,

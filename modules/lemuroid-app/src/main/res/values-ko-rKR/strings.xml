@@ -228,7 +228,7 @@
     <string name="roms_option_main">Lemuroid-S 폴더 (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">사용자 지정 폴더 (%1$s)</string>
     <string name="import_saves_confirm_title">다른 에뮬레이터에서 세이브 가져오기</string>
-    <string name="import_saves_confirm_warning">경고: 기존 Lemuroid-S 세이브를 덮어쓸 수 있습니다.</string>
+    <string name="import_saves_confirm_warning">기존 Lemuroid-S 세이브를 덮어쓸 수 있습니다.</string>
     <string name="import_saves_confirm_message">가져올 위치를 선택하세요:</string>
     <string name="import_source_retroarch_description">RetroArch 폴더에서 \"이 폴더 사용\"을 탭하세요.</string>
     <string name="import_source_folder">폴더</string>
@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">이 컨트롤러 삭제</string>
     <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">치트</string>
-    <string name="video_filter_warning">성능에 중간 정도의 영향\n비디오 필터는 특히 TV와 오래된 기기에서 게임을 느리게 만들 수 있습니다.\n일부 필터는 다른 필터보다 무겁습니다.</string>
+    <string name="video_filter_warning">성능에 중간 정도의 영향\n비디오 필터는 성능이 낮은 기기와 TV에서 게임을 느리게 만들 수 있습니다.\n일부 필터는 다른 필터보다 무겁습니다.</string>
     <string name="cheats_warning">치트는 저장 데이터를 손상시킬 수 있습니다. 치트를 켜기 전에 상태를 저장하세요.</string>
     <string name="cheats_loading">치트 찾는 중…</string>
     <string name="cheats_none">이 게임의 치트를 찾지 못했습니다. 직접 추가할 수 있습니다.</string>

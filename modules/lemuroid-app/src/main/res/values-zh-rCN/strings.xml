@@ -226,7 +226,7 @@
     <string name="roms_option_main">Lemuroid-S 文件夹（Lemuroid-S/ROMS）</string>
     <string name="roms_option_custom_named">自定义文件夹（%1$s）</string>
     <string name="import_saves_confirm_title">从其他模拟器导入存档</string>
-    <string name="import_saves_confirm_warning">注意：现有的 Lemuroid-S 存档可能会被覆盖。</string>
+    <string name="import_saves_confirm_warning">现有的 Lemuroid-S 存档可能会被覆盖。</string>
     <string name="import_saves_confirm_message">选择导入来源：</string>
     <string name="import_source_retroarch_description">在 RetroArch 的文件夹中点按“使用此文件夹”。</string>
     <string name="import_source_folder">文件夹</string>
@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">忘记此控制器</string>
     <string name="about_credits_icons">系统图标：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
-    <string name="video_filter_warning">对性能有中等影响\n视频滤镜可能会让游戏运行变慢，在电视和较旧的设备上尤其明显。\n有些滤镜比其他滤镜更耗费性能。</string>
+    <string name="video_filter_warning">对性能有中等影响\n视频滤镜可能会让游戏在性能较弱的设备和电视上运行变慢。\n有些滤镜比其他滤镜更耗费性能。</string>
     <string name="cheats_warning">金手指可能损坏你的存档。开启前请先保存即时存档。</string>
     <string name="cheats_loading">正在查找金手指…</string>
     <string name="cheats_none">未找到此游戏的金手指。你可以自己添加。</string>

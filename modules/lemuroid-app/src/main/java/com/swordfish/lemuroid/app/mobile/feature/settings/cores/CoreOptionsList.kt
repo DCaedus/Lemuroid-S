@@ -1,9 +1,12 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.cores
 
 import android.content.Context
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -111,7 +114,11 @@ private fun CoreOptionRow(
     val state: SettingValueState<*>
     val description = remember(option) { option.getDescription(context) }
     // A setting with a description (a warning) is a list, so it's read before choosing.
-    if (description == null && option.getEntriesValues().toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
+    val values = option.getEntriesValues()
+    // Two choices, one of them "disabled" (Genesis "low-pass"): a switch, stored as the core's value.
+    val onIndex = values.indexOfFirst { it != "disabled" }
+    val onOff = values.size == 2 && "disabled" in values && values.toSet() != CoreOptionsPreferenceHelper.BOOLEAN_SET
+    if (description == null && values.toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
         val booleanState = booleanPreferenceState(key, default == "enabled")
         state = booleanState
         LemuroidSettingsSwitch(
@@ -119,8 +126,16 @@ private fun CoreOptionRow(
             title = { Text(text = option.getDisplayName(context)) },
             onLongClick = { confirmReset = true },
         )
+    } else if (description == null && onOff) {
+        val indexState = indexPreferenceState(key, default, values)
+        state = indexState
+        LemuroidSettingsSwitch(
+            state = remember(indexState, onIndex) { OnOffState(indexState, onIndex) },
+            title = { Text(text = option.getDisplayName(context)) },
+            onLongClick = { confirmReset = true },
+        )
     } else {
-        val indexState = indexPreferenceState(key, default, option.getEntriesValues())
+        val indexState = indexPreferenceState(key, default, values)
         state = indexState
         LemuroidSettingsList(
             title = { Text(text = option.getDisplayName(context)) },
@@ -162,6 +177,20 @@ private fun CoreOptionRow(
             },
         )
     }
+}
+
+/** A two-choice setting as on/off: on is [onIndex], off the other one. */
+private class OnOffState(
+    private val index: SettingValueState<Int>,
+    private val onIndex: Int,
+) : SettingValueState<Boolean> {
+    override var value: Boolean
+        get() = index.value == onIndex
+        set(on) {
+            index.value = if (on) onIndex else 1 - onIndex
+        }
+
+    override fun reset() = index.reset()
 }
 
 /**
@@ -252,22 +281,22 @@ private fun ResolutionFilterDialog(
                     },
             )
         },
+        // Stacked, full width: two or three choices don't fit in a row of text buttons.
         confirmButton = {
-            Row {
-                TextButton(onClick = { choose("smooth") }) {
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(modifier = Modifier.fillMaxWidth(), onClick = { choose("smooth") }) {
                     Text(text = stringResource(R.string.shader_filter_names_smooth))
                 }
-                TextButton(onClick = { choose("sharp") }) {
+                FilledTonalButton(modifier = Modifier.fillMaxWidth(), onClick = { choose("sharp") }) {
                     Text(text = stringResource(R.string.shader_filter_names_sharp))
+                }
+                if (chosen != null) {
+                    TextButton(modifier = Modifier.fillMaxWidth(), onClick = onDone) {
+                        Text(text = stringResource(R.string.video_filter_keep))
+                    }
                 }
             }
         },
-        dismissButton =
-            chosen?.let {
-                {
-                    TextButton(onClick = onDone) { Text(text = stringResource(R.string.video_filter_keep)) }
-                }
-            },
     )
 }
 

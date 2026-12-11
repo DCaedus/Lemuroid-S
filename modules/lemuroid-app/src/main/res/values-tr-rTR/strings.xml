@@ -227,7 +227,7 @@ $SYSTEMS.
     <string name="roms_option_main">Lemuroid-S klasörü (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Özel klasör (%1$s)</string>
     <string name="import_saves_confirm_title">Diğer emülatörlerden kayıtları içe aktar</string>
-    <string name="import_saves_confirm_warning">UYARI: Mevcut Lemuroid-S kayıtlarının üzerine yazılabilir.</string>
+    <string name="import_saves_confirm_warning">Mevcut Lemuroid-S kayıtlarının üzerine yazılabilir.</string>
     <string name="import_saves_confirm_message">Nereden içe aktarılacağını seçin:</string>
     <string name="import_source_retroarch_description">RetroArch klasöründe \"Bu klasörü kullan\"a dokunun.</string>
     <string name="import_source_folder">Klasör</string>
@@ -403,7 +403,7 @@ $SYSTEMS.
     <string name="settings_gamepad_forget">Bu kumandayı unut</string>
     <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
-    <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri, özellikle televizyonlarda ve eski cihazlarda oyunları yavaşlatabilir.\nBazı filtreler diğerlerinden daha ağırdır.</string>
+    <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri, daha zayıf cihazlarda ve televizyonlarda oyunları yavaşlatabilir.\nBazı filtreler diğerlerinden daha ağırdır.</string>
     <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>

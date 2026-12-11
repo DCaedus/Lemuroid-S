@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.saves.SavesImportWork
@@ -84,11 +85,7 @@ fun ImportSavesDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.import_saves_confirm_warning),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                WarningBox(text = stringResource(R.string.import_saves_confirm_warning))
                 Text(
                     modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
                     text = stringResource(R.string.import_saves_confirm_message),

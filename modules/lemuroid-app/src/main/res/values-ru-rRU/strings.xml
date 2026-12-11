@@ -228,7 +228,7 @@
     <string name="roms_option_main">Папка Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Своя папка (%1$s)</string>
     <string name="import_saves_confirm_title">Импорт сохранений из других эмуляторов</string>
-    <string name="import_saves_confirm_warning">ВНИМАНИЕ: существующие сохранения Lemuroid-S могут быть перезаписаны.</string>
+    <string name="import_saves_confirm_warning">Существующие сохранения Lemuroid-S могут быть перезаписаны.</string>
     <string name="import_saves_confirm_message">Выберите, откуда импортировать:</string>
     <string name="import_source_retroarch_description">Нажмите «Использовать эту папку» в папке RetroArch.</string>
     <string name="import_source_folder">Папка</string>
@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Забыть этот контроллер</string>
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 из RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Читы</string>
-    <string name="video_filter_warning">Умеренное влияние на производительность\nВидеофильтры могут замедлять игры, особенно на телевизорах и старых устройствах.\nНекоторые фильтры тяжелее других.</string>
+    <string name="video_filter_warning">Умеренное влияние на производительность\nВидеофильтры могут замедлять игры на слабых устройствах и телевизорах.\nНекоторые фильтры тяжелее других.</string>
     <string name="cheats_warning">Читы могут повредить ваши сохранения. Перед включением чита сделайте сохранение состояния.</string>
     <string name="cheats_loading">Поиск читов…</string>
     <string name="cheats_none">Для этой игры читы не найдены. Вы можете добавить свои.</string>

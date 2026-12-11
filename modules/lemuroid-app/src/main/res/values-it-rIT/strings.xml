@@ -231,7 +231,7 @@
     <string name="roms_option_main">Cartella Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Cartella personalizzata (%1$s)</string>
     <string name="import_saves_confirm_title">Importa salvataggi da altri emulatori</string>
-    <string name="import_saves_confirm_warning">ATTENZIONE: i salvataggi esistenti di Lemuroid-S potrebbero essere sovrascritti.</string>
+    <string name="import_saves_confirm_warning">I salvataggi esistenti di Lemuroid-S potrebbero essere sovrascritti.</string>
     <string name="import_saves_confirm_message">Scegli da dove importare:</string>
     <string name="import_source_retroarch_description">Tocca \"Usa questa cartella\" nella cartella di RetroArch.</string>
     <string name="import_source_folder">Cartella</string>
@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Dimentica questo controller</string>
     <string name="about_credits_icons">Icone dei sistemi: Retrosystem (libretro), CC BY 4.0 di RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucchi</string>
-    <string name="video_filter_warning">Impatto moderato sulle prestazioni\nI filtri video possono rallentare i giochi, soprattutto su TV e dispositivi meno recenti.\nAlcuni filtri sono più pesanti di altri.</string>
+    <string name="video_filter_warning">Impatto moderato sulle prestazioni\nI filtri video possono rallentare i giochi sui dispositivi meno potenti e sulle TV.\nAlcuni filtri sono più pesanti di altri.</string>
     <string name="cheats_warning">I trucchi possono danneggiare i tuoi salvataggi. Crea uno stato di salvataggio prima di attivarne uno.</string>
     <string name="cheats_loading">Ricerca dei trucchi…</string>
     <string name="cheats_none">Nessun trucco trovato per questo gioco. Puoi aggiungerne di tuoi.</string>

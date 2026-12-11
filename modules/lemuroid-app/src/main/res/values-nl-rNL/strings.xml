@@ -228,7 +228,7 @@
     <string name="roms_option_main">Lemuroid-S-map (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Eigen map (%1$s)</string>
     <string name="import_saves_confirm_title">Opslagbestanden van andere emulators importeren</string>
-    <string name="import_saves_confirm_warning">LET OP: bestaande opslagbestanden van Lemuroid-S kunnen worden overschreven.</string>
+    <string name="import_saves_confirm_warning">Bestaande opslagbestanden van Lemuroid-S kunnen worden overschreven.</string>
     <string name="import_saves_confirm_message">Kies waarvandaan je wilt importeren:</string>
     <string name="import_source_retroarch_description">Tik op \"Deze map gebruiken\" in de map van RetroArch.</string>
     <string name="import_source_folder">Map</string>
@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Deze controller vergeten</string>
     <string name="about_credits_icons">Systeempictogrammen: Retrosystem (libretro), CC BY 4.0 van RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
-    <string name="video_filter_warning">Matige invloed op de prestaties\nVideofilters kunnen games trager laten lopen, vooral op tv\'s en oudere apparaten.\nSommige filters zijn zwaarder dan andere.</string>
+    <string name="video_filter_warning">Matige invloed op de prestaties\nVideofilters kunnen games trager maken op minder krachtige apparaten en tv\'s.\nSommige filters zijn zwaarder dan andere.</string>
     <string name="cheats_warning">Cheats kunnen je opgeslagen spellen beschadigen. Maak een savestate voordat je er een aanzet.</string>
     <string name="cheats_loading">Cheats zoeken…</string>
     <string name="cheats_none">Geen cheats gevonden voor dit spel. Je kunt je eigen cheats toevoegen.</string>

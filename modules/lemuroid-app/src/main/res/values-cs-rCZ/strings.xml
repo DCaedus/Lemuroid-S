@@ -225,7 +225,7 @@
     <string name="roms_option_main">Složka Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Vlastní složka (%1$s)</string>
     <string name="import_saves_confirm_title">Importovat uložené hry z jiných emulátorů</string>
-    <string name="import_saves_confirm_warning">UPOZORNĚNÍ: Stávající uložené hry Lemuroid-S mohou být přepsány.</string>
+    <string name="import_saves_confirm_warning">Stávající uložené hry Lemuroid-S mohou být přepsány.</string>
     <string name="import_saves_confirm_message">Zvolte, odkud importovat:</string>
     <string name="import_source_retroarch_description">Ve složce RetroArch klepněte na „Použít tuto složku“.</string>
     <string name="import_source_folder">Složka</string>
@@ -401,7 +401,7 @@
     <string name="settings_gamepad_forget">Zapomenout tento ovladač</string>
     <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheaty</string>
-    <string name="video_filter_warning">Mírný dopad na výkon\nVideo filtry mohou hry zpomalit, zejména na televizorech a starších zařízeních.\nNěkteré filtry jsou náročnější než jiné.</string>
+    <string name="video_filter_warning">Mírný dopad na výkon\nVideo filtry mohou zpomalit hry na slabších zařízeních a televizorech.\nNěkteré filtry jsou náročnější než jiné.</string>
     <string name="cheats_warning">Cheaty mohou poškodit tvé uložené hry. Před zapnutím cheatu si ulož stav hry.</string>
     <string name="cheats_loading">Hledám cheaty…</string>
     <string name="cheats_none">Pro tuto hru nebyly nalezeny žádné cheaty. Můžeš přidat vlastní.</string>

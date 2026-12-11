@@ -210,7 +210,7 @@
     <string name="roms_option_main">Thư mục Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Thư mục tùy chọn (%1$s)</string>
     <string name="import_saves_confirm_title">Nhập dữ liệu lưu từ trình giả lập khác</string>
-    <string name="import_saves_confirm_warning">CẢNH BÁO: Dữ liệu lưu hiện có của Lemuroid-S có thể bị ghi đè.</string>
+    <string name="import_saves_confirm_warning">Dữ liệu lưu hiện có của Lemuroid-S có thể bị ghi đè.</string>
     <string name="import_saves_confirm_message">Chọn nguồn để nhập:</string>
     <string name="import_source_retroarch_description">Nhấn \"Sử dụng thư mục này\" trong thư mục của RetroArch.</string>
     <string name="import_source_folder">Thư mục</string>
@@ -400,7 +400,7 @@
     <string name="settings_gamepad_forget">Quên tay cầm này</string>
     <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Mã gian lận</string>
-    <string name="video_filter_warning">Ảnh hưởng vừa phải đến hiệu năng\nBộ lọc video có thể làm trò chơi chạy chậm hơn, nhất là trên TV và thiết bị cũ.\nMột số bộ lọc nặng hơn các bộ lọc khác.</string>
+    <string name="video_filter_warning">Ảnh hưởng vừa phải đến hiệu năng\nBộ lọc video có thể làm trò chơi chạy chậm hơn trên thiết bị yếu và TV.\nMột số bộ lọc nặng hơn các bộ lọc khác.</string>
     <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu. Hãy lưu trạng thái trước khi bật mã.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>

@@ -220,7 +220,7 @@
     <string name="roms_option_main">Lemuroid-S-kansio (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Oma kansio (%1$s)</string>
     <string name="import_saves_confirm_title">Tuo tallennuksia muista emulaattoreista</string>
-    <string name="import_saves_confirm_warning">VAROITUS: Lemuroid-S:n nykyiset tallennukset voidaan korvata.</string>
+    <string name="import_saves_confirm_warning">Lemuroid-S:n nykyiset tallennukset voidaan korvata.</string>
     <string name="import_saves_confirm_message">Valitse, mistä tuodaan:</string>
     <string name="import_source_retroarch_description">Napauta RetroArchin kansiossa ”Käytä tätä kansiota”.</string>
     <string name="import_source_folder">Kansio</string>
@@ -398,7 +398,7 @@
     <string name="settings_gamepad_forget">Unohda tämä ohjain</string>
     <string name="about_credits_icons">Järjestelmäkuvakkeet: RetroArchin Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Huijauskoodit</string>
-    <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn\nVideosuodattimet voivat hidastaa pelejä, etenkin televisioissa ja vanhemmissa laitteissa.\nJotkin suodattimet ovat raskaampia kuin toiset.</string>
+    <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn\nVideosuodattimet voivat hidastaa pelejä heikommissa laitteissa ja televisioissa.\nJotkin suodattimet ovat raskaampia kuin toiset.</string>
     <string name="cheats_warning">Huijauskoodit voivat vioittaa tallennuksiasi. Tee tilan tallennus ennen kuin otat koodin käyttöön.</string>
     <string name="cheats_loading">Etsitään huijauskoodeja…</string>
     <string name="cheats_none">Tälle pelille ei löytynyt huijauskoodeja. Voit lisätä omia.</string>

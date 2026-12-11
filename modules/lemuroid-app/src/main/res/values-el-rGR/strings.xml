@@ -226,7 +226,7 @@
     <string name="roms_option_main">Φάκελος Lemuroid-S (Lemuroid-S/ROMS)</string>
     <string name="roms_option_custom_named">Προσαρμοσμένος φάκελος (%1$s)</string>
     <string name="import_saves_confirm_title">Εισαγωγή αποθηκεύσεων από άλλους εξομοιωτές</string>
-    <string name="import_saves_confirm_warning">ΠΡΟΣΟΧΗ: Υπάρχουσες αποθηκεύσεις του Lemuroid-S μπορεί να αντικατασταθούν.</string>
+    <string name="import_saves_confirm_warning">Υπάρχουσες αποθηκεύσεις του Lemuroid-S μπορεί να αντικατασταθούν.</string>
     <string name="import_saves_confirm_message">Επιλέξτε από πού θα γίνει η εισαγωγή:</string>
     <string name="import_source_retroarch_description">Πατήστε «Χρήση αυτού του φακέλου» στον φάκελο του RetroArch.</string>
     <string name="import_source_folder">Φάκελος</string>
@@ -402,7 +402,7 @@
     <string name="settings_gamepad_forget">Διαγραφή αυτού του χειριστηρίου</string>
     <string name="about_credits_icons">Εικονίδια συστημάτων: Retrosystem (libretro), CC BY 4.0 του RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Κωδικοί</string>
-    <string name="video_filter_warning">Μέτρια επίπτωση στην απόδοση\nΤα φίλτρα βίντεο μπορεί να κάνουν τα παιχνίδια πιο αργά, ειδικά σε τηλεοράσεις και παλαιότερες συσκευές.\nΜερικά φίλτρα είναι πιο βαριά από άλλα.</string>
+    <string name="video_filter_warning">Μέτρια επίπτωση στην απόδοση\nΤα φίλτρα βίντεο μπορεί να κάνουν τα παιχνίδια πιο αργά σε πιο αδύναμες συσκευές και τηλεοράσεις.\nΜερικά φίλτρα είναι πιο βαριά από άλλα.</string>
     <string name="cheats_warning">Οι κωδικοί μπορεί να καταστρέψουν τις αποθηκεύσεις σας. Κάντε αποθήκευση κατάστασης πριν ενεργοποιήσετε κάποιον.</string>
     <string name="cheats_loading">Αναζήτηση κωδικών…</string>
     <string name="cheats_none">Δεν βρέθηκαν κωδικοί για αυτό το παιχνίδι. Μπορείτε να προσθέσετε δικούς σας.</string>
