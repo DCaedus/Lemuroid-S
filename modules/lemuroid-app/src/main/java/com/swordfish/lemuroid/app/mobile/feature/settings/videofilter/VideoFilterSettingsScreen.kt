@@ -22,13 +22,16 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSlider
+import com.swordfish.lemuroid.app.utils.android.settings.SettingsRadioRows
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
+import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
 
 /**
- * Lemuroid-S: "Video filter per system": each system uses the general video filter ("Default") or
- * its own. Games apply it when they start; the in-game menu changes this system's own choice when
+ * Lemuroid-S: "Video filter": the warning, the general filter (and HD mode quality), then each
+ * system, which uses the general filter ("Default") or its own. Games apply it when they start; the in-game menu changes this system's own choice when
  * it has one.
  */
 @Composable
@@ -56,6 +59,27 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
             text = stringResource(R.string.video_filter_warning),
             modifier = Modifier.padding(horizontal = 16.dp),
         )
+        LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.display_filter)) }) {
+            SettingsRadioRows(state = globalState, items = filterNames)
+            // The HD mode quality is used (and can be changed) while HD mode is the chosen filter.
+            LemuroidSettingsSlider(
+                enabled = filterValues.getOrNull(globalState.value) == SettingsManager.HD_FILTER,
+                state =
+                    intPreferenceState(
+                        key = stringResource(id = R.string.pref_key_hd_mode_quality),
+                        default = SettingsManager.DEFAULT_HD_MODE_QUALITY,
+                    ),
+                steps = 1,
+                valueRange = 0f..2f,
+                title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
+                valueLabels =
+                    listOf(
+                        stringResource(R.string.settings_hd_quality_low),
+                        stringResource(R.string.settings_hd_quality_mid),
+                        stringResource(R.string.settings_hd_quality_high),
+                    ),
+            )
+        }
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_title_video_filter_per_system)) },
         ) {

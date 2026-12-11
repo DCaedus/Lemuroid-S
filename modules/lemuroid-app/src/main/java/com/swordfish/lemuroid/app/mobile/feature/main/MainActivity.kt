@@ -424,6 +424,11 @@ class MainActivity :
                     composable(MainRoute.SETTINGS_ARTWORK) {
                         ArtworkSettingsScreen(modifier = Modifier.padding(padding))
                     }
+                    composable(MainRoute.SETTINGS_THEME) {
+                        com.swordfish.lemuroid.app.mobile.feature.settings.theme.ThemeSettingsScreen(
+                            modifier = Modifier.padding(padding),
+                        )
+                    }
                     composable(MainRoute.SETTINGS_DOWNLOADS) {
                         com.swordfish.lemuroid.app.mobile.feature.settings.general.DownloadsScreen(
                             modifier = Modifier.padding(padding),

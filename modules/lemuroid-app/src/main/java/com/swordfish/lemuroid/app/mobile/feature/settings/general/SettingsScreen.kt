@@ -84,7 +84,7 @@ fun SettingsScreen(
             indexingInProgress = indexingInProgress,
             scanInProgress = scanInProgress,
         )
-        InterfaceSettings()
+        InterfaceSettings(navController)
         ArtworkSettings(navController = navController)
         DisplaySettings(navController)
         SoundSettings()
@@ -422,7 +422,7 @@ private fun SoundSettings() {
 
 /** Lemuroid-S: how the app itself looks and opens. */
 @Composable
-private fun InterfaceSettings() {
+private fun InterfaceSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_interface)) },
     ) {
@@ -443,24 +443,7 @@ private fun InterfaceSettings() {
             title = { Text(text = stringResource(id = R.string.settings_title_open_last_game)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_open_last_game)) },
         )
-        LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_theme,
-                    THEME_SYSTEM,
-                    stringListResource(R.array.pref_key_theme_values),
-                ),
-            title = { Text(text = stringResource(id = R.string.settings_title_theme)) },
-            items = stringListResource(R.array.pref_key_theme_display_names),
-        )
-        AppColorSetting()
-        // Pure black only applies to the dark theme: greyed out while the app is light.
-        LemuroidSettingsSwitch(
-            enabled = LocalDarkTheme.current,
-            state = booleanPreferenceState(R.string.pref_key_pure_black, false),
-            title = { Text(text = stringResource(id = R.string.settings_title_pure_black)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_pure_black)) },
-        )
+        ThemeSetting(navController)
         if (!isTV) {
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
@@ -487,32 +470,29 @@ private fun InterfaceSettings() {
     }
 }
 
-/**
- * Lemuroid-S: App color: Lemuroid-S's own, the wallpaper's (Android 12+), the wallpaper's more vivid,
- * or a fixed colour. Each choice shows a dot of its colour.
- */
+/** Lemuroid-S: opens the Theme page; shows the current theme and color. */
 @Composable
-private fun AppColorSetting() {
+private fun ThemeSetting(navController: NavController) {
     val context = LocalContext.current
-    val dark = LocalDarkTheme.current
+    val themeValues = stringListResource(R.array.pref_key_theme_values)
+    val themeNames = stringListResource(R.array.pref_key_theme_display_names)
+    val theme = indexPreferenceState(R.string.pref_key_theme, THEME_SYSTEM, themeValues)
     val presetNames = stringListResource(R.array.app_color_preset_names)
-    val entries =
-        buildList {
-            add(APP_COLOR_DEFAULT to stringResource(R.string.app_color_default))
-            if (wallpaperColorsSupported()) {
-                add(APP_COLOR_WALLPAPER to stringResource(R.string.app_color_wallpaper))
-                add(APP_COLOR_WALLPAPER_VIVID to stringResource(R.string.app_color_wallpaper_vivid))
-            }
-            APP_COLOR_PRESETS.forEachIndexed { i, (value, _) -> add(value to presetNames[i]) }
-        }
-    val dots = remember(dark) { entries.map { (value, _) -> appColorScheme(context, value, dark).primary } }
-    LemuroidSettingsList(
-        state = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(context), entries.map { it.first }),
-        title = { Text(text = stringResource(id = R.string.settings_title_app_color)) },
-        items = entries.map { it.second },
-        itemLeading = { index ->
-            Box(modifier = Modifier.size(20.dp).background(dots[index], CircleShape))
+    val colorValues =
+        listOf(APP_COLOR_DEFAULT, APP_COLOR_WALLPAPER, APP_COLOR_WALLPAPER_VIVID) + APP_COLOR_PRESETS.map { it.first }
+    val colorNames =
+        listOf(
+            stringResource(R.string.app_color_default),
+            stringResource(R.string.app_color_wallpaper),
+            stringResource(R.string.app_color_wallpaper_vivid),
+        ) + presetNames
+    val color = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(context), colorValues)
+    LemuroidSettingsMenuLink(
+        title = { Text(text = stringResource(id = R.string.settings_title_theme)) },
+        subtitle = {
+            Text(text = "${themeNames.getOrElse(theme.value) { "" }} · ${colorNames.getOrElse(color.value) { "" }}")
         },
+        onClick = { navController.navigateToRoute(MainRoute.SETTINGS_THEME) },
     )
 }
 
@@ -522,37 +502,17 @@ private fun DisplaySettings(navController: NavController) {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_display)) },
     ) {
-        val filterValues = stringListResource(R.array.pref_key_shader_filter_values).toList()
+        val filterNames = stringListResource(R.array.pref_key_shader_filter_display_names)
         val filter =
-            indexPreferenceState(R.string.pref_key_shader_filter, SettingsManager.DEFAULT_SHADER_FILTER, filterValues)
-        LemuroidSettingsList(
-            state = filter,
-            title = { Text(text = stringResource(id = R.string.display_filter)) },
-            items = stringListResource(R.array.pref_key_shader_filter_display_names),
-            // Lemuroid-S: the same warning as the per-console filters page.
-            dialogHeader = { WarningBox(text = stringResource(R.string.video_filter_warning)) },
-        )
-        // The HD mode quality is used (and can be changed) while HD mode is the chosen filter.
-        LemuroidSettingsSlider(
-            enabled = filterValues.getOrNull(filter.value) == SettingsManager.HD_FILTER,
-            state =
-                intPreferenceState(
-                    key = stringResource(id = R.string.pref_key_hd_mode_quality),
-                    default = SettingsManager.DEFAULT_HD_MODE_QUALITY,
-                ),
-            steps = 1,
-            valueRange = 0f..2f,
-            title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
-            valueLabels =
-                listOf(
-                    stringResource(R.string.settings_hd_quality_low),
-                    stringResource(R.string.settings_hd_quality_mid),
-                    stringResource(R.string.settings_hd_quality_high),
-                ),
-        )
+            indexPreferenceState(
+                R.string.pref_key_shader_filter,
+                SettingsManager.DEFAULT_SHADER_FILTER,
+                stringListResource(R.array.pref_key_shader_filter_values).toList(),
+            )
+        // Lemuroid-S: the filter, HD mode quality and each system's filter are on one page.
         LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_video_filter_per_system)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_video_filter_per_system)) },
+            title = { Text(text = stringResource(id = R.string.display_filter)) },
+            subtitle = { Text(text = filterNames.getOrElse(filter.value) { "" }) },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_VIDEO_FILTER) },
         )
         // Lemuroid-S: on a TV the game is centred, filling the screen.

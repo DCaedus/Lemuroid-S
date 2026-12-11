@@ -228,3 +228,57 @@ fun LemuroidSettingsList(
         dismissButton = {},
     )
 }
+
+/**
+ * Lemuroid-S: a list setting's choices shown right on a page (no dialog): one row each, the current
+ * one marked. [itemLeading] is drawn before a name (e.g. a colour dot).
+ */
+@Composable
+fun SettingsRadioRows(
+    state: SettingValueState<Int>,
+    items: List<String>,
+    enabled: Boolean = true,
+    itemLeading: (@Composable (Int) -> Unit)? = null,
+    onItemSelected: ((Int) -> Unit)? = null,
+) {
+    val tvRowPadding = if (rememberIsTV()) Modifier.padding(horizontal = 12.dp) else Modifier
+    Column(modifier = Modifier.fillMaxWidth().selectableGroup()) {
+        items.forEachIndexed { index, item ->
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .selectable(
+                            enabled = enabled,
+                            role = Role.RadioButton,
+                            selected = state.value == index,
+                            onClick = {
+                                if (state.value != index) state.value = index
+                                onItemSelected?.invoke(index)
+                            },
+                        ).padding(horizontal = 16.dp)
+                        .then(tvRowPadding),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = state.value == index, onClick = null, enabled = enabled)
+                if (itemLeading != null) {
+                    Box(modifier = Modifier.padding(start = 16.dp)) { itemLeading(index) }
+                }
+                Text(
+                    text = item,
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 16.dp),
+                    color =
+                        if (enabled) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        },
+                )
+            }
+        }
+    }
+}
