@@ -487,4 +487,17 @@ $SYSTEMS.
     <string name="app_color_purple">Mor</string>
     <string name="app_color_pink">Pembe</string>
     <string name="controller_automatic">Otomatik (oyuna göre)</string>
+    <string name="tv_all_settings">Tüm ayarlar</string>
+    <string name="tv_choose_roms_folder">ROM klasörünü seç</string>
+    <string name="tv_exit">Çıkış</string>
+    <string name="tv_exit_title">Lemuroid-S\'ten çıkılsın mı?</string>
+    <string name="tv_home_nothing_yet">Oynadığın oyunlar ve favorilerin burada görünecek.</string>
+    <string name="tv_library_empty">Henüz oyun yok. ROM klasörünü seç veya yeniden tara.</string>
+    <string name="tv_no_file_picker">Bu TV\'de resimler için dosya seçici yok</string>
+    <string name="tv_scanning">Oyunlar aranıyor…</string>
+    <string name="tv_search_hint">Oyun ara</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d oyun</item>
+        <item quantity="other">%1$d oyun</item>
+    </plurals>
 </resources>

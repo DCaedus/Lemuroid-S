@@ -489,4 +489,16 @@
     <string name="app_color_purple">紫</string>
     <string name="app_color_pink">ピンク</string>
     <string name="controller_automatic">自動（ゲームごと）</string>
+    <string name="tv_all_settings">すべての設定</string>
+    <string name="tv_choose_roms_folder">ROMフォルダを選択</string>
+    <string name="tv_exit">終了</string>
+    <string name="tv_exit_title">Lemuroid-Sを終了しますか?</string>
+    <string name="tv_home_nothing_yet">プレイしたゲームとお気に入りがここに表示されます。</string>
+    <string name="tv_library_empty">まだゲームがありません。ROMフォルダを選択するか、再スキャンしてください。</string>
+    <string name="tv_no_file_picker">このテレビには画像用のファイル選択機能がありません</string>
+    <string name="tv_scanning">ゲームを検索中…</string>
+    <string name="tv_search_hint">ゲームを検索</string>
+    <plurals name="tv_games_count">
+        <item quantity="other">%1$d 本のゲーム</item>
+    </plurals>
 </resources>

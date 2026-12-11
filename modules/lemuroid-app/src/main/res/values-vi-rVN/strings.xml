@@ -484,4 +484,16 @@
     <string name="app_color_purple">Tím</string>
     <string name="app_color_pink">Hồng</string>
     <string name="controller_automatic">Tự động (theo trò chơi)</string>
+    <string name="tv_all_settings">Tất cả cài đặt</string>
+    <string name="tv_choose_roms_folder">Chọn thư mục ROM</string>
+    <string name="tv_exit">Thoát</string>
+    <string name="tv_exit_title">Thoát Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Các trò chơi bạn chơi và mục yêu thích sẽ hiển thị ở đây.</string>
+    <string name="tv_library_empty">Chưa có trò chơi nào. Hãy chọn thư mục ROM hoặc quét lại.</string>
+    <string name="tv_no_file_picker">TV này không có trình chọn tệp cho hình ảnh</string>
+    <string name="tv_scanning">Đang tìm trò chơi…</string>
+    <string name="tv_search_hint">Tìm trò chơi</string>
+    <plurals name="tv_games_count">
+        <item quantity="other">%1$d trò chơi</item>
+    </plurals>
 </resources>

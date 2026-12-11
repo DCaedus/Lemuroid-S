@@ -486,4 +486,18 @@
     <string name="app_color_purple">Љубичаста</string>
     <string name="app_color_pink">Розе</string>
     <string name="controller_automatic">Аутоматски (по игри)</string>
+    <string name="tv_all_settings">Сва подешавања</string>
+    <string name="tv_choose_roms_folder">Изабери фасциклу са ROM-овима</string>
+    <string name="tv_exit">Изађи</string>
+    <string name="tv_exit_title">Изаћи из Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Игре које играш и твоји омиљени ће се појавити овде.</string>
+    <string name="tv_library_empty">Још нема игара. Изабери фасциклу са ROM-овима или поново претражи.</string>
+    <string name="tv_no_file_picker">Овај ТВ нема бирач датотека за слике</string>
+    <string name="tv_scanning">Тражење игара…</string>
+    <string name="tv_search_hint">Претражи игре</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d игра</item>
+        <item quantity="few">%1$d игре</item>
+        <item quantity="other">%1$d игара</item>
+    </plurals>
 </resources>

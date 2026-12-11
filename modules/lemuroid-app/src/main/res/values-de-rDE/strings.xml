@@ -486,4 +486,17 @@
     <string name="app_color_purple">Lila</string>
     <string name="app_color_pink">Pink</string>
     <string name="controller_automatic">Automatisch (je Spiel)</string>
+    <string name="tv_all_settings">Alle Einstellungen</string>
+    <string name="tv_choose_roms_folder">ROM-Ordner wählen</string>
+    <string name="tv_exit">Beenden</string>
+    <string name="tv_exit_title">Lemuroid-S beenden?</string>
+    <string name="tv_home_nothing_yet">Gespielte Spiele und deine Favoriten erscheinen hier.</string>
+    <string name="tv_library_empty">Noch keine Spiele. Wähle deinen ROM-Ordner oder suche erneut.</string>
+    <string name="tv_no_file_picker">Dieser Fernseher hat keine Dateiauswahl für Bilder</string>
+    <string name="tv_scanning">Suche nach Spielen…</string>
+    <string name="tv_search_hint">Spiele suchen</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d Spiel</item>
+        <item quantity="other">%1$d Spiele</item>
+    </plurals>
 </resources>

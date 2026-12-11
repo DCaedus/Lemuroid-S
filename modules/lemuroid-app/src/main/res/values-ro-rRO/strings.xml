@@ -474,4 +474,18 @@
     <string name="app_color_purple">Mov</string>
     <string name="app_color_pink">Roz</string>
     <string name="controller_automatic">Automat (în funcție de joc)</string>
+    <string name="tv_all_settings">Toate setările</string>
+    <string name="tv_choose_roms_folder">Alege folderul de ROM-uri</string>
+    <string name="tv_exit">Ieșire</string>
+    <string name="tv_exit_title">Ieși din Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Jocurile pe care le joci și favoritele tale vor apărea aici.</string>
+    <string name="tv_library_empty">Încă nu există jocuri. Alege folderul de ROM-uri sau scanează din nou.</string>
+    <string name="tv_no_file_picker">Acest televizor nu are selector de fișiere pentru imagini</string>
+    <string name="tv_scanning">Se caută jocuri…</string>
+    <string name="tv_search_hint">Caută jocuri</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d joc</item>
+        <item quantity="few">%1$d jocuri</item>
+        <item quantity="other">%1$d de jocuri</item>
+    </plurals>
 </resources>

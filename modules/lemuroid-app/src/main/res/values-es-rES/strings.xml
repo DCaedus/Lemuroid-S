@@ -486,4 +486,17 @@
     <string name="app_color_purple">Morado</string>
     <string name="app_color_pink">Rosa</string>
     <string name="controller_automatic">Automático (según el juego)</string>
+    <string name="tv_all_settings">Todos los ajustes</string>
+    <string name="tv_choose_roms_folder">Elegir directorio de ROMs</string>
+    <string name="tv_exit">Salir</string>
+    <string name="tv_exit_title">¿Salir de Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Aquí aparecerán los juegos a los que juegues y tus favoritos.</string>
+    <string name="tv_library_empty">Aún no hay juegos. Elige tu directorio de ROMs o vuelve a escanear.</string>
+    <string name="tv_no_file_picker">Esta TV no tiene selector de archivos para imágenes</string>
+    <string name="tv_scanning">Buscando juegos…</string>
+    <string name="tv_search_hint">Buscar juegos</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d juego</item>
+        <item quantity="other">%1$d juegos</item>
+    </plurals>
 </resources>

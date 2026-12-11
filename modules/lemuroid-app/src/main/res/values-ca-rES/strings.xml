@@ -467,4 +467,17 @@
     <string name="app_color_purple">Porpra</string>
     <string name="app_color_pink">Rosa</string>
     <string name="controller_automatic">Automàtic (per joc)</string>
+    <string name="tv_all_settings">Tots els ajustos</string>
+    <string name="tv_choose_roms_folder">Tria la carpeta de ROMs</string>
+    <string name="tv_exit">Surt</string>
+    <string name="tv_exit_title">Vols sortir de Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Els jocs als quals jugues i els teus preferits es mostraran aquí.</string>
+    <string name="tv_library_empty">Encara no hi ha jocs. Tria la carpeta de ROMs o torna a cercar.</string>
+    <string name="tv_no_file_picker">Aquest televisor no té selector de fitxers per a imatges</string>
+    <string name="tv_scanning">Cercant jocs…</string>
+    <string name="tv_search_hint">Cerca jocs</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d joc</item>
+        <item quantity="other">%1$d jocs</item>
+    </plurals>
 </resources>

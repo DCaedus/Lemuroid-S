@@ -467,4 +467,17 @@
     <string name="app_color_purple">Pers</string>
     <string name="app_color_pink">Pienk</string>
     <string name="controller_automatic">Outomaties (per speletjie)</string>
+    <string name="tv_all_settings">Alle instellings</string>
+    <string name="tv_choose_roms_folder">Kies ROMs-vouer</string>
+    <string name="tv_exit">Verlaat</string>
+    <string name="tv_exit_title">Verlaat Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Speletjies wat jy speel en jou gunstelinge sal hier verskyn.</string>
+    <string name="tv_library_empty">Nog geen speletjies nie. Kies jou ROMs-vouer of skandeer weer.</string>
+    <string name="tv_no_file_picker">Hierdie TV het geen lêerkieser vir prente nie</string>
+    <string name="tv_scanning">Soek speletjies…</string>
+    <string name="tv_search_hint">Soek speletjies</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d speletjie</item>
+        <item quantity="other">%1$d speletjies</item>
+    </plurals>
 </resources>

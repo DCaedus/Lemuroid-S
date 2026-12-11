@@ -486,4 +486,17 @@
     <string name="app_color_purple">Lila</string>
     <string name="app_color_pink">Rosa</string>
     <string name="controller_automatic">Automatiskt (per spel)</string>
+    <string name="tv_all_settings">Alla inställningar</string>
+    <string name="tv_choose_roms_folder">Välj ROM-mapp</string>
+    <string name="tv_exit">Avsluta</string>
+    <string name="tv_exit_title">Avsluta Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Spel du spelar och dina favoriter visas här.</string>
+    <string name="tv_library_empty">Inga spel ännu. Välj din ROM-mapp eller sök igen.</string>
+    <string name="tv_no_file_picker">Den här TV:n har ingen filväljare för bilder</string>
+    <string name="tv_scanning">Letar efter spel…</string>
+    <string name="tv_search_hint">Sök spel</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d spel</item>
+        <item quantity="other">%1$d spel</item>
+    </plurals>
 </resources>

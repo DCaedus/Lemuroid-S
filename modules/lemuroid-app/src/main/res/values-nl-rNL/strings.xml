@@ -486,4 +486,17 @@
     <string name="app_color_purple">Paars</string>
     <string name="app_color_pink">Roze</string>
     <string name="controller_automatic">Automatisch (per game)</string>
+    <string name="tv_all_settings">Alle instellingen</string>
+    <string name="tv_choose_roms_folder">ROM-map kiezen</string>
+    <string name="tv_exit">Afsluiten</string>
+    <string name="tv_exit_title">Lemuroid-S afsluiten?</string>
+    <string name="tv_home_nothing_yet">Games die je speelt en je favorieten verschijnen hier.</string>
+    <string name="tv_library_empty">Nog geen games. Kies je ROM-map of scan opnieuw.</string>
+    <string name="tv_no_file_picker">Deze tv heeft geen bestandskiezer voor afbeeldingen</string>
+    <string name="tv_scanning">Games zoeken…</string>
+    <string name="tv_search_hint">Games zoeken</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d game</item>
+        <item quantity="other">%1$d games</item>
+    </plurals>
 </resources>

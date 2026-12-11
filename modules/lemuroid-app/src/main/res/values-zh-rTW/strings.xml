@@ -483,4 +483,16 @@
     <string name="app_color_purple">紫色</string>
     <string name="app_color_pink">粉紅色</string>
     <string name="controller_automatic">自動（依遊戲）</string>
+    <string name="tv_all_settings">所有設定</string>
+    <string name="tv_choose_roms_folder">選擇 ROM 資料夾</string>
+    <string name="tv_exit">退出</string>
+    <string name="tv_exit_title">要退出 Lemuroid-S 嗎？</string>
+    <string name="tv_home_nothing_yet">你玩過的遊戲和收藏會顯示在這裡。</string>
+    <string name="tv_library_empty">還沒有遊戲。請選擇 ROM 資料夾或重新掃描。</string>
+    <string name="tv_no_file_picker">這台電視沒有用於圖片的檔案選擇器</string>
+    <string name="tv_scanning">正在尋找遊戲…</string>
+    <string name="tv_search_hint">搜尋遊戲</string>
+    <plurals name="tv_games_count">
+        <item quantity="other">%1$d 款遊戲</item>
+    </plurals>
 </resources>

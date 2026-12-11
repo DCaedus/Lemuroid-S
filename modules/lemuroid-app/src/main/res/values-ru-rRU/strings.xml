@@ -486,4 +486,19 @@
     <string name="app_color_purple">Фиолетовый</string>
     <string name="app_color_pink">Розовый</string>
     <string name="controller_automatic">Автоматически (для каждой игры)</string>
+    <string name="tv_all_settings">Все настройки</string>
+    <string name="tv_choose_roms_folder">Выбрать папку с ROM</string>
+    <string name="tv_exit">Выход</string>
+    <string name="tv_exit_title">Выйти из Lemuroid-S?</string>
+    <string name="tv_home_nothing_yet">Здесь появятся игры, в которые вы играете, и ваше избранное.</string>
+    <string name="tv_library_empty">Игр пока нет. Выберите папку с ROM или выполните поиск снова.</string>
+    <string name="tv_no_file_picker">На этом телевизоре нет выбора файлов для изображений</string>
+    <string name="tv_scanning">Поиск игр…</string>
+    <string name="tv_search_hint">Поиск игр</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d игра</item>
+        <item quantity="few">%1$d игры</item>
+        <item quantity="many">%1$d игр</item>
+        <item quantity="other">%1$d игры</item>
+    </plurals>
 </resources>

@@ -485,4 +485,21 @@
     <string name="app_color_purple">بنفسجي</string>
     <string name="app_color_pink">وردي</string>
     <string name="controller_automatic">تلقائي (لكل لعبة)</string>
+    <string name="tv_all_settings">كل الإعدادات</string>
+    <string name="tv_choose_roms_folder">اختر مجلد ROMs</string>
+    <string name="tv_exit">خروج</string>
+    <string name="tv_exit_title">الخروج من Lemuroid-S؟</string>
+    <string name="tv_home_nothing_yet">ستظهر هنا الألعاب التي تلعبها ومفضلاتك.</string>
+    <string name="tv_library_empty">لا توجد ألعاب بعد. اختر مجلد ROMs أو أعد الفحص.</string>
+    <string name="tv_no_file_picker">لا يحتوي هذا التلفزيون على منتقي ملفات للصور</string>
+    <string name="tv_scanning">جارٍ البحث عن الألعاب…</string>
+    <string name="tv_search_hint">ابحث عن الألعاب</string>
+    <plurals name="tv_games_count">
+        <item quantity="zero">%1$d لعبة</item>
+        <item quantity="one">لعبة واحدة</item>
+        <item quantity="two">لعبتان</item>
+        <item quantity="few">%1$d ألعاب</item>
+        <item quantity="many">%1$d لعبة</item>
+        <item quantity="other">%1$d لعبة</item>
+    </plurals>
 </resources>

@@ -486,4 +486,17 @@
     <string name="app_color_purple">Μωβ</string>
     <string name="app_color_pink">Ροζ</string>
     <string name="controller_automatic">Αυτόματα (ανά παιχνίδι)</string>
+    <string name="tv_all_settings">Όλες οι ρυθμίσεις</string>
+    <string name="tv_choose_roms_folder">Επιλογή φακέλου ROM</string>
+    <string name="tv_exit">Έξοδος</string>
+    <string name="tv_exit_title">Έξοδος από το Lemuroid-S;</string>
+    <string name="tv_home_nothing_yet">Τα παιχνίδια που παίζετε και τα αγαπημένα σας θα εμφανίζονται εδώ.</string>
+    <string name="tv_library_empty">Δεν υπάρχουν ακόμα παιχνίδια. Επιλέξτε τον φάκελο ROM ή σαρώστε ξανά.</string>
+    <string name="tv_no_file_picker">Αυτή η τηλεόραση δεν έχει επιλογέα αρχείων για εικόνες</string>
+    <string name="tv_scanning">Αναζήτηση παιχνιδιών…</string>
+    <string name="tv_search_hint">Αναζήτηση παιχνιδιών</string>
+    <plurals name="tv_games_count">
+        <item quantity="one">%1$d παιχνίδι</item>
+        <item quantity="other">%1$d παιχνίδια</item>
+    </plurals>
 </resources>
