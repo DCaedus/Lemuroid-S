@@ -1,9 +1,11 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.storage.StorageManager
 import android.provider.DocumentsContract
 import android.provider.Settings
 import androidx.compose.foundation.background
@@ -564,20 +566,30 @@ private fun DisplaySettings(navController: NavController) {
 
 /**
  * Lemuroid-S: a folder's path as it is shown for Lemuroid-S/ROMS: "Games/ROMs" for a folder picked
- * on the internal storage, "1234-5678/ROMs" on an SD card. Null if the location has no path.
+ * on the internal storage, "SD card/ROMs" or "USB drive/ROMs" elsewhere. Null if it has no path.
  */
-private fun folderPath(uri: Uri): String? {
+private fun folderPath(
+    context: Context,
+    uri: Uri,
+): String? {
     val path =
         when (uri.scheme) {
             "content" -> {
                 val id = DocumentsContract.getTreeDocumentId(uri)
                 val volume = id.substringBefore(':')
                 val inVolume = id.substringAfter(':', "")
-                if (volume == "primary") inVolume else "$volume/$inVolume"
+                if (volume == "primary") inVolume else "${volumeName(context, volume)}/$inVolume"
             }
 
             "file" -> {
-                uri.path?.removePrefix(Environment.getExternalStorageDirectory().path)
+                val full = uri.path.orEmpty()
+                val internal = Environment.getExternalStorageDirectory().path
+                val other = Regex("^/storage/([^/]+)(/.*)?$").find(full)
+                when {
+                    full.startsWith(internal) -> full.removePrefix(internal)
+                    other != null -> "${volumeName(context, other.groupValues[1])}${other.groupValues[2]}"
+                    else -> full
+                }
             }
 
             else -> {
@@ -585,6 +597,16 @@ private fun folderPath(uri: Uri): String? {
             }
         }
     return path?.trim('/')?.takeIf { it.isNotEmpty() }
+}
+
+/** The system's name for a storage volume ("SanDisk SD card", "USB drive"), else its ID. */
+private fun volumeName(
+    context: Context,
+    uuid: String,
+): String {
+    val storage = context.getSystemService(Context.STORAGE_SERVICE) as? StorageManager
+    val volume = storage?.storageVolumes?.firstOrNull { it.uuid.equals(uuid, ignoreCase = true) }
+    return volume?.getDescription(context)?.takeIf { it.isNotBlank() } ?: uuid
 }
 
 @Composable
@@ -600,7 +622,7 @@ private fun RomsSettings(
     val currentDirectoryName =
         remember(state.currentDirectory) {
             runCatching {
-                folderPath(Uri.parse(currentDirectory))
+                folderPath(context, Uri.parse(currentDirectory))
                     ?: MainFolder.displayName(context, Uri.parse(currentDirectory))
             }.getOrNull()
         }
