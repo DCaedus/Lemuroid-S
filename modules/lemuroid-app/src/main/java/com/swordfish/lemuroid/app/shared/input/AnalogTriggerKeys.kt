@@ -47,6 +47,9 @@ class AnalogTriggerKeys {
         }
     }
 
+    /** Forgets the triggers' state (their releases went elsewhere, e.g. to the game menu). */
+    fun reset() = pressed.clear()
+
     companion object {
         private const val PRESS_THRESHOLD = 0.5f
     }

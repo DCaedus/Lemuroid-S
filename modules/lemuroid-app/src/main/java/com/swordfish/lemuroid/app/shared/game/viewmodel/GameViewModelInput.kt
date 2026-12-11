@@ -235,6 +235,19 @@ class GameViewModelInput(
                 ).any { it }
             }?.id
 
+    /**
+     * Lemuroid-S: counts pauses. Buttons released while the game is paused (e.g. the menu shortcut's,
+     * released in the menu) never come back here, so the held buttons are forgotten after one.
+     */
+    private val pauses =
+        java.util.concurrent.atomic
+            .AtomicInteger()
+
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
+        pauses.incrementAndGet()
+    }
+
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
 
@@ -311,12 +324,17 @@ class GameViewModelInput(
             )
 
         var lastEventIndex = -1
+        var seenPauses = pauses.get()
         combinedObservable
             .onStart { pressedKeys.clear() }
             .onCompletion { pressedKeys.clear() }
             .safeCollect { (shortcuts, ports, bindings, indexedEvent) ->
                 if (indexedEvent.index == lastEventIndex) return@safeCollect
                 lastEventIndex = indexedEvent.index
+                if (pauses.get() != seenPauses) {
+                    seenPauses = pauses.get()
+                    pressedKeys.clear()
+                }
                 val (device, action, keyCode) = indexedEvent.value
                 val port = ports(device)
                 val bindKeyCode = bindings(device)[InputKey(keyCode)]?.keyCode ?: keyCode
@@ -382,7 +400,12 @@ class GameViewModelInput(
      */
     private suspend fun initializeVirtualGamePadMotionsFlow() {
         val triggers = AnalogTriggerKeys()
+        var seenPauses = pauses.get()
         motionEventsFlow.safeCollect { event ->
+            if (pauses.get() != seenPauses) {
+                seenPauses = pauses.get()
+                triggers.reset()
+            }
             triggers.keyEvents(event).forEach { keyEventsFlow.emit(it) }
         }
     }

@@ -253,8 +253,8 @@ class BaseGameScreenViewModel(
      */
     fun applyCheats(onlyIfAnyEnabled: Boolean = false) {
         if (onlyIfAnyEnabled && !CheatSession.anyEnabled()) return
+        // An empty list still resets the core, so cheats deleted from the menu stop.
         val cheats = CheatSession.snapshot().map { (cheat, on) -> on to cheat.code }
-        if (cheats.isEmpty()) return
         viewModelScope.launch(Dispatchers.Default) {
             runCatching { retroGameView.retroGameViewFlow().setCheats(cheats) }
                 .onFailure { Timber.e(it, "Could not apply cheats") }

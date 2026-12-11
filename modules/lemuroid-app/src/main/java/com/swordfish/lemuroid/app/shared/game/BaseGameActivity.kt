@@ -552,9 +552,11 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                     putExtra(EXTRA_SYSTEM_CORE_CONFIG, systemCoreConfig)
                 }
             // Called from a background coroutine: start the game screen on the main thread.
+            // The screen may have been recreated (e.g. rotated) meanwhile: use the one alive now.
             activity.runOnUiThread {
-                (activity as GameLaunchHost).launchGameActivity(intent)
-                activity.overridePendingTransition(R.anim.screen_fade_in, R.anim.screen_hold)
+                val host = GameLaunchHosts.alive(activity) ?: return@runOnUiThread
+                (host as? GameLaunchHost)?.launchGameActivity(intent) ?: return@runOnUiThread
+                host.overridePendingTransition(R.anim.screen_fade_in, R.anim.screen_hold)
             }
         }
     }

@@ -163,6 +163,8 @@ fun GameMenuHomeScreen(
         }
 
         if (gameMenuRequest.fastForwardSupported) {
+            // Shared with the speed choice below, which turns fast-forward on.
+            val fastForwardState = rememberMemoryBooleanSettingState(gameMenuRequest.fastForwardEnabled)
             LemuroidSettingsSwitch(
                 title = { Text(text = stringResource(id = R.string.game_menu_fast_forward)) },
                 icon = {
@@ -171,7 +173,7 @@ fun GameMenuHomeScreen(
                         contentDescription = stringResource(id = R.string.game_menu_fast_forward),
                     )
                 },
-                state = rememberMemoryBooleanSettingState(gameMenuRequest.fastForwardEnabled),
+                state = fastForwardState,
                 onCheckedChange = {
                     onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, it) }
                 },
@@ -205,6 +207,7 @@ fun GameMenuHomeScreen(
                         .edit()
                         .putString(speedKey, speedValues[index])
                         .apply()
+                    fastForwardState.value = true
                     onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, true) }
                 },
             )

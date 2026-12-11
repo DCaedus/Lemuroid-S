@@ -100,6 +100,8 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -170,6 +172,16 @@ fun GameMenuCheatsScreen(
         onCheatsChanged()
     }
 
+    // Lemuroid-S: changes to the list run one at a time, each on the list the one before left, so
+    // quick changes (pin, then delete) don't undo each other.
+    val storeLock = remember { Mutex() }
+
+    suspend fun <T> withCheats(block: suspend (List<Cheat>) -> T): T =
+        storeLock.withLock { block(cheats ?: emptyList()) }
+
+    suspend fun changeCheats(op: (List<Cheat>) -> List<Cheat>) =
+        withCheats { current -> update(withContext(Dispatchers.IO) { op(current) }) }
+
     val systemName =
         remember(game.systemId) { runCatching { GameSystem.findById(game.systemId).titleResId }.getOrNull() }
             ?.let { stringResource(it) }
@@ -179,31 +191,32 @@ fun GameMenuCheatsScreen(
     val importLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
-            val current = cheats ?: emptyList()
             scope.launch {
-                val result =
-                    withContext(Dispatchers.IO) {
-                        runCatching {
-                            val text =
-                                context.contentResolver
-                                    .openInputStream(
-                                        uri,
-                                    )?.use { it.readBytes().toString(Charsets.UTF_8) }
-                                    .orEmpty()
-                            val imported = CheatFileImport.parse(text)
-                            if (imported.isEmpty()) null else store.importCheats(game, imported, current)
-                        }.getOrNull()
+                withCheats { current ->
+                    val result =
+                        withContext(Dispatchers.IO) {
+                            runCatching {
+                                val text =
+                                    context.contentResolver
+                                        .openInputStream(
+                                            uri,
+                                        )?.use { it.readBytes().toString(Charsets.UTF_8) }
+                                        .orEmpty()
+                                val imported = CheatFileImport.parse(text)
+                                if (imported.isEmpty()) null else store.importCheats(game, imported, current)
+                            }.getOrNull()
+                        }
+                    if (result == null) {
+                        Toast.makeText(context, R.string.cheats_import_none, Toast.LENGTH_LONG).show()
+                    } else {
+                        update(result.first)
+                        Toast
+                            .makeText(
+                                context,
+                                context.getString(R.string.cheats_imported, result.second),
+                                Toast.LENGTH_SHORT,
+                            ).show()
                     }
-                if (result == null) {
-                    Toast.makeText(context, R.string.cheats_import_none, Toast.LENGTH_LONG).show()
-                } else {
-                    update(result.first)
-                    Toast
-                        .makeText(
-                            context,
-                            context.getString(R.string.cheats_imported, result.second),
-                            Toast.LENGTH_SHORT,
-                        ).show()
                 }
             }
         }
@@ -249,11 +262,7 @@ fun GameMenuCheatsScreen(
                 onPin = { pinned ->
                     val chosen = selectedCheats
                     selection = null
-                    scope.launch {
-                        val updated =
-                            withContext(Dispatchers.IO) { store.setPinned(game, chosen, pinned, loadedCheats) }
-                        update(updated)
-                    }
+                    scope.launch { changeCheats { store.setPinned(game, chosen, pinned, it) } }
                 },
                 onDelete = { if (selectedCheats.isNotEmpty()) toDelete = selectedCheats },
             )
@@ -359,11 +368,14 @@ fun GameMenuCheatsScreen(
                                     },
                                     onPin = { pinned ->
                                         scope.launch {
-                                            val updated =
-                                                withContext(
-                                                    Dispatchers.IO,
-                                                ) { store.setPinned(game, listOf(cheat), pinned, loaded) }
-                                            update(updated)
+                                            changeCheats {
+                                                store.setPinned(
+                                                    game,
+                                                    listOf(cheat),
+                                                    pinned,
+                                                    it,
+                                                )
+                                            }
                                         }
                                     },
                                     onEdit = { toEdit = cheat },
@@ -405,44 +417,49 @@ fun GameMenuCheatsScreen(
                                     text = stringResource(R.string.cheats_restore),
                                     enabled = cheats != null && hasDatabase && !restoring,
                                     onClick = {
-                                        val current = cheats ?: emptyList()
                                         restoring = true
                                         scope.launch {
-                                            val result =
-                                                withContext(Dispatchers.IO) { store.restoreDatabase(game, current) }
-                                            restoring = false
-                                            when {
-                                                result == null -> {
-                                                    val full = withContext(Dispatchers.IO) { LowStorage.isLow(context) }
-                                                    Toast
-                                                        .makeText(
-                                                            context,
-                                                            if (full) {
-                                                                R.string.storage_full_cheats
-                                                            } else {
-                                                                R.string.cheats_download_failed
-                                                            },
-                                                            Toast.LENGTH_LONG,
-                                                        ).show()
-                                                }
+                                            withCheats { current ->
+                                                val result =
+                                                    withContext(Dispatchers.IO) { store.restoreDatabase(game, current) }
+                                                restoring = false
+                                                when {
+                                                    result == null -> {
+                                                        val full =
+                                                            withContext(Dispatchers.IO) { LowStorage.isLow(context) }
+                                                        Toast
+                                                            .makeText(
+                                                                context,
+                                                                if (full) {
+                                                                    R.string.storage_full_cheats
+                                                                } else {
+                                                                    R.string.cheats_download_failed
+                                                                },
+                                                                Toast.LENGTH_LONG,
+                                                            ).show()
+                                                    }
 
-                                                result.second == 0 -> {
-                                                    Toast
-                                                        .makeText(
-                                                            context,
-                                                            R.string.cheats_restore_none,
-                                                            Toast.LENGTH_SHORT,
-                                                        ).show()
-                                                }
+                                                    result.second == 0 -> {
+                                                        Toast
+                                                            .makeText(
+                                                                context,
+                                                                R.string.cheats_restore_none,
+                                                                Toast.LENGTH_SHORT,
+                                                            ).show()
+                                                    }
 
-                                                else -> {
-                                                    update(result.first)
-                                                    Toast
-                                                        .makeText(
-                                                            context,
-                                                            context.getString(R.string.cheats_restored, result.second),
-                                                            Toast.LENGTH_SHORT,
-                                                        ).show()
+                                                    else -> {
+                                                        update(result.first)
+                                                        Toast
+                                                            .makeText(
+                                                                context,
+                                                                context.getString(
+                                                                    R.string.cheats_restored,
+                                                                    result.second,
+                                                                ),
+                                                                Toast.LENGTH_SHORT,
+                                                            ).show()
+                                                    }
                                                 }
                                             }
                                         }
@@ -502,11 +519,7 @@ fun GameMenuCheatsScreen(
                     onClick = {
                         toDelete = null
                         selection = null
-                        val current = cheats ?: emptyList()
-                        scope.launch {
-                            val updated = withContext(Dispatchers.IO) { store.remove(game, chosen, current) }
-                            update(updated)
-                        }
+                        scope.launch { changeCheats { store.remove(game, chosen, it) } }
                     },
                 ) { Text(stringResource(R.string.cheats_delete)) }
             },
@@ -523,12 +536,12 @@ fun GameMenuCheatsScreen(
             onDismiss = { toEdit = null },
             onAdd = { edited ->
                 toEdit = null
-                val current = cheats ?: emptyList()
                 scope.launch {
-                    val updated = withContext(Dispatchers.IO) { store.edit(game, cheat, edited, current) }
                     // A cheat that was on stays on with its new code.
-                    if (CheatSession.isEnabled(cheat)) CheatSession.setEnabled(edited, true)
-                    update(updated)
+                    val wasOn = CheatSession.isEnabled(cheat)
+                    changeCheats {
+                        store.edit(game, cheat, edited, it).also { if (wasOn) CheatSession.setEnabled(edited, true) }
+                    }
                 }
             },
         )
@@ -541,11 +554,7 @@ fun GameMenuCheatsScreen(
             onDismiss = { showAdd = false },
             onAdd = { cheat ->
                 showAdd = false
-                val current = cheats ?: emptyList()
-                scope.launch {
-                    val updated = withContext(Dispatchers.IO) { store.addCustom(game, cheat, current) }
-                    update(updated)
-                }
+                scope.launch { changeCheats { store.addCustom(game, cheat, it) } }
             },
         )
     }
