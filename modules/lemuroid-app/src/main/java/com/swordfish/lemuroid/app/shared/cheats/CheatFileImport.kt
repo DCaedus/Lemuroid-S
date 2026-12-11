@@ -11,7 +11,7 @@ package com.swordfish.lemuroid.app.shared.cheats
  */
 object CheatFileImport {
     fun parse(text: String): List<Cheat> {
-        val cleaned = text.removePrefix("")
+        val cleaned = text.removePrefix("\uFEFF")
         if (CHT_MARKER.containsMatchIn(cleaned)) return ChtFile.parse(cleaned)
         return parseMgba(cleaned)
     }

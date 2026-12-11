@@ -49,13 +49,12 @@ class LibraryIndexWork(
         val gamesBefore = runCatching { retrogradeDatabase.gameDao().count() }.getOrDefault(0)
         val result =
             withContext(Dispatchers.IO) {
-                kotlin.runCatching {
-                    // Lemuroid-S: keeps the Lemuroid-S and ROMs folders out of Gallery (folders chosen before 1.1.3 too).
-                    MainFolder(applicationContext).ensureNoMedia()
-                    RomsFolder.ensureNoMedia(applicationContext)
-                    RomsFolder.createMissingSystemFolders(applicationContext)
-                    lemuroidLibrary.indexLibrary()
-                }
+                // Lemuroid-S: keeps the Lemuroid-S and ROMs folders out of Gallery (folders chosen before 1.1.3 too).
+                // Housekeeping that fails doesn't stop the scan.
+                runCatching { MainFolder(applicationContext).ensureNoMedia() }
+                runCatching { RomsFolder.ensureNoMedia(applicationContext) }
+                runCatching { RomsFolder.createMissingSystemFolders(applicationContext) }
+                kotlin.runCatching { lemuroidLibrary.indexLibrary() }
             }
         if (result.isSuccess) {
             val gamesAfter = runCatching { retrogradeDatabase.gameDao().count() }.getOrDefault(0)

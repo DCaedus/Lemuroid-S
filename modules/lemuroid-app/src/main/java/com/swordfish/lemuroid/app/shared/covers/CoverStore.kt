@@ -62,7 +62,8 @@ class CoverStore(
         withContext(Dispatchers.IO) {
             findInMainFolder(target)?.let { return@withContext Resolved(it, false) }
             findInLocalFolder(target)?.let { return@withContext Resolved(it, false) }
-            if (target in missing) return@withContext null
+            // A download the user asked for tries again (the last try may have hit a network error).
+            if (!userRequested && target in missing) return@withContext null
             if (!userRequested && !DownloadSettings.automaticDownloadsAllowed(appContext)) return@withContext null
 
             val downloaded = download(target)

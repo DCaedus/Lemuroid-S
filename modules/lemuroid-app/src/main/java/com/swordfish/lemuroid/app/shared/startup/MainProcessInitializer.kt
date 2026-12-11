@@ -11,7 +11,7 @@ import com.swordfish.lemuroid.lib.core.CoresRelease
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import timber.log.Timber
 
-private const val PREF_CORES_CHECKED = "cores_checked_version"
+internal const val PREF_CORES_CHECKED = "cores_checked_version"
 
 class MainProcessInitializer : Initializer<Unit> {
     override fun create(context: Context) {

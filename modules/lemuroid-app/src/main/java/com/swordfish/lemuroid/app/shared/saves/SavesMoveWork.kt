@@ -34,7 +34,7 @@ class SavesMoveWork(
     }
 
     companion object {
-        private val UNIQUE_WORK_ID: String = SavesMoveWork::class.java.simpleName
+        val UNIQUE_WORK_ID: String = SavesMoveWork::class.java.simpleName
 
         fun enqueue(applicationContext: Context) {
             WorkManager.getInstance(applicationContext).enqueueUniqueWork(

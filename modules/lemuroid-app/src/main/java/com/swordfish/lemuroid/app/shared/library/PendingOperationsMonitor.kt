@@ -5,6 +5,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
 import com.swordfish.lemuroid.app.shared.saves.SavesImportWork
+import com.swordfish.lemuroid.app.shared.saves.SavesMoveWork
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
@@ -25,9 +26,14 @@ class PendingOperationsMonitor(
         SAVES_SYNC_ONE_SHOT(SaveSyncWork.UNIQUE_WORK_ID, false),
         SAVES_IMPORT(SavesImportWork.UNIQUE_WORK_ID, false),
         COVERS_IMPORT(CoversImportWork.UNIQUE_WORK_ID, false),
+
+        // Lemuroid-S: saves left in app storage moving into the SAVES folder (at start-up).
+        SAVES_MOVE(SavesMoveWork.UNIQUE_WORK_ID, false),
     }
 
-    fun anyOperationInProgress(): Flow<Boolean> = operationsInProgress(*Operation.values())
+    // The quick saves move at start-up shows no progress.
+    fun anyOperationInProgress(): Flow<Boolean> =
+        operationsInProgress(*Operation.values().filter { it != Operation.SAVES_MOVE }.toTypedArray())
 
     fun anySaveOperationInProgress(): Flow<Boolean> =
         operationsInProgress(Operation.SAVES_SYNC_ONE_SHOT, Operation.SAVES_SYNC_PERIODIC)
@@ -49,6 +55,7 @@ class PendingOperationsMonitor(
             Operation.SAVES_IMPORT,
             Operation.SAVES_SYNC_ONE_SHOT,
             Operation.SAVES_SYNC_PERIODIC,
+            Operation.SAVES_MOVE,
         )
 
     fun isCoversImportInProgress(): Flow<Boolean> = operationsInProgress(Operation.COVERS_IMPORT)

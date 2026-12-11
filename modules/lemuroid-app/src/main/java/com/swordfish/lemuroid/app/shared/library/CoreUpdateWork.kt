@@ -5,6 +5,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
+import com.swordfish.lemuroid.app.shared.startup.PREF_CORES_CHECKED
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
@@ -12,6 +13,7 @@ import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import dagger.Binds
 import dagger.android.AndroidInjector
@@ -73,6 +75,14 @@ class CoreUpdateWork(
         } catch (e: Throwable) {
             error = e
             Timber.e(e, "Core update work failed with exception: ${e.message}")
+            // Lemuroid-S: the cores are checked again at the next start.
+            runCatching {
+                SharedPreferencesHelper
+                    .getSharedPreferences(applicationContext)
+                    .edit()
+                    .remove(PREF_CORES_CHECKED)
+                    .apply()
+            }
         }
 
         // Lemuroid-S: cores left out for lack of storage get a notification saying so.

@@ -256,6 +256,18 @@ class CheatStore(
     private fun readLocal(
         system: GameSystem,
         game: Game,
+    ): Local {
+        val local = readFolderOrLocal(system, game)
+        if (local is Local.Found || !mainFolderIsSet()) return local
+        // Lemuroid-S: a list saved in app storage (before the Lemuroid-S folder was chosen, or while
+        // it couldn't be written) is used until it's saved in the folder.
+        val file = localFile(system, game)
+        return runCatching { if (file.exists()) Local.Found(file.readText()) else null }.getOrNull() ?: local
+    }
+
+    private fun readFolderOrLocal(
+        system: GameSystem,
+        game: Game,
     ): Local =
         runCatching {
             if (!mainFolderIsSet()) {
@@ -292,6 +304,8 @@ class CheatStore(
         runCatching {
             if (folder != null) {
                 folder.writeSafely(fileName(game), bytes)
+                // Saved in the folder: an app-storage copy would no longer be current.
+                localFile(system, game).delete()
             } else {
                 localFile(system, game).apply { parentFile?.mkdirs() }.writeBytesAtomic(bytes)
             }
