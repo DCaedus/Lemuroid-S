@@ -169,14 +169,14 @@
     <string name="value_quality_low">Low</string>
     <string name="value_quality_high">High</string>
     <string name="value_quality_very_high">Very high</string>
-    <string name="setting_fceumm_sndlowpass">Audio RF filter</string>
+    <string name="setting_fceumm_sndlowpass">RF audio filter</string>
     <string name="value_gambatte_gbc_color_correction_gbc_only">Game Boy Color games only</string>
     <string name="setting_gambatte_gb_bootloader">Use official boot ROM</string>
     <string name="setting_mgba_skip_bios">Skip BIOS intro</string>
     <string name="value_mgba_color_correction_gbc">Game Boy Color</string>
     <string name="value_mgba_color_correction_auto">Auto</string>
     <string name="value_mgba_interframe_blending_mix_smart">Smart</string>
-    <string name="setting_mgba_audio_low_pass_filter">Audio low-pass filter</string>
+    <string name="setting_mgba_audio_low_pass_filter">Low-pass audio filter</string>
     <string name="setting_mgba_audio_low_pass_range">Filter level (%)</string>
     <string name="setting_mupen64plus_msaa">Anti-aliasing (MSAA)</string>
     <string name="setting_pcsx_rearmed_neon_enhancement_enable">Enhanced resolution</string>

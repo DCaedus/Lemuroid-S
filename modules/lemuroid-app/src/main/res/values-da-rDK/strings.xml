@@ -222,9 +222,8 @@
     <string name="main_folder_lost_action">Vælg mappe</string>
     <string name="select_roms_folder">Vælg ROM-mappe</string>
     <string name="folder_option_main">Lemuroid-S-mappen</string>
-    <string name="folder_option_custom">Egen mappe</string>
+    <string name="folder_option_custom">Vælg en anden mappe…</string>
     <string name="roms_option_main">Lemuroid-S-mappen (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Egen mappe (%1$s)</string>
     <string name="import_saves_confirm_title">Importér gemte spil fra andre emulatorer</string>
     <string name="import_saves_confirm_warning">Eksisterende gemte spil i Lemuroid-S kan blive overskrevet.</string>
     <string name="import_saves_confirm_message">Vælg, hvor der skal importeres fra:</string>

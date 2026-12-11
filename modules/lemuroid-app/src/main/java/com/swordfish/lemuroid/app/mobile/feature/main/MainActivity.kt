@@ -424,6 +424,12 @@ class MainActivity :
                     composable(MainRoute.SETTINGS_ARTWORK) {
                         ArtworkSettingsScreen(modifier = Modifier.padding(padding))
                     }
+                    composable(MainRoute.SETTINGS_DOWNLOADS) {
+                        com.swordfish.lemuroid.app.mobile.feature.settings.general.DownloadsScreen(
+                            modifier = Modifier.padding(padding),
+                            onStarted = { navController.popBackStack() },
+                        )
+                    }
                     composable(MainRoute.SETTINGS_VIDEO_FILTER) {
                         VideoFilterSettingsScreen(modifier = Modifier.padding(padding))
                     }

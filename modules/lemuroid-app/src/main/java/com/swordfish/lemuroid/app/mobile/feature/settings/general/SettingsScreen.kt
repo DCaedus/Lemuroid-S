@@ -91,7 +91,7 @@ fun SettingsScreen(
         InputSettings(navController = navController)
         FastForwardSettings(navController)
         SavesSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
-        DownloadsSettings()
+        DownloadsSettings(navController)
         EmulationSettings(
             indexingInProgress = indexingInProgress,
             navController = navController,
@@ -127,11 +127,11 @@ private fun EmulationSettings(
 
 /** Lemuroid-S: downloading cores and covers, Data saver and app updates. */
 @Composable
-private fun DownloadsSettings() {
+private fun DownloadsSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_downloads)) },
     ) {
-        DownloadsSetting()
+        DownloadsSetting(navController)
         val context = LocalContext.current
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(DownloadSettings.PREF_WIFI_ONLY, DownloadSettings.DEFAULT_WIFI_ONLY),
@@ -645,14 +645,12 @@ private fun AutosaveWarningDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** Lemuroid-S: opens "Download cores and covers". */
+/** Lemuroid-S: opens the "Download resources" page. */
 @Composable
-private fun DownloadsSetting() {
-    var show by remember { mutableStateOf(false) }
+private fun DownloadsSetting(navController: NavController) {
     LemuroidSettingsMenuLink(
         title = { Text(text = stringResource(id = R.string.downloads_title)) },
         subtitle = { Text(text = stringResource(id = R.string.downloads_description)) },
-        onClick = { show = true },
+        onClick = { navController.navigateToRoute(MainRoute.SETTINGS_DOWNLOADS) },
     )
-    if (show) DownloadsDialog(onDismiss = { show = false })
 }

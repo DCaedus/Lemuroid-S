@@ -222,9 +222,8 @@
     <string name="main_folder_lost_action">Ordner wählen</string>
     <string name="select_roms_folder">ROM-Ordner auswählen</string>
     <string name="folder_option_main">Lemuroid-S-Ordner</string>
-    <string name="folder_option_custom">Eigener Ordner</string>
+    <string name="folder_option_custom">Anderen Ordner wählen…</string>
     <string name="roms_option_main">Lemuroid-S-Ordner (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Eigener Ordner (%1$s)</string>
     <string name="import_saves_confirm_title">Spielstände aus anderen Emulatoren importieren</string>
     <string name="import_saves_confirm_warning">Vorhandene Lemuroid-S-Spielstände können überschrieben werden.</string>
     <string name="import_saves_confirm_message">Wähle, woher importiert werden soll:</string>

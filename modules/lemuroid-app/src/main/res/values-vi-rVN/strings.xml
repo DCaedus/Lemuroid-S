@@ -206,9 +206,8 @@
     <string name="main_folder_lost_action">Chọn thư mục</string>
     <string name="select_roms_folder">Chọn thư mục ROM</string>
     <string name="folder_option_main">Thư mục Lemuroid-S</string>
-    <string name="folder_option_custom">Thư mục tùy chọn</string>
+    <string name="folder_option_custom">Chọn thư mục khác…</string>
     <string name="roms_option_main">Thư mục Lemuroid-S (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Thư mục tùy chọn (%1$s)</string>
     <string name="import_saves_confirm_title">Nhập dữ liệu lưu từ trình giả lập khác</string>
     <string name="import_saves_confirm_warning">Dữ liệu lưu hiện có của Lemuroid-S có thể bị ghi đè.</string>
     <string name="import_saves_confirm_message">Chọn nguồn để nhập:</string>

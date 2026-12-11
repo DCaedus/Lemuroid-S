@@ -210,9 +210,8 @@
     <string name="main_folder_lost_action">Alege dosarul</string>
     <string name="select_roms_folder">Selectează dosarul de ROM-uri</string>
     <string name="folder_option_main">Dosarul Lemuroid-S</string>
-    <string name="folder_option_custom">Dosar personalizat</string>
+    <string name="folder_option_custom">Alege alt dosar…</string>
     <string name="roms_option_main">Dosarul Lemuroid-S (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Dosar personalizat (%1$s)</string>
     <string name="import_saves_confirm_title">Importă salvări din alte emulatoare</string>
     <string name="import_saves_confirm_warning">Salvările existente din Lemuroid-S pot fi suprascrise.</string>
     <string name="import_saves_confirm_message">Alege de unde să importi:</string>

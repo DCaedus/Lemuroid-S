@@ -222,9 +222,8 @@
     <string name="main_folder_lost_action">Choisir le dossier</string>
     <string name="select_roms_folder">Choisir le dossier des ROMs</string>
     <string name="folder_option_main">Dossier Lemuroid-S</string>
-    <string name="folder_option_custom">Dossier personnalisé</string>
+    <string name="folder_option_custom">Choisir un autre dossier…</string>
     <string name="roms_option_main">Dossier Lemuroid-S (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Dossier personnalisé (%1$s)</string>
     <string name="import_saves_confirm_title">Importer les sauvegardes d’autres émulateurs</string>
     <string name="import_saves_confirm_warning">Des sauvegardes Lemuroid-S existantes peuvent être remplacées.</string>
     <string name="import_saves_confirm_message">Choisissez d’où importer :</string>

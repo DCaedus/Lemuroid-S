@@ -223,9 +223,8 @@
     <string name="main_folder_lost_action">Elegir carpeta</string>
     <string name="select_roms_folder">Seleccionar carpeta de ROMs</string>
     <string name="folder_option_main">Carpeta Lemuroid-S</string>
-    <string name="folder_option_custom">Carpeta personalizada</string>
+    <string name="folder_option_custom">Elegir otra carpeta…</string>
     <string name="roms_option_main">Carpeta Lemuroid-S (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Carpeta personalizada (%1$s)</string>
     <string name="import_saves_confirm_title">Importar partidas de otros emuladores</string>
     <string name="import_saves_confirm_warning">Puede que se sobrescriban partidas guardadas de Lemuroid-S.</string>
     <string name="import_saves_confirm_message">Elige desde dónde importar:</string>

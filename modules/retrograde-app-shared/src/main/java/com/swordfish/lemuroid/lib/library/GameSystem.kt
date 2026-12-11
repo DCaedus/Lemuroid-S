@@ -228,6 +228,8 @@ data class GameSystem(
                     listOf(
                         SystemCoreConfig(
                             CoreID.GENESIS_PLUS_GX,
+                            // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                            defaultSettings = listOf(CoreVariable("genesis_plus_gx_audio_filter", "low-pass")),
                             exposedSettings =
                                 listOf(
                                     ExposedSetting(
@@ -306,6 +308,8 @@ data class GameSystem(
                     listOf(
                         SystemCoreConfig(
                             CoreID.GENESIS_PLUS_GX,
+                            // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                            defaultSettings = listOf(CoreVariable("genesis_plus_gx_audio_filter", "low-pass")),
                             exposedSettings =
                                 listOf(
                                     ExposedSetting(
@@ -403,6 +407,8 @@ data class GameSystem(
                     listOf(
                         SystemCoreConfig(
                             CoreID.GENESIS_PLUS_GX,
+                            // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                            defaultSettings = listOf(CoreVariable("genesis_plus_gx_audio_filter", "low-pass")),
                             exposedSettings =
                                 listOf(
                                     ExposedSetting(
@@ -514,6 +520,8 @@ data class GameSystem(
                     listOf(
                         SystemCoreConfig(
                             CoreID.GENESIS_PLUS_GX,
+                            // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                            defaultSettings = listOf(CoreVariable("genesis_plus_gx_audio_filter", "low-pass")),
                             exposedSettings =
                                 listOf(
                                     ExposedSetting(
@@ -1585,6 +1593,8 @@ data class GameSystem(
                     listOf(
                         SystemCoreConfig(
                             CoreID.GENESIS_PLUS_GX,
+                            // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                            defaultSettings = listOf(CoreVariable("genesis_plus_gx_audio_filter", "low-pass")),
                             controllerConfigs =
                                 hashMapOf(
                                     0 to arrayListOf(ControllerConfigs.SMS),

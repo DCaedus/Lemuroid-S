@@ -222,9 +222,8 @@
     <string name="main_folder_lost_action">Вибрати папку</string>
     <string name="select_roms_folder">Вибрати папку з ROM</string>
     <string name="folder_option_main">Папка Lemuroid-S</string>
-    <string name="folder_option_custom">Власна папка</string>
+    <string name="folder_option_custom">Вибрати іншу папку…</string>
     <string name="roms_option_main">Папка Lemuroid-S (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Власна папка (%1$s)</string>
     <string name="import_saves_confirm_title">Імпорт збережень з інших емуляторів</string>
     <string name="import_saves_confirm_warning">Наявні збереження Lemuroid-S можуть бути перезаписані.</string>
     <string name="import_saves_confirm_message">Виберіть, звідки імпортувати:</string>

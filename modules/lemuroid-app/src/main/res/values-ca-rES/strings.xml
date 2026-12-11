@@ -137,9 +137,8 @@
     <string name="main_folder_lost_action">Tria la carpeta</string>
     <string name="select_roms_folder">Selecciona la carpeta de ROM</string>
     <string name="folder_option_main">Carpeta Lemuroid-S</string>
-    <string name="folder_option_custom">Carpeta personalitzada</string>
+    <string name="folder_option_custom">Tria una altra carpeta…</string>
     <string name="roms_option_main">Carpeta Lemuroid-S (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Carpeta personalitzada (%1$s)</string>
     <string name="import_saves_confirm_title">Importa partides d\'altres emuladors</string>
     <string name="import_saves_confirm_warning">Es poden sobreescriure partides desades de Lemuroid-S.</string>
     <string name="import_saves_confirm_message">Tria d\'on vols importar:</string>

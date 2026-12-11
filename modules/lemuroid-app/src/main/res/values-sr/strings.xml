@@ -222,9 +222,8 @@
     <string name="main_folder_lost_action">Изабери фасциклу</string>
     <string name="select_roms_folder">Изабери фасциклу са ROM-овима</string>
     <string name="folder_option_main">Фасцикла Lemuroid-S</string>
-    <string name="folder_option_custom">Прилагођена фасцикла</string>
+    <string name="folder_option_custom">Изабери другу фасциклу…</string>
     <string name="roms_option_main">Фасцикла Lemuroid-S (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Прилагођена фасцикла (%1$s)</string>
     <string name="import_saves_confirm_title">Увоз сачуваних игара из других емулатора</string>
     <string name="import_saves_confirm_warning">Постојеће сачуване игре у Lemuroid-S могу бити замењене.</string>
     <string name="import_saves_confirm_message">Изаберите одакле увозите:</string>

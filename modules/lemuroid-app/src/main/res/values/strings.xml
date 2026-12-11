@@ -85,9 +85,8 @@
     <string name="main_folder_lost_action">Choose folder</string>
     <string name="select_roms_folder">Select ROMS folder</string>
     <string name="folder_option_main">Lemuroid-S folder</string>
-    <string name="folder_option_custom">Custom folder</string>
+    <string name="folder_option_custom">Choose another folder…</string>
     <string name="roms_option_main">Lemuroid-S folder (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Custom folder (%1$s)</string>
     <string name="import_saves_confirm_title">Import Saves from other emulators</string>
     <string name="import_saves_confirm_warning">Existing Lemuroid-S saves may be overwritten.</string>
     <string name="import_saves_confirm_message">Choose where to import from:</string>

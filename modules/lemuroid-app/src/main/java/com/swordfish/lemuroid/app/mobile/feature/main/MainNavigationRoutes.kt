@@ -123,6 +123,12 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_DOWNLOADS(
+        route = "settings/downloads",
+        titleId = R.string.downloads_title,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_SAVE_SYNC(
         route = "settings/savesync",
         titleId = R.string.settings_title_save_sync,

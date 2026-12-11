@@ -223,9 +223,8 @@ $SYSTEMS.
     <string name="main_folder_lost_action">Klasör seç</string>
     <string name="select_roms_folder">ROM klasörünü seç</string>
     <string name="folder_option_main">Lemuroid-S klasörü</string>
-    <string name="folder_option_custom">Özel klasör</string>
+    <string name="folder_option_custom">Başka bir klasör seç…</string>
     <string name="roms_option_main">Lemuroid-S klasörü (Lemuroid-S/ROMS)</string>
-    <string name="roms_option_custom_named">Özel klasör (%1$s)</string>
     <string name="import_saves_confirm_title">Diğer emülatörlerden kayıtları içe aktar</string>
     <string name="import_saves_confirm_warning">Mevcut Lemuroid-S kayıtlarının üzerine yazılabilir.</string>
     <string name="import_saves_confirm_message">Nereden içe aktarılacağını seçin:</string>

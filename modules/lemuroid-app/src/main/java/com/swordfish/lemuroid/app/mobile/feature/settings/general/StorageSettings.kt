@@ -139,10 +139,8 @@ fun RomsFolderSettings(
     val items =
         listOf(
             stringResource(R.string.roms_option_main),
-            currentCustomFolderName
-                ?.takeIf { isCustom }
-                ?.let { stringResource(R.string.roms_option_custom_named, it) }
-                ?: stringResource(R.string.folder_option_custom),
+            // The chosen folder's name; picking it again chooses another one.
+            currentCustomFolderName?.takeIf { isCustom } ?: stringResource(R.string.folder_option_custom),
         )
 
     LemuroidSettingsList(
