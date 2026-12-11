@@ -13,16 +13,18 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
  * Lemuroid-S: remembers where artwork already loaded sits in the image loader's memory, so a cover
  * scrolled back into view is drawn straight away (the loader itself answers a frame or more later,
  * after looking the artwork up on storage). Also loads the artwork of games about to scroll into view.
+ * Artwork is remembered per size, so a big cover never shows a small tile's copy.
  */
 object CoverMemory {
-    private val keys = LruCache<Any, MemoryCache.Key>(KEYS_KEPT)
+    private val keys = LruCache<Pair<Any, Int>, MemoryCache.Key>(KEYS_KEPT)
 
     fun cached(
         context: Context,
         data: Any?,
+        sizePx: Int = 0,
     ): Bitmap? {
         data ?: return null
-        val key = keys.get(data) ?: return null
+        val key = keys.get(data to sizePx) ?: return null
         return context.imageLoader.memoryCache
             ?.get(key)
             ?.bitmap
@@ -31,28 +33,34 @@ object CoverMemory {
 
     fun remember(
         data: Any,
+        sizePx: Int,
         key: MemoryCache.Key?,
     ) {
-        if (key != null) keys.put(data, key)
+        if (key != null) keys.put(data to sizePx, key)
     }
 
-    /** Loads [games]' artwork into memory in the background (the next ones in a list or grid). */
+    /**
+     * Loads [games]' artwork into memory in the background (the next ones in a list or grid), at the
+     * size of the list's big cover when [big].
+     */
     fun prefetch(
         context: Context,
         games: List<Game>,
+        big: Boolean = false,
     ) {
         val loader = context.imageLoader
+        val sizePx = tvCoverSizePx(context, big)
         games.forEach { game ->
             val data = CoverUtils.coverData(context, game) ?: return@forEach
-            if (cached(context, data) != null) return@forEach
+            if (cached(context, data, sizePx) != null) return@forEach
             val request =
                 ImageRequest
                     .Builder(context)
                     .data(data)
-                    .size(tvCoverSizePx(context))
-                    .allowRgb565(TVHelper.isLowEndTV(context))
+                    .size(sizePx)
+                    .allowRgb565(tvLightCovers(context, big))
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
-                    .listener(onSuccess = { _, result -> remember(data, result.memoryCacheKey) })
+                    .listener(onSuccess = { _, result -> remember(data, sizePx, result.memoryCacheKey) })
                     .build()
             loader.enqueue(request)
         }
@@ -61,13 +69,26 @@ object CoverMemory {
     private const val KEYS_KEPT = 1000
 
     /**
-     * The size covers are loaded at on TV (and ahead of time), big enough for the list's big cover.
-     * Low-end TVs load them smaller, and without transparency (half the memory each), so more of them
-     * stay in memory while scrolling.
+     * The size covers are loaded at on TV (and ahead of time). Low-end TVs load tiles smaller, so more
+     * of them stay in memory while scrolling. The list's single big cover is always loaded big.
      */
-    fun tvCoverSizePx(context: Context): Int =
-        if (TVHelper.isLowEndTV(context)) LOW_END_TV_COVER_SIZE_PX else TV_COVER_SIZE_PX
+    fun tvCoverSizePx(
+        context: Context,
+        big: Boolean = false,
+    ): Int =
+        when {
+            big -> TV_BIG_COVER_SIZE_PX
+            TVHelper.isLowEndTV(context) -> LOW_END_TV_COVER_SIZE_PX
+            else -> TV_COVER_SIZE_PX
+        }
+
+    /** Low-end TVs keep tiles in 16-bit colour (half the memory); the big cover keeps full colour. */
+    fun tvLightCovers(
+        context: Context,
+        big: Boolean = false,
+    ): Boolean = !big && TVHelper.isLowEndTV(context)
 
     private const val TV_COVER_SIZE_PX = 384
     private const val LOW_END_TV_COVER_SIZE_PX = 256
+    private const val TV_BIG_COVER_SIZE_PX = 512
 }

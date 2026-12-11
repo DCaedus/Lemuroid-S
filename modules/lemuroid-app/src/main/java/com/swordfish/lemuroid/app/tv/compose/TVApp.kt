@@ -79,6 +79,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -549,18 +550,15 @@ private fun SideMenu(
     }
 
     // The page follows the focus while it moves through the menu, after a short pause so moving fast
-    // through it doesn't build every page on the way. The focus arriving in the menu switches nothing.
-    var focusedItem by remember { mutableStateOf<TVSection?>(null) }
-
-    // The item the focus was on, in the menu (none when it just arrived): only moves inside switch.
-    var lastMenuItem by remember { mutableStateOf<TVSection?>(null) }
-
-    // Up or Down pressed in the menu: the focus moving next is the user's, whatever came before.
-    var movingInMenu by remember { mutableStateOf(false) }
+    // through it doesn't build every page on the way. Only Up and Down in the menu switch: the switch
+    // happens when the key is let go, on the item the focus is then on (the focus arriving in the
+    // menu, from the page or on start, switches nothing).
+    var menuFocusItem by remember { mutableStateOf<TVSection?>(null) }
+    var switchTo by remember { mutableStateOf<TVSection?>(null) }
     val currentSelected by rememberUpdatedState(selected)
     val currentOnSelected by rememberUpdatedState(onSelected)
-    LaunchedEffect(focusedItem) {
-        val target = focusedItem ?: return@LaunchedEffect
+    LaunchedEffect(switchTo) {
+        val target = switchTo ?: return@LaunchedEffect
         if (target == currentSelected) return@LaunchedEffect
         delay(SECTION_SWITCH_DELAY_MS)
         focus.startDone = true
@@ -581,15 +579,14 @@ private fun SideMenu(
                         .onFocusChanged {
                             focus.menuHasFocus = it.hasFocus
                             if (!it.hasFocus) {
-                                focusedItem = null
-                                lastMenuItem = null
-                                movingInMenu = false
+                                menuFocusItem = null
+                                switchTo = null
                             }
                         }.onPreviewKeyEvent { event ->
-                            if (event.type == KeyEventType.KeyDown &&
+                            if (event.type == KeyEventType.KeyUp &&
                                 (event.key == Key.DirectionUp || event.key == Key.DirectionDown)
                             ) {
-                                movingInMenu = true
+                                switchTo = menuFocusItem
                             }
                             false
                         }.focusRestorer(focus.menuItems.getValue(selected)),
@@ -624,8 +621,11 @@ private fun SideMenu(
                                 .focusRequester(focus.menuItems.getValue(item))
                                 .onFocusChanged {
                                     if (it.isFocused) {
-                                        if (lastMenuItem != null || movingInMenu) focusedItem = item
-                                        lastMenuItem = item
+                                        // Also when the focus moves from item to item (if a key
+                                        // release goes missing).
+                                        val from = menuFocusItem
+                                        menuFocusItem = item
+                                        if (from != null && from != item) switchTo = item
                                     }
                                 },
                         // Square bars across the whole menu, without zoom.
@@ -1187,14 +1187,12 @@ private fun GamesList(
     val context = LocalContext.current
     val lowEnd = remember { TVHelper.isLowEndTV(context) }
     var focusedGame by remember { mutableStateOf<Game?>(null) }
+    var focusedIndex by remember { mutableIntStateOf(0) }
     val shown = focusedGame ?: if (games.itemCount > 0) games.peek(0) else null
 
     val state = rememberLazyListState()
-    PrefetchCovers(games) {
-        state.layoutInfo.visibleItemsInfo
-            .lastOrNull()
-            ?.index ?: 0
-    }
+    // The big cover follows the focus: the next few games' covers are loaded ahead, at its size.
+    PrefetchCovers(games, big = true) { focusedIndex }
     Row(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = state,
@@ -1206,7 +1204,12 @@ private fun GamesList(
                 val game = games[index] ?: return@items
                 val interaction = remember { MutableInteractionSource() }
                 val focused by interaction.collectIsFocusedAsState()
-                LaunchedEffect(focused) { if (focused) focusedGame = game }
+                LaunchedEffect(focused) {
+                    if (focused) {
+                        focusedGame = game
+                        focusedIndex = index
+                    }
+                }
                 TVListRow(
                     headline = game.displayName(),
                     supporting = systemName(context, game),
@@ -1234,10 +1237,10 @@ private fun GamesList(
                 ) {
                     // A short crossfade between covers while moving through the list (not on low-end TVs).
                     if (lowEnd) {
-                        LemuroidCoverImage(modifier = Modifier.fillMaxSize(), game = game)
+                        LemuroidCoverImage(modifier = Modifier.fillMaxSize(), game = game, tvBig = true)
                     } else {
                         Crossfade(targetState = game, animationSpec = tween(COVER_CROSSFADE_MS), label = "cover") {
-                            LemuroidCoverImage(modifier = Modifier.fillMaxSize(), game = it)
+                            LemuroidCoverImage(modifier = Modifier.fillMaxSize(), game = it, tvBig = true)
                         }
                     }
                 }
@@ -1261,14 +1264,22 @@ private fun GamesList(
 @Composable
 private fun PrefetchCovers(
     games: LazyPagingItems<Game>,
+    big: Boolean = false,
     lastVisible: () -> Int,
 ) {
     val context = LocalContext.current
-    val count = remember { if (TVHelper.isLowEndTV(context)) LOW_END_PREFETCH_AHEAD else PREFETCH_AHEAD }
+    val count =
+        remember {
+            when {
+                big -> BIG_COVER_PREFETCH_AHEAD
+                TVHelper.isLowEndTV(context) -> LOW_END_PREFETCH_AHEAD
+                else -> PREFETCH_AHEAD
+            }
+        }
     LaunchedEffect(games) {
         snapshotFlow(lastVisible).distinctUntilChanged().collect { last ->
             val ahead = (last + 1..last + count).filter { it < games.itemCount }
-            CoverMemory.prefetch(context.applicationContext, ahead.mapNotNull { games.peek(it) })
+            CoverMemory.prefetch(context.applicationContext, ahead.mapNotNull { games.peek(it) }, big)
         }
     }
 }
@@ -1831,4 +1842,5 @@ private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
 private const val PREFETCH_AHEAD = 12
 private const val LOW_END_PREFETCH_AHEAD = 6
+private const val BIG_COVER_PREFETCH_AHEAD = 3
 private const val COVER_CROSSFADE_MS = 150
