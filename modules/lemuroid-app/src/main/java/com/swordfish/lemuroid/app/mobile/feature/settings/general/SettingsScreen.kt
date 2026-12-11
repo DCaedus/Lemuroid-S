@@ -34,6 +34,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorScheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
@@ -528,6 +529,8 @@ private fun DisplaySettings(navController: NavController) {
             state = filter,
             title = { Text(text = stringResource(id = R.string.display_filter)) },
             items = stringListResource(R.array.pref_key_shader_filter_display_names),
+            // Lemuroid-S: the same warning as the per-console filters page.
+            dialogHeader = { WarningBox(text = stringResource(R.string.video_filter_warning)) },
         )
         // The HD mode quality is used (and can be changed) while HD mode is the chosen filter.
         LemuroidSettingsSlider(

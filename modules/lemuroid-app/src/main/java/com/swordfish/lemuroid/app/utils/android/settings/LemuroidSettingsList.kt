@@ -112,6 +112,8 @@ fun LemuroidSettingsList(
     onItemSelected: ((Int, String) -> Unit)? = null,
     /** Lemuroid-S: drawn before an item's name in the dialog (e.g. a colour dot). */
     itemLeading: (@Composable (Int) -> Unit)? = null,
+    /** Lemuroid-S: shown at the top of the dialog, above the choices (e.g. a warning). */
+    dialogHeader: (@Composable () -> Unit)? = null,
 ) {
     if (state.value >= items.size) {
         throw IndexOutOfBoundsException("Current value for $title list setting cannot be grater than items size")
@@ -178,6 +180,10 @@ fun LemuroidSettingsList(
                         .verticalScroll(scrollState)
                         .selectableGroup(),
             ) {
+                if (dialogHeader != null) {
+                    dialogHeader()
+                    Spacer(modifier = Modifier.size(12.dp))
+                }
                 if (subtitle != null) {
                     subtitle()
                     Spacer(modifier = Modifier.size(8.dp))
