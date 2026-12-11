@@ -101,7 +101,13 @@ fun MainFolderSetting() {
     val context = LocalContext.current
     var isSet by remember { mutableStateOf(MainFolder(context).isSet()) }
     ComposableLifecycle { _, _ -> isSet = MainFolder(context).isSet() }
-    val picker = rememberMainFolderPicker { isSet = true }
+    val scope = rememberCoroutineScope()
+    val picker =
+        rememberMainFolderPicker {
+            isSet = true
+            // ROMs in Lemuroid-S/ROMS are then read from the new folder.
+            scope.launch { if (RomsFolder.isMainLocation(context)) RomsFolder.useMainFolder(context) }
+        }
 
     LemuroidSettingsMenuLink(
         title = { Text(text = stringResource(R.string.main_folder_setting_title)) },

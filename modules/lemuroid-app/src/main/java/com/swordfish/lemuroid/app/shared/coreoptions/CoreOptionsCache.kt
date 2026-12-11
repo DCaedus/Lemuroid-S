@@ -56,7 +56,14 @@ object CoreOptionsCache {
     fun load(
         context: Context,
         coreID: CoreID,
-    ): List<LemuroidCoreOption> = loadCached(context, coreID).ifEmpty { loadSnapshot(context, coreID) }
+    ): List<LemuroidCoreOption> {
+        // The snapshot fills in settings no game has told yet (consoles sharing a core show
+        // different ones), in the snapshot's order.
+        val merged = LinkedHashMap<String, LemuroidCoreOption>()
+        loadSnapshot(context, coreID).forEach { merged[it.getKey()] = it }
+        loadCached(context, coreID).forEach { merged[it.getKey()] = it }
+        return merged.values.toList()
+    }
 
     private fun loadSnapshot(
         context: Context,
@@ -117,10 +124,21 @@ object CoreOptionsCache {
         val encoded =
             SharedPreferencesHelper.getSharedPreferences(context).getString(KEY_PREFIX + coreID.coreName, null)
                 ?: return emptyList()
-        return runCatching {
-            ObjectInputStream(ByteArrayInputStream(Base64.decode(encoded, Base64.NO_WRAP))).use {
-                it.readObject() as List<LemuroidCoreOption>
-            }
-        }.getOrDefault(emptyList())
+        val cached =
+            runCatching {
+                ObjectInputStream(ByteArrayInputStream(Base64.decode(encoded, Base64.NO_WRAP))).use {
+                    it.readObject() as List<LemuroidCoreOption>
+                }
+            }.getOrDefault(emptyList())
+        // Only the core's values are kept from the cache: names and values come from this version's
+        // settings (string IDs change between versions), and settings no longer shown are dropped.
+        val settings =
+            GameSystem
+                .all()
+                .flatMap { it.systemCoreConfigs }
+                .filter { it.coreID == coreID }
+                .flatMap { it.exposedSettings + it.exposedAdvancedSettings }
+                .associateBy { it.key }
+        return cached.mapNotNull { option -> settings[option.getKey()]?.let { option.withSetting(it) } }
     }
 }

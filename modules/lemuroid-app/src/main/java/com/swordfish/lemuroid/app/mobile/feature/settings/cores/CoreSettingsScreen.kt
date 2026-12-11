@@ -31,7 +31,13 @@ fun CoreSettingsScreen(modifier: Modifier = Modifier) {
                 .all()
                 .flatMap { it.systemCoreConfigs }
                 .filter { it.exposedSettings.isNotEmpty() || it.exposedAdvancedSettings.isNotEmpty() }
-                .map { it.coreID }
+                // Cores this device can't run (e.g. 64-bit only ones) have no settings to change.
+                .filter { config ->
+                    config.supportedOnlyArchitectures?.let { only ->
+                        android.os.Build.SUPPORTED_ABIS
+                            .any { it in only }
+                    } ?: true
+                }.map { it.coreID }
                 .distinct()
                 .map { it to coreTitle(context, it) }
                 .sortedBy { it.second.lowercase() }

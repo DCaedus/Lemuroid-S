@@ -10,6 +10,9 @@ data class LemuroidCoreOption(
 ) : Serializable {
     fun getKey(): String = exposedSetting.key
 
+    /** Lemuroid-S: the same core values with this version's [setting] (its names, values, sections). */
+    fun withSetting(setting: ExposedSetting): LemuroidCoreOption = copy(exposedSetting = setting)
+
     fun getDisplayName(context: Context): String = context.getString(exposedSetting.titleId)
 
     fun getEntries(context: Context): List<String> {
@@ -53,7 +56,8 @@ data class LemuroidCoreOption(
         val values = getEntriesValues()
         return lemuroidDefaults[getKey()]?.takeIf { it in values }
             ?: coreOption.coreDefault?.takeIf { it in values }
-            ?: values.first()
+            ?: values.firstOrNull()
+            ?: getCurrentValue()
     }
 
     fun getCurrentIndex(): Int = maxOf(getEntriesValues().indexOf(getCurrentValue()), 0)

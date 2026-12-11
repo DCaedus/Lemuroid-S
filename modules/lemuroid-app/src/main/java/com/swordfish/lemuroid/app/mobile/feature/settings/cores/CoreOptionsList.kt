@@ -111,7 +111,6 @@ private fun CoreOptionRow(
     // Systems whose video filter is made for the native resolution, once it's raised.
     var filterSystems by remember { mutableStateOf<List<Pair<GameSystem, String>>>(emptyList()) }
 
-    val state: SettingValueState<*>
     val description = remember(option) { option.getDescription(context) }
     // A setting with a description (a warning) is a list, so it's read before choosing.
     val values = option.getEntriesValues()
@@ -120,7 +119,6 @@ private fun CoreOptionRow(
     val onOff = option.getKey() in ON_OFF_OPTIONS && values.size == 2 && "disabled" in values
     if (description == null && values.toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
         val booleanState = booleanPreferenceState(key, default == "enabled")
-        state = booleanState
         LemuroidSettingsSwitch(
             state = booleanState,
             title = { Text(text = option.getDisplayName(context)) },
@@ -128,7 +126,6 @@ private fun CoreOptionRow(
         )
     } else if (description == null && onOff) {
         val indexState = indexPreferenceState(key, default, values)
-        state = indexState
         LemuroidSettingsSwitch(
             state = remember(indexState, onIndex) { OnOffState(indexState, onIndex) },
             title = { Text(text = option.getDisplayName(context)) },
@@ -136,7 +133,7 @@ private fun CoreOptionRow(
         )
     } else {
         val indexState = indexPreferenceState(key, default, values)
-        state = indexState
+        val shownIndex = indexState.value
         LemuroidSettingsList(
             title = { Text(text = option.getDisplayName(context)) },
             items = option.getEntries(context),
@@ -144,7 +141,8 @@ private fun CoreOptionRow(
             subtitle = description?.let { { WarningBox(text = it) } },
             onLongClick = { confirmReset = true },
             onItemSelected = { index, _ ->
-                if (option.raisesResolution() && index > 0) {
+                // Only when the resolution changes (the chosen one can be picked again).
+                if (option.raisesResolution() && index > 0 && index != shownIndex) {
                     filterSystems = ResolutionFilter.systemsToAsk(context, coreID)
                 }
             },
@@ -155,12 +153,10 @@ private fun CoreOptionRow(
         ResolutionFilterDialog(filterSystems) { filterSystems = emptyList() }
     }
 
+    // Without a stored choice each console's own default applies again (and a per-game option
+    // follows each game). The shown value follows the removal.
     val reset = {
-        state.reset()
-        // A per-game option has no single default: without a choice, each game keeps its own.
-        if (option.isPerGame()) {
-            SharedPreferencesHelper.getSharedPreferences(context).edit { remove(key) }
-        }
+        SharedPreferencesHelper.getSharedPreferences(context).edit { remove(key) }
     }
 
     LaunchedEffect(resetAll) {

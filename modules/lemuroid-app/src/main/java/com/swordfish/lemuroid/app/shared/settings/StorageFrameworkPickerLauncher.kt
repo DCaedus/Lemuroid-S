@@ -100,8 +100,10 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
                 preferences.getString(getString(R.string.pref_key_retroarch_folder), null),
             )
 
+        // Only folders: picked images (custom covers) keep their access.
         contentResolver.persistedUriPermissions
             .filter { it.isReadPermission }
+            .filter { android.provider.DocumentsContract.isTreeUri(it.uri) }
             .filter { it.uri != uri }
             .filter { it.uri.toString() !in keptFolders }
             .forEach {
