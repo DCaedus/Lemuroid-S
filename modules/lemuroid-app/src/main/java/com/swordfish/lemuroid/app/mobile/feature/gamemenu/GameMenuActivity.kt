@@ -387,9 +387,17 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
     // Lemuroid-S: the remote's Menu key (and a controller's Home/Mode button, which opens the menu on
     // TV) closes the menu from any of its pages; Back goes back one page.
+    // Menu / Mode pressed while the menu is open: its release closes the menu. The release of the
+    // press that opened the menu (from the game, or held into the menu) is not one.
+    private var menuKeyPressed = false
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE) {
-            if (event.action == KeyEvent.ACTION_UP) onResult { }
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) menuKeyPressed = true
+            if (event.action == KeyEvent.ACTION_UP && menuKeyPressed) {
+                menuKeyPressed = false
+                onResult { }
+            }
             return true
         }
         return super.dispatchKeyEvent(event)

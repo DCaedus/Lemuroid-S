@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -49,7 +50,9 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.tv.compose.TVAppTheme
 import com.swordfish.lemuroid.app.tv.compose.TVListRow
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
@@ -120,22 +123,28 @@ private fun FolderPicker(
         if (path.isEmpty()) onCancel() else path = path.dropLast(1)
     }
 
-    val entries =
-        remember(current, permissionVersion) {
-            if (current == null) {
-                storageVolumes(context)
-            } else {
-                current
-                    .listFiles()
-                    .orEmpty()
-                    .filter { it.isDirectory && !it.isHidden }
-                    .sortedBy { it.name.lowercase() }
-                    .map { PickerEntry(it.name, it) }
+    // Read from storage in the background (a USB drive's folder can hold thousands of files); null
+    // while being read.
+    val loaded by produceState<List<PickerEntry>?>(null, current, permissionVersion) {
+        value = null
+        value =
+            withContext(Dispatchers.IO) {
+                if (current == null) {
+                    storageVolumes(context)
+                } else {
+                    current
+                        .listFiles()
+                        .orEmpty()
+                        .filter { it.isDirectory && !it.isHidden }
+                        .sortedBy { it.name.lowercase() }
+                        .map { PickerEntry(it.name, it) }
+                }
             }
-        }
+    }
+    val entries = loaded.orEmpty()
 
     val firstRow = remember(current) { FocusRequester() }
-    LaunchedEffect(current) {
+    LaunchedEffect(current, loaded != null) {
         delay(FOCUS_DELAY_MS)
         runCatching { firstRow.requestFocus() }
     }

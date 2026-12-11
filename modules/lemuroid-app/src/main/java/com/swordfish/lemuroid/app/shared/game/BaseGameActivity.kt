@@ -201,8 +201,8 @@ abstract class BaseGameActivity : ImmersiveActivity() {
      * game straight away; while the game is still loading, it leaves.
      */
     private fun onBackInGame() {
-        if (baseGameScreenViewModel.isLoading()) {
-            baseGameScreenViewModel.requestFinish()
+        if (baseGameScreenViewModel.isStarting()) {
+            baseGameScreenViewModel.finishWhileStarting()
         } else {
             baseGameScreenViewModel.showMenu()
         }

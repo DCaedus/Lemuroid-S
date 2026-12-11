@@ -118,6 +118,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.paging.PagingData
+import androidx.paging.PagingSource
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.tv.material3.Border
@@ -173,6 +175,10 @@ import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -484,14 +490,12 @@ private fun SectionPage(
                 SystemsScreen(home.metaSystems) { onOpenSystem(it.name) }
             } else {
                 val games =
-                    remember(system) {
+                    rememberPagedGames(system) {
                         val ids = system.systemIDs.map { it.dbname }
-                        buildFlowPaging(PAGE_SIZE, scope) {
-                            if (ids.size == 1) {
-                                retrogradeDb.gameDao().selectBySystem(ids[0])
-                            } else {
-                                retrogradeDb.gameDao().selectBySystems(ids)
-                            }
+                        if (ids.size == 1) {
+                            retrogradeDb.gameDao().selectBySystem(ids[0])
+                        } else {
+                            retrogradeDb.gameDao().selectBySystems(ids)
                         }
                     }
                 GamesPage(
@@ -1182,9 +1186,12 @@ private fun GamesList(
 ) {
     val context = LocalContext.current
     val lowEnd = remember { TVHelper.isLowEndTV(context) }
-    var focusedGame by remember { mutableStateOf<Game?>(null) }
-    var focusedIndex by remember { mutableIntStateOf(0) }
-    val shown = focusedGame ?: if (games.itemCount > 0) games.peek(0) else null
+    // Forgotten when the list changes (another search), and checked against the list (a game gone
+    // from Favorites), so the big cover never shows a game no longer listed.
+    var focusedGame by remember(games) { mutableStateOf<Game?>(null) }
+    var focusedIndex by remember(games) { mutableIntStateOf(0) }
+    val listed = focusedGame?.takeIf { focusedIndex < games.itemCount && games.peek(focusedIndex)?.id == it.id }
+    val shown = listed ?: if (games.itemCount > 0) games.peek(0) else null
 
     val state = rememberLazyListState()
     // The big cover follows the focus: the next few games' covers are loaded ahead, at its size.
@@ -1280,6 +1287,20 @@ private fun PrefetchCovers(
     }
 }
 
+/**
+ * Games paged from [source], for as long as [key] stays the same: the pager (and its database
+ * query) stops when the key changes or the page closes, instead of running on in the background.
+ */
+@Composable
+private fun rememberPagedGames(
+    key: Any?,
+    source: () -> PagingSource<Int, Game>,
+): Flow<PagingData<Game>> {
+    val scope = remember(key) { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
+    DisposableEffect(scope) { onDispose { scope.cancel() } }
+    return remember(scope) { buildFlowPaging(PAGE_SIZE, scope, source) }
+}
+
 /** Back from a console's games puts the focus back on its tile (or row). */
 @Composable
 private fun returnFocusModifier(system: MetaSystemInfo): Modifier {
@@ -1316,8 +1337,18 @@ private fun SystemsScreen(
             ViewButton(TVLayoutKey.SYSTEMS)
         }
         val width = if (layout == LemuroidLayout.TILES_SMALL) SMALL_CARD_WIDTH else LARGE_CARD_WIDTH
+        // Back from a console's games: its tile is scrolled into view first, so it can take the focus.
+        val focus = LocalTVFocus.current
+        val gridState = rememberLazyGridState()
+        LaunchedEffect(systems.isNotEmpty()) {
+            val name = focus.returnToSystem ?: return@LaunchedEffect
+            if (systems.isEmpty()) return@LaunchedEffect
+            val index = systems.indexOfFirst { it.metaSystem.name == name }
+            if (index >= 0) gridState.scrollToItem(index) else focus.returnToSystem = null
+        }
         LazyVerticalGrid(
             columns = GridCells.Adaptive(width + 16.dp),
+            state = gridState,
             modifier = Modifier.fillMaxSize().focusRestorer(),
             contentPadding = PaddingValues(start = 32.dp, end = 32.dp, top = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -1336,11 +1367,13 @@ private fun SearchScreen(
     callbacks: GameCallbacks,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    val scope = rememberCoroutineScope()
-    val games =
-        remember(query) {
-            buildFlowPaging(PAGE_SIZE, scope) { retrogradeDb.gameSearchDao().search(query) }
-        }
+    // The search runs once typing pauses, not on every letter.
+    var searched by rememberSaveable { mutableStateOf(query) }
+    LaunchedEffect(query) {
+        if (query.isNotEmpty()) delay(SEARCH_DEBOUNCE_MS)
+        searched = query
+    }
+    val games = rememberPagedGames(searched) { retrogradeDb.gameSearchDao().search(searched) }
     GamesPage(stringResource(R.string.title_search), TVLayoutKey.SEARCH, games, callbacks) {
         M3OutlinedTextField(
             value = query,
@@ -1832,6 +1865,7 @@ private fun GameOptionsDialog(
 }
 
 private const val PAGE_SIZE = 30
+private const val SEARCH_DEBOUNCE_MS = 300L
 private const val START_FOCUS_DELAY_MS = 100L
 private const val SECTION_SWITCH_DELAY_MS = 150L
 private const val PAGE_FOCUS_DELAY_MS = 80L

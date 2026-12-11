@@ -44,9 +44,9 @@ fun InputDevicesSettingsScreen(
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         EnabledDeviceCategory(state)
-        // Lemuroid-S: with more than one controller, each one's buttons start hidden (every time the
-        // page opens), so all of them fit on screen.
-        val collapsible = state.bindings.size + state.disconnected.size > 1
+        // Lemuroid-S: with more than one connected controller, each one's buttons start hidden (every
+        // time the page opens), so all of them fit on screen.
+        val collapsible = state.bindings.size > 1
         state.bindings.forEach { (device, bindings) ->
             DeviceBindingCategory(device, bindings, collapsible)
         }

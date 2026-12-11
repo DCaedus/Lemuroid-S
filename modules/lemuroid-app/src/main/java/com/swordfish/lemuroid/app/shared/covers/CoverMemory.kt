@@ -8,6 +8,7 @@ import coil.memory.MemoryCache
 import coil.request.ImageRequest
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import java.util.Collections
 
 /**
  * Lemuroid-S: remembers where artwork already loaded sits in the image loader's memory, so a cover
@@ -17,6 +18,9 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
  */
 object CoverMemory {
     private val keys = LruCache<Pair<Any, Int>, MemoryCache.Key>(KEYS_KEPT)
+
+    // Covers being loaded ahead right now: not queued again while scrolling on.
+    private val loading = Collections.synchronizedSet(HashSet<Pair<Any, Int>>())
 
     fun cached(
         context: Context,
@@ -53,6 +57,8 @@ object CoverMemory {
         games.forEach { game ->
             val data = CoverUtils.coverData(context, game) ?: return@forEach
             if (cached(context, data, sizePx) != null) return@forEach
+            val id = data to sizePx
+            if (!loading.add(id)) return@forEach
             val request =
                 ImageRequest
                     .Builder(context)
@@ -60,8 +66,14 @@ object CoverMemory {
                     .size(sizePx)
                     .allowRgb565(tvLightCovers(context))
                     .setParameter(CoverFallbackInterceptor.PARAM_FADES_ITSELF, true, memoryCacheKey = null)
-                    .listener(onSuccess = { _, result -> remember(data, sizePx, result.memoryCacheKey) })
-                    .build()
+                    .listener(
+                        onCancel = { loading.remove(id) },
+                        onError = { _, _ -> loading.remove(id) },
+                        onSuccess = { _, result ->
+                            loading.remove(id)
+                            remember(data, sizePx, result.memoryCacheKey)
+                        },
+                    ).build()
             loader.enqueue(request)
         }
     }

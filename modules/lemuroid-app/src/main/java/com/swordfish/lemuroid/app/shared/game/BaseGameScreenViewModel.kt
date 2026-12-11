@@ -174,11 +174,12 @@ class BaseGameScreenViewModel(
 
     fun getSideEffects(): Flow<GameViewModelSideEffects.UiEffect> = sideEffects.getUiEffects()
 
-    /** Lemuroid-S: opens the in-game menu (TV: Back and the Menu key). */
-    fun isLoading(): Boolean = loadingState.value
+    /** Lemuroid-S: the game is still starting (core, game or save loading). */
+    fun isStarting(): Boolean = !retroGameView.isReady()
 
+    /** Lemuroid-S: opens the in-game menu (Back, and the Menu key on TV), once the game has started. */
     fun showMenu() {
-        if (loadingState.value) return
+        if (loadingState.value || isStarting()) return
         sideEffects.showMenu(tilt, inputs)
     }
 
@@ -395,6 +396,14 @@ class BaseGameScreenViewModel(
             }
         }.also { applyCheats(onlyIfAnyEnabled = true) }
 
+    /**
+     * Lemuroid-S: leaves a game that hasn't finished starting. Nothing is saved: the game never ran,
+     * and its save (still loading) mustn't be overwritten.
+     */
+    fun finishWhileStarting() {
+        sideEffects.requestSuccessfulFinish()
+    }
+
     fun requestFinish() {
         if (loadingState.value) return
         viewModelScope.launch {
@@ -412,7 +421,8 @@ class BaseGameScreenViewModel(
     }
 
     fun requestBackgroundSave() {
-        if (loadingState.value) return
+        // Lemuroid-S: not while the game is still starting (its save may not be loaded yet).
+        if (loadingState.value || isStarting()) return
         // The game is paused (onStop): its state is taken now, on this thread, while the core is
         // surely still loaded; only the slow write is left to GameService (the core may be gone by then).
         val snapshot =

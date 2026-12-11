@@ -207,6 +207,9 @@ class GameViewModelRetroGameView(
 
     fun getGameState(): Flow<GameState> = gameState.debounce(200)
 
+    /** Lemuroid-S: the game has started (not still loading the core, the game or its save). */
+    fun isReady(): Boolean = gameState.value == GameState.Ready
+
     suspend fun initialize(
         applicationContext: Context,
         game: Game,
