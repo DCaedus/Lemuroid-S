@@ -651,19 +651,14 @@ private fun SideMenu(
                         colors =
                             NavigationDrawerItemDefaults.colors(
                                 contentColor = colors.onSurface,
-                                focusedContainerColor = colors.primary,
-                                focusedContentColor = colors.onPrimary,
-                                // The current page stays marked while the menu is closed: a light tint
-                                // and its icon in the theme color.
-                                selectedContainerColor =
-                                    if (open) {
-                                        colors.primaryContainer
-                                    } else {
-                                        colors.primary.copy(
-                                            alpha = CLOSED_SELECTED_ALPHA,
-                                        )
-                                    },
-                                selectedContentColor = if (open) colors.onPrimaryContainer else colors.primary,
+                                // Only the cursor is marked, and only while the menu is open: the closed
+                                // menu shows no highlight (at start it holds the focus while Home loads).
+                                focusedContainerColor = if (open) colors.primary else Color.Transparent,
+                                focusedContentColor = if (open) colors.onPrimary else colors.onSurface,
+                                focusedSelectedContainerColor = if (open) colors.primary else Color.Transparent,
+                                focusedSelectedContentColor = if (open) colors.onPrimary else colors.onSurface,
+                                selectedContainerColor = Color.Transparent,
+                                selectedContentColor = colors.onSurface,
                             ),
                     ) {
                         Text(stringResource(item.label), maxLines = 1)
@@ -1892,9 +1887,6 @@ private fun GameOptionsDialog(
 private const val PAGE_SIZE = 30
 private const val SEARCH_DEBOUNCE_MS = 300L
 private const val START_FOCUS_DELAY_MS = 100L
-
-/** How strongly the closed side menu tints the current page's item. */
-private const val CLOSED_SELECTED_ALPHA = 0.2f
 private const val SECTION_SWITCH_DELAY_MS = 60L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
