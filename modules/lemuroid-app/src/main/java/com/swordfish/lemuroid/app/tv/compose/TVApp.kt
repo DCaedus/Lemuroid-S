@@ -14,6 +14,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -613,7 +614,15 @@ private fun SideMenu(
                                 switchRequest++
                             }
                             false
-                        }.focusRestorer(focus.menuItems.getValue(selected)),
+                        }
+                        // Lemuroid-S: entering the menu (from any page, any row) always lands on the
+                        // open page's item, not the one nearest to where the cursor was.
+                        .focusProperties {
+                            onEnter = {
+                                val target = focus.menuItems.getValue(selected)
+                                if (!target.requestFocus()) cancelFocusChange()
+                            }
+                        }.focusGroup(),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 // The app icon, centred above the menu's icons.
