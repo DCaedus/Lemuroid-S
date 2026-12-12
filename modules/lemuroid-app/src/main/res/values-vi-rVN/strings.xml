@@ -497,4 +497,6 @@
     <plurals name="tv_games_count">
         <item quantity="other">%1$d trò chơi</item>
     </plurals>
+    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
+    <string name="documents_app_saves">Bản lưu trong ứng dụng</string>
 </resources>

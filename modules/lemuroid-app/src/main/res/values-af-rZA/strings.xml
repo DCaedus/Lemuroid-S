@@ -481,4 +481,6 @@
         <item quantity="one">%1$d speletjie</item>
         <item quantity="other">%1$d speletjies</item>
     </plurals>
+    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
+    <string name="documents_app_saves">Programstoorlêers</string>
 </resources>

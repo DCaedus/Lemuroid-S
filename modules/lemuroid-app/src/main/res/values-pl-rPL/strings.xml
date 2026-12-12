@@ -502,4 +502,6 @@
         <item quantity="many">%1$d gier</item>
         <item quantity="other">%1$d gry</item>
     </plurals>
+    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
+    <string name="documents_app_saves">Zapisy aplikacji</string>
 </resources>

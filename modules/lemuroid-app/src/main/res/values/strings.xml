@@ -552,4 +552,6 @@
     <string name="app_color_purple">Purple</string>
     <string name="app_color_pink">Pink</string>
     <string name="controller_automatic">Automatic (per game)</string>
+    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
+    <string name="documents_app_saves">App saves</string>
 </resources>

@@ -496,4 +496,6 @@
         <item quantity="one">%1$d peli</item>
         <item quantity="other">%1$d peliä</item>
     </plurals>
+    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
+    <string name="documents_app_saves">Sovelluksen tallennukset</string>
 </resources>

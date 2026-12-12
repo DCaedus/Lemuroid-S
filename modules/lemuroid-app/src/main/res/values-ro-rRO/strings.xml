@@ -489,4 +489,6 @@
         <item quantity="few">%1$d jocuri</item>
         <item quantity="other">%1$d de jocuri</item>
     </plurals>
+    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
+    <string name="documents_app_saves">Salvări aplicație</string>
 </resources>

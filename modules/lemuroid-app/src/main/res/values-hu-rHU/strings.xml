@@ -481,4 +481,6 @@
         <item quantity="one">%1$d játék</item>
         <item quantity="other">%1$d játék</item>
     </plurals>
+    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
+    <string name="documents_app_saves">Alkalmazás mentései</string>
 </resources>

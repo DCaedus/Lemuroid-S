@@ -157,6 +157,18 @@
             android:authorities="${applicationId}.placeholders"
             android:exported="true" />
 
+        <!-- Lemuroid-S: "Lemuroid-S" entry in the system file manager (Lemuroid-S folder + App saves). -->
+        <provider
+            android:name=".app.shared.storage.LemuroidDocumentsProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
