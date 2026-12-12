@@ -34,8 +34,9 @@ import java.io.FileNotFoundException
  *    themselves (PSP SAVEDATA, 3DS sdmc, DOS) and copies kept while the Lemuroid-S folder couldn't be
  *    reached. The cores' other files there (PPSSPP system files, Azahar nand/shaders...) are hidden.
  *
- * ROMs, BIOS, covers, cheats, cores, the game database and other app files are not shown. Protected by MANAGE_DOCUMENTS, which
- * only the system holds: other apps reach it only through files the user picks.
+ * ROMs, BIOS, covers, cheats, cores, the game database and other app files are not shown (also not by
+ * their id: only ids inside saves and states are served). Protected by MANAGE_DOCUMENTS, which only the
+ * system holds: other apps reach it only through files the user picks.
  */
 class LemuroidDocumentsProvider : DocumentsProvider() {
     override fun onCreate(): Boolean = true
@@ -75,6 +76,18 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                 addFile(result, documentId, appFile(documentId))
             }
 
+            isMainFolderChild(documentId) -> {
+                // The Lemuroid-S folder's saves or states: not deletable or renamable.
+                tree {
+                    copyRows(
+                        resolver.query(treeUri(documentId), withNeeded(columns), null, null, null),
+                        result,
+                        KEPT_FLAGS,
+                    )
+                }
+                if (result.count == 0) throw FileNotFoundException(documentId)
+            }
+
             else -> {
                 val document =
                     tree { treeCursor(resolver.query(treeUri(documentId), columns, null, null, null), columns) }
@@ -107,14 +120,19 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                     null
                 }
 
-                // Only its saves and states folders. Copied rows (a filtered list): these two rarely change.
+                // Its saves and states folders, created if missing (so saves can be copied in before the first
+                // game). Found through the app's own folder lookup, whatever ids the storage uses.
                 parentDocumentId == MAIN -> {
-                    mainFolder()?.let { main ->
-                        runCatching {
-                            tree {
-                                copyRows(queryChildren(main, columns), result, KEPT_FLAGS) {
-                                    it.lowercase() in
-                                        MAIN_SHOWN
+                    if (mainFolder() != null) {
+                        MAIN_SHOWN.forEach { name ->
+                            runCatching {
+                                val uri = MainFolder(appContext).folder(name)?.uri ?: return@runCatching
+                                tree {
+                                    copyRows(
+                                        resolver.query(uri, withNeeded(columns), null, null, null),
+                                        result,
+                                        KEPT_FLAGS,
+                                    )
                                 }
                             }
                         }
@@ -129,12 +147,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
                 isAppFile(parentDocumentId) -> {
                     val parent = appFile(parentDocumentId)
-                    val shown =
-                        if (baseId(parentDocumentId) == APP_SAVES) {
-                            APP_SHOWN_CHILDREN[relativePath(parentDocumentId).lowercase()]
-                        } else {
-                            null
-                        }
+                    val shown = APP_SHOWN_CHILDREN[appSavesPath(parentDocumentId)]
                     parent
                         .listFiles()
                         ?.filter { shown == null || it.name.lowercase() in shown }
@@ -177,6 +190,8 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         val id =
             if (isAppFile(parentDocumentId)) {
                 val parent = appFile(parentDocumentId)
+                // PSP and Azahar show only SAVEDATA / sdmc: anything new there would be hidden.
+                if (appSavesPath(parentDocumentId) in APP_SHOWN_CHILDREN) throw FileNotFoundException(displayName)
                 val isDirectory = mimeType == Document.MIME_TYPE_DIR
                 val file = uniqueFile(parent, withExtension(safeName(displayName), mimeType, isDirectory), isDirectory)
                 checkInside(file, parentDocumentId)
@@ -321,11 +336,32 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
     /** PSP, PSP/SAVEDATA, Azahar, Azahar/sdmc in App data's saves: the cores need them where they are. */
     private fun isCoreFolder(documentId: String): Boolean {
-        if (baseId(documentId) != APP_SAVES) return false
-        val path = relativePath(documentId).lowercase()
+        val path = appSavesPath(documentId) ?: return false
         val parent = path.substringBeforeLast('/', "")
         return path in APP_SHOWN_CHILDREN || APP_SHOWN_CHILDREN[parent]?.contains(path.substringAfterLast('/')) == true
     }
+
+    /**
+     * Lowercase path of an App data saves id inside that folder, from the real file ("PSP/", "PSP//SAVEDATA"
+     * and "PSP/SAVEDATA/." all count as what they are), or null for other ids and missing files.
+     */
+    private fun appSavesPath(documentId: String): String? {
+        if (baseId(documentId) != APP_SAVES) return null
+        val base = appBase(APP_SAVES)?.canonicalPath ?: return null
+        val path = runCatching { appFile(documentId).canonicalPath }.getOrNull() ?: return null
+        return path.removePrefix(base).trim('/').lowercase()
+    }
+
+    /** The columns asked for plus id and flags, which the rows we pass on need. */
+    private fun withNeeded(columns: Array<out String>): Array<String> =
+        (columns.toList() + Document.COLUMN_DOCUMENT_ID + Document.COLUMN_FLAGS).distinct().toTypedArray()
+
+    /** Ids of the Lemuroid-S folder's saves and states folders (null where missing). */
+    private fun mainShownIds(): List<String> =
+        MAIN_SHOWN
+            .mapNotNull { name ->
+                runCatching { MainFolder(appContext).folder(name, create = false)?.uri }.getOrNull()
+            }.map { DocumentsContract.getDocumentId(it) }
 
     private fun isAppFile(documentId: String) = baseId(documentId) in APP_FOLDERS
 
@@ -335,14 +371,10 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     private fun isVirtualOrBase(documentId: String): Boolean =
         documentId == ROOT_DOCUMENT || documentId == MAIN || documentId == APP || documentId in APP_FOLDERS ||
             isCoreFolder(documentId) ||
-            (documentId.startsWith(TREE) && isMainFolderChild(documentId))
+            isMainFolderChild(documentId)
 
-    private fun isMainFolderChild(documentId: String): Boolean {
-        val main = MainFolder(appContext).getRoot()?.uri ?: return false
-        val mainId = DocumentsContract.getDocumentId(main)
-        val id = documentId.removePrefix(TREE)
-        return id.substringBeforeLast('/') == mainId && id.substringAfterLast('/').lowercase() in MAIN_SHOWN
-    }
+    private fun isMainFolderChild(documentId: String): Boolean =
+        documentId.startsWith(TREE) && documentId.removePrefix(TREE) in mainShownIds()
 
     /** Through a temporary name; put back if the second step fails. */
     private fun renameCaseOnly(
@@ -387,7 +419,26 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         if (!documentId.startsWith(TREE)) throw FileNotFoundException(documentId)
         // No access check here (one query less per file): a folder that can't be reached fails anyway.
         val main = MainFolder(appContext).getRoot()?.uri ?: throw FileNotFoundException(documentId)
-        return DocumentsContract.buildDocumentUriUsingTree(main, documentId.removePrefix(TREE))
+        val id = documentId.removePrefix(TREE)
+        if (!isInsideShown(id, DocumentsContract.getDocumentId(main))) throw FileNotFoundException(documentId)
+        return DocumentsContract.buildDocumentUriUsingTree(main, id)
+    }
+
+    /**
+     * Whether [id] is the Lemuroid-S folder's saves or states folder or inside them. Checked by path where the
+     * storage uses path ids ("primary:Lemuroid-S/saves/gba", internal storage and SD cards); storage with
+     * other ids (some USB providers) can't be checked this way, and the listings only lead to saves/states.
+     */
+    private fun isInsideShown(
+        id: String,
+        mainId: String,
+    ): Boolean {
+        if (!id.startsWith("$mainId/")) {
+            return !id.startsWith(mainId) &&
+                mainShownIds().none { it.startsWith("$mainId/") }
+        }
+        val first = id.removePrefix("$mainId/").substringBefore('/')
+        return first.lowercase() in MAIN_SHOWN
     }
 
     private fun treeId(uri: Uri) = TREE + DocumentsContract.getDocumentId(uri)
@@ -407,21 +458,18 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             null,
         )
 
-    /** Rows of the Lemuroid-S folder's provider whose display name passes [shown], with our ids and flags. */
+    /** Rows of the Lemuroid-S folder's provider with our ids, flags limited to [flagsMask]. */
     private fun copyRows(
         source: Cursor?,
         result: MatrixCursor,
         flagsMask: Int,
-        shown: (String) -> Boolean,
     ) {
         if (source == null) return
         TreeCursor(source).use { cursor ->
             val columns = result.columnNames
             val indexes = columns.map { cursor.getColumnIndex(it) }
-            val nameIndex = cursor.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
             val flagsIndex = cursor.getColumnIndex(Document.COLUMN_FLAGS)
             while (cursor.moveToNext()) {
-                if (nameIndex < 0 || !shown(cursor.getString(nameIndex).orEmpty())) continue
                 val row = result.newRow()
                 indexes.forEach { index ->
                     when {
@@ -512,8 +560,13 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         val isKept = documentId in APP_FOLDERS || isCoreFolder(documentId)
         val flags =
             when {
+                // PSP, Azahar: only their SAVEDATA / sdmc is shown, so nothing is added there directly.
+                appSavesPath(documentId) in APP_SHOWN_CHILDREN -> 0
+
                 file.isDirectory && isKept -> Document.FLAG_DIR_SUPPORTS_CREATE
+
                 file.isDirectory -> Document.FLAG_DIR_SUPPORTS_CREATE or EDIT_FLAGS
+
                 else -> Document.FLAG_SUPPORTS_WRITE or EDIT_FLAGS
             }
         result.newRow().apply {
