@@ -501,6 +501,8 @@
         <item quantity="few">%1$d игре</item>
         <item quantity="other">%1$d игара</item>
     </plurals>
-    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
-    <string name="documents_app_saves">Сачувано у апликацији</string>
+    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Lemuroid-S сачувано</string>
+    <string name="documents_main_folder">Lemuroid-S фасцикла</string>
+    <string name="documents_app_data">Подаци апликације</string>
 </resources>

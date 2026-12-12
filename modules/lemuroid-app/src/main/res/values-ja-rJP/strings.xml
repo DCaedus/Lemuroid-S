@@ -502,6 +502,8 @@
     <plurals name="tv_games_count">
         <item quantity="other">%1$d 本のゲーム</item>
     </plurals>
-    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
-    <string name="documents_app_saves">アプリのセーブデータ</string>
+    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Lemuroid-S セーブデータ</string>
+    <string name="documents_main_folder">Lemuroid-S フォルダ</string>
+    <string name="documents_app_data">アプリのデータ</string>
 </resources>

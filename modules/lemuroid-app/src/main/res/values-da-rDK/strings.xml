@@ -500,6 +500,8 @@
         <item quantity="one">%1$d spil</item>
         <item quantity="other">%1$d spil</item>
     </plurals>
-    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
-    <string name="documents_app_saves">Appens gemte spil</string>
+    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Lemuroid-S gemte spil</string>
+    <string name="documents_main_folder">Lemuroid-S-mappe</string>
+    <string name="documents_app_data">Appdata</string>
 </resources>

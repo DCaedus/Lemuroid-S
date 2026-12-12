@@ -500,6 +500,8 @@
         <item quantity="one">%1$d Spiel</item>
         <item quantity="other">%1$d Spiele</item>
     </plurals>
-    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
-    <string name="documents_app_saves">App-Spielstände</string>
+    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Lemuroid-S-Spielstände</string>
+    <string name="documents_main_folder">Lemuroid-S-Ordner</string>
+    <string name="documents_app_data">App-Daten</string>
 </resources>

@@ -499,6 +499,8 @@
     <plurals name="tv_games_count">
         <item quantity="other">%1$d 个游戏</item>
     </plurals>
-    <!-- Lemuroid-S: app storage saves folder in the system file manager -->
-    <string name="documents_app_saves">应用存档</string>
+    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Lemuroid-S 存档</string>
+    <string name="documents_main_folder">Lemuroid-S 文件夹</string>
+    <string name="documents_app_data">应用数据</string>
 </resources>
