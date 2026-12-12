@@ -1,7 +1,11 @@
 package com.swordfish.lemuroid.app.shared.storage
 
+import android.content.Context
+import android.database.ContentObserver
 import android.database.Cursor
+import android.database.CursorWrapper
 import android.database.MatrixCursor
+import android.database.MergeCursor
 import android.net.Uri
 import android.os.CancellationSignal
 import android.os.Handler
@@ -58,26 +62,29 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         documentId: String,
         projection: Array<out String>?,
     ): Cursor {
-        val result = MatrixCursor(projection ?: DOCUMENT_PROJECTION)
+        val columns = projection ?: DOCUMENT_PROJECTION
+        val result = MatrixCursor(columns)
+        result.setNotificationUri(resolver, changesUri)
         when {
             documentId == ROOT_DOCUMENT -> {
                 addRoot(result)
             }
 
-            documentId.startsWith(APP_SAVES) -> {
+            isAppSaves(documentId) -> {
                 addFile(result, documentId, appFile(documentId))
             }
 
             else -> {
-                tree {
-                    copyRows(
-                        resolver.query(treeUri(documentId), DOCUMENT_PROJECTION, null, null, null),
-                        result,
-                    )
+                val document =
+                    tree { treeCursor(resolver.query(treeUri(documentId), columns, null, null, null), columns) }
+                // Gone (or its storage provider died): "not found", as the contract expects.
+                if (document == null || document.count == 0) {
+                    document?.close()
+                    throw FileNotFoundException(documentId)
                 }
+                return MergeCursor(arrayOf(document, result))
             }
         }
-        result.setNotificationUri(resolver, changesUri)
         return result
     }
 
@@ -86,25 +93,32 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         projection: Array<out String>?,
         sortOrder: String?,
     ): Cursor {
-        val result = MatrixCursor(projection ?: DOCUMENT_PROJECTION)
-        when {
-            parentDocumentId == ROOT_DOCUMENT -> {
-                mainFolder()?.let { runCatching { tree { copyRows(queryChildren(it), result) } } }
-                appSavesFolder()?.let { addFile(result, APP_SAVES, it) }
-            }
+        val columns = projection ?: DOCUMENT_PROJECTION
+        val result = MatrixCursor(columns)
+        // Our own changes refresh every listing; the Lemuroid-S folder's provider adds its own (e.g. a
+        // copy into the folder finishing), as its cursor stays open inside the merged one.
+        result.setNotificationUri(resolver, changesUri)
+        val folder: Cursor? =
+            when {
+                parentDocumentId == ROOT_DOCUMENT -> {
+                    appSavesFolder()?.let { addFile(result, APP_SAVES, it) }
+                    mainFolder()?.let { main ->
+                        runCatching { tree { treeCursor(queryChildren(main, columns), columns) } }.getOrNull()
+                    }
+                }
 
-            parentDocumentId.startsWith(APP_SAVES) -> {
-                appFile(parentDocumentId).listFiles()?.sortedBy { it.name.lowercase() }?.forEach {
-                    addFile(result, childId(parentDocumentId, it.name), it)
+                isAppSaves(parentDocumentId) -> {
+                    appFile(parentDocumentId).listFiles()?.sortedBy { it.name.lowercase() }?.forEach {
+                        addFile(result, childId(parentDocumentId, it.name), it)
+                    }
+                    null
+                }
+
+                else -> {
+                    tree { treeCursor(queryChildren(treeUri(parentDocumentId), columns), columns) }
                 }
             }
-
-            else -> {
-                tree { copyRows(queryChildren(treeUri(parentDocumentId)), result) }
-            }
-        }
-        result.setNotificationUri(resolver, changesUri)
-        return result
+        return if (folder == null) result else MergeCursor(arrayOf(folder, result))
     }
 
     override fun openDocument(
@@ -112,7 +126,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         mode: String,
         signal: CancellationSignal?,
     ): ParcelFileDescriptor {
-        if (documentId.startsWith(APP_SAVES)) {
+        if (isAppSaves(documentId)) {
             val file = appFile(documentId)
             if (file.isDirectory) throw FileNotFoundException(documentId)
             val accessMode = ParcelFileDescriptor.parseMode(mode)
@@ -132,9 +146,10 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         displayName: String,
     ): String {
         val id =
-            if (parentDocumentId.startsWith(APP_SAVES)) {
+            if (isAppSaves(parentDocumentId)) {
                 val parent = appFile(parentDocumentId)
-                val file = uniqueFile(parent, safeName(displayName), mimeType == Document.MIME_TYPE_DIR)
+                val isDirectory = mimeType == Document.MIME_TYPE_DIR
+                val file = uniqueFile(parent, withExtension(safeName(displayName), mimeType, isDirectory), isDirectory)
                 checkInside(file)
                 val created = if (mimeType == Document.MIME_TYPE_DIR) file.mkdir() else file.createNewFile()
                 if (!created) throw FileNotFoundException(displayName)
@@ -163,10 +178,12 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                 throw UnsupportedOperationException()
             }
 
-            documentId.startsWith(APP_SAVES) -> {
+            isAppSaves(documentId) -> {
+                val file = appFile(documentId)
+                if (isAppSavesFolder(file)) throw UnsupportedOperationException()
                 val deleted =
                     try {
-                        appFile(documentId).deleteRecursively()
+                        file.deleteRecursively()
                     } finally {
                         notifyChanged() // also after a partial delete of a folder
                     }
@@ -194,12 +211,23 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                     throw UnsupportedOperationException()
                 }
 
-                documentId.startsWith(APP_SAVES) -> {
+                isAppSaves(documentId) -> {
                     val file = appFile(documentId)
+                    if (isAppSavesFolder(file)) throw UnsupportedOperationException()
                     val name = safeName(displayName)
                     val target = File(file.parentFile, name)
                     checkInside(target)
-                    if (target.exists() || !file.renameTo(target)) throw FileNotFoundException(displayName)
+                    val caseOnly = name != file.name && name.equals(file.name, ignoreCase = true)
+                    val renamed =
+                        when {
+                            // App storage ignores case: "game.srm" -> "Game.srm" goes through a temporary name.
+                            caseOnly -> renameCaseOnly(file, target)
+
+                            target.exists() -> false
+
+                            else -> file.renameTo(target)
+                        }
+                    if (!renamed) throw FileNotFoundException(displayName)
                     notifyChanged()
                     childId(documentId.substringBeforeLast('/'), name)
                 }
@@ -208,12 +236,15 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                     val renamedId =
                         tree {
                             val uri = treeUri(documentId)
+                            val oldName = MainFolder.displayName(appContext, uri)
                             val renamed = DocumentsContract.renameDocument(resolver, uri, displayName)
+                            val newName = if (renamed == null) MainFolder.displayName(appContext, uri) else null
                             when {
                                 renamed != null -> treeId(renamed)
 
-                                // Null is also "renamed, same id" (and a failure on Android 9 and older).
-                                MainFolder.displayName(appContext, uri) == displayName -> documentId
+                                // Null is also "renamed, same id" (and a failure on Android 9 and older); the
+                                // storage may have adjusted the name (e.g. ':' on SD cards), so any change counts.
+                                newName != null && newName != oldName -> documentId
 
                                 else -> throw FileNotFoundException(displayName)
                             }
@@ -255,6 +286,34 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         return name
     }
 
+    /** The App saves folder itself (also as "app-saves/." or "app-saves/PSP/.."), never deleted or renamed. */
+    private fun isAppSavesFolder(file: File) = file.canonicalPath == appSavesFolder()?.canonicalPath
+
+    private fun isAppSaves(documentId: String) = documentId == APP_SAVES || documentId.startsWith("$APP_SAVES/")
+
+    /** Through a temporary name; put back if the second step fails. */
+    private fun renameCaseOnly(
+        file: File,
+        target: File,
+    ): Boolean {
+        val temp = File(file.parentFile, "${file.name}.rename")
+        if (temp.exists() || !file.renameTo(temp)) return false
+        if (temp.renameTo(target)) return true
+        temp.renameTo(file)
+        return false
+    }
+
+    /** "notes" created as text/plain becomes "notes.txt", so it opens by type later (as Android's own storage). */
+    private fun withExtension(
+        name: String,
+        mimeType: String,
+        isDirectory: Boolean,
+    ): String {
+        if (isDirectory || name.substringAfterLast('.', "").isNotEmpty()) return name
+        val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType) ?: return name
+        return "$name.$extension"
+    }
+
     private fun checkInside(file: File) {
         val base = appSavesFolder() ?: throw FileNotFoundException(file.name)
         if (!file.canonicalPath.startsWith(base.canonicalPath + "/")) throw FileNotFoundException(file.name)
@@ -277,40 +336,67 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
     private fun treeId(uri: Uri) = TREE + DocumentsContract.getDocumentId(uri)
 
-    private fun queryChildren(documentUri: Uri): Cursor? =
+    private fun queryChildren(
+        documentUri: Uri,
+        columns: Array<out String>,
+    ): Cursor? =
         resolver.query(
             DocumentsContract.buildChildDocumentsUriUsingTree(
                 documentUri,
                 DocumentsContract.getDocumentId(documentUri),
             ),
-            DOCUMENT_PROJECTION,
+            columns,
             null,
             null,
             null,
         )
 
-    /** Rows from the Lemuroid-S folder's provider, with our ids and only the actions we pass on. */
-    private fun copyRows(
+    /**
+     * The Lemuroid-S folder's provider rows with our ids and only the actions we pass on. Kept open (not
+     * copied) so its own change notifications still reach the listing. Copied when its columns aren't
+     * the ones asked for, as the merged cursor needs the same columns on both sides.
+     */
+    private fun treeCursor(
         source: Cursor?,
-        result: MatrixCursor,
-    ) {
-        source?.use { cursor ->
-            val columns = result.columnNames
+        columns: Array<out String>,
+    ): Cursor? {
+        if (source == null) return null
+        if (source.columnNames.contentEquals(columns)) return TreeCursor(source)
+        val copy = MatrixCursor(columns)
+        TreeCursor(source).use { cursor ->
             val indexes = columns.map { cursor.getColumnIndex(it) }
             while (cursor.moveToNext()) {
-                val row = result.newRow()
-                columns.forEachIndexed { i, column ->
-                    val index = indexes[i]
+                val row = copy.newRow()
+                indexes.forEach { index ->
                     when {
                         index < 0 -> row.add(null)
-                        column == Document.COLUMN_DOCUMENT_ID -> row.add(TREE + cursor.getString(index))
-                        column == Document.COLUMN_FLAGS -> row.add(cursor.getInt(index) and PASSED_FLAGS)
                         cursor.getType(index) == Cursor.FIELD_TYPE_INTEGER -> row.add(cursor.getLong(index))
                         else -> row.add(cursor.getString(index))
                     }
                 }
             }
         }
+        return copy
+    }
+
+    private class TreeCursor(
+        cursor: Cursor,
+    ) : CursorWrapper(cursor) {
+        private val idIndex = cursor.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
+        private val flagsIndex = cursor.getColumnIndex(Document.COLUMN_FLAGS)
+
+        override fun getString(columnIndex: Int): String? =
+            if (columnIndex == idIndex) TREE + super.getString(columnIndex) else super.getString(columnIndex)
+
+        override fun getInt(columnIndex: Int): Int =
+            if (columnIndex == flagsIndex) super.getInt(columnIndex) and PASSED_FLAGS else super.getInt(columnIndex)
+
+        override fun getLong(columnIndex: Int): Long =
+            if (columnIndex == flagsIndex) {
+                super.getLong(columnIndex) and PASSED_FLAGS.toLong()
+            } else {
+                super.getLong(columnIndex)
+            }
     }
 
     private fun addRoot(result: MatrixCursor) {
@@ -394,6 +480,19 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     }
 
     companion object {
+        /**
+         * For the game process: forget its remembered Lemuroid-S subfolders when something changes through
+         * the file manager entry (e.g. saves/gba deleted or renamed), so the next save finds them again.
+         */
+        fun watchFolderChanges(context: Context) {
+            val uri = DocumentsContract.buildRootsUri("${context.packageName}.documents")
+            val observer =
+                object : ContentObserver(null) {
+                    override fun onChange(selfChange: Boolean) = DocumentFolder.clearKnownFolders()
+                }
+            runCatching { context.contentResolver.registerContentObserver(uri, true, observer) }
+        }
+
         private const val ROOT_ID = "lemuroid-s"
         private const val ROOT_DOCUMENT = "root"
         private const val APP_SAVES = "app-saves"

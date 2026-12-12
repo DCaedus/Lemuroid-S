@@ -10,6 +10,7 @@ import com.google.android.material.color.DynamicColors
 import com.swordfish.lemuroid.app.shared.covers.CoverUtils
 import com.swordfish.lemuroid.app.shared.startup.GameProcessInitializer
 import com.swordfish.lemuroid.app.shared.startup.MainProcessInitializer
+import com.swordfish.lemuroid.app.shared.storage.LemuroidDocumentsProvider
 import com.swordfish.lemuroid.app.utils.android.isMainProcess
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.ext.feature.context.ContextHandler
@@ -48,6 +49,8 @@ class LemuroidApplication :
         AppInitializer.getInstance(this).initializeComponent(initializeComponent)
 
         if (isMainProcess()) removeHiddenSystemsGames()
+        // Lemuroid-S: the main process runs the file manager entry and clears its own folder cache.
+        if (!isMainProcess()) LemuroidDocumentsProvider.watchFolderChanges(this)
 
         DynamicColors.applyToActivitiesIfAvailable(this)
     }
