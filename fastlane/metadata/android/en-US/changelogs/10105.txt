@@ -1,0 +1,4 @@
+- New TV interface
+- Can play games with TV remote, not recommended but funny
+- Redesigned settings: Theme, Video filter and Download pages
+- Many fixes and improvements
