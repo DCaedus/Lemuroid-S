@@ -1432,7 +1432,7 @@ private class TVChoice(
 
 /**
  * The TV's own settings: the ones most used from a sofa, by category in the order of All settings
- * (which has everything else, last in the list). They change the same preferences.
+ * (which has everything else, just above About). They change the same preferences.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -1563,18 +1563,18 @@ private fun SettingsScreen(
         }
 
         settingsCategory(R.string.settings_category_misc)
-        item("about") {
-            TVListRow(
-                stringResource(R.string.settings_title_about),
-                { actions.openSettings(MainRoute.SETTINGS_ABOUT) },
-                icon = Icons.Filled.Info,
-            )
-        }
         item("all") {
             TVListRow(
                 stringResource(R.string.tv_all_settings),
                 { actions.openSettings(null) },
                 icon = Icons.Filled.Tune,
+            )
+        }
+        item("about") {
+            TVListRow(
+                stringResource(R.string.settings_title_about),
+                { actions.openSettings(MainRoute.SETTINGS_ABOUT) },
+                icon = Icons.Filled.Info,
             )
         }
     }
