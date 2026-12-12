@@ -4,6 +4,8 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
@@ -11,13 +13,16 @@ import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
 import android.webkit.MimeTypeMap
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Lemuroid-S: a "Lemuroid-S" entry in the sidebar of Android's file manager and folder picker
- * (DocumentsUI and file managers built on it), like Dolphin's or RetroArch's. It shows:
+ * Lemuroid-S: a "Lemuroid-S" entry in the sidebar of Android's file manager and file picker
+ * (DocumentsUI and file managers built on it), like Dolphin's or RetroArch's. Not offered when picking a
+ * whole folder (no FLAG_SUPPORTS_IS_CHILD), so it can't be chosen as the ROMs or Lemuroid-S folder itself.
+ * It shows:
  *
  *  - the user's Lemuroid-S folder, wherever it was picked (internal storage, SD card, USB): nothing is
  *    copied, every request is passed on to that folder with the access Lemuroid-S already has;
@@ -55,9 +60,22 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     ): Cursor {
         val result = MatrixCursor(projection ?: DOCUMENT_PROJECTION)
         when {
-            documentId == ROOT_DOCUMENT -> addRoot(result)
-            documentId.startsWith(APP_SAVES) -> addFile(result, documentId, appFile(documentId))
-            else -> copyRows(resolver.query(treeUri(documentId), DOCUMENT_PROJECTION, null, null, null), result)
+            documentId == ROOT_DOCUMENT -> {
+                addRoot(result)
+            }
+
+            documentId.startsWith(APP_SAVES) -> {
+                addFile(result, documentId, appFile(documentId))
+            }
+
+            else -> {
+                tree {
+                    copyRows(
+                        resolver.query(treeUri(documentId), DOCUMENT_PROJECTION, null, null, null),
+                        result,
+                    )
+                }
+            }
         }
         result.setNotificationUri(resolver, changesUri)
         return result
@@ -71,7 +89,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         val result = MatrixCursor(projection ?: DOCUMENT_PROJECTION)
         when {
             parentDocumentId == ROOT_DOCUMENT -> {
-                mainFolder()?.let { copyRows(queryChildren(it), result) }
+                mainFolder()?.let { runCatching { tree { copyRows(queryChildren(it), result) } } }
                 appSavesFolder()?.let { addFile(result, APP_SAVES, it) }
             }
 
@@ -82,7 +100,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             }
 
             else -> {
-                copyRows(queryChildren(treeUri(parentDocumentId)), result)
+                tree { copyRows(queryChildren(treeUri(parentDocumentId)), result) }
             }
         }
         result.setNotificationUri(resolver, changesUri)
@@ -97,11 +115,15 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         if (documentId.startsWith(APP_SAVES)) {
             val file = appFile(documentId)
             if (file.isDirectory) throw FileNotFoundException(documentId)
-            return ParcelFileDescriptor.open(file, ParcelFileDescriptor.parseMode(mode))
+            val accessMode = ParcelFileDescriptor.parseMode(mode)
+            if (!mode.contains('w')) return ParcelFileDescriptor.open(file, accessMode)
+            // Written files: the open listing shows the new size and date once the copy is done.
+            return ParcelFileDescriptor.open(file, accessMode, Handler(Looper.getMainLooper())) { notifyChanged() }
         }
         if (documentId == ROOT_DOCUMENT) throw FileNotFoundException(documentId)
-        return resolver.openFileDescriptor(treeUri(documentId), mode, signal)
-            ?: throw FileNotFoundException(documentId)
+        return tree {
+            resolver.openFileDescriptor(treeUri(documentId), mode, signal) ?: throw FileNotFoundException(documentId)
+        }
     }
 
     override fun createDocument(
@@ -112,7 +134,8 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         val id =
             if (parentDocumentId.startsWith(APP_SAVES)) {
                 val parent = appFile(parentDocumentId)
-                val file = uniqueFile(parent, displayName)
+                val file = uniqueFile(parent, safeName(displayName), mimeType == Document.MIME_TYPE_DIR)
+                checkInside(file)
                 val created = if (mimeType == Document.MIME_TYPE_DIR) file.mkdir() else file.createNewFile()
                 if (!created) throw FileNotFoundException(displayName)
                 childId(parentDocumentId, file.name)
@@ -123,10 +146,12 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                     } else {
                         treeUri(parentDocumentId)
                     }
-                val created =
-                    DocumentsContract.createDocument(resolver, parent, mimeType, displayName)
-                        ?: throw FileNotFoundException(displayName)
-                treeId(created)
+                tree {
+                    val created =
+                        DocumentsContract.createDocument(resolver, parent, mimeType, displayName)
+                            ?: throw FileNotFoundException(displayName)
+                    treeId(created)
+                }
             }
         notifyChanged()
         return id
@@ -139,16 +164,24 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             }
 
             documentId.startsWith(APP_SAVES) -> {
-                if (!appFile(documentId).deleteRecursively()) throw FileNotFoundException(documentId)
+                val deleted =
+                    try {
+                        appFile(documentId).deleteRecursively()
+                    } finally {
+                        notifyChanged() // also after a partial delete of a folder
+                    }
+                if (!deleted) throw IllegalStateException("Not everything in $documentId could be deleted")
             }
 
             else -> {
-                if (!DocumentsContract.deleteDocument(resolver, treeUri(documentId))) {
-                    throw FileNotFoundException(documentId)
+                tree {
+                    if (!DocumentsContract.deleteDocument(resolver, treeUri(documentId))) {
+                        throw FileNotFoundException(documentId)
+                    }
                 }
+                folderChanged()
             }
         }
-        notifyChanged()
     }
 
     override fun renameDocument(
@@ -163,23 +196,69 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
                 documentId.startsWith(APP_SAVES) -> {
                     val file = appFile(documentId)
-                    val target = File(file.parentFile, displayName)
+                    val name = safeName(displayName)
+                    val target = File(file.parentFile, name)
+                    checkInside(target)
                     if (target.exists() || !file.renameTo(target)) throw FileNotFoundException(displayName)
-                    childId(documentId.substringBeforeLast('/'), displayName)
+                    notifyChanged()
+                    childId(documentId.substringBeforeLast('/'), name)
                 }
 
                 else -> {
-                    val renamed =
-                        DocumentsContract.renameDocument(resolver, treeUri(documentId), displayName)
-                            ?: throw FileNotFoundException(displayName)
-                    treeId(renamed)
+                    val renamedId =
+                        tree {
+                            val uri = treeUri(documentId)
+                            val renamed = DocumentsContract.renameDocument(resolver, uri, displayName)
+                            when {
+                                renamed != null -> treeId(renamed)
+
+                                // Null is also "renamed, same id" (and a failure on Android 9 and older).
+                                MainFolder.displayName(appContext, uri) == displayName -> documentId
+
+                                else -> throw FileNotFoundException(displayName)
+                            }
+                        }
+                    folderChanged()
+                    renamedId
                 }
             }
-        notifyChanged()
         return newId.takeIf { it != documentId }
     }
 
     private fun notifyChanged() = resolver.notifyChange(changesUri, null, false)
+
+    /** After a delete or rename in the Lemuroid-S folder: the app's remembered subfolders may be gone. */
+    private fun folderChanged() {
+        DocumentFolder.clearKnownFolders()
+        notifyChanged()
+    }
+
+    /**
+     * Runs a request to the Lemuroid-S folder's provider. Lost access or a moved folder shows up there
+     * as SecurityException or IllegalArgumentException: passed on as "not found", which apps expect.
+     */
+    private inline fun <T> tree(block: () -> T): T =
+        try {
+            block()
+        } catch (e: SecurityException) {
+            throw FileNotFoundException(e.message)
+        } catch (e: IllegalArgumentException) {
+            throw FileNotFoundException(e.message)
+        } catch (e: IllegalStateException) {
+            throw FileNotFoundException(e.message)
+        }
+
+    /** A file name for App saves: no folder separators or other paths, which could leave the folder. */
+    private fun safeName(displayName: String): String {
+        val name = displayName.replace('/', '_').replace('\u0000', '_').trim()
+        if (name.isEmpty() || name == "." || name == "..") throw FileNotFoundException(displayName)
+        return name
+    }
+
+    private fun checkInside(file: File) {
+        val base = appSavesFolder() ?: throw FileNotFoundException(file.name)
+        if (!file.canonicalPath.startsWith(base.canonicalPath + "/")) throw FileNotFoundException(file.name)
+    }
 
     /** The Lemuroid-S folder's document uri, or null when it isn't set or can't be reached. */
     private fun mainFolder(): Uri? {
@@ -297,11 +376,14 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     private fun uniqueFile(
         parent: File,
         displayName: String,
+        isDirectory: Boolean,
     ): File {
         val first = File(parent, displayName)
         if (!first.exists()) return first
-        val base = displayName.substringBeforeLast('.')
-        val extension = displayName.substringAfterLast('.', "").let { if (it.isEmpty()) "" else ".$it" }
+        // "Game.srm" -> "Game (1).srm"; folders and ".nomedia"-like names get the number at the end.
+        val dot = if (isDirectory) -1 else displayName.lastIndexOf('.')
+        val base = if (dot > 0) displayName.substring(0, dot) else displayName
+        val extension = if (dot > 0) displayName.substring(dot) else ""
         return generateSequence(1) { it + 1 }.map { File(parent, "$base ($it)$extension") }.first { !it.exists() }
     }
 
